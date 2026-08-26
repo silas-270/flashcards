@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
-// Set BASE_PATH (e.g. '/gop-flashcards') if deploying to https://<user>.github.io/<repo-name>
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || process.env.BASE_PATH || "";
+// Default to /flashcards for GitHub Pages (https://silas-270.github.io/flashcards)
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? process.env.BASE_PATH ?? "/flashcards";
 
 const nextConfig: NextConfig = {
   output: "export",
