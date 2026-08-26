@@ -1,0 +1,146 @@
+[
+  {
+    "id": "p38_q01",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 1,
+    "question": "Wie ist die Differenzierbarkeit einer reellen Funktion $f \\colon I \\to \\mathbb{R}$ in einem Punkt $x_0 \\in I$ definiert, und wie beweist man die Produktregel $(f \\cdot g)'(x_0) = f'(x_0)g(x_0) + f(x_0)g'(x_0)$ direkt aus dem Differenzenquotienten?",
+    "answer": "**Definition:**\n$f$ heißt in $x_0 \\in I$ differenzierbar, wenn der Grenzwert des Differenzenquotienten\n$$f'(x_0) = \\lim_{h \\to 0} \\frac{f(x_0 + h) - f(x_0)}{h}$$\nin $\\mathbb{R}$ existiert.\n\n**Beweis der Produktregel:**\nSeien $f, g$ in $x_0$ differenzierbar (und damit $g$ in $x_0$ stetig, also $\\lim_{h \\to 0} g(x_0+h) = g(x_0)$).\nWir schieben den Term $f(x_0) g(x_0+h)$ als additive Null in den Zähler ein:\n$$\\frac{(fg)(x_0+h) - (fg)(x_0)}{h} = \\frac{f(x_0+h)g(x_0+h) - f(x_0)g(x_0+h) + f(x_0)g(x_0+h) - f(x_0)g(x_0)}{h}$$\n$$= \\frac{f(x_0+h) - f(x_0)}{h} \\cdot g(x_0+h) + f(x_0) \\cdot \\frac{g(x_0+h) - g(x_0)}{h}$$\nFür $h \\to 0$ folgt mit den Grenzwertsätzen und der Stetigkeit von $g$:\n$$(fg)'(x_0) = f'(x_0) \\cdot g(x_0) + f(x_0) \\cdot g'(x_0)$$",
+    "tips_and_pitfalls": "Beim Grenzübergang muss explizit erwähnt werden, dass $\\lim_{h \\to 0} g(x_0+h) = g(x_0)$ gilt, was aus der Differenzierbarkeit und damit Stetigkeit von $g$ in $x_0$ folgt.",
+    "source": {
+      "protocol_index": 38,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p38_q02",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 1,
+    "question": "Wie lautet die Formel für die Ableitung der Umkehrfunktion $(f^{-1})'(y)$ einer differenzierbaren, bijektiven Funktion $f$ und wie leitet man sie mittels Kettenregel her?",
+    "answer": "**Formel:**\nIst $f \\colon I \\to J$ bijektiv, in $x_0 \\in I$ differenzierbar mit $f'(x_0) \\neq 0$, und ist $f^{-1}$ in $y_0 = f(x_0)$ stetig, so ist $f^{-1}$ in $y_0$ differenzierbar mit:\n$$(f^{-1})'(y_0) = \\frac{1}{f'(f^{-1}(y_0))} = \\frac{1}{f'(x_0)}$$\n\n**Herleitung via Kettenregel:**\nNach Definition der Umkehrfunktion gilt für alle $y \\in J$:\n$$(f \\circ f^{-1})(y) = f(f^{-1}(y)) = y$$\nDifferenziert man beide Seiten nach $y$ unter Anwendung der Kettenregel auf der linken Seite:\n$$f'(f^{-1}(y)) \\cdot (f^{-1})'(y) = 1$$\nDa $f'(f^{-1}(y)) \\neq 0$ vorausgesetzt ist, liefert Division:\n$$(f^{-1})'(y) = \\frac{1}{f'(f^{-1}(y))}$$",
+    "tips_and_pitfalls": "Voraussetzung $f'(f^{-1}(y_0)) \\neq 0$ nicht vergessen! Gilt $f'(x_0) = 0$ (wie z.B. bei $f(x)=x^3$ an $x_0=0$), so hat die Umkehrfunktion $f^{-1}(y)=\\sqrt[3]{y}$ an $y_0=0$ eine senkrechte Tangente und ist dort nicht differenzierbar.",
+    "source": {
+      "protocol_index": 38,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p38_q03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Was besagt der Satz von Picard-Lindelöf für gewöhnliche Differentialgleichungen und auf welcher Fixpunktiteration basiert sein Beweis?",
+    "answer": "**Satz von Picard-Lindelöf:**\nSei $I \\subseteq \\mathbb{R}$ ein Intervall, $U \\subseteq \\mathbb{R}^n$ offen, $(t_0, y_0) \\in I \\times U$ und $f \\colon I \\times U \\to \\mathbb{R}^n$ stetig sowie bzgl. $y$ **lokal Lipschitz-stetig**, d.h. zu jedem Punkt existiert eine Umgebung und eine Konstante $L \\ge 0$ mit:\n$$\\|f(t, y_1) - f(t, y_2)\\| \\le L \\|y_1 - y_2\\| \\quad \\forall t \\in I, y_1, y_2 \\in U$$\nDann existiert ein Intervall $J \\subseteq I$ um $t_0$, auf dem das Anfangswertproblem (AWP)\n$$y'(t) = f(t, y(t)), \\quad y(t_0) = y_0$$\neine **eindeutige** stetig differenzierbare Lösung $y \\colon J \\to U$ besitzt.\n\n**Beweisidee:**\nDas AWP ist äquivalent zur Integralgleichung:\n$$y(t) = y_0 + \\int_{t_0}^t f(s, y(s)) \\, \\mathrm{d}s$$\nDies definiert den Picard-Operator $T(y)(t) = y_0 + \\int_{t_0}^t f(s, y(s)) \\, \\mathrm{d}s$ auf einem Banachraum stetiger Funktionen mit Supremumsnorm. Für hinreichend kleines Zeitintervall ist $T$ eine strikte Kontraktion. Nach dem **Banachschen Fixpunktsatz** besitzt $T$ genau einen Fixpunkt, und die **Picard-Iteration** $y_{k+1} = T(y_k)$ konvergiert gleichmäßig gegen die eindeutige Lösung.",
+    "tips_and_pitfalls": "Stetigkeit von $f$ allein (Satz von Peano) sichert nur die *Existenz*, aber NICHT die *Eindeutigkeit* (Standardgegenbeispiel: $y' = \\sqrt{|y|}, y(0)=0$ hat unendlich viele Lösungen). Erst die Lipschitz-Bedingung garantiert Eindeutigkeit.",
+    "source": {
+      "protocol_index": 38,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p38_q04",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Warum ist das Anfangswertproblem für eine Differentialgleichung zweiter Ordnung $y''(t) = f(t, y(t))$ mit der einzigen Anfangsbedingung $y(0) = y_0$ im Allgemeinen nicht eindeutig bestimmt?",
+    "answer": "Eine gewöhnliche Differentialgleichung zweiter Ordnung besitzt zwei Integrationsfreiheitsgrade.\n\nTransformiert man die skalare DGL 2. Ordnung $y''(t) = f(t, y(t))$ in ein äquivalentes System 1. Ordnung durch Setzen von $u(t) = \\begin{pmatrix} u_1(t) \\\\ u_2(t) \\end{pmatrix} = \\begin{pmatrix} y(t) \\\\ y'(t) \\end{pmatrix}$, so lautet das System:\n$$u'(t) = \\begin{pmatrix} u_1'(t) \\\\ u_2'(t) \\end{pmatrix} = \\begin{pmatrix} u_2(t) \\\\ f(t, u_1(t)) \\end{pmatrix}$$\nNach dem Satz von Picard-Lindelöf erfordert die eindeutige Lösung eines 2-dimensionalen Systems 1. Ordnung die Vorgabe eines vollständigen Anfangsvektors:\n$$u(0) = \\begin{pmatrix} y(0) \\\\ y'(0) \\end{pmatrix} = \\begin{pmatrix} y_0 \\\\ v_0 \\end{pmatrix}$$\nWird lediglich $y(0) = y_0$ vorgegeben, so ist die Anfangsgeschwindigkeit $y'(0) = v_0 \\in \\mathbb{R}$ frei wählbar. Zu jedem Wert von $v_0$ existiert eine andere Lösung; es gibt somit eine ganze einparametrige Schar von Lösungen.",
+    "tips_and_pitfalls": "Die Anzahl der notwendigen Anfangsbedingungen entspricht exakt der Ordnung der Differentialgleichung ($n$ Bedingungen für eine DGL $n$-ter Ordnung).",
+    "source": {
+      "protocol_index": 38,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p38_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 2,
+    "question": "Bestimmen Sie die Darstellungsmatrix der Ableitungsabbildung $\\frac{\\mathrm{d}}{\\mathrm{d}x} \\colon P_{\\le 3} \\to P_{\\le 2}$ bezüglich der Monombasen $B = \\{1, x, x^2, x^3\\}$ und $C = \\{1, x, x^2\\}$ sowie die Darstellungsmatrix der dualen Abbildung $(\\frac{\\mathrm{d}}{\\mathrm{d}x})^*$ bezüglich der Dualbasen.",
+    "answer": "**1. Darstellungsmatrix von $\\frac{\\mathrm{d}}{\\mathrm{d}x}$:**\nWir bilden die Basispolynome von $B$ ab und drücken sie in den Koordinaten bezüglich $C$ aus:\n- $\\frac{\\mathrm{d}}{\\mathrm{d}x}(1) = 0 = 0\\cdot 1 + 0\\cdot x + 0\\cdot x^2 \\implies \\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}$\n- $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x) = 1 = 1\\cdot 1 + 0\\cdot x + 0\\cdot x^2 \\implies \\begin{pmatrix} 1 \\\\ 0 \\\\ 0 \\end{pmatrix}$\n- $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^2) = 2x = 0\\cdot 1 + 2\\cdot x + 0\\cdot x^2 \\implies \\begin{pmatrix} 0 \\\\ 2 \\\\ 0 \\end{pmatrix}$\n- $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^3) = 3x^2 = 0\\cdot 1 + 0\\cdot x + 3\\cdot x^2 \\implies \\begin{pmatrix} 0 \\\\ 0 \\\\ 3 \\end{pmatrix}$\nDie Darstellungsmatrix $M_C^B\\left(\\frac{\\mathrm{d}}{\\mathrm{d}x}\\right) \\in \\mathbb{R}^{3 \\times 4}$ lautet:\n$$M_C^B\\left(\\frac{\\mathrm{d}}{\\mathrm{d}x}\\right) = \\begin{pmatrix} 0 & 1 & 0 & 0 \\\\ 0 & 0 & 2 & 0 \\\\ 0 & 0 & 0 & 3 \\end{pmatrix}$$\n\n**2. Darstellungsmatrix der dualen Abbildung:**\nDie duale Abbildung $(\\frac{\\mathrm{d}}{\\mathrm{d}x})^* \\colon P_{\\le 2}^* \\to P_{\\le 3}^*$ ist definiert durch $\\varphi \\mapsto \\varphi \\circ \\frac{\\mathrm{d}}{\\mathrm{d}x}$. Bezüglich der dualen Basen $C^*$ und $B^*$ ist ihre Darstellungsmatrix die **Transponierte**:\n$$M_{B^*}^{C^*}\\left(\\left(\\frac{\\mathrm{d}}{\\mathrm{d}x}\\right)^*\\right) = \\left( M_C^B\\left(\\frac{\\mathrm{d}}{\\mathrm{d}x}\\right) \\right)^T = \\begin{pmatrix} 0 & 0 & 0 \\\\ 1 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 3 \\end{pmatrix} \\in \\mathbb{R}^{4 \\times 3}$$",
+    "tips_and_pitfalls": "Beachte die Reihenfolge: Ist $f \\colon V \\to W$ mit Darstellungsmatrix $M_C^B(f)$, so bildet die duale Abbildung $f^* \\colon W^* \\to V^*$ ab und besitzt die Darstellungsmatrix $M_{B^*}^{C^*}(f^*) = (M_C^B(f))^T$.",
+    "source": {
+      "protocol_index": 38,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p38_q06",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 2,
+    "question": "Bestimmen Sie die Darstellungsmatrix der Auswertungslinearform $\\operatorname{ev}_{x_0} \\colon P_{\\le 2} \\to \\mathbb{R}, p \\mapsto p(x_0)$ bezüglich der Monombasis und berechnen Sie die Darstellungsmatrix der Verkettung $\\operatorname{ev}_{x_0} \\circ \\frac{\\mathrm{d}}{\\mathrm{d}x} \\colon P_{\\le 3} \\to \\mathbb{R}$.",
+    "answer": "**1. Darstellungsmatrix der Auswertung $\\operatorname{ev}_{x_0}$:**\nFür die Basis $C = \\{1, x, x^2\\}$ von $P_{\\le 2}$ und die Basis $\\{1\\}$ von $\\mathbb{R}$ gilt:\n- $\\operatorname{ev}_{x_0}(1) = 1$\n- $\\operatorname{ev}_{x_0}(x) = x_0$\n- $\\operatorname{ev}_{x_0}(x^2) = x_0^2$\nDie Darstellungsmatrix ist der Zeilenvektor:\n$$M_{\\{1\\}}^C(\\operatorname{ev}_{x_0}) = \\begin{pmatrix} 1 & x_0 & x_0^2 \\end{pmatrix} \\in \\mathbb{R}^{1 \\times 3}$$\n\n**2. Darstellungsmatrix der Verkettung:**\nDie Verkettung linearer Abbildungen entspricht dem Produkt der Darstellungsmatrizen:\n$$M_{\\{1\\}}^B\\left(\\operatorname{ev}_{x_0} \\circ \\frac{\\mathrm{d}}{\\mathrm{d}x}\\right) = M_{\\{1\\}}^C(\\operatorname{ev}_{x_0}) \\cdot M_C^B\\left(\\frac{\\mathrm{d}}{\\mathrm{d}x}\\right)$$\n$$= \\begin{pmatrix} 1 & x_0 & x_0^2 \\end{pmatrix} \\begin{pmatrix} 0 & 1 & 0 & 0 \\\\ 0 & 0 & 2 & 0 \\\\ 0 & 0 & 0 & 3 \\end{pmatrix} = \\begin{pmatrix} 0 & 1 & 2x_0 & 3x_0^2 \\end{pmatrix} \\in \\mathbb{R}^{1 \\times 4}$$\n\n**Interpretation:**\nDies entspricht der Linearform $p \\mapsto p'(x_0)$, die jedem Polynom $p(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 \\in P_{\\le 3}$ den Wert $a_1 + 2 a_2 x_0 + 3 a_3 x_0^2 = p'(x_0)$ zuordnet.",
+    "tips_and_pitfalls": "Linearformen sind lineare Abbildungen nach $\\mathbb{R}$ (oder $K$), ihre Darstellungsmatrizen sind daher Zeilenvektoren ($1 \\times n$).",
+    "source": {
+      "protocol_index": 38,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p38_q07",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Was besagt der Spektralsatz für normale Operatoren auf einem endlichdimensionalen unitären Vektorraum $V$, und warum besitzt jeder Endomorphismus über $\\mathbb{C}$ mindestens einen Eigenwert?",
+    "answer": "**Definition:** Ein Endomorphismus $\\varphi \\in \\operatorname{End}(V)$ auf einem unitären Raum $V$ heißt **normal**, wenn er mit seiner Adjungierten $\\varphi^*$ kommutiert: $\\varphi \\circ \\varphi^* = \\varphi^* \\circ \\varphi$.\n\n**Spektralsatz für normale Endomorphismen:**\nSei $V$ ein endlichdimensionaler unitärer Vektorraum ($\\dim V < \\infty$ über $\\mathbb{C}$) und $\\varphi \\in \\operatorname{End}(V)$ normal. Dann gilt:\n1. Es existiert eine **Orthonormalbasis** von $V$ bestehend aus Eigenvektoren von $\\varphi$.\n2. Jede Darstellungsmatrix von $\\varphi$ bezüglich einer ONB ist unitär diagonalisierbar ($U^H A U = D$).\n3. Eigenräume zu verschiedenen Eigenwerten stehen paarweise orthogonal aufeinander: $\\lambda \\neq \\mu \\implies E_\\lambda \\perp E_\\mu$.\n\n**Warum existiert mindestens ein Eigenwert?**\nDas charakteristische Polynom $\\chi_\\varphi(x) = \\det(x \\operatorname{id}_V - \\varphi)$ ist ein Polynom vom Grad $n = \\dim V \\ge 1$ mit Koeffizienten in $\\mathbb{C}$. Nach dem **Fundamentalsatz der Algebra** zerfällt jedes nicht-konstante Polynom über $\\mathbb{C}$ vollständig in Linearfaktoren und besitzt somit mindestens eine Nullstelle $\\lambda \\in \\mathbb{C}$. Da die Nullstellen von $\\chi_\\varphi$ genau die Eigenwerte von $\\varphi$ sind, besitzt $\\varphi$ mindestens einen Eigenwert.",
+    "tips_and_pitfalls": "Der Spektralsatz für normale Operatoren gilt nur über $\\mathbb{C}$. Über $\\mathbb{R}$ gilt er im Allgemeinen nicht für alle normalen Matrizen (z.B. Drehmatrizen in $\\mathbb{R}^2$ sind normal, haben aber keine reellen Eigenwerte), sondern nur für symmetrische (selbstadjungierte) Matrizen.",
+    "source": {
+      "protocol_index": 38,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p38_q08",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 3,
+    "question": "Warum ist im Folgenraum $\\ell^2$ die Menge $M = \\{(\\delta_{n,i})_{n \\in \\mathbb{N}} \\mid i \\in \\mathbb{N}\\} \\cup \\{(1/n)_{n \\in \\mathbb{N}}\\}$ zwar linear unabhängig im algebraischen Sinn (Hamel), bildet jedoch keine Hamel-Basis von $\\ell^2$?",
+    "answer": "**1. Lineare Unabhängigkeit (im Hamel-Sinn):**\nIn der Linearen Algebra ist eine Teilmenge $M$ linear unabhängig, wenn jede **endliche** Linearkombination, die den Nullvektor ergibt, triviale Koeffizienten besitzt.\nDie Standardeinheitsfolgen $e_i = (\\delta_{n,i})_{n \\in \\mathbb{N}}$ sind offensichtlich linear unabhängig.\nWäre $M$ linear abhängig, so müsste die Folge $v = (1/n)_{n \\in \\mathbb{N}} = (1, 1/2, 1/3, \\dots)$ als *endliche* Linearkombination der Einheitsfolgen darstellbar sein:\n$$v = \\sum_{k \\in I} c_k e_k \\quad \\text{für eine endliche Indexmenge } I \\subset \\mathbb{N}$$\nEine solche endliche Summe ist für alle Indizes $n \\notin I$ gleich 0. Da aber $v_n = \\frac{1}{n} \\neq 0$ für alle $n \\in \\mathbb{N}$ gilt, ist dies unmöglich. Folglich ist $M$ **linear unabhängig**.\n\n**2. Warum ist $M$ keine Hamel-Basis?**\nEine Hamel-Basis muss den gesamten Raum $\\ell^2$ durch **endliche** Linearkombinationen erzeugen. Der von $M$ erzeugte Unterraum $\\operatorname{span}(M)$ besteht nur aus Folgen der Form $c \\cdot (1/n)_{n \\in \\mathbb{N}} + (\\text{Folge mit endlichem Träger})$.\nFolgen in $\\ell^2$, die nicht von dieser Form sind (wie z.B. $w = (1/n^2)_{n \\in \\mathbb{N}} \\in \\ell^2$ oder $w = (1/2^n)_{n \\in \\mathbb{N}} \\in \\ell^2$), lassen sich nicht durch eine endliche Linearkombination aus $M$ darstellen.",
+    "tips_and_pitfalls": "Wichtige Unterscheidung zwischen **Hamel-Basis** (reine Lineare Algebra: nur endliche Linearkombinationen erlaubt) und **Schauder-Basis** (topologische Vektorräume: unendliche konvergente Reihen $\\sum_{n=1}^\\infty c_n e_n$ zugelassen). Die Standardbasis $(e_i)_{i \\in \\mathbb{N}}$ ist eine Schauder-Basis von $\\ell^2$, aber keine Hamel-Basis.",
+    "source": {
+      "protocol_index": 38,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2023
+    }
+  }
+]

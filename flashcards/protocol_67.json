@@ -1,0 +1,110 @@
+[
+  {
+    "id": "p67_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 1,
+    "question": "Wann heißen zwei quadratische Matrizen $A, B \\in K^{n \\times n}$ ähnlich, was bedeutet Diagonalisierbarkeit, und wie hängen die Transformationsmatrix $S$ und die Diagonalmatrix mit Eigenwerten und Eigenvektoren zusammen?",
+    "answer": "**1. Ähnlichkeit von Matrizen:**\nZwei Matrizen $A, B \\in K^{n \\times n}$ heißen **ähnlich** ($A \\sim B$), wenn eine invertierbare Matrix $S \\in \\mathrm{GL}_n(K)$ existiert, sodass:\n$$A = S B S^{-1} \\quad \\text{(bzw. } B = S^{-1} A S\\text{)}$$\nÄhnliche Matrizen stellen denselben Endomorphismus bezüglich zweier verschiedener Basen dar.\n\n**2. Diagonalisierbarkeit:**\nEine Matrix $A$ ist **diagonalisierbar**, wenn sie ähnlich zu einer Diagonalmatrix $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$ ist:\n$$S^{-1} A S = D \\iff A S = S D$$\n\n**3. Zusammenhang mit Eigenwerten und Eigenvektoren:**\nSchreibt man $S$ spaltenweise als $S = (v_1 \\mid v_2 \\mid \\dots \\mid v_n)$, so liefert die Gleichung $A S = S D$ Spalte für Spalte:\n$$A v_i = \\lambda_i v_i \\quad \\text{für alle } i = 1, \\dots, n$$\nDa $S$ invertierbar ist, bilden die Spalten $v_1, \\dots, v_n$ eine **Basis aus Eigenvektoren** von $A$, und die Diagonaleinträge $\\lambda_i$ von $D$ sind die zugehörigen **Eigenwerte**.",
+    "tips_and_pitfalls": "Wichtig ist die Reihenfolge: Die $i$-te Spalte von $S$ muss genau der Eigenvektor zum $i$-ten Diagonaleintrag $\\lambda_i$ von $D$ sein. $S$ ist invertierbar genau dann, wenn die Eigenvektoren linear unabhängig sind.",
+    "source": {
+      "protocol_index": 67,
+      "examiners": [
+        "Prof. Dr. Andreas Wiese",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p67_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie sind Eigenwerte und Eigenvektoren einer Matrix $A \\in K^{n \\times n}$ definiert, und wie beweist man, dass die Eigenwerte genau die Nullstellen des charakteristischen Polynoms $\\chi_A(\\lambda) = \\det(\\lambda I_n - A)$ sind?",
+    "answer": "**1. Definition:**\nEin Skalar $\\lambda \\in K$ heißt **Eigenwert** von $A \\in K^{n \\times n}$, wenn ein Vektor $v \\in K^n \\setminus \\{0\\}$ existiert mit:\n$$A v = \\lambda v$$\nDer Vektor $v$ heißt zugehöriger **Eigenvektor**.\n\n**2. Beweis des Zusammenhangs mit dem charakteristischen Polynom:**\nDie Eigenwertgleichung lässt sich äquivalent umformen:\n$$A v = \\lambda v \\iff \\lambda v - A v = 0 \\iff (\\lambda I_n - A) v = 0$$\nEin solcher Vektor $v \\neq 0$ existiert genau dann, wenn das homogene lineare Gleichungssystem $(\\lambda I_n - A) v = 0$ eine nichttriviale Lösung besitzt, d.h. wenn der Kern nicht trivial ist:\n$$\\ker(\\lambda I_n - A) \\neq \\{0\\}$$\nNach dem Rangsatz bzw. Determinantenkriterium ist dies genau dann der Fall, wenn die Matrix $(\\lambda I_n - A)$ nicht invertierbar (singulär) ist, also ihre Determinante verschwindet:\n$$\\det(\\lambda I_n - A) = 0$$\nFolglich sind die Eigenwerte von $A$ genau die Nullstellen von $\\chi_A(\\lambda)$.",
+    "tips_and_pitfalls": "Wesentliche Prüfungsfalle: Die Bedingung $v \\neq 0$ darf nicht vergessen werden. Für $v = 0$ wäre die Gleichung für jedes beliebige $\\lambda$ trivialerweise erfüllt.",
+    "source": {
+      "protocol_index": 67,
+      "examiners": [
+        "Prof. Dr. Andreas Wiese",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p67_q03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie ist das Matrixexponential $\\exp(A)$ für eine Matrix $A \\in \\mathbb{C}^{n \\times n}$ definiert, warum konvergiert die Reihe stets, und wie berechnet man es für Diagonalmatrizen, nilpotente Matrizen und allgemeine Matrizen via Jordan-Zerlegung?",
+    "answer": "**1. Definition und Konvergenz:**\nFür $A \\in \\mathbb{C}^{n \\times n}$ ist das **Matrixexponential** definiert durch:\n$$\\exp(A) = e^A = \\sum_{k=0}^\\infty \\frac{A^k}{k!}$$\nMit einer submultiplikativen Matrixnorm $\\|\\cdot\\|$ gilt $\\|A^k\\| \\le \\|A\\|^k$. Die Reihe konvergiert absolut und gleichmäßig auf kompakten Mengen, da $\\sum_{k=0}^\\infty \\frac{\\|A\\|^k}{k!} = e^{\\|A\\|} < \\infty$ (Majorantenkriterium im Banachraum $\\mathbb{C}^{n \\times n}$).\n\n**2. Berechnungsmethoden:**\n- **Diagonalmatrizen:** Für $D = \\operatorname{diag}(d_1, \\dots, d_n)$ gilt $\\exp(D) = \\operatorname{diag}(e^{d_1}, \\dots, e^{d_n})$.\n- **Nilpotente Matrizen:** Ist $N^m = 0$ für ein $m \\in \\mathbb{N}$, so bricht die Reihe nach endlich vielen Termen ab:\n$$\\exp(N) = I_n + N + \\frac{N^2}{2!} + \\dots + \\frac{N^{m-1}}{(m-1)!}$$\n- **Allgemeine Matrizen:** Mittels Jordan-Zerlegung $A = S J S^{-1}$ mit $J = D + N$, wobei $D$ diagonal, $N$ strikt untere Dreiecksmatrix (nilpotent) und $D N = N D$ kommutieren. Wegen der Kommutativität gilt:\n$$\\exp(A) = S \\exp(J) S^{-1} = S \\exp(D + N) S^{-1} = S \\exp(D) \\exp(N) S^{-1}$$",
+    "tips_and_pitfalls": "Prüfungsfalle: Die Identität $\\exp(X + Y) = \\exp(X)\\exp(Y)$ gilt für Matrizen NUR dann, wenn $X$ und $Y$ kommutieren ($X Y = Y X$). Bei der Jordan-Zerlegung $J = D + N$ ist dies stets gesichert.",
+    "source": {
+      "protocol_index": 67,
+      "examiners": [
+        "Prof. Dr. Andreas Wiese",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p67_q04",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 1,
+    "question": "Wie lautet die explizite Lösung des linearen homogenen Differentialgleichungssystems 1. Ordnung $y'(t) = A y(t)$ mit Anfangswert $y(0) = y_0$ mithilfe des Matrixexponentials?",
+    "answer": "Sei $A \\in \\mathbb{R}^{n \\times n}$ (oder $\\mathbb{C}^{n \\times n}$) und $y_0 \\in \\mathbb{R}^n$. Das Anfangswertproblem\n$$y'(t) = A y(t), \\quad y(0) = y_0$$\nbesitzt die eindeutige globale Lösung:\n$$y(t) = \\exp(t A) y_0$$\n\n**Beweis:**\n1. Differenzieren der Potenzreihe $\\exp(t A) = \\sum_{k=0}^\\infty \\frac{t^k A^k}{k!}$ nach $t$ liefert:\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t} \\exp(t A) = \\sum_{k=1}^\\infty \\frac{k t^{k-1} A^k}{k!} = A \\sum_{k=1}^\\infty \\frac{t^{k-1} A^{k-1}}{(k-1)!} = A \\exp(t A)$$\n2. Damit gilt $y'(t) = A \\exp(t A) y_0 = A y(t)$.\n3. Einsetzen von $t = 0$ ergibt $y(0) = \\exp(0) y_0 = I_n y_0 = y_0$.",
+    "tips_and_pitfalls": "Das Matrixexponential $\\Phi(t) = \\exp(t A)$ bildet die Fundamentalmatrix des zeitinvarianten linearen Systems mit $\\Phi(0) = I_n$.",
+    "source": {
+      "protocol_index": 67,
+      "examiners": [
+        "Prof. Dr. Andreas Wiese",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p67_q05",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 1,
+    "question": "Warum benötigt eine lineare gewöhnliche Differentialgleichung 2. Ordnung wie $y''(t) + a y'(t) + b y(t) = 0$ genau zwei Anfangsbedingungen für eine eindeutige Lösung, und welche geometrische bzw. physikalische Bedeutung haben diese?",
+    "answer": "**1. Mathematische Begründung:**\nEine skalare DGL 2. Ordnung lässt sich durch Einführung der Zustandsvariablen $x_1 = y, x_2 = y'$ in ein lineares $2 \\times 2$-System 1. Ordnung überführen:\n$$\\begin{pmatrix} x_1' \\\\ x_2' \\end{pmatrix} = \\begin{pmatrix} 0 & 1 \\\\ -b & -a \\end{pmatrix} \\begin{pmatrix} x_1 \\\\ x_2 \\end{pmatrix}$$\nDer Lösungsraum der homogenen linearen DGL 2. Ordnung ist ein 2-dimensionaler Vektorraum ($y(t) = c_1 y_1(t) + c_2 y_2(t)$). Um die zwei freien Parameter $c_1, c_2$ eindeutig festzulegen, sind genau zwei unabhängige Gleichungen erforderlich: Anfangswert $y(t_0) = y_0$ und Anfangssteigung $y'(t_0) = y_0'$.\n\n**2. Geometrische / Physikalische Bedeutung:**\n- $y(t_0)$ legt die **Ausgangsposition / den Anfangsort** des Funktionsgraphen fest.\n- $y'(t_0)$ legt die **Anfangssteigung / die Anfangsgeschwindigkeit** fest.\nOhne die Vorgabe von $y'(t_0)$ gäbe es unendlich viele Lösungskurven, die durch den Punkt $(t_0, y_0)$ verlaufen, aber mit unterschiedlichen Steigungen starten.",
+    "tips_and_pitfalls": "Allgemein gilt: Eine gewöhnliche Differentialgleichung $n$-ter Ordnung benötigt $n$ Anfangsbedingungen ($y(t_0), y'(t_0), \\dots, y^{(n-1)}(t_0)$), da ihr Lösungsraum die Dimension $n$ hat.",
+    "source": {
+      "protocol_index": 67,
+      "examiners": [
+        "Prof. Dr. Andreas Wiese",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p67_q06",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 1,
+    "question": "Wie lautet die Produktregel für differenzierbare Funktionen $f, g \\colon I \\to \\mathbb{R}$, und wie beweist man sie mithilfe des Differenzenquotienten?",
+    "answer": "**1. Formel der Produktregel:**\nSind $f, g \\colon I \\to \\mathbb{R}$ in $x \\in I$ differenzierbar, so ist auch das Produkt $f \\cdot g$ in $x$ differenzierbar mit:\n$$(f \\cdot g)'(x) = f'(x) g(x) + f(x) g'(x)$$\n\n**2. Beweis:**\nWir betrachten den Differenzenquotienten von $h(x) = f(x) g(x)$ und schieben eine **additive Null** $+ f(x) g(x+t) - f(x) g(x+t)$ ein:\n$$\\begin{aligned}\n\\lim_{t \\to 0} \\frac{f(x+t)g(x+t) - f(x)g(x)}{t} &= \\lim_{t \\to 0} \\frac{f(x+t)g(x+t) - f(x)g(x+t) + f(x)g(x+t) - f(x)g(x)}{t} \\\\\n&= \\lim_{t \\to 0} \\left[ \\frac{f(x+t) - f(x)}{t} \\cdot g(x+t) + f(x) \\cdot \\frac{g(x+t) - g(x)}{t} \\right]\n\\end{aligned}$$\nDa $f$ und $g$ differenzierbar in $x$ sind, gilt $\\lim_{t \\to 0} \\frac{f(x+t)-f(x)}{t} = f'(x)$ und $\\lim_{t \\to 0} \\frac{g(x+t)-g(x)}{t} = g'(x)$.\nDa $g$ in $x$ differenzierbar ist, ist $g$ in $x$ auch stetig, also $\\lim_{t \\to 0} g(x+t) = g(x)$.\nMit den Grenzwertsätzen für Summen und Produkte folgt:\n$$(f \\cdot g)'(x) = f'(x) g(x) + f(x) g'(x)$$",
+    "tips_and_pitfalls": "Der Schlüsselbeweisschritt ist das geschickte Einschieben der additiven Null und die Begründung, dass $\\lim_{t \\to 0} g(x+t) = g(x)$ wegen der Stetigkeit von $g$ gilt.",
+    "source": {
+      "protocol_index": 67,
+      "examiners": [
+        "Prof. Dr. Andreas Wiese",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2025
+    }
+  }
+]

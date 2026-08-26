@@ -1,0 +1,110 @@
+[
+  {
+    "id": "p34_q01",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie ist das Matrixexponential $\\exp(A)$ für eine quadratische Matrix $A \\in \\mathbb{R}^{n \\times n}$ definiert, warum konvergiert die Reihe stets, und unter welcher Bedingung gilt die Funktionalgleichung $\\exp(A+B) = \\exp(A)\\exp(B)$?",
+    "answer": "1. **Definition:**\nFür eine Matrix $A \\in \\mathbb{R}^{n \\times n}$ ist das Matrixexponential definiert über die Potenzreihe:\n$$\\exp(A) = e^A = \\sum_{k=0}^\\infty \\frac{A^k}{k!} = I_n + A + \\frac{A^2}{2!} + \\frac{A^3}{3!} + \\dots$$\n\n2. **Konvergenz:**\nWählt man eine submultiplikative Matrixnorm $\\|\\cdot\\|$ (z.B. die Operatornorm mit $\\|XY\\| \\le \\|X\\| \\cdot \\|Y\\|$), so gilt $\\|A^k\\| \\le \\|A\\|^k$. Die Reihe der Normen wird majorisiert durch:\n$$\\sum_{k=0}^\\infty \\frac{\\|A^k\\|}{k!} \\le \\sum_{k=0}^\\infty \\frac{\\|A\\|^k}{k!} = e^{\\|A\\|} < \\infty$$\nNach dem Weierstraß-Kriterium konvergiert die Matrixexponentialreihe für **jede** quadratische Matrix $A$ absolut.\n\n3. **Funktionalgleichung:**\nDie Identität $\\exp(A + B) = \\exp(A)\\exp(B)$ gilt genau dann, wenn die Matrizen $A$ und $B$ **kommutieren**, d.h.:\n$$AB = BA$$\nKommutieren die Matrizen nicht ($AB \\neq BA$), so ist die Funktionalgleichung im Allgemeinen falsch.",
+    "tips_and_pitfalls": "Prüfungsgegenbeispiel für $AB \\neq BA$: $A = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}, B = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$. Hier gilt $e^A = I + A, e^B = I + B$, aber $e^A e^B \\neq e^{A+B}$. Für nicht-kommutierende Matrizen gilt die Baker-Campbell-Hausdorff-Formel.",
+    "source": {
+      "protocol_index": 34,
+      "examiners": [
+        "Prof. Dr. Daniel Matthes",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p34_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie löst man das lineare Differentialgleichungssystem 1. Ordnung $y'(t) = A y(t)$ mit Anfangswert $y(0) = y_0$ und wie transformiert man die skalare DGL 2. Ordnung $u''(t) = -u(t)$ in ein solches System?",
+    "answer": "1. **Lösung des linearen Systems:**\nDas homogene lineare Anfangswertproblem $y'(t) = A y(t), y(0) = y_0$ besitzt die eindeutige Lösung:\n$$y(t) = e^{tA} y_0$$\n*Beweis:* Durch gliedweises Ableiten der Reihe gilt $\\frac{\\mathrm{d}}{\\mathrm{d}t} e^{tA} = A e^{tA}$. Somit ist $y'(t) = A e^{tA} y_0 = A y(t)$ mit $y(0) = e^0 y_0 = I_n y_0 = y_0$.\n\n2. **Transformation von $u'' = -u$ in ein System 1. Ordnung:**\nSetze den Zustandsvektor $y(t) = \\begin{pmatrix} u(t) \\\\ u'(t) \\end{pmatrix} = \\begin{pmatrix} y_1(t) \\\\ y_2(t) \\end{pmatrix}$.\nDann gilt:\n- $y_1'(t) = u'(t) = y_2(t)$\n- $y_2'(t) = u''(t) = -u(t) = -y_1(t)$\nIn Matrixschreibweise ergibt sich das lineare System 1. Ordnung:\n$$y'(t) = \\begin{pmatrix} y_1'(t) \\\\ y_2'(t) \\end{pmatrix} = \\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix} \\begin{pmatrix} y_1(t) \\\\ y_2(t) \\end{pmatrix} = A y(t) \\quad \\text{mit } A = \\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$$",
+    "tips_and_pitfalls": "Das Umschreiben einer skalaren DGL $n$-ter Ordnung $u^{(n)} = f(t, u, u', \\dots, u^{(n-1)})$ in ein System 1. Ordnung mit $y = (u, u', \\dots, u^{(n-1)})^T$ ist das Standardverfahren zur Übertragung theoretischer Sätze (wie Picard-Lindelöf) auf höhere Ordnungen.",
+    "source": {
+      "protocol_index": 34,
+      "examiners": [
+        "Prof. Dr. Daniel Matthes",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p34_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Berechnen Sie für die Matrix $A = \\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$ die Eigenwerte über $\\mathbb{C}$ sowie die Matrixexponentialfunktion $e^{tA}$ über Diagonalisierung und die Eulersche Formel.",
+    "answer": "1. **Eigenwerte und Eigenvektoren:**\n- Das charakteristische Polynom ist $\\chi_A(X) = \\det(X I_2 - A) = X^2 + 1$.\n- Die Eigenwerte in $\\mathbb{C}$ sind $\\lambda_1 = i$ und $\\lambda_2 = -i$.\n- Zugehörige Eigenvektoren: $v_1 = \\begin{pmatrix} 1 \\\\ i \\end{pmatrix}$ zu $\\lambda_1 = i$ und $v_2 = \\begin{pmatrix} 1 \\\\ -i \\end{pmatrix}$ zu $\\lambda_2 = -i$.\n\n2. **Diagonalisierung:**\nMit $S = \\begin{pmatrix} 1 & 1 \\\\ i & -i \\end{pmatrix}$ und $S^{-1} = \\frac{1}{2} \\begin{pmatrix} 1 & -i \\\\ 1 & i \\end{pmatrix}$ gilt $A = S D S^{-1}$ mit $D = \\begin{pmatrix} i & 0 \\\\ 0 & -i \\end{pmatrix}$.\n\n3. **Berechnung von $e^{tA}$:**\n$$e^{tA} = S \\begin{pmatrix} e^{it} & 0 \\\\ 0 & e^{-it} \\end{pmatrix} S^{-1}$$\nMit der Eulerschen Formel $e^{\\pm it} = \\cos(t) \\pm i\\sin(t)$ folgt:\n$$e^{tA} = \\begin{pmatrix} \\frac{e^{it} + e^{-it}}{2} & \\frac{e^{it} - e^{-it}}{2i} \\\\ -\\frac{e^{it} - e^{-it}}{2i} & \\frac{e^{it} + e^{-it}}{2} \\end{pmatrix} = \\begin{pmatrix} \\cos(t) & \\sin(t) \\\\ -\\sin(t) & \\cos(t) \\end{pmatrix}$$",
+    "tips_and_pitfalls": "Alternative elegante Lösung über die Potenzreihenentwicklung: Wegen $A^2 = -I_2, A^3 = -A, A^4 = I_2$ trennt man direkt in Real- und Imaginärteil:\n$$e^{tA} = \\sum_{k=0}^\\infty \\frac{(-1)^k t^{2k}}{(2k)!} I_2 + \\sum_{k=0}^\\infty \\frac{(-1)^k t^{2k+1}}{(2k+1)!} A = \\cos(t) I_2 + \\sin(t) A = \\begin{pmatrix} \\cos(t) & \\sin(t) \\\\ -\\sin(t) & \\cos(t) \\end{pmatrix}$$",
+    "source": {
+      "protocol_index": 34,
+      "examiners": [
+        "Prof. Dr. Daniel Matthes",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p34_q04",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Wie ist die totale Differenzierbarkeit (Fréchet-Differenzierbarkeit) einer Abbildung $f \\colon U \\to \\mathbb{R}^m$ auf einer offenen Menge $U \\subseteq \\mathbb{R}^n$ definiert und wie unterscheidet sie sich von der partiellen Differenzierbarkeit?",
+    "answer": "1. **Totale Differenzierbarkeit:**\n$f$ heißt in $x_0 \\in U$ **total differenzierbar**, wenn eine lineare Abbildung $L \\in \\mathcal{L}(\\mathbb{R}^n, \\mathbb{R}^m)$ (dargestellt durch die Jacobi-Matrix $\\mathrm{J}f(x_0)$) existiert, sodass gilt:\n$$\\lim_{h \\to 0} \\frac{\\|f(x_0 + h) - f(x_0) - L(h)\\|}{\\|h\\|} = 0$$\nÄquivalent: $f(x_0 + h) = f(x_0) + L(h) + o(\\|h\\|)$ für $h \\to 0$.\n\n2. **Partielle Differenzierbarkeit:**\n$f$ heißt partiell differenzierbar, wenn alle Richtungsableitungen parallel zu den Koordinatenachsen $e_i$ existieren:\n$$\\frac{\\partial f}{\\partial x_i}(x_0) = \\lim_{t \\to 0} \\frac{f(x_0 + t e_i) - f(x_0)}{t}$$\n\n3. **Hierarchie und Unterschiede:**\n- *Partielle Differenzierbarkeit* prüft das Verhalten nur entlang von $n$ isolierten Richtungen und impliziert **keine Stetigkeit**.\n- *Totale Differenzierbarkeit* erfordert eine gleichmäßige lineare Approximation aus allen Richtungen und impliziert **Stetigkeit** sowie die Existenz aller Richtungsableitungen.\n- Sind alle partiellen Ableitungen in einer Umgebung von $x_0$ **stetig** ($f \\in C^1$), so ist $f$ in $x_0$ total differenzierbar.",
+    "tips_and_pitfalls": "Häufige Prüfungsfalle: Die bloße Existenz aller partiellen Ableitungen (oder sogar aller Richtungsableitungen) reicht *nicht* für totale Differenzierbarkeit aus. Erst die *Stetigkeit* der partiellen Ableitungen garantiert totale Differenzierbarkeit.",
+    "source": {
+      "protocol_index": 34,
+      "examiners": [
+        "Prof. Dr. Daniel Matthes",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p34_q05",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Geben Sie das Standardbeispiel einer Funktion $f \\colon \\mathbb{R}^2 \\to \\mathbb{R}$ an, die im Ursprung partiell differenzierbar, aber nicht stetig (und somit nicht total differenzierbar) ist. Beweisen Sie diese Eigenschaften.",
+    "answer": "**Funktionsdefinition:**\n$$f(x, y) = \\begin{cases} \\frac{xy}{x^2 + y^2}, & (x, y) \\neq (0, 0) \\\\ 0, & (x, y) = (0, 0) \\end{cases}$$\n\n**Beweis:**\n1. **Partielle Differenzierbarkeit in $(0,0)$:**\n- Nach $x$: $\\frac{\\partial f}{\\partial x}(0, 0) = \\lim_{t \\to 0} \\frac{f(t, 0) - f(0, 0)}{t} = \\lim_{t \\to 0} \\frac{0 - 0}{t} = 0$.\n- Nach $y$: $\\frac{\\partial f}{\\partial y}(0, 0) = \\lim_{t \\to 0} \\frac{f(0, t) - f(0, 0)}{t} = \\lim_{t \\to 0} \\frac{0 - 0}{t} = 0$.\nBeide partiellen Ableitungen existieren im Ursprung und sind gleich 0.\n\n2. **Unstetigkeit in $(0,0)$:**\nBetrachte die Folge von Punkten auf der Winkelhalbierenden $(t, t) \\to (0, 0)$ für $t \\to 0$:\n$$f(t, t) = \\frac{t \\cdot t}{t^2 + t^2} = \\frac{t^2}{2t^2} = \\frac{1}{2} \\xrightarrow{t \\to 0} \\frac{1}{2} \\neq f(0, 0) = 0$$\nDa der Grenzwert $\\frac{1}{2}$ nicht mit dem Funktionswert $f(0,0)=0$ übereinstimmt, ist $f$ in $(0, 0)$ **nicht stetig**.\n\n3. **Folgerung:**\nDa totale Differenzierbarkeit Stetigkeit impliziert, ist $f$ in $(0, 0)$ **nicht total differenzierbar**.",
+    "tips_and_pitfalls": "Klassisches Prüfungsbeispiel! Prägen Sie sich den Beweis über die Diagonale $y = x$ ein, auf der die Funktion konstant $\\frac{1}{2}$ ist, während sie auf den Achsen konstant $0$ ist.",
+    "source": {
+      "protocol_index": 34,
+      "examiners": [
+        "Prof. Dr. Daniel Matthes",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p34_q06",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Formulieren Sie den Banachschen Fixpunktsatz und erklären Sie das Fixpunktiterationsverfahren zur numerischen Annäherung des Fixpunkts.",
+    "answer": "1. **Formulierung des Banachschen Fixpunktsatzes:**\nSei $(X, d)$ ein vollständiger metrischer Raum (z.B. eine abgeschlossene Teilmenge eines Banachraums) und $F \\colon X \\to X$ eine **strikte Kontraktion**, d.h. es existiert ein $\\lambda \\in [0, 1)$ mit:\n$$d(F(x), F(y)) \\le \\lambda d(x, y) \\quad \\forall x, y \\in X$$\nDann besitzt $F$ genau einen Fixpunkt $x^* \\in X$ mit $F(x^*) = x^*$.\n\n2. **Fixpunktiteration:**\nFür einen beliebigen Startwert $x_0 \\in X$ konvergiert die rekursiv definierte Folge $x_{n+1} = F(x_n)$ für $n \\to \\infty$ gegen den eindeutigen Fixpunkt $x^*$.\n\n3. **Fehlerabschätzungen:**\n- **A-priori-Fehlerabschätzung:** $d(x_n, x^*) \\le \\frac{\\lambda^n}{1 - \\lambda} d(x_1, x_0)$\n- **A-posteriori-Fehlerabschätzung:** $d(x_n, x^*) \\le \\frac{\\lambda}{1 - \\lambda} d(x_n, x_{n-1})$",
+    "tips_and_pitfalls": "Die A-posteriori-Abschätzung ist in der Praxis besonders nützlich als Abbruchkriterium für iterative Algorithmen, da sie den Fehler zum aktuellen Schritt anhand des letzten Schrittes $d(x_n, x_{n-1})$ kontrolliert.",
+    "source": {
+      "protocol_index": 34,
+      "examiners": [
+        "Prof. Dr. Daniel Matthes",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2023
+    }
+  }
+]

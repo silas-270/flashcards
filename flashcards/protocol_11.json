@@ -1,0 +1,110 @@
+[
+  {
+    "id": "proto11_ana2_gradient_definition_bedeutung",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Wie ist der Gradient eines differenzierbaren Skalarfeldes $f: U \\subseteq \\mathbb{R}^n \\to \\mathbb{R}$ definiert und welche geometrische Bedeutung hat er hinsichtlich des Anstiegs der Funktion?",
+    "answer": "1. **Definition:**\nFür eine in $x \\in U$ partiell differenzierbare Funktion $f: U \\to \\mathbb{R}$ ist der Gradient $\\nabla f(x)$ (oder $\\operatorname{grad} f(x)$) der Spaltenvektor aller ersten partiellen Ableitungen:\n$$\\nabla f(x) = \\begin{pmatrix} \\partial_1 f(x) \\\\ \\vdots \\\\ \\partial_n f(x) \\end{pmatrix} = \\begin{pmatrix} \\frac{\\partial f}{\\partial x_1}(x) \\\\ \\vdots \\\\ \\frac{\\partial f}{\\partial x_n}(x) \\end{pmatrix}$$\n\n2. **Geometrische Bedeutung (Richtung des steilsten Anstiegs):**\nFür jeden Einheitsvektor $v \\in \\mathbb{R}^n$ ($\\|v\\| = 1$) ist die Richtungsableitung von $f$ in Richtung $v$ gegeben durch das euklidische Skalarprodukt:\n$$\\partial_v f(x) = \\langle \\nabla f(x), v \\rangle = \\|\\nabla f(x)\\| \\cdot \\|v\\| \\cdot \\cos(\\theta) = \\|\\nabla f(x)\\| \\cos(\\theta)$$\nwobei $\\theta$ der Winkel zwischen $\\nabla f(x)$ und $v$ ist.\n- Da $\\cos(\\theta) \\le 1$ mit Gleichheit für $\\theta = 0$, wird die Richtungsableitung maximal für $v = \\frac{\\nabla f(x)}{\\|\\nabla f(x)\\|}$ (sofern $\\nabla f(x) \\neq 0$).\n- Der Gradient $\\nabla f(x)$ zeigt somit stets in die **Richtung des steilsten Anstiegs** von $f$ in $x$, und sein Betrag $\\|\\nabla f(x)\\|$ ist die maximale Steigung.\n- Zudem steht $\\nabla f(x)$ orthogonal auf den Niveaumengen $\\{y \\in U : f(y) = f(x)\\}$.",
+    "tips_and_pitfalls": "Im Prüfungsprotokoll definierte der Prüfling ein Skalarfeld fälschlicherweise als $f: \\mathbb{R} \\to \\mathbb{R}$. Ein skalares Feld im mehrdimensionalen Raum bildet von $U \\subseteq \\mathbb{R}^n$ nach $\\mathbb{R}$ ab.",
+    "source": {
+      "protocol_index": 11,
+      "examiners": [
+        "Prof. Dr. Mathias Drton",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto11_ana2_hesse_matrix_kriterien_extrema",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Welche notwendigen und hinreichenden Kriterien 2. Ordnung gelten für lokale Extrema einer $C^2$-Funktion $f: U \\subseteq \\mathbb{R}^n \\to \\mathbb{R}$, und warum ist positive Definitheit der Hesse-Matrix für ein striktes lokales Minimum nicht notwendig?",
+    "answer": "Sei $U \\subseteq \\mathbb{R}^n$ offen, $f \\in C^2(U)$ und $x_0 \\in U$ ein kritischer Punkt, d.h. $\\nabla f(x_0) = 0$.\n\n1. **Kriterien 2. Ordnung:**\n- **Hinreichendes Kriterium für striktes lokales Minimum:** Ist $H_f(x_0)$ **positiv definit** ($H_f(x_0) > 0$, d.h. alle Eigenwerte $> 0$), so besitzt $f$ in $x_0$ ein striktes lokales Minimum.\n- **Hinreichendes Kriterium für striktes lokales Maximum:** Ist $H_f(x_0)$ **negativ definit** ($H_f(x_0) < 0$, d.h. alle Eigenwerte $< 0$), so besitzt $f$ in $x_0$ ein striktes lokales Maximum.\n- **Hinreichendes Kriterium für Sattelpunkt:** Ist $H_f(x_0)$ **indefinit** (es gibt sowohl echt positive als auch echt negative Eigenwerte), so ist $x_0$ ein Sattelpunkt.\n- **Notwendiges Kriterium:** Besitzt $f$ in $x_0$ ein lokales Minimum, so ist $H_f(x_0)$ **positiv semidefinit** ($H_f(x_0) \\ge 0$).\n\n2. **Gegenbeispiel zur Notwendigkeit der positiven Definitheit:**\nBetrachte $f(x) = x^4$ auf $\\mathbb{R}$ (oder $f(x_1, \\dots, x_n) = \\sum_{i=1}^n x_i^4$).\n- $f'(0) = 0$, und $x_0 = 0$ ist ein striktes lokales (und globales) Minimum, da $f(x) > 0 = f(0)$ für alle $x \\neq 0$.\n- Die zweite Ableitung ist $f''(x) = 12x^2 \\implies f''(0) = 0$ (Hesse-Matrix $H_f(0) = (0)$).\n- $H_f(0)$ ist positiv semidefinit, aber nicht positiv definit. Positive Definitheit ist also hinreichend, aber **nicht notwendig**.",
+    "tips_and_pitfalls": "Falle im Protokoll: Semidefinitheit ($H_f \\ge 0$ oder $H_f \\le 0$ mit mindestens einem Eigenwert 0) bedeutet *nicht* automatisch, dass ein Sattelpunkt vorliegt. Semidefinitheit ist ein Zweifelsfall, in dem Terme höherer Ordnung (wie bei $x^4$ Minimum oder $x^3$ Sattelpunkt) entscheiden.",
+    "source": {
+      "protocol_index": 11,
+      "examiners": [
+        "Prof. Dr. Mathias Drton",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto11_ana2_taylor_beweis_lokales_minimum",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 3,
+    "question": "Beweisen Sie mithilfe der mehrdimensionalen Taylor-Formel, dass ein stationärer Punkt $x_0$ mit positiv definiter Hesse-Matrix $H_f(x_0) > 0$ ein strikt lokales Minimum einer $C^2$-Funktion $f: U \\to \\mathbb{R}$ ist.",
+    "answer": "Sei $U \\subseteq \\mathbb{R}^n$ offen, $f \\in C^2(U)$ und $x_0 \\in U$ mit $\\nabla f(x_0) = 0$ sowie $H_f(x_0)$ positiv definit.\n\n1. **Taylor-Entwicklung 2. Ordnung:**\nFür hinreichend kleines $h \\in \\mathbb{R}^n$ lautet die Taylor-Formel von $f$ um $x_0$:\n$$f(x_0 + h) = f(x_0) + \\langle \\nabla f(x_0), h \\rangle + \\frac{1}{2} h^T H_f(x_0) h + r(h)$$\nmit dem Peano-Restglied, für das $\\lim_{h \\to 0} \\frac{r(h)}{\\|h\\|^2} = 0$ gilt.\n\n2. **Ausnutzen des stationären Punktes:**\nDa $\\nabla f(x_0) = 0$, verschwindet der lineare Term $\\langle \\nabla f(x_0), h \\rangle = 0$.\n\n3. **Abschätzung der quadratischen Form:**\nDa $f \\in C^2(U)$, ist $H_f(x_0)$ nach dem Satz von Schwarz symmetrisch. Als reelle symmetrische, positiv definite Matrix besitzt $H_f(x_0)$ reelle, strikt positive Eigenwerte $0 < \\lambda_{\\min} \\le \\lambda_2 \\le \\dots \\le \\lambda_n$.\nNach dem Rayleigh-Ritz-Prinzip gilt für alle $h \\in \\mathbb{R}^n$:\n$$h^T H_f(x_0) h \\ge \\lambda_{\\min} \\|h\\|^2$$\n\n4. **Zusammenführen und Restgliedkontrolle:**\n$$f(x_0 + h) - f(x_0) = \\frac{1}{2} h^T H_f(x_0) h + r(h) \\ge \\|h\\|^2 \\left( \\frac{1}{2} \\lambda_{\\min} + \\frac{r(h)}{\\|h\\|^2} \\right)$$\nDa $\\frac{r(h)}{\\|h\\|^2} \\to 0$ für $h \\to 0$, existiert ein $\\delta > 0$, sodass für alle $0 < \\|h\\| < \\delta$ gilt:\n$$\\left| \\frac{r(h)}{\\|h\\|^2} \\right| < \\frac{1}{4} \\lambda_{\\min}$$\nDamit folgt für alle $0 < \\|h\\| < \\delta$:\n$$f(x_0 + h) - f(x_0) \\ge \\|h\\|^2 \\left( \\frac{1}{2} \\lambda_{\\min} - \\frac{1}{4} \\lambda_{\\min} \\right) = \\frac{1}{4} \\lambda_{\\min} \\|h\\|^2 > 0$$\nFolglich ist $f(x_0 + h) > f(x_0)$ für alle $h \\neq 0$ mit $\\|h\\| < \\delta$, d.h. $x_0$ ist ein striktes lokales Minimum.",
+    "tips_and_pitfalls": "Wesentliche Details im Beweis: Das Restglied ist $o(\\|h\\|^2)$ (nicht nur $o(\\|h\\|)$), und die untere Schranke $\\lambda_{\\min} \\|h\\|^2$ für positiv definite Matrizen garantiert, dass der quadratische Term das Restglied für kleine $\\|h\\|$ dominiert.",
+    "source": {
+      "protocol_index": 11,
+      "examiners": [
+        "Prof. Dr. Mathias Drton",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto11_ana2_totale_vs_partielle_diffbarkeit",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Wie ist die totale Differenzierbarkeit einer Abbildung $f: U \\subseteq \\mathbb{R}^n \\to \\mathbb{R}^m$ definiert, und wie unterscheidet sie sich von der partiellen Differenzierbarkeit?",
+    "answer": "1. **Definition der totalen Differenzierbarkeit (Fréchet-Differenzierbarkeit):**\nSei $U \\subseteq \\mathbb{R}^n$ offen. Eine Funktion $f: U \\to \\mathbb{R}^m$ heißt in $x_0 \\in U$ *total differenzierbar*, wenn eine lineare Abbildung $A \\in \\mathcal{L}(\\mathbb{R}^n, \\mathbb{R}^m)$ existiert, sodass:\n$$\\lim_{h \\to 0} \\frac{\\|f(x_0 + h) - f(x_0) - A h\\|}{\\|h\\|} = 0$$\nDie lineare Abbildung $A = Df(x_0)$ heißt das *totale Differential* von $f$ in $x_0$. Ihre Darstellungsmatrix bezüglich der Standardbasen ist die **Jacobi-Matrix** $J_f(x_0) = (\\partial_j f_i(x_0))_{1 \\le i \\le m, 1 \\le j \\le n}$.\n\n2. **Unterschied zur partiellen Differenzierbarkeit:**\n- **Partielle Differenzierbarkeit** betrachtet die Änderungsrate nur entlang der Achsenrichtungen (Koordinatenvektoren $e_j$).\n- **Totale Differenzierbarkeit** fordert eine simultane lineare Approximation in *allen* Richtungen.\n- **Implikationen:**\n  - Totale Diffbarkeit in $x_0 \\implies$ Stetigkeit in $x_0$, Richtungsdifferenzierbarkeit in jede Richtung und partielle Differenzierbarkeit.\n  - Aus bloßer partieller Differenzierbarkeit folgt im Allgemeinen **weder** Stetigkeit noch totale Differenzierbarkeit.\n  - *Hinreichendes Kriterium:* Sind alle partiellen Ableitungen in einer Umgebung von $x_0$ existent und in $x_0$ **stetig** ($f \\in C^1$), so ist $f$ in $x_0$ total differenzierbar.",
+    "tips_and_pitfalls": "Klassische Prüfungsfrage: 'Impliziert partielle Differenzierbarkeit Stetigkeit?' Nein! Gegenbeispiel: $f(x, y) = \\frac{xy}{x^2+y^2}$ für $(x,y) \\neq (0,0)$ und $f(0,0)=0$.",
+    "source": {
+      "protocol_index": 11,
+      "examiners": [
+        "Prof. Dr. Mathias Drton",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto11_ana2_gln_offene_menge",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Beweisen Sie, dass die allgemeine lineare Gruppe $\\operatorname{GL}_n(\\mathbb{R})$ eine offene Teilmenge des Matrizenraums $\\mathbb{R}^{n \\times n}$ ist.",
+    "answer": "1. **Determinante als Abbildung:**\nBetrachte die Determinantenfunktion $\\det: \\mathbb{R}^{n \\times n} \\to \\mathbb{R}$.\nNach der Leibniz-Formel gilt:\n$$\\det(A) = \\sum_{\\sigma \\in S_n} \\operatorname{sgn}(\\sigma) \\prod_{i=1}^n a_{i, \\sigma(i)}$$\nDie Determinante ist somit ein Polynom in den $n^2$ Matrixeinträgen $a_{ij}$.\n\n2. **Stetigkeit:**\nDa Polynomfunktionen in mehreren Veränderlichen stetig sind, ist $\\det: \\mathbb{R}^{n \\times n} \\cong \\mathbb{R}^{n^2} \\to \\mathbb{R}$ eine stetige Abbildung bezüglich der Standardtopologie.\n\n3. **Urbild offener Mengen:**\nEine Matrix $A \\in \\mathbb{R}^{n \\times n}$ ist genau dann invertierbar ($A \\in \\operatorname{GL}_n(\\mathbb{R})$), wenn $\\det(A) \\neq 0$. Folglich ist:\n$$\\operatorname{GL}_n(\\mathbb{R}) = \\{ A \\in \\mathbb{R}^{n \\times n} : \\det(A) \\neq 0 \\} = \\det{}^{-1}(\\mathbb{R} \\setminus \\{0\\})$$\nDa die Einpunktmenge $\\{0\\}$ in $\\mathbb{R}$ abgeschlossen ist, ist $\\mathbb{R} \\setminus \\{0\\}$ offen in $\\mathbb{R}$.\nDa das Urbild einer offenen Menge unter einer stetigen Abbildung stets offen ist, ist $\\operatorname{GL}_n(\\mathbb{R})$ eine offene Teilmenge von $\\mathbb{R}^{n \\times n}$.",
+    "tips_and_pitfalls": "Sehr beliebte Schnittstellenfrage zwischen Analysis und Linearer Algebra. Direkt das topologische Argument 'Urbild einer offenen Menge unter einer stetigen Abbildung' nennen.",
+    "source": {
+      "protocol_index": 11,
+      "examiners": [
+        "Prof. Dr. Mathias Drton",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto11_ana2_normaequivalenz_endlichdimensional",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 3,
+    "question": "Beweisen Sie den Satz über die Äquivalenz aller Normen auf $\\mathbb{R}^n$ bezüglich der Maximumsnorm $\\|\\cdot\\|_\\infty$. Warum gilt dieser Satz in unendlichdimensionalen Vektorräumen nicht mehr?",
+    "answer": "Sei $\\|\\cdot\\|$ eine beliebige Norm auf $\\mathbb{R}^n$. Zu zeigen ist: $\\exists c_1, c_2 > 0$, sodass für alle $x \\in \\mathbb{R}^n$ gilt:\n$$c_1 \\|x\\|_\\infty \\le \\|x\\| \\le c_2 \\|x\\|_\\infty$$\n\n1. **Obere Schranke ($c_2$):**\nStelle $x = \\sum_{i=1}^n x_i e_i$ in der Standardbasis dar. Nach Dreiecksungleichung und absoluter Homogenität gilt:\n$$\\|x\\| = \\left\\| \\sum_{i=1}^n x_i e_i \\right\\| \\le \\sum_{i=1}^n |x_i| \\|e_i\\| \\le \\max_{1 \\le i \\le n} |x_i| \\sum_{i=1}^n \\|e_i\\| = \\left( \\sum_{i=1}^n \\|e_i\\| \\right) \\|x\\|_\\infty$$\nSetze $c_2 := \\sum_{i=1}^n \\|e_i\\| < \\infty$. Damit gilt $\\|x\\| \\le c_2 \\|x\\|_\\infty$.\n\n2. **Stetigkeit von $\\|\\cdot\\|$:**\nAus der umgekehrten Dreiecksungleichung folgt für alle $x, y \\in \\mathbb{R}^n$:\n$$|\\|x\\| - \\|y\\|| \\le \\|x - y\\| \\le c_2 \\|x - y\\|_\\infty$$\nFolglich ist die Abbildung $f: (\\mathbb{R}^n, \\|\\cdot\\|_\\infty) \\to \\mathbb{R}, \\; x \\mapsto \\|x\\|$ Lipschitz-stetig.\n\n3. **Untere Schranke ($c_1$):**\nBetrachte die Einheitssphäre bezüglich der Maximumsnorm: $S = \\{ x \\in \\mathbb{R}^n : \\|x\\|_\\infty = 1 \\}$.\n$S$ ist abgeschlossen und beschränkt im $\\mathbb{R}^n$, nach dem Satz von Heine-Borel also **kompakt** bezüglich $\\|\\cdot\\|_\\infty$.\nNach dem Satz vom Minimum nimmt die stetige Funktion $f(x) = \\|x\\|$ auf $S$ ihr Minimum an:\n$$c_1 := \\min_{x \\in S} \\|x\\| = \\|y\\| \\quad \\text{für ein } y \\in S$$\nDa $y \\in S$, ist $\\|y\\|_\\infty = 1 \\implies y \\neq 0$. Aus der positiven Definitheit der Norm $\\|\\cdot\\|$ folgt zwingend $c_1 = \\|y\\| > 0$.\nFür jedes $x \\neq 0$ ist $\\frac{x}{\\|x\\|_\\infty} \\in S$, also:\n$$\\left\\| \\frac{x}{\\|x\\|_\\infty} \\right\\| \\ge c_1 \\implies \\|x\\| \\ge c_1 \\|x\\|_\\infty$$\n\n4. **Warum das im Unendlichdimensionalen scheitert:**\n- Eine Basis besitzt unendlich viele Elemente, daher ist $\\sum_{i=1}^\\infty \\|e_i\\|$ i. Allg. keine konvergente Summe.\n- Nach dem **Satz von Riesz** ist die Einheitskugel/Einheitssphäre in einem normierten Raum genau dann kompakt, wenn der Raum endlichdimensional ist. Im Unendlichdimensionalen ist $S$ nicht kompakt, daher nimmt die Norm kein positives Minimum an.\n- Gegenbeispiel auf $C([0, 1])$: Für $f_k(x) = x^k$ gilt $\\|f_k\\|_\\infty = 1$, aber $\\|f_k\\|_1 = \\int_0^1 x^k dx = \\frac{1}{k+1} \\to 0$. Es existiert kein $c_1 > 0$ mit $c_1 \\|f\\|_\\infty \\le \\|f\\|_1$.",
+    "tips_and_pitfalls": "Häufige Prüfungsnachfrage von Prof. Drton / Prof. Weltge: 'Wo genau geht die Endlichdimensionalität im Beweis ein?' Antwort: Bei der endlichen Summe für $c_2$ und bei der Kompaktheit der Einheitssphäre (Heine-Borel) für $c_1$.",
+    "source": {
+      "protocol_index": 11,
+      "examiners": [
+        "Prof. Dr. Mathias Drton",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2022
+    }
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p61_q01",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie lautet die explizite Lösung des linearen Anfangswertproblems $y'(t) = A y(t)$ mit $y(0) = y_0$ ($A \\in \\mathbb{R}^{n \\times n}$), wie ist das Matrixexponential $e^{tA}$ definiert und wie beweist man dessen Konvergenz für alle $t \\in \\mathbb{R}$?",
+    "answer": "**1. Definition und Lösung des AWP:**\nDas Matrixexponential ist für jede Matrix $A \\in \\mathbb{R}^{n \\times n}$ definiert als die Potenzreihe:\n$$e^{tA} = \\sum_{k=0}^\\infty \\frac{(tA)^k}{k!} = I_n + tA + \\frac{t^2 A^2}{2} + \\dots$$\nDie eindeutige Lösung des Anfangswertproblems $y'(t) = Ay(t), y(0) = y_0$ lautet $y(t) = e^{tA} y_0$.\n\n**2. Konvergenzbeweis:**\nSei $\\|\\cdot\\|$ eine submultiplikative Matrixnorm auf $\\mathbb{R}^{n \\times n}$ (z. B. Frobenius-Norm oder Operatornorm), für die $\\|A \\cdot B\\| \\le \\|A\\| \\cdot \\|B\\|$ und somit $\\|A^k\\| \\le \\|A\\|^k$ gilt.\nFür die Partialsummen $S_N = \\sum_{k=0}^N \\frac{t^k A^k}{k!}$ gilt mit der Dreiecksungleichung:\n$$\\left\\| \\sum_{k=0}^\\infty \\frac{t^k A^k}{k!} \\right\\| \\le \\sum_{k=0}^\\infty \\frac{|t|^k \\|A^k\\|}{k!} \\le \\sum_{k=0}^\\infty \\frac{(|t| \\|A\\|)^k}{k!} = e^{|t| \\|A\\|} < \\infty$$\nDa die reelle Exponentialreihe für jeden Wert $|t| \\|A\\| \\in \\mathbb{R}$ nach dem Quotientenkriterium konvergiert, bildet sie eine konvergente Majorante. Da $(\\mathbb{R}^{n \\times n}, \\|\\cdot\\|)$ als endlichdimensionaler Vektorraum vollständig (ein Banachraum) ist, konvergiert die Matrixexponentialreihe absolut und gleichmäßig auf jedem kompakten Intervall $t \\in [-T, T]$.",
+    "tips_and_pitfalls": "Unbedingt die Submultiplikativität $\\|A^k\\| \\le \\|A\\|^k$ und die Vollständigkeit des Raumes $\\mathbb{R}^{n \\times n}$ erwähnen. Ohne Vollständigkeit folgt aus absoluter Konvergenz nicht die Konvergenz der Reihe.",
+    "source": {
+      "protocol_index": 61,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Oliver Junge"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p61_q02",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Formulieren und beweisen Sie das Quotientenkriterium für Reihen. Wie beweist man im Gegensatz dazu die Divergenz der harmonischen Reihe $\\sum_{k=1}^\\infty \\frac{1}{k}$ über die Teilfolge der $2^k$-ten Partialsummen?",
+    "answer": "**1. Quotientenkriterium:**\nSei $\\sum_{k=0}^\\infty a_k$ eine Reihe mit $a_k \\neq 0$. Gibt es ein $q \\in (0, 1)$ und ein $N \\in \\mathbb{N}$, sodass für alle $k \\ge N$ gilt $\\left|\\frac{a_{k+1}}{a_k}\\right| \\le q$, dann konvergiert die Reihe absolut.\n\n*Beweis:* Durch Induktion folgt $|a_{N+j}| \\le q^j |a_N|$. Die geometrische Reihe $\\sum_{j=0}^\\infty q^j |a_N| = \\frac{|a_N|}{1-q}$ ist wegen $q < 1$ konvergent und dient als Majorante für $\\sum |a_k|$.\n\n**2. Divergenz der harmonischen Reihe (Kriterium von Oresme):**\nBetrachte die Folge der Partialsummen $S_n = \\sum_{j=1}^n \\frac{1}{j}$ an den Indizes $2^m$:\n$$S_{2^m} = 1 + \\frac{1}{2} + \\underbrace{\\left(\\frac{1}{3} + \\frac{1}{4}\\right)}_{> 2 \\cdot \\frac{1}{4} = \\frac{1}{2}} + \\underbrace{\\left(\\frac{1}{5} + \\dots + \\frac{1}{8}\\right)}_{> 4 \\cdot \\frac{1}{8} = \\frac{1}{2}} + \\dots + \\underbrace{\\left(\\frac{1}{2^{m-1}+1} + \\dots + \\frac{1}{2^m}\\right)}_{> 2^{m-1} \\cdot \\frac{1}{2^m} = \\frac{1}{2}}$$\nSomit gilt:\n$$S_{2^m} > 1 + m \\cdot \\frac{1}{2} \\xrightarrow{m \\to \\infty} \\infty$$\nDa die Teilfolge $(S_{2^m})$ unbeschränkt wächst, divergiert die Folge der Partialsummen $(S_n)$ gegen $\\infty$.",
+    "tips_and_pitfalls": "Bei der harmonischen Reihe liefert das Quotientenkriterium $\\frac{k}{k+1} \\to 1$ keine Entscheidung ($q = 1$). Die Blockabschätzung nach Oresme für $S_{2^m}$ ist der Standardbeweis.",
+    "source": {
+      "protocol_index": 61,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Oliver Junge"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p61_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie berechnet man das Matrixexponential $\\exp(A)$ für eine diagonalisierbare Matrix $A = S D S^{-1}$ und warum gilt $\\exp(S D S^{-1}) = S \\exp(D) S^{-1}$?",
+    "answer": "**1. Invarianz unter Ähnlichkeitstransformation:**\nFür jede Potenz gilt $(S D S^{-1})^k = (S D S^{-1})(S D S^{-1}) \\dots (S D S^{-1}) = S D^k S^{-1}$, da sich alle inneren Faktoren $S^{-1}S = I_n$ wegkürzen.\nAufgrund der Linearität und Stetigkeit der Matrixmultiplikation gilt für die Exponentialreihe:\n$$\\exp(A) = \\sum_{k=0}^\\infty \\frac{(S D S^{-1})^k}{k!} = \\sum_{k=0}^\\infty \\frac{S D^k S^{-1}}{k!} = S \\left( \\sum_{k=0}^\\infty \\frac{D^k}{k!} \\right) S^{-1} = S \\exp(D) S^{-1}$$\n\n**2. Berechnung für eine Diagonalmatrix:**\nIst $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$, so ist $D^k = \\operatorname{diag}(\\lambda_1^k, \\dots, \\lambda_n^k)$ und folglich:\n$$\\exp(D) = \\operatorname{diag}(e^{\\lambda_1}, \\dots, e^{\\lambda_n})$$\nDie Berechnung von $\\exp(A)$ reduziert sich somit auf:\n$$\\exp(A) = S \\begin{pmatrix} e^{\\lambda_1} & & 0 \\\\ & \\ddots & \\\\ 0 & & e^{\\lambda_n} \\end{pmatrix} S^{-1}$$",
+    "tips_and_pitfalls": "Typischer Fehler: $e^A$ komponentenweise zu bilden ($e^{a_{ij}}$). Das Matrixexponential ist nur bei Diagonalmatrizen komponentenweise auf der Diagonale anzuwenden.",
+    "source": {
+      "protocol_index": 61,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Oliver Junge"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p61_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Welche Dimension besitzt der Lösungsraum des homogenen linearen DGL-Systems $y'(t) = A y(t)$ ($A \\in \\mathbb{R}^{n \\times n}$) und wie zeigt der Satz von Cayley-Hamilton, dass die von $e^{tA}$ aufgespannten Matrizen in einem Unterraum der Dimension höchstens $n$ liegen?",
+    "answer": "**1. Dimension des Lösungsraums:**\nDer Lösungsraum $V = \\{y \\in C^1(\\mathbb{R}, \\mathbb{R}^n) \\mid y'(t) = Ay(t)\\}$ hat exakt die **Dimension $n$**.\n- *Begründung:* Die lineare Abbildung $\\Phi \\colon V \\to \\mathbb{R}^n, y \\mapsto y(0)$ ist ein Vektorraum-Isomorphismus (nach dem Existenz- und Eindeutigkeitssatz von Picard-Lindelöf). Eine Basis bilden die $n$ Spalten der Fundamentalmatrix $e^{tA}$.\n\n**2. Satz von Cayley-Hamilton & Matrix-Unterraum:**\nNach dem Satz von Cayley-Hamilton annulliert jede Matrix ihr eigenes charakteristisches Polynom $\\chi_A(\\lambda) = \\det(\\lambda I_n - A) = \\lambda^n + c_{n-1} \\lambda^{n-1} + \\dots + c_1 \\lambda + c_0$:\n$$\\chi_A(A) = A^n + c_{n-1} A^{n-1} + \\dots + c_1 A + c_0 I_n = 0 \\implies A^n = -\\sum_{j=0}^{n-1} c_j A^j$$\nDurch rekursive Anwendung lässt sich jede höhere Potenz $A^k$ ($k \\ge n$) als Linearkombination der Basismatrizen $\\{I_n, A, A^2, \\dots, A^{n-1}\\}$ darstellen.\nDaher liegt jede Potenz $A^k$ und somit die gesamte Reihe $e^{tA} = \\sum_{k=0}^\\infty \\frac{t^k A^k}{k!}$ im Untervektorraum $\\operatorname{span}\\{I_n, A, A^2, \\dots, A^{n-1}\\}$, dessen Dimension höchstens $n$ (und nicht $n^2$) ist.",
+    "tips_and_pitfalls": "Im mündlichen Examen nicht den Skalarmatrix-Term $c_0 I_n$ vergessen (nicht $c_0$ als Zahl zu einer Matrix addieren). Cayley-Hamilton zeigt, dass der von den Potenzen $\\{A^k\\}_{k \\ge 0}$ erzeugte Teilraum in $\\mathbb{R}^{n \\times n}$ maximal Dimension $n$ hat.",
+    "source": {
+      "protocol_index": 61,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Oliver Junge"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p61_q05",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 3,
+    "question": "Wie ist die Konvergenz einer Folge in einem topologischen Raum $(X, \\mathcal{T})$ definiert? Beweisen Sie, dass der Folgenraum $X = \\{0, 1\\}^{\\mathbb{N}_0}$ mit der Metrik $d(x, y) = \\sum_{i=0}^\\infty 2^{-i} |x_i - y_i|$ vollständig ist.",
+    "answer": "**1. Topologische Konvergenz:**\nEine Folge $(x_n)_{n \\in \\mathbb{N}}$ in einem topologischen Raum $(X, \\mathcal{T})$ konvergiert gegen $x \\in X$, wenn für jede offene Umgebung $U$ von $x$ ein $N \\in \\mathbb{N}$ existiert, sodass $x_n \\in U$ für alle $n \\ge N$.\nIn einem metrischen Raum $(X, d)$ ist dies äquivalent zum $\\varepsilon$-Kriterium, da die offenen Kugeln $B_\\varepsilon(x)$ eine Umgebungsbasis bilden.\n\n**2. Vollständigkeit des Folgenraums $(X, d)$:**\nSei $(x^{(n)})_{n \\in \\mathbb{N}}$ eine Cauchy-Folge in $X = \\{0, 1\\}^{\\mathbb{N}_0}$, wobei $x^{(n)} = (x_0^{(n)}, x_1^{(n)}, \\dots)$ mit $x_i^{(n)} \\in \\{0, 1\\}$.\n1. *Komponentenweise Konstanz:* Sei $m \\in \\mathbb{N}_0$ fest. Wähle $\\varepsilon = 2^{-(m+1)}$. Da $(x^{(n)})$ Cauchy ist, existiert ein $N_m$, sodass für alle $n, k \\ge N_m$ gilt:\n$$d(x^{(n)}, x^{(k)}) = \\sum_{i=0}^\\infty 2^{-i} |x_i^{(n)} - x_i^{(k)}| < 2^{-(m+1)}$$\nDa jeder Summand $\\ge 0$ ist und für $i \\le m$ der Term $2^{-i} |x_i^{(n)} - x_i^{(k)}| \\ge 2^{-m} |x_i^{(n)} - x_i^{(k)}|$ wäre (falls $x_i^{(n)} \\neq x_i^{(k)}$), muss für alle $i \\le m$ gelten: $x_i^{(n)} = x_i^{(k)}$.\n2. *Grenzwertkonstruktion:* Für jedes $i \\in \\mathbb{N}_0$ ist die Folge $(x_i^{(n)})_{n \\in \\mathbb{N}}$ in $\\{0, 1\\}$ ab dem Index $N_i$ konstant gleich einem Wert $x_i^* \\in \\{0, 1\\}$. Setze $x^* = (x_0^*, x_1^*, \\dots) \\in X$.\n3. *Konvergenz $x^{(n)} \\to x^*$ in der Metrik:* Zu beliebigem $\\varepsilon > 0$ wähle $m$ so groß, dass $\\sum_{i=m+1}^\\infty 2^{-i} = 2^{-m} < \\frac{\\varepsilon}{2}$. Für $n \\ge N_m$ stimmen die ersten $m+1$ Komponenten von $x^{(n)}$ und $x^*$ überein, daher gilt:\n$$d(x^{(n)}, x^*) = \\sum_{i=m+1}^\\infty 2^{-i} |x_i^{(n)} - x_i^*| \\le \\sum_{i=m+1}^\\infty 2^{-i} < \\varepsilon$$\nFolglich konvergiert jede Cauchy-Folge in $X$, d.h. $(X, d)$ ist vollständig.",
+    "tips_and_pitfalls": "Dieser Raum ist homöomorph zum Cantor-Raum bzw. der Cantormenge. Der Kern des Beweises liegt darin zu erkennen, dass hinreichend kleine Distanzen $d(x, y) < 2^{-m}$ die exakte Gleichheit der ersten $m$ Komponenten erzwingen.",
+    "source": {
+      "protocol_index": 61,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Oliver Junge"
+      ],
+      "year": 2025
+    }
+  }
+]

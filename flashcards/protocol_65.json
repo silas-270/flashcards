@@ -1,0 +1,164 @@
+[
+  {
+    "id": "p65_q01",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 1,
+    "question": "Wann heißt eine reellwertige Funktion $f \\colon \\mathbb{R} \\to \\mathbb{R}$ in einem Punkt $x_0 \\in \\mathbb{R}$ differenzierbar, und wie ist die Ableitung $f'(x_0)$ definiert?",
+    "answer": "Eine Funktion $f \\colon \\mathbb{R} \\to \\mathbb{R}$ heißt im Punkt $x_0 \\in \\mathbb{R}$ **differenzierbar**, wenn der Grenzwert des Differenzenquotienten existiert:\n$$f'(x_0) = \\lim_{h \\to 0} \\frac{f(x_0 + h) - f(x_0)}{h}$$\nÄquivalent dazu lässt sich Differenzierbarkeit als beste lineare Approximierbarkeit formulieren: Es existiert eine reelle Zahl $a \\in \\mathbb{R}$ und eine Funktion $r(h)$ mit $\\lim_{h \\to 0} \\frac{r(h)}{h} = 0$, sodass\n$$f(x_0 + h) = f(x_0) + a \\cdot h + r(h)$$\nIn diesem Fall ist $a = f'(x_0)$ die Ableitung von $f$ in $x_0$.",
+    "tips_and_pitfalls": "Der Grenzwert muss beidseitig existieren und endlich sein. Die Charakterisierung über die lineare Approximation $f(x_0+h) = f(x_0) + a h + o(|h|)$ bildet das direkte Vorbild für die mehrdimensionale totale Differenzierbarkeit.",
+    "source": {
+      "protocol_index": 65,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Suvrit Sra"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p65_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Wie ist die totale Differenzierbarkeit einer Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}^m$ in einem Punkt $x_0 \\in \\mathbb{R}^n$ definiert, und wie hängt die totale Ableitung mit der Jacobi-Matrix zusammen?",
+    "answer": "Eine Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}^m$ heißt im Punkt $x_0 \\in \\mathbb{R}^n$ **total differenzierbar**, wenn eine lineare Abbildung $L \\in \\mathcal{L}(\\mathbb{R}^n, \\mathbb{R}^m)$ existiert, sodass gilt:\n$$\\lim_{h \\to 0} \\frac{\\|f(x_0 + h) - f(x_0) - L(h)\\|}{\\|h\\|} = 0$$\n\n**Zusammenhang mit der Jacobi-Matrix:**\nExistiert die totale Ableitung, so existieren in $x_0$ alle partiellen Ableitungen $\\frac{\\partial f_i}{\\partial x_j}(x_0)$, und die lineare Abbildung $L$ wird bezüglich der Standardbasen durch die **Jacobi-Matrix** (Funktionalmatrix) $J_f(x_0) \\in \\mathbb{R}^{m \\times n}$ dargestellt:\n$$L(h) = J_f(x_0) \\cdot h = \\begin{pmatrix} \\frac{\\partial f_1}{\\partial x_1}(x_0) & \\dots & \\frac{\\partial f_1}{\\partial x_n}(x_0) \\\\ \\vdots & \\ddots & \\vdots \\\\ \\frac{\\partial f_m}{\\partial x_1}(x_0) & \\dots & \\frac{\\partial f_m}{\\partial x_n}(x_0) \\end{pmatrix} \\begin{pmatrix} h_1 \\\\ \\vdots \\\\ h_n \\end{pmatrix}$$",
+    "tips_and_pitfalls": "Im Nenner muss zwingend die Vektornorm $\\|h\\|$ stehen (da eine Division durch den Vektor $h \\in \\mathbb{R}^n$ nicht definiert ist). Die bloße Existenz aller partiellen Ableitungen garantiert noch keine totale Differenzierbarkeit; die Stetigkeit aller partiellen Ableitungen ist jedoch ein hinreichendes Kriterium.",
+    "source": {
+      "protocol_index": 65,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Suvrit Sra"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p65_q03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Wie ist die 1-Norm $\\|\\cdot\\|_1$ auf dem $\\mathbb{R}^n$ definiert, was versteht man unter der Äquivalenz zweier Normen, und wie beweist man, dass alle Normen auf dem $\\mathbb{R}^n$ äquivalent sind?",
+    "answer": "**1. Definition der 1-Norm:**\nFür $x = (x_1, \\dots, x_n)^T \\in \\mathbb{R}^n$ ist $\\|x\\|_1 = \\sum_{i=1}^n |x_i|$. Im $\\mathbb{R}^2$ ist der Einheitsball $\\{x \\in \\mathbb{R}^2 \\mid \\|x\\|_1 \\le 1\\}$ ein Quadrat mit den Ecken $(\\pm 1, 0)$ und $(0, \\pm 1)$.\n\n**2. Definition der Normäquivalenz:**\nZwei Normen $\\|\\cdot\\|_A$ und $\\|\\cdot\\|_B$ auf einem Vektorraum $V$ heißen **äquivalent**, wenn Konstanten $c, C > 0$ existieren, sodass für alle $x \\in V$ gilt:\n$$c \\|x\\|_A \\le \\|x\\|_B \\le C \\|x\\|_A$$\n\n**3. Beweisidee für $\\mathbb{R}^n$:**\nEs genügt zu zeigen, dass jede beliebige Norm $\\|\\cdot\\|$ äquivalent zur euklidischen Norm $\\|\\cdot\\|_2$ ist:\n- *Obere Schranke:* Sei $x = \\sum_{i=1}^n x_i e_i$. Mit Dreiecksungleichung und Cauchy-Schwarz-Ungleichung gilt:\n$$\\|x\\| \\le \\sum_{i=1}^n |x_i| \\|e_i\\| \\le \\sqrt{\\sum_{i=1}^n |x_i|^2} \\sqrt{\\sum_{i=1}^n \\|e_i\\|^2} = C \\|x\\|_2 \\quad \\text{mit } C = \\left( \\sum_{i=1}^n \\|e_i\\|^2 \\right)^{1/2}$$\nDaraus folgt insbesondere, dass $\\|\\cdot\\| \\colon (\\mathbb{R}^n, \\|\\cdot\\|_2) \\to \\mathbb{R}$ lipschitzstetig (und damit stetig) ist.\n- *Untere Schranke:* Die euklidische Einheitssphäre $S^{n-1} = \\{x \\in \\mathbb{R}^n \\mid \\|x\\|_2 = 1\\}$ ist abgeschlossen und beschränkt, also nach Heine-Borel kompakt. Da $\\|\\cdot\\|$ stetig ist, nimmt sie nach dem Satz von Weierstraß ihr Minimum auf $S^{n-1}$ an:\n$$c := \\min_{x \\in S^{n-1}} \\|x\\|$$\nDa $0 \\notin S^{n-1}$ und $\\|\\cdot\\|$ positiv definit ist, gilt $c > 0$. Für jedes $x \\in \\mathbb{R}^n \\setminus \\{0\\}$ folgt durch Homogenität:\n$$\\|x\\| = \\|x\\|_2 \\left\\| \\frac{x}{\\|x\\|_2} \\right\\| \\ge c \\|x\\|_2$$",
+    "tips_and_pitfalls": "Prüfungsfalle: Für die untere Schranke wird zwingend die Kompaktheit der Einheitssphäre benötigt. In unendlichdimensionalen Vektorräumen ist die Einheitssphäre nie kompakt (Satz von Riesz), weshalb dort Normen im Allgemeinen nicht äquivalent sind.",
+    "source": {
+      "protocol_index": 65,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Suvrit Sra"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p65_q04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 1,
+    "question": "Formulieren Sie den Satz von Taylor für eine $(n+1)$-mal stetig differenzierbare Funktion $f \\colon I \\to \\mathbb{R}$ im Eindimensionalen mit dem Lagrange-Restglied.",
+    "answer": "Sei $I \\subset \\mathbb{R}$ ein Intervall, $x_0 \\in I$ und $f \\colon I \\to \\mathbb{R}$ eine $(n+1)$-mal stetig differenzierbare Funktion. Dann gilt für jedes $x_0 + h \\in I$:\n$$f(x_0 + h) = T_n(x_0, h) + R_n(x_0, h)$$\nwobei $T_n(x_0, h)$ das **Taylor-Polynom** $n$-ten Grades ist:\n$$T_n(x_0, h) = \\sum_{k=0}^n \\frac{f^{(k)}(x_0)}{k!} h^k$$\nDas **Lagrange-Restglied** ist gegeben durch:\n$$R_n(x_0, h) = \\frac{f^{(n+1)}(\\xi)}{(n+1)!} h^{n+1}$$\nfür eine Zwischenstelle $\\xi$ zwischen $x_0$ und $x_0 + h$ (d.h. $\\xi = x_0 + \\theta h$ mit $\\theta \\in (0, 1)$).",
+    "tips_and_pitfalls": "Typische Fehler: Den Faktor $(n+1)!$ im Nenner des Restglieds vergessen oder die Zwischenstelle $\\xi$ mit dem Entwicklungspunkt $x_0$ verwechseln. Beachten: $\\xi$ hängt von $x_0$, $h$ und $n$ ab.",
+    "source": {
+      "protocol_index": 65,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Suvrit Sra"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p65_q05",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie lautet die mehrdimensionale Taylor-Formel für eine Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$ unter Verwendung der Multiindex-Notation?",
+    "answer": "Sei $\\alpha = (\\alpha_1, \\dots, \\alpha_n) \\in \\mathbb{N}_0^n$ ein **Multiindex**. Wir definieren:\n1. Betrag: $|\\alpha| = \\sum_{i=1}^n \\alpha_i$\n2. Fakultät: $\\alpha! = \\prod_{i=1}^n \\alpha_i! = \\alpha_1! \\cdot \\alpha_2! \\dots \\alpha_n!$\n3. Monom: $h^\\alpha = \\prod_{i=1}^n h_i^{\\alpha_i} = h_1^{\\alpha_1} \\dots h_n^{\\alpha_n}$ für $h = (h_1, \\dots, h_n)^T \\in \\mathbb{R}^n$\n4. Partielle Ableitung: $D^\\alpha f(x) = \\frac{\\partial^{|\\alpha|} f}{\\partial x_1^{\\alpha_1} \\dots \\partial x_n^{\\alpha_n}}(x)$\n\nFür eine $(k+1)$-mal stetig differenzierbare Funktion $f \\colon U \\to \\mathbb{R}$ ($U \\subset \\mathbb{R}^n$ offen) lautet das **Taylor-Polynom $k$-ter Ordnung** im Entwicklungspunkt $x_0$:\n$$T_k(x_0, h) = \\sum_{|\\alpha| \\le k} \\frac{D^\\alpha f(x_0)}{\\alpha!} h^\\alpha$$\nDie vollständige Darstellung mit Lagrange-Restglied lautet:\n$$f(x_0 + h) = T_k(x_0, h) + \\sum_{|\\alpha| = k+1} \\frac{D^\\alpha f(x_0 + \\theta h)}{\\alpha!} h^\\alpha \\quad \\text{für ein } \\theta \\in (0, 1)$$",
+    "tips_and_pitfalls": "Häufige Prüfungsfalle: $\\alpha!$ ist das Produkt der Fakultäten $\\prod_{i=1}^n (\\alpha_i!)$ und keinesfalls die Summe $\\sum \\alpha_i!$ oder $(|\\alpha|)!$. Zudem sind die Einträge von $\\alpha$ nicht-negative ganze Zahlen (Elemente aus $\\mathbb{N}_0$).",
+    "source": {
+      "protocol_index": 65,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Suvrit Sra"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p65_q06",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Welche Bedingungen müssen erfüllt sein, damit eine quadratische Matrix $A \\in K^{n \\times n}$ diagonalisierbar ist? Geben Sie ein konkretes Beispiel für eine nicht-diagonalisierbare $2 \\times 2$-Matrix an.",
+    "answer": "**Kriterien für Diagonalisierbarkeit:**\nEine Matrix $A \\in K^{n \\times n}$ ist genau dann über $K$ diagonalisierbar, wenn:\n1. Das charakteristische Polynom $\\chi_A(t) = \\det(t I_n - A)$ vollständig über dem Grundkörper $K$ in Linearfaktoren zerfällt.\n2. Für jeden Eigenwert $\\lambda$ von $A$ die geometrische Vielfachheit gleich der algebraischen Vielfachheit ist:\n$$m_g(\\lambda) = \\dim \\ker(A - \\lambda I_n) = m_a(\\lambda)$$\n\n**Beispiel für eine nicht-diagonalisierbare Matrix:**\n$$A = \\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix} \\in \\mathbb{R}^{2 \\times 2}$$\nDas charakteristische Polynom ist $\\chi_A(t) = (t-1)^2$, der einzige Eigenwert ist $\\lambda = 1$ mit $m_a(1) = 2$.\nDer zugehörige Eigenraum ist $\\ker(A - 1 \\cdot I_2) = \\ker \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix} = \\operatorname{span}\\left\\{\\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}\\right\\}$.\nDaher ist die geometrische Vielfachheit $m_g(1) = 1 < m_a(1) = 2$, womit $A$ nicht diagonalisierbar ist.",
+    "tips_and_pitfalls": "Immer daran denken, dass die Bedingung $m_g(\\lambda) = m_a(\\lambda)$ für *jeden* Eigenwert gelten muss und dass das Polynom über $K$ zerfallen muss (z.B. hat eine reelle $2\\times 2$-Drehmatrix über $\\mathbb{R}$ keine reellen Eigenwerte).",
+    "source": {
+      "protocol_index": 65,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Suvrit Sra"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p65_q07",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Beweisen Sie, dass Eigenvektoren zu verschiedenen Eigenwerten einer reellen symmetrischen Matrix $A \\in \\mathbb{R}^{n \\times n}$ bezüglich des Standardskalarprodukts orthogonal zueinander sind.",
+    "answer": "**Behauptung:** Seien $\\lambda_1 \\neq \\lambda_2$ zwei verschiedene reelle Eigenwerte von $A = A^T \\in \\mathbb{R}^{n \\times n}$ mit zugehörigen Eigenvektoren $v_1, v_2 \\in \\mathbb{R}^n \\setminus \\{0\\}$. Dann gilt $\\langle v_1, v_2 \\rangle = 0$.\n\n**Beweis:**\nBetrachte das Skalarprodukt $\\langle A v_1, v_2 \\rangle$:\n1. Da $v_1$ ein Eigenvektor zu $\\lambda_1$ ist:\n$$\\langle A v_1, v_2 \\rangle = \\langle \\lambda_1 v_1, v_2 \\rangle = \\lambda_1 \\langle v_1, v_2 \\rangle$$\n2. Wegen der Symmetrie von $A$ ($A = A^T$) gilt bezüglich des Standardskalarprodukts $\\langle A v_1, v_2 \\rangle = (A v_1)^T v_2 = v_1^T A^T v_2 = v_1^T (A v_2) = \\langle v_1, A v_2 \\rangle$.\n3. Da $v_2$ ein Eigenvektor zu $\\lambda_2$ ist:\n$$\\langle v_1, A v_2 \\rangle = \\langle v_1, \\lambda_2 v_2 \\rangle = \\lambda_2 \\langle v_1, v_2 \\rangle$$\n4. Durch Gleichsetzen folgt:\n$$\\lambda_1 \\langle v_1, v_2 \\rangle = \\lambda_2 \\langle v_1, v_2 \\rangle \\iff (\\lambda_1 - \\lambda_2) \\langle v_1, v_2 \\rangle = 0$$\nDa nach Voraussetzung $\\lambda_1 \\neq \\lambda_2$ gilt, muss $\\langle v_1, v_2 \\rangle = 0$ sein.",
+    "tips_and_pitfalls": "Klassische Prüfungsfrage. Die Symmetrie $A = A^T$ erlaubt das Verschieben der Matrix auf die andere Seite des Skalarprodukts: $\\langle A v, w \\rangle = \\langle v, A w \\rangle$.",
+    "source": {
+      "protocol_index": 65,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Suvrit Sra"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p65_q08",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Beweisen Sie, dass alle Eigenwerte einer reellen symmetrischen Matrix $A \\in \\mathbb{R}^{n \\times n}$ reell sind.",
+    "answer": "**Behauptung:** Jeder Eigenwert $\\lambda \\in \\mathbb{C}$ einer reellen symmetrischen Matrix $A \\in \\mathbb{R}^{n \\times n}$ ($A = A^T$) erfüllt $\\lambda \\in \\mathbb{R}$.\n\n**Beweis:**\nSei $\\lambda \\in \\mathbb{C}$ ein Eigenwert von $A$ und $v \\in \\mathbb{C}^n \\setminus \\{0\\}$ ein zugehöriger komplexer Eigenvektor mit $A v = \\lambda v$.\nWir betrachten das standardmäßige hermitesche Skalarprodukt auf $\\mathbb{C}^n$: $\\langle x, y \\rangle = \\overline{x}^T y = x^H y$.\n\nBetrachte den Term $\\langle v, A v \\rangle$:\n1. Einerseits gilt:\n$$\\langle v, A v \\rangle = \\langle v, \\lambda v \\rangle = \\lambda \\langle v, v \\rangle = \\lambda \\|v\\|^2$$\n2. Andererseits nutzen wir, dass $A$ reell und symmetrisch ist, also $A^H = \\overline{A}^T = A^T = A$ hermitesch ist:\n$$\\langle v, A v \\rangle = v^H A v = (A^H v)^H v = (A v)^H v = (\\lambda v)^H v = \\overline{\\lambda} v^H v = \\overline{\\lambda} \\langle v, v \\rangle$$\n3. Gleichsetzen beider Ausdrücke liefert:\n$$\\lambda \\|v\\|^2 = \\overline{\\lambda} \\|v\\|^2 \\iff (\\lambda - \\overline{\\lambda}) \\|v\\|^2 = 0$$\nDa $v \\neq 0$, ist $\\|v\\|^2 = \\sum_{k=1}^n |v_k|^2 > 0$. Folglich gilt $\\lambda = \\overline{\\lambda}$, was bedeutet, dass $\\lambda \\in \\mathbb{R}$ ist.",
+    "tips_and_pitfalls": "Prüfungsfalle: Man muss $v$ im Vektorraum $\\mathbb{C}^n$ ansetzen und das hermitesche Skalarprodukt verwenden (mit komplexer Konjugation im ersten Faktor), da man die Reellheit des Eigenwerts erst beweisen möchte.",
+    "source": {
+      "protocol_index": 65,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Suvrit Sra"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p65_q09",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Was besagen die Singulärwertzerlegung (SVD) und die Polarzerlegung für eine Matrix $A \\in \\mathbb{C}^{m \\times n}$ bzw. $\\mathbb{C}^{n \\times n}$? Wie hängen Singulärwerte und Rang zusammen, und welche Analogie besteht zur Polarform komplexer Zahlen?",
+    "answer": "**1. Singulärwertzerlegung (SVD):**\nJede Matrix $A \\in \\mathbb{C}^{m \\times n}$ besitzt eine Faktorisierung\n$$A = U \\Sigma V^H$$\nwobei $U \\in \\mathbb{C}^{m \\times m}$ und $V \\in \\mathbb{C}^{n \\times n}$ unitäre Matrizen sind und $\\Sigma \\in \\mathbb{R}^{m \\times n}$ eine reelle Diagonalmatrix mit den Singulärwerten $\\sigma_1 \\ge \\sigma_2 \\ge \\dots \\ge \\sigma_r > 0 = \\dots = 0$ ist.\nDie Singulärwerte sind die positiven Quadratwurzeln der Eigenwerte der positiv semidefiniten hermiteschen Matrix $A^H A$:\n$$\\sigma_i = \\sqrt{\\lambda_i(A^H A)}$$\nDer Rang von $A$ entspricht genau der Anzahl der strikt positiven Singulärwerte: $\\operatorname{rg}(A) = r$.\n\n**2. Polarzerlegung:**\nJede quadratische Matrix $A \\in \\mathbb{C}^{n \\times n}$ lässt sich darstellen als\n$$A = U P$$\nwobei $U \\in U(n)$ eine unitäre Matrix und $P = \\sqrt{A^H A} \\in \\mathbb{C}^{n \\times n}$ eine eindeutige positiv semidefinite hermitesche Matrix ist.\n\n**3. Analogie zur Polarform komplexer Zahlen:**\nIn der komplexen Zahlenebene schreibt sich $z = r e^{i \\varphi}$ mit $r = |z| = \\sqrt{\\bar{z} z} \\ge 0$ und $|e^{i \\varphi}| = 1$:\n- Der Betrag $r \\ge 0$ entspricht der positiv semidefiniten hermiteschen Matrix $P = \\sqrt{A^H A}$.\n- Der Phasenfaktor $e^{i \\varphi}$ (Isometrie auf $\\mathbb{C}$) entspricht der unitären Matrix $U$ (isometrischer Operator auf $\\mathbb{C}^n$).",
+    "tips_and_pitfalls": "Die Analogie zwischen der Polarform $z = r e^{i\\varphi}$ und $A = P U$ bzw. $A = U P$ ist eine beliebte Prüfungsfrage, die geometrisches und algebraisches Strukturverständnis prüft. Singulärwerte sind stets reell und $\\ge 0$.",
+    "source": {
+      "protocol_index": 65,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Suvrit Sra"
+      ],
+      "year": 2025
+    }
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "proto15_ana2_stetigkeit_topologie_normen",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Wie ist Stetigkeit einer Abbildung $f: X \\to Y$ (a) in metrischen Räumen und (b) in allgemeinen topologischen Räumen definiert? Warum ist Stetigkeit im $\\mathbb{R}^n$ unabhängig von der gewählten Norm?",
+    "answer": "1. **In metrischen Räumen $(X, d_X)$ und $(Y, d_Y)$:**\n$f: X \\to Y$ ist stetig in $x_0 \\in X$, wenn:\n$$\\forall \\varepsilon > 0 \\; \\exists \\delta > 0 \\; \\forall x \\in X: \\quad d_X(x, x_0) < \\delta \\implies d_Y(f(x), f(x_0)) < \\varepsilon$$\n\n2. **In allgemeinen topologischen Räumen $(X, \\mathcal{T}_X)$ und $(Y, \\mathcal{T}_Y)$:**\n$f: X \\to Y$ heißt stetig, wenn das Urbild jeder offenen Menge in $Y$ offen in $X$ ist:\n$$\\forall V \\in \\mathcal{T}_Y: \\quad f^{-1}(V) \\in \\mathcal{T}_X$$\n(Äquivalent: Das Urbild jeder abgeschlossenen Menge ist abgeschlossen).\n\n3. **Unabhängigkeit von der Norm im $\\mathbb{R}^n$:**\nAuf endlichdimensionalen Vektorräumen sind alle Normen zueinander äquivalent. Äquivalente Normen erzeugen exakt dieselbe Topologie (dieselben offenen Mengen). Daher ist die Stetigkeit einer Abbildung $f: \\mathbb{R}^n \\to \\mathbb{R}^m$ unabhängig davon, welche konkrete Norm auf dem Definitions- und Bildraum gewählt wird.",
+    "tips_and_pitfalls": "Klassische Prüfungsfrage: Für Stetigkeit braucht man im allgemeinsten Fall keine Metrik oder Norm, sondern lediglich einen topologischen Raum (Menge offener Mengen).",
+    "source": {
+      "protocol_index": 15,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Gero Friesecke"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto15_ana1_pi_definition_cos_stetigkeit",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Wie ist die Kreiszahl $\\pi$ analytisch über die Nullstellen der Cosinus-Funktion definiert, und wie beweist man die Stetigkeit von $\\cos(x)$ und $\\exp(x)$ ausgehend von Potenzreihen?",
+    "answer": "1. **Analytische Definition von $\\pi$:**\n$$\\pi := 2 \\cdot \\inf \\{ x > 0 : \\cos(x) = 0 \\}$$\n$\\pi$ ist das Doppelte der kleinsten positiven Nullstelle des Cosinus.\n\n2. **Reihendarstellung und Stetigkeit von $\\exp(x)$:**\nDie Exponentialfunktion ist definiert als $\\exp(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!}$.\n- Nach dem Quotientenkriterium hat diese Potenzreihe den Konvergenzradius $R = \\infty$.\n- Nach dem Satz von Weierstraß konvergiert jede Potenzreihe auf jedem kompakten Intervall $[-r, r]$ **gleichmäßig**.\n- Da die Partialsummen (Polynome) stetig sind und der gleichmäßige Grenzwert stetiger Funktionen stets stetig ist, ist $\\exp$ auf ganz $\\mathbb{R}$ (bzw. $\\mathbb{C}$) stetig.\n\n3. **Stetigkeit von $\\cos(x)$:**\nÜber die Euler-Formel gilt $\\cos(x) = \\frac{e^{ix} + e^{-ix}}{2} = \\sum_{k=0}^\\infty (-1)^k \\frac{x^{2k}}{(2k)!}$. Als Linearkombination stetiger Funktionen bzw. als Potenzreihe mit Konvergenzradius $\\infty$ ist $\\cos$ stetig.\n\n4. **Existenz der Nullstelle (Zwischenwertsatz):**\nDa $\\cos(0) = 1 > 0$ und $\\cos(2) = 1 - \\frac{4}{2} + \\frac{16}{24} - \\dots < 0$, garantiert der Zwischenwertsatz die Existenz einer Nullstelle im Intervall $(0, 2)$.",
+    "tips_and_pitfalls": "Dies ist der streng analytische Aufbau nach Edmund Landau: $\\exp$ per Potenzreihe $\\to$ gleichmäßige Konvergenz auf Kompakta $\\to$ Stetigkeit $\\to \\cos$ per Euler-Formel $\\to \\pi$ als erste Nullstelle.",
+    "source": {
+      "protocol_index": 15,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Gero Friesecke"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto15_ana2_totales_differential_untermannigfaltigkeit",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Was ist die geometrische Bedeutung des totalen Differentials $Df(x_0)$, und wann bildet die Nullstellenmenge $M = f^{-1}(\\{0\\})$ einer differenzierbaren Funktion $f: \\mathbb{R}^n \\to \\mathbb{R}^m$ eine glatte Untermannigfaltigkeit?",
+    "answer": "1. **Geometrische Bedeutung des totalen Differentials:**\nDas totale Differential $Df(x_0): \\mathbb{R}^n \\to \\mathbb{R}^m$ ist die eindeutig bestimmte lineare Abbildung, die $f$ in einer Umgebung von $x_0$ linear am besten approximiert:\n$$f(x_0 + h) = f(x_0) + Df(x_0)(h) + o(\\|h\\|)$$\nDer Graph der affinen Abbildung $h \\mapsto f(x_0) + Df(x_0)(h)$ beschreibt die **Tangentialebene** an den Graphen von $f$ im Punkt $(x_0, f(x_0))$.\n\n2. **Satz vom regulären Wert (Untermannigfaltigkeiten):**\nSei $U \\subseteq \\mathbb{R}^n$ offen und $f: U \\to \\mathbb{R}^m$ ($m < n$) eine $C^k$-Funktion ($k \\ge 1$).\nIst $0 \\in \\mathbb{R}^m$ ein **regulärer Wert**, d.h. ist das totale Differential $Df(x)$ für alle $x \\in M = f^{-1}(\\{0\\})$ **surjektiv** (bzw. hat die Jacobi-Matrix $J_f(x)$ den vollen Rang $m$),\nso ist die Nullstellenmenge $M$ eine **$d$-dimensionale $C^k$-Untermannigfaltigkeit** des $\\mathbb{R}^n$ mit Dimension:\n$$d = n - m$$\nDer Tangentialraum an $M$ im Punkt $x_0 \\in M$ ist genau der Kern des totalen Differentials: $T_{x_0} M = \\ker(Df(x_0))$.",
+    "tips_and_pitfalls": "Prüfungsfalle von Prof. Friesecke: Präzise angeben, von welchem Raum in welchen Raum abgebildet wird ($f: \\mathbb{R}^n \\to \\mathbb{R}^m$ mit $m < n$) und dass die Surjektivität auf der gesamten Nullstellenmenge $M$ gelten muss.",
+    "source": {
+      "protocol_index": 15,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Gero Friesecke"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto15_la1_unendlichdimensionaler_raum_fourier_basis",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 2,
+    "question": "Beweisen Sie unter Verwendung des Fourier-Orthonormalsystems in $C([0, 2\\pi])$, dass der Funktionenraum $C([0, 2\\pi])$ unendlichdimensional ist.",
+    "answer": "1. **Prähilbertraum mit $L^2$-Skalarprodukt:**\nAuf $C([0, 2\\pi])$ ist $\\langle f, g \\rangle = \\frac{1}{\\pi} \\int_0^{2\\pi} f(x) g(x) \\, dx$ ein positiv definites Skalarprodukt.\n\n2. **Fourier-System als Orthonormalsystem:**\nBetrachte die Menge von Funktionen in $C([0, 2\\pi])$:\n$$S = \\left\\{ \\frac{1}{\\sqrt{2}}, \\cos(x), \\sin(x), \\cos(2x), \\sin(2x), \\dots, \\cos(kx), \\sin(kx), \\dots \\right\\}$$\nFür alle $k, m \\in \\mathbb{N}$ gilt:\n$$\\langle \\cos(kx), \\cos(mx) \\rangle = \\delta_{km}, \\quad \\langle \\sin(kx), \\sin(mx) \\rangle = \\delta_{km}, \\quad \\langle \\cos(kx), \\sin(mx) \\rangle = 0$$\n$S$ bildet somit ein unendliches **Orthonormalsystem**.\n\n3. **Lineare Unabhängigkeit:**\nJedes Orthonormalsystem ist linear unabhängig: Sei $\\sum_{i=1}^N c_i f_i = 0$ eine Linearkombination von Elementen $f_i \\in S$. Dann gilt für jedes $j \\in \\{1, \\dots, N\\}$:\n$$0 = \\left\\langle \\sum_{i=1}^N c_i f_i, f_j \\right\\rangle = \\sum_{i=1}^N c_i \\langle f_i, f_j \\rangle = c_j \\cdot 1 = c_j$$\nFolglich sind alle $c_j = 0$.\n\n4. **Unendliche Dimension:**\nDa $S$ unendlich viele linear unabhängige Elemente enthält, kann der Raum $C([0, 2\\pi])$ keine endliche Dimension besitzen (nach dem Austauschsatz von Steinitz kann in einem $n$-dimensionalen Vektorraum keine linear unabhängige Menge mit $> n$ Elementen existieren). Daher gilt $\\dim C([0, 2\\pi]) = \\infty$.",
+    "tips_and_pitfalls": "Klassische Prüfungsfrage von Prof. Kemper. Der eleganteste Beweis für die unendliche Dimension eines Raumes ist stets die Angabe eines unendlichen Orthonormalsystems.",
+    "source": {
+      "protocol_index": 15,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Gero Friesecke"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto15_la2_orthogonales_komplement_punktnullstelle",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 3,
+    "question": "Sei $V = C([a, b])$ mit dem $L^2$-Skalarprodukt $\\langle f, g \\rangle = \\int_a^b f(x) g(x) \\, dx$. Bestimmen Sie das orthogonale Komplement $U^\\perp$ des Untervektorraums $U = \\{ f \\in C([a, b]) : f(x_0) = 0 \\}$ für ein festes $x_0 \\in [a, b]$.",
+    "answer": "Das orthogonale Komplement ist der Nullraum:\n$$U^\\perp = \\{ 0 \\}$$\n\n**Beweis per Widerspruch:**\nSei $g \\in U^\\perp$, d.h. für alle $f \\in U$ gilt $\\langle f, g \\rangle = \\int_a^b f(x) g(x) \\, dx = 0$.\n\nAngenommen, $g \\not\\equiv 0$. Dann existiert ein Punkt $x_1 \\in [a, b]$ mit $g(x_1) \\neq 0$. Ohne Einschränkung sei $g(x_1) > 0$.\nDa $g$ stetig ist, existiert ein Teilintervall $I = [x_1 - \\delta, x_1 + \\delta] \\cap [a, b]$ mit $\\delta > 0$, sodass:\n$$g(x) \\ge \\frac{1}{2} g(x_1) > 0 \\quad \\text{für alle } x \\in I$$\n- **Fall 1 ($x_0 \\notin I$):** Konstruiere eine stetige 'Hutfunktion' $f \\in C([a, b])$ mit $f(x) > 0$ für $x \\in \\operatorname{int}(I)$ und $f(x) = 0$ für alle $x \\notin I$.\n  Dann ist $f(x_0) = 0$, also $f \\in U$. Nun berechnen wir das Skalarprodukt:\n  $$\\langle f, g \\rangle = \\int_I f(x) g(x) \\, dx \\ge \\frac{1}{2} g(x_1) \\int_I f(x) \\, dx > 0$$\n  Dies widerspricht $\\langle f, g \\rangle = 0$.\n- **Fall 2 ($x_0 \\in I$):** Wähle ein kleineres Teilintervall $I' \\subset I$ mit $x_0 \\notin I'$ und konstruiere $f$ mit Träger in $I'$. Dann gilt wieder $f \\in U$ und $\\langle f, g \\rangle > 0$, Widerspruch.\n\nDa die Annahme $g \\not\\equiv 0$ in jedem Fall zum Widerspruch führt, muss $g \\equiv 0$ gelten, also $U^\\perp = \\{0\\}$.",
+    "tips_and_pitfalls": "Fortgeschrittene Prüfungsfrage von Prof. Kemper! In unendlichdimensionalen Prähilberträumen gilt im Allgemeinen $(U^\\perp)^\\perp \\neq U$. Hier ist $(U^\\perp)^\\perp = \\{0\\}^\\perp = V \\neq U$, weil $U$ bezüglich der $L^2$-Norm nicht abgeschlossen, sondern dicht in $V$ ist.",
+    "source": {
+      "protocol_index": 15,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Gero Friesecke"
+      ],
+      "year": 2022
+    }
+  }
+]

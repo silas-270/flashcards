@@ -1,0 +1,218 @@
+[
+  {
+    "id": "p47_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 1,
+    "question": "Wie ist ein Skalarprodukt auf einem reellen bzw. komplexen Vektorraum $V$ axiomatisch definiert? Worin liegt der wesentliche Unterschied zwischen dem reellen und dem komplexen Fall?",
+    "answer": "**1. Reeller Vektorraum ($K = \\mathbb{R}$):**\nEin Skalarprodukt auf einem reellen Vektorraum $V$ ist eine Abbildung $\\langle \\cdot, \\cdot \\rangle \\colon V \\times V \\to \\mathbb{R}$ mit folgenden Eigenschaften für alle $u, v, w \\in V$ und $\\lambda \\in \\mathbb{R}$:\n- **Bilinearität:** $\\langle u + v, w \\rangle = \\langle u, w \\rangle + \\langle v, w \\rangle$ und $\\langle \\lambda u, v \\rangle = \\lambda \\langle u, v \\rangle$ (Linearität im 1. Argument; wegen Symmetrie auch im 2. Argument).\n- **Symmetrie:** $\\langle u, v \\rangle = \\langle v, u \\rangle$.\n- **Positive Definitheit:** $\\langle v, v \\rangle \\ge 0$ für alle $v \\in V$, und $\\langle v, v \\rangle = 0 \\iff v = 0$.\n\n**2. Komplexer Vektorraum ($K = \\mathbb{C}$):**\nEin Skalarprodukt (hermitesches Skalarprodukt) ist eine Abbildung $\\langle \\cdot, \\cdot \\rangle \\colon V \\times V \\to \\mathbb{C}$ mit:\n- **Sesquilinearität:** Linear im 1. Argument und semilinear (konjugiert linear) im 2. Argument (nach Standardkonvention):\n  $$\\langle \\lambda u, v \\rangle = \\lambda \\langle u, v \\rangle, \\quad \\langle u, \\lambda v \\rangle = \\overline{\\lambda} \\langle u, v \\rangle$$\n- **Hermitesche Symmetrie:** $\\langle u, v \\rangle = \\overline{\\langle v, u \\rangle}$.\n- **Positive Definitheit:** $\\langle v, v \\rangle \\ge 0$ (reell!) für alle $v \\in V$, und $\\langle v, v \\rangle = 0 \\iff v = 0$.\n\n**Wesentlicher Unterschied:**\nIm Komplexen erzwingt die hermitesche Symmetrie $\\langle v, v \\rangle = \\overline{\\langle v, u \\rangle} \\in \\mathbb{R}$, sodass die Ungleichung $\\langle v, v \\rangle > 0$ überhaupt wohldefiniert ist. Bei reiner Bilinearität über $\\mathbb{C}$ wäre $\\langle v, v \\rangle$ i.A. nicht reell.",
+    "tips_and_pitfalls": "Achtung bei der Konvention: In der Mathematik ist das Skalarprodukt meist linear im 1. Argument und semilinear im 2. Argument; in der Physik (Dirac-Notation) oft umgekehrt. Beide Konventionen sind gebräuchlich, müssen aber konsistent verwendet werden.",
+    "source": {
+      "protocol_index": 47,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p47_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Algebraische Strukturen & Grundlagen",
+    "difficulty": 1,
+    "question": "Wie ist ein Vektorraum über einem Körper $K$ axiomatisch definiert?",
+    "answer": "Ein **$K$-Vektorraum** ist ein Tripel $(V, +, \\cdot)$ bestehend aus einer Menge $V$, einer inneren Verknüpfung $+ \\colon V \\times V \\to V$ (Vektoraddition) und einer äußeren Verknüpfung $\\cdot \\colon K \\times V \\to V$ (Skalarmultiplikation), sodass folgende Axiome für alle $u, v, w \\in V$ und $\\lambda, \\mu \\in K$ erfüllt sind:\n\n**1. $(V, +)$ ist eine abelsche Gruppe:**\n- **Assoziativität:** $(u + v) + w = u + (v + w)$\n- **Kommutativität:** $u + v = v + u$\n- **Neutrales Element:** $\\exists 0_V \\in V \\; \\forall v \\in V \\colon v + 0_V = v$\n- **Inverses Element:** $\\forall v \\in V \\; \\exists (-v) \\in V \\colon v + (-v) = 0_V$\n\n**2. Verträglichkeit der Skalarmultiplikation:**\n- **Assoziativität bzgl. Skalaren:** $(\\lambda \\mu) \\cdot v = \\lambda \\cdot (\\mu \\cdot v)$\n- **Distributivität bzgl. Vektoraddition:** $\\lambda \\cdot (u + v) = \\lambda \\cdot u + \\lambda \\cdot v$\n- **Distributivität bzgl. Skalaraddition:** $(\\lambda + \\mu) \\cdot v = \\lambda \\cdot v + \\mu \\cdot v$\n- **Einselement:** $1_K \\cdot v = v$",
+    "tips_and_pitfalls": "Vergessen Sie nicht das Axiom $1_K \\cdot v = v$. Ohne dieses Axiom wäre z.B. die triviale Multiplikation $\\lambda \\cdot v = 0$ auf jeder abelschen Gruppe ein Vektorraum, was strukturell unerwünscht ist.",
+    "source": {
+      "protocol_index": 47,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p47_q03",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Wie lautet die Formel zur Bestimmung des Konvergenzradius einer Potenzreihe $\\sum_{k=0}^\\infty a_k (x - x_0)^k$ mittels des Quotientenkriteriums und wie beweist man das Quotientenkriterium für Zahlenreihen?",
+    "answer": "**1. Formel für den Konvergenzradius:**\nExistiert der Grenzwert $\\lim_{k\\to\\infty} \\left|\\frac{a_{k+1}}{a_k}\\right| = L \\in [0, \\infty]$, so ist der Konvergenzradius $R$ gegeben durch:\n$$R = \\frac{1}{L} = \\lim_{k\\to\\infty} \\left|\\frac{a_k}{a_{k+1}}\\right|$$\n(mit den üblichen Konventionen $\\frac{1}{0} = \\infty$ und $\\frac{1}{\\infty} = 0$).\n\n**2. Beweis des Quotientenkriteriums für Zahlenreihen $\\sum_{k=0}^\\infty c_k$:**\n*Voraussetzung:* Es gelte $\\lim_{k\\to\\infty} \\left|\\frac{c_{k+1}}{c_k}\\right| = q < 1$.\n*Beweis:*\n1. Wähle $\\varepsilon > 0$ so klein, dass $r := q + \\varepsilon < 1$ gilt.\n2. Nach der Definition des Grenzwerts existiert ein Index $N \\in \\mathbb{N}$, sodass für alle $k \\ge N$ gilt:\n$$\\left|\\frac{c_{k+1}}{c_k}\\right| \\le r < 1$$\n3. Durch wiederholtes Anwenden folgt für alle $j \\ge 0$:\n$$|c_{N+j}| \\le |c_N| \\cdot r^j$$\n4. Damit ist $\\sum_{j=0}^\\infty |c_N| r^j = |c_N| \\sum_{j=0}^\\infty r^j$ eine konvergente geometrische Reihe als Majorante:\n$$\\sum_{k=N}^\\infty |c_k| \\le |c_N| \\sum_{j=0}^\\infty r^j = \\frac{|c_N|}{1 - r} < \\infty$$\n5. Nach dem Majorantenkriterium konvergiert die Reihe $\\sum_{k=0}^\\infty c_k$ absolut.",
+    "tips_and_pitfalls": "Häufige Prüfungsfalle: Beim Cauchy-Hadamard-Kriterium steht die $k$-te Wurzel ($R = \\frac{1}{\\limsup \\sqrt[k]{|a_k|}}$), beim Quotientenkriterium dagegen *keine* Wurzel ($R = \\lim \\left|\\frac{a_k}{a_{k+1}}\\right|$).",
+    "source": {
+      "protocol_index": 47,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p47_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Wie ist das Matrixexponential $\\exp(A)$ für $A \\in \\mathbb{C}^{n \\times n}$ definiert und wie berechnet man es explizit für (a) diagonalisierbare Matrizen und (b) nicht-diagonalisierbare Matrizen mittels Jordannormalform?",
+    "answer": "**1. Definition:**\nFür jede quadratische Matrix $A \\in \\mathbb{C}^{n \\times n}$ ist das Matrixexponential definiert durch die absolut konvergente Potenzreihe:\n$$\\exp(A) = \\sum_{k=0}^\\infty \\frac{A^k}{k!} = I_n + A + \\frac{A^2}{2!} + \\dots$$\n\n**2. Fall (a): $A$ ist diagonalisierbar:**\nEs existiert eine invertierbare Matrix $S$ mit $A = S D S^{-1}$, wobei $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$. Da $(S D S^{-1})^k = S D^k S^{-1}$ gilt:\n$$\\exp(A) = S \\exp(D) S^{-1} = S \\operatorname{diag}(e^{\\lambda_1}, \\dots, e^{\\lambda_n}) S^{-1}$$\n\n**3. Fall (b): $A$ ist nicht diagonalisierbar (Jordannormalform):**\nZerfällt das charakteristische Polynom $\\chi_A$, so existiert $S$ mit $A = S J S^{-1}$, wobei $J = D + N$ die Jordanzerlegung ist ($D$ Diagonalmatrix, $N$ strikte obere Dreiecksmatrix mit $N^m = 0$ für ein $m \\le n$, und $D N = N D$).\n- Wegen der Kommutativität $DN = ND$ gilt die Funktionalgleichung:\n$$\\exp(J) = \\exp(D + N) = \\exp(D) \\exp(N)$$\n- Für die nilpotente Matrix $N$ bricht die Reihe nach endlich vielen Termen ab:\n$$\\exp(N) = \\sum_{k=0}^{m-1} \\frac{N^k}{k!} = I_n + N + \\frac{N^2}{2!} + \\dots + \\frac{N^{m-1}}{(m-1)!}$$\n- Für einen Jordanblock $J_k(\\lambda) = \\lambda I_k + N_k$ der Größe $k$ gilt:\n$$\\exp(J_k(\\lambda)) = e^\\lambda \\begin{pmatrix} 1 & 1 & \\frac{1}{2!} & \\dots & \\frac{1}{(k-1)!} \\\\ 0 & 1 & 1 & \\dots & \\frac{1}{(k-2)!} \\\\ \\vdots & & \\ddots & \\ddots & \\vdots \\\\ 0 & \\dots & 0 & 1 & 1 \\\\ 0 & \\dots & \\dots & 0 & 1 \\end{pmatrix}$$\n- Somit ist $\\exp(A) = S \\exp(J) S^{-1}$.",
+    "tips_and_pitfalls": "Vorsicht: $\\exp(A + B) = \\exp(A)\\exp(B)$ gilt *ausschließlich* dann, wenn $A$ und $B$ kommutieren ($AB = BA$). Bei der Jordanzerlegung ist $DN = ND$ stets gewährleistet.",
+    "source": {
+      "protocol_index": 47,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p47_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 2,
+    "question": "Wie ist der Winkel zwischen zwei Vektoren in einem reellen euklidischen Vektorraum definiert und wie lässt sich damit der Ausdruck $2\\sin(x) + 3\\cos(x)$ ohne Differentialrechnung maximieren?",
+    "answer": "**1. Definition des Winkels:**\nNach der Cauchy-Schwarz-Ungleichung gilt für alle $v, w \\in V \\setminus \\{0\\}$:\n$$|\\langle v, w \\rangle| \\le \\|v\\| \\cdot \\|w\\| \\iff -1 \\le \\frac{\\langle v, w \\rangle}{\\|v\\| \\cdot \\|w\\|} \\le 1$$\nDaher existiert ein eindeutiger Winkel $\\phi \\in [0, \\pi]$ mit:\n$$\\cos(\\phi) = \\frac{\\langle v, w \\rangle}{\\|v\\| \\cdot \\|w\\|}$$\n\n**2. Maximierung von $2\\sin(x) + 3\\cos(x)$:**\nFasse den Ausdruck als euklidisches Standardskalarprodukt zweier Vektoren im $\\mathbb{R}^2$ auf:\n$$2\\sin(x) + 3\\cos(x) = \\left\\langle \\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}, \\begin{pmatrix} \\sin(x) \\\\ \\cos(x) \\end{pmatrix} \\right\\rangle$$\n- Es gilt: $\\left\\|\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}\\right\\| = \\sqrt{2^2 + 3^2} = \\sqrt{13}$.\n- Wegen $\\sin^2(x) + \\cos^2(x) = 1$ gilt für den zweiten Vektor stets: $\\left\\|\\begin{pmatrix} \\sin(x) \\\\ \\cos(x) \\end{pmatrix}\\right\\| = 1$.\n- Nach Cauchy-Schwarz gilt:\n$$\\left\\langle \\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}, \\begin{pmatrix} \\sin(x) \\\\ \\cos(x) \\end{pmatrix} \\right\\rangle = \\|v\\| \\cdot \\|w\\| \\cos(\\phi) = \\sqrt{13} \\cdot 1 \\cdot \\cos(\\phi) \\le \\sqrt{13}$$\n- Das globale Maximum $\\sqrt{13}$ wird genau dann angenommen, wenn der Winkel $\\phi = 0$ ist (also $\\cos(\\phi) = 1$), d.h. wenn $\\begin{pmatrix} \\sin(x) \\\\ \\cos(x) \\end{pmatrix}$ in die gleiche Richtung wie $\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$ zeigt (nämlich $\\frac{1}{\\sqrt{13}}\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$).",
+    "tips_and_pitfalls": "Eine beliebte Prüfungsaufgabe an der Schnittstelle von Analysis und Linearer Algebra. Die Maximierung über Cauchy-Schwarz ist oft wesentlich schneller und weniger fehleranfällig als das Ableiten.",
+    "source": {
+      "protocol_index": 47,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p47_q06",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 2,
+    "question": "Warum definiert das Integral $\\langle f, g \\rangle = \\int_a^b f(x) g(x) \\, \\mathrm{d}x$ auf dem Raum der Regelfunktionen $\\mathcal{R}[a, b]$ kein echtes Skalarprodukt, auf $C[a, b]$ dagegen schon?",
+    "answer": "**1. Definition einer Regelfunktion:**\nEine Funktion $f \\colon [a, b] \\to \\mathbb{R}$ heißt Regelfunktion, wenn sie der gleichmäßige Limes einer Folge von Treppenfunktionen ist (äquivalent: an jedem inneren Punkt existieren der links- und rechtsseitige Grenzwert, an den Randpunkten der einseitige Grenzwert).\n\n**2. Verletzung der positiven Definitheit auf $\\mathcal{R}[a, b]$:**\nFür ein Skalarprodukt muss aus $\\langle f, f \\rangle = \\int_a^b f(x)^2 \\, \\mathrm{d}x = 0$ zwingend $f \\equiv 0$ folgen.\n- **Gegenbeispiel:** Sei $f \\colon [0, 1] \\to \\mathbb{R}$ definiert durch\n  $$f(x) = \\begin{cases} 1, & x = 1/2 \\\\ 0, & x \\neq 1/2 \\end{cases}$$\n  $f$ ist eine Regelfunktion (alle einseitigen Limites existieren und sind 0). Es gilt:\n  $$\\int_0^1 f(x)^2 \\, \\mathrm{d}x = 0$$\n  jedoch ist $f \\neq 0$, da $f(1/2) = 1 \\neq 0$.\n- Auf $\\mathcal{R}[a, b]$ ist $\\langle \\cdot, \\cdot \\rangle$ daher nur eine *positive semidefinite symmetrische Bilinearform* (bzw. die induzierte Norm nur eine Halbnorm).\n\n**3. Gültigkeit auf $C[a, b]$:**\nIst $f \\in C[a, b]$ stetig und $f(x_0) \\neq 0$ für ein $x_0 \\in [a, b]$, so existiert nach Stetigkeit ein Intervall $[x_0 - \\delta, x_0 + \\delta] \\cap [a, b]$, auf dem $f(x)^2 \\ge \\frac{1}{2} f(x_0)^2 > 0$ gilt. Das Integral über dieses Intervall ist echt positiv, sodass $\\int_a^b f(x)^2 \\, \\mathrm{d}x > 0$. Somit ist die positive Definitheit auf $C[a, b]$ erfüllt.",
+    "tips_and_pitfalls": "Um auf Funktionenräumen mit Nullmengen-Abweichungen (wie Regelfunktionen oder $L^2$) ein echtes Skalarprodukt zu erhalten, muss man zum Faktorraum nach dem Kern der Halbnorm übergehen (Äquivalenzklassen von Funktionen, die fast überall übereinstimmen).",
+    "source": {
+      "protocol_index": 47,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p47_q07",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 2,
+    "question": "Formulieren Sie den Hauptsatz der Differential- und Integralrechnung (HDI) für stetige Funktionen und skizzieren Sie den Beweis über den Differenzenquotienten.",
+    "answer": "**Hauptsatz der Differential- und Integralrechnung:**\nSei $f \\colon [a, b] \\to \\mathbb{R}$ stetig. Dann ist die Integralfunktion\n$$F(x) = \\int_a^x f(t) \\, \\mathrm{d}t$$\nauf $[a, b]$ differenzierbar, und es gilt $F'(x) = f(x)$ für alle $x \\in [a, b]$. Jede andere Stammfunktion $\\Phi$ von $f$ unterscheidet sich von $F$ nur um eine additive Konstante, und es gilt $\\int_a^b f(t) \\, \\mathrm{d}t = \\Phi(b) - \\Phi(a)$.\n\n**Beweis:**\nBetrachte für $x \\in [a, b]$ und $h \\neq 0$ mit $x+h \\in [a, b]$ den Differenzenquotienten von $F$:\n$$\\frac{F(x+h) - F(x)}{h} = \\frac{1}{h} \\left( \\int_a^{x+h} f(t) \\, \\mathrm{d}t - \\int_a^x f(t) \\, \\mathrm{d}t \\right) = \\frac{1}{h} \\int_x^{x+h} f(t) \\, \\mathrm{d}t$$\nDa $\\frac{1}{h} \\int_x^{x+h} f(x) \\, \\mathrm{d}t = \\frac{1}{h} \\cdot h f(x) = f(x)$ gilt, können wir die Differenz abschätzen:\n$$\\left| \\frac{F(x+h) - F(x)}{h} - f(x) \\right| = \\left| \\frac{1}{h} \\int_x^{x+h} (f(t) - f(x)) \\, \\mathrm{d}t \\right| \\le \\sup_{t \\in [x, x+h]} |f(t) - f(x)|$$\nDa $f$ in $x$ stetig ist, gilt $\\lim_{h \\to 0} \\sup_{t \\in [x, x+h]} |f(t) - f(x)| = 0$.\nFolglich existiert der Grenzwert des Differenzenquotienten für $h \\to 0$ und ist gleich $f(x)$. Also ist $F'(x) = f(x)$.",
+    "tips_and_pitfalls": "Die Stetigkeit von $f$ ist essenziell: Nur durch Stetigkeit wird sichergestellt, dass die Funktionswerte $f(t)$ in der Umgebung $[x, x+h]$ beliebig nahe an $f(x)$ liegen.",
+    "source": {
+      "protocol_index": 47,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p47_q08",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 3,
+    "question": "Was besagt der Satz über inverse Funktionen im $\\mathbb{R}^n$? Wie leitet man die Ableitung der Umkehrfunktion her und worauf basiert der Existenzbeweis?",
+    "answer": "**1. Formulierung des Satzes:**\nSei $U \\subset \\mathbb{R}^n$ offen und $f \\colon U \\to \\mathbb{R}^n$ stetig differenzierbar ($C^1$). Sei $x_0 \\in U$ ein Punkt, an dem das totale Differential $\\mathrm{D}f(x_0) \\in \\mathbb{R}^{n \\times n}$ invertierbar ist (d.h. $\\det \\mathrm{D}f(x_0) \\neq 0$).\nDann existieren eine offene Umgebung $V \\subset U$ von $x_0$ und eine offene Umgebung $W \\subset \\mathbb{R}^n$ von $y_0 = f(x_0)$, sodass:\n1. $f|_V \\colon V \\to W$ bijektiv ist.\n2. Die Umkehrfunktion $f^{-1} \\colon W \\to V$ stetig differenzierbar ($C^1$) ist.\n\n**2. Formel für die Ableitung der Umkehrfunktion:**\nFür $y \\in W$ und $x = f^{-1}(y) \\in V$ gilt nach der mehrdimensionalen Kettenregel:\n$$f^{-1}(f(x)) = x \\implies \\mathrm{D}(f^{-1})(f(x)) \\cdot \\mathrm{D}f(x) = I_n \\implies \\mathrm{D}(f^{-1})(y) = (\\mathrm{D}f(x))^{-1}$$\n\n**3. Beweisidee der lokalen Invertierbarkeit:**\nDie Gleichung $f(x) = y$ wird als Fixpunktproblem $x = T_y(x)$ umformuliert, basierend auf dem vereinfachten Newton-Verfahren:\n$$T_y(x) = x - [\\mathrm{D}f(x_0)]^{-1} (f(x) - y)$$\n- Es gilt $\\mathrm{D}T_y(x_0) = I_n - [\\mathrm{D}f(x_0)]^{-1}\\mathrm{D}f(x_0) = 0$.\n- Wegen der Stetigkeit von $\\mathrm{D}f(x)$ ist $\\|\\mathrm{D}T_y(x)\\| \\le \\frac{1}{2}$ in einer hinreichend kleinen Kugel $B_r(x_0)$.\n- Nach dem Banachschen Fixpunktsatz ist $T_y$ eine strikte Kontraktion auf einem abgeschlossenen Ball und besitzt genau einen eindeutigen Fixpunkt $x$, der $f(x) = y$ löst.",
+    "tips_and_pitfalls": "Der Satz über inverse Funktionen garantiert nur *lokale* Bijektivität, nicht globale! Standard-Gegenbeispiel: Polarkoordinaten-Transformation oder $e^z$ auf $\\mathbb{C}$, deren Jacobi-Determinante nirgends verschwindet, die aber global nicht injektiv ist.",
+    "source": {
+      "protocol_index": 47,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p47_q09",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Wie sind offene Mengen in einem metrischen Teilraum $(Y, d)$ mit der induzierten Metrik (Relativtopologie) definiert? Was ist beispielsweise eine offene $\\varepsilon$-Umgebung um den Punkt $0$ im metrischen Teilraum $Y = [0, 1) \\subset \\mathbb{R}$?",
+    "answer": "**1. Definition offener Mengen im Teilraum (Spurtopologie):**\nSei $(X, d)$ ein metrischer Raum und $Y \\subseteq X$ eine Teilmenge mit der induzierten Metrik $d_Y = d|_{Y \\times Y}$.\n- Eine offene $\\varepsilon$-Kugel um $y_0 \\in Y$ im Teilraum $Y$ ist definiert durch:\n$$B_\\varepsilon^Y(y_0) = \\{y \\in Y \\mid d(y, y_0) < \\varepsilon\\} = B_\\varepsilon^X(y_0) \\cap Y$$\n- Eine Menge $U \\subseteq Y$ ist genau dann offen in $(Y, d_Y)$, wenn sie als Schnitt einer in $X$ offenen Menge $O \\subseteq X$ mit $Y$ darstellbar ist: $U = O \\cap Y$.\n\n**2. $\\varepsilon$-Umgebung um $0$ in $Y = [0, 1)$:**\nBetrachte $X = \\mathbb{R}$ mit der Standardmetrik $d(x, y) = |x - y|$.\n- Die offene Kugel um $0$ im Raum $\\mathbb{R}$ mit Radius $\\varepsilon < 1$ ist das offene Intervall $(-\\varepsilon, \\varepsilon)$.\n- Im Teilraum $Y = [0, 1)$ ist die $\\varepsilon$-Kugel um $0$:\n$$B_\\varepsilon^Y(0) = \\{x \\in [0, 1) \\mid |x - 0| < \\varepsilon\\} = (-\\varepsilon, \\varepsilon) \\cap [0, 1) = [0, \\varepsilon)$$\n- Somit ist das Intervall $[0, \\varepsilon)$ eine **offene Menge** im Teilraum $[0, 1)$, obwohl es in $\\mathbb{R}$ weder offen noch abgeschlossen ist.",
+    "tips_and_pitfalls": "Typische Prüfungsfalle: Man darf nicht argumentieren, dass $[0, \\varepsilon)$ wegen der enthaltenen Null 'nicht offen' sei. Offenheit ist stets eine relative Eigenschaft bezüglich des zugrundeliegenden Raums!",
+    "source": {
+      "protocol_index": 47,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p47_q10",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Beweisen Sie: Konvergiert eine Folge stetiger Funktionen $f_n \\colon D \\to \\mathbb{R}$ gleichmäßig gegen eine Grenzfunktion $f \\colon D \\to \\mathbb{R}$, so ist auch $f$ stetig auf $D$.",
+    "answer": "**Beweis ($\\varepsilon/3$-Argument):**\nSei $x_0 \\in D$ beliebig und $\\varepsilon > 0$ vorgegeben. Zu zeigen ist: $\\exists \\delta > 0 \\; \\forall x \\in D \\colon |x - x_0| < \\delta \\implies |f(x) - f(x_0)| < \\varepsilon$.\n\n1. Da $f_n$ auf $D$ gleichmäßig gegen $f$ konvergiert, existiert ein Index $N \\in \\mathbb{N}$, sodass für alle $n \\ge N$ und alle $y \\in D$ gilt:\n$$|f_n(y) - f(y)| < \\frac{\\varepsilon}{3}$$\n2. Wähle ein festes $n \\ge N$. Da die Funktion $f_n$ im Punkt $x_0$ stetig ist, existiert ein $\\delta > 0$, sodass für alle $x \\in D$ mit $|x - x_0| < \\delta$ gilt:\n$$|f_n(x) - f_n(x0)| < \\frac{\\varepsilon}{3}$$\n3. Mit der Dreiecksungleichung spalten wir den Fehler auf:\n$$|f(x) - f(x_0)| = |(f(x) - f_n(x)) + (f_n(x) - f_n(x_0)) + (f_n(x_0) - f(x_0))|$$\n$$\\le |f(x) - f_n(x)| + |f_n(x) - f_n(x_0)| + |f_n(x_0) - f(x_0)|$$\n4. Für alle $x \\in D$ mit $|x - x_0| < \\delta$ schätzen wir jeden der drei Terme durch $\\frac{\\varepsilon}{3}$ ab:\n$$|f(x) - f(x_0)| < \\frac{\\varepsilon}{3} + \\frac{\\varepsilon}{3} + \\frac{\\varepsilon}{3} = \\varepsilon$$\nFolglich ist $f$ in $x_0$ stetig. Da $x_0 \\in D$ beliebig war, ist $f$ stetig auf ganz $D$.",
+    "tips_and_pitfalls": "Prägen Sie sich die Struktur des $\\varepsilon/3$-Beweises ein: Zuerst wird der Index $N$ über die gleichmäßige Konvergenz fixiert, und *danach* wird $\\delta$ über die Stetigkeit von $f_N$ gewählt.",
+    "source": {
+      "protocol_index": 47,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p47_q11",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Formulieren Sie den Banachschen Fixpunktsatz und skizzieren Sie die Beweisschritte.",
+    "answer": "**Banachscher Fixpunktsatz:**\nSei $(X, d)$ ein vollständiger metrischer Raum und $f \\colon X \\to X$ eine strikte Kontraktion, d.h. es existiert eine Konstante $L \\in [0, 1)$ mit:\n$$d(f(x), f(y)) \\le L \\cdot d(x, y) \\quad \\forall x, y \\in X$$\nDann besitzt $f$ genau einen eindeutigen Fixpunkt $x^* \\in X$ (d.h. $f(x^*) = x^*$). Zudem konvergiert für jeden beliebigen Startwert $x_0 \\in X$ die Picard-Iteration $x_{k+1} = f(x_k)$ gegen $x^*$.\n\n**Beweisskizze:**\n1. **Eindeutigkeit:** Seien $x, y$ zwei Fixpunkte. Dann gilt $d(x, y) = d(f(x), f(y)) \\le L d(x, y)$. Wegen $L < 1$ folgt $(1 - L) d(x, y) \\le 0 \\implies d(x, y) = 0 \\implies x = y$.\n2. **Cauchy-Eigenschaft der Folge $(x_k)$:**\n   - Es gilt $d(x_{k+1}, x_k) \\le L^k d(x_1, x_0)$.\n   - Für $m > n$ gilt mit der Dreiecksungleichung und der geometrischen Summenformel:\n     $$d(x_m, x_n) \\le \\sum_{k=n}^{m-1} d(x_{k+1}, x_k) \\le d(x_1, x_0) \\sum_{k=n}^{m-1} L^k \\le \\frac{L^n}{1 - L} d(x_1, x_0)$$\n   - Wegen $L < 1$ geht $L^n \\to 0$, also ist $(x_k)$ eine Cauchy-Folge in $X$.\n3. **Existenz des Fixpunkts:** Da $X$ vollständig ist, existiert der Grenzwert $x^* = \\lim_{k\\to\\infty} x_k \\in X$. Da jede Kontraktion stetig ist, folgt:\n   $$f(x^*) = f\\left(\\lim_{k\\to\\infty} x_k\\right) = \\lim_{k\\to\\infty} f(x_k) = \\lim_{k\\to\\infty} x_{k+1} = x^*$$",
+    "tips_and_pitfalls": "Achten Sie auf die beiden zentralen Voraussetzungen: Der Raum muss *vollständig* sein (z.B. Banachraum oder abgeschlossene Teilmenge eines solchen), und die Konstante muss *strikt* kleiner als 1 sein ($L < 1$).",
+    "source": {
+      "protocol_index": 47,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p47_q12",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie lautet der Satz von Picard-Lindelöf für ein Anfangswertproblem $y'(t) = f(t, y(t)), \\; y(t_0) = y_0$ und wie wird der Beweis mithilfe des Banachschen Fixpunktsatzes geführt?",
+    "answer": "**1. Formulierung des Satzes von Picard-Lindelöf:**\nSei $I \\subset \\mathbb{R}$ ein Intervall, $U \\subset \\mathbb{R}^n$ offen, $(t_0, y_0) \\in I \\times U$, und $f \\colon I \\times U \\to \\mathbb{R}^n$ stetig sowie lokal Lipschitz-stetig bezüglich $y$ (d.h. $\\|f(t, y_1) - f(t, y_2)\\| \\le L \\|y_1 - y_2\\|$).\nDann existiert ein $\\varepsilon > 0$, sodass das Anfangswertproblem\n$$y'(t) = f(t, y(t)), \\quad y(t_0) = y_0$$\nauf dem Intervall $J = [t_0 - \\varepsilon, t_0 + \\varepsilon]$ eine **eindeutige** stetig differenzierbare Lösung besitzt.\n\n**2. Beweisidee über den Banachschen Fixpunktsatz:**\n- **Äquivalente Integralgleichung:** $y$ löst das AWP genau dann, wenn $y$ die Volterra-Integralgleichung erfüllt:\n$$y(t) = y_0 + \\int_{t_0}^t f(s, y(s)) \\, \\mathrm{d}s =: (Ty)(t)$$\n- **Vollständiger Raum:** Man betrachtet den Banachraum $C(J, \\mathbb{R}^n)$ mit der Maximumnorm $\\|y\\|_\\infty$.\n- **Selbstabbildung & Kontraktion:** Sei $M = \\max |f|$ auf einem Zylinder $J \\times \\overline{B_r(y_0)}$. Wählt man $\\varepsilon < \\min\\left(\\frac{r}{M}, \\frac{1}{L}\\right)$, so bildet der Operator $T$ den abgeschlossenen Teilraum $X = \\{y \\in C(J, \\mathbb{R}^n) \\mid \\|y - y_0\\|_\\infty \\le r\\}$ in sich selbst ab, und für $y, z \\in X$ gilt:\n$$\\|Ty - Tz\\|_\\infty \\le \\varepsilon L \\|y - z\\|_\\infty$$\nDa $\\varepsilon L < 1$, ist $T$ eine strikte Kontraktion.\n- **Picard-Iteration:** Nach dem Banachschen Fixpunktsatz konvergiert die Funktionenfolge\n$$y_0(t) \\equiv y_0, \\quad y_{k+1}(t) = y_0 + \\int_{t_0}^t f(s, y_k(s)) \\, \\mathrm{d}s$$\ngleichmäßig gegen die eindeutige Lösung $y(t)$.",
+    "tips_and_pitfalls": "Wichtig ist die Unterscheidung: Der Satz von Peano garantiert nur Existenz (unter bloßer Stetigkeit von $f$), während Picard-Lindelöf unter Lipschitz-Stetigkeit zusätzlich die Eindeutigkeit liefert.",
+    "source": {
+      "protocol_index": 47,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2024
+    }
+  }
+]

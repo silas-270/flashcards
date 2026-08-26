@@ -1,0 +1,128 @@
+[
+  {
+    "id": "p39_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 2,
+    "question": "Gegeben sei ein Baum $T = (V, E)$ mit $n$ Knoten. Jeder Kante $\\{i, j\\} \\in E$ wird die Gleichung $x_i + x_j = b_{ij}$ zugeordnet. Welche Dimension besitzt der Lösungsraum dieses Gleichungssystems, falls eine Lösung existiert?",
+    "answer": "Ein Baum mit $n$ Knoten besitzt genau $n-1$ Kanten. Das zugehörige lineare Gleichungssystem $A x = b$ besteht somit aus $n-1$ Gleichungen und $n$ Unbekannten ($A \\in \\mathbb{R}^{(n-1) \\times n}$).\n\n**Rang der Matrix $A$:**\nJeder Baum mit $n \\ge 2$ Knoten besitzt mindestens ein Blatt (Knoten vom Grad 1). Sei $i$ ein Blatt und $\\{i, j\\}$ die inzidente Kante. In der entsprechenden Zeile von $A$ steht eine 1 bei Spalte $i$ und bei Spalte $j$, während in allen anderen Zeilen in Spalte $i$ eine 0 steht.\nEntfernt man das Blatt $i$ und seine Kante, verbleibt ein Baum mit $n-1$ Knoten und $n-2$ Kanten. Durch wiederholtes Eliminieren der Blätter erkennt man, dass die $n-1$ Zeilen linear unabhängig sind:\n$$\\operatorname{rang}(A) = n - 1$$\n\n**Dimension des Lösungsraums:**\nNach dem Rangsatz für lineare Gleichungssysteme gilt:\n$$\\dim(\\ker(A)) = n - \\operatorname{rang}(A) = n - (n - 1) = 1$$\nFalls das System lösbar ist, ist der Lösungsraum $L = x_0 + \\ker(A)$ ein affiner Unterraum der Dimension **1** (eine Gerade).",
+    "tips_and_pitfalls": "Ein Baum ist per Definition kreisfrei und zusammenhängend. Die Kreisfreiheit garantiert, dass keine linearen Abhängigkeiten zwischen den Kantengleichungen bestehen, sodass der Zeilenrang maximal ($n-1$) ist.",
+    "source": {
+      "protocol_index": 39,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p39_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 1,
+    "question": "Kann ein reelles lineares Gleichungssystem $A x = b$ mit $A \\in \\mathbb{R}^{m \\times n}$ und $b \\in \\mathbb{R}^m$, das über $\\mathbb{R}$ unlösbar ist, eine komplexe Lösung $z \\in \\mathbb{C}^n$ besitzen?",
+    "answer": "**Nein, das ist unmöglich.**\n\n**Beweis (Aufspaltung in Real- und Imaginärteil):**\nAngenommen, $z = x + iy \\in \\mathbb{C}^n$ mit $x, y \\in \\mathbb{R}^n$ wäre eine komplexe Lösung von $A z = b$.\nDa $A$ und $b$ rein reell sind, gilt:\n$$A z = A(x + iy) = Ax + i Ay = b + i \\cdot 0$$\nDa zwei komplexe Vektoren genau dann gleich sind, wenn Real- und Imaginärteil übereinstimmen, folgt:\n$$Ax = b \\quad \\text{und} \\quad Ay = 0$$\nDamit wäre der Realteil $x \\in \\mathbb{R}^n$ bereits eine reelle Lösung von $Ax = b$, was im Widerspruch zur Voraussetzung steht.\n\n*Alternativ via Gauß-Algorithmus:* Die Unlösbarkeit über $\\mathbb{R}$ bedeutet, dass bei der Zeilenstufenform eine Widerspruchszeile $(0 \\; \\dots \\; 0 \\mid c)$ mit $c \\neq 0$ auftritt. Diese Gleichung $0 = c$ ist auch in $\\mathbb{C}$ unlösbar.",
+    "tips_and_pitfalls": "Nichtlineare Gleichungen wie $x^2 + 1 = 0$ besitzen oft komplexe Lösungen, obwohl sie über $\\mathbb{R}$ unlösbar sind. Für lineare Gleichungssysteme mit reellen Koeffizienten gilt dies jedoch niemals: Lösbarkeit über $\\mathbb{C}$ impliziert stets Lösbarkeit über $\\mathbb{R}$.",
+    "source": {
+      "protocol_index": 39,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p39_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 1,
+    "question": "Beweisen Sie mithilfe des hermiteschen Skalarprodukts, dass alle Eigenwerte einer hermiteschen Matrix $A \\in \\mathbb{C}^{n \\times n}$ ($A = A^H$) reell sind.",
+    "answer": "Sei $\\lambda \\in \\mathbb{C}$ ein Eigenwert von $A$ mit zugehörigem Eigenvektor $v \\in \\mathbb{C}^n \\setminus \\{0\\}$, also $Av = \\lambda v$.\n\nWir betrachten das standardmäßige hermitesche Skalarprodukt auf $\\mathbb{C}^n$ mit $\\langle x, y \\rangle = x^H y = \\overline{x}^T y$ und berechnen den Skalar $v^H A v$:\n1. Einerseits gilt wegen $Av = \\lambda v$:\n$$v^H (Av) = v^H (\\lambda v) = \\lambda (v^H v) = \\lambda \\|v\\|^2$$\n2. Andererseits gilt wegen $A = A^H$:\n$$v^H A v = (A^H v)^H v = (Av)^H v = (\\lambda v)^H v = \\overline{\\lambda} (v^H v) = \\overline{\\lambda} \\|v\\|^2$$\nGleichsetzen beider Ausdrücke liefert:\n$$(\\lambda - \\overline{\\lambda}) \\|v\\|^2 = 0$$\nDa $v \\neq 0$ ist, gilt $\\|v\\|^2 = \\sum_{k=1}^n |v_k|^2 > 0$. Daraus folgt:\n$$\\lambda - \\overline{\\lambda} = 0 \\implies \\lambda = \\overline{\\lambda} \\implies \\lambda \\in \\mathbb{R}$$",
+    "tips_and_pitfalls": "Prüfungsfalle: Bei komplexen Vektorräumen stets das hermitesche Skalarprodukt $v^H v = \\sum |v_i|^2$ nutzen. Bei einem reellen Skalarproduktansatz $v^T v$ könnte $v^T v = 0$ für komplexe Vektoren gelten (z.B. $v = (1, i)^T$).",
+    "source": {
+      "protocol_index": 39,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p39_q04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Was besagt der Satz über die Stetigkeit der Grenzfunktion bei gleichmäßiger Konvergenz einer Funktionenfolge $(f_n)$ und wie führt man den Beweis mittels $\\frac{\\varepsilon}{3}$-Abschätzung?",
+    "answer": "**Satz:**\nSei $D \\subseteq \\mathbb{R}$ und $(f_n)_{n \\in \\mathbb{N}}$ eine Folge von Funktionen $f_n \\colon D \\to \\mathbb{R}$, die in $x_0 \\in D$ stetig sind. Konvergiert $(f_n)$ auf $D$ **gleichmäßig** gegen eine Grenzfunktion $f \\colon D \\to \\mathbb{R}$, so ist auch $f$ in $x_0$ stetig.\n\n**Beweis mittels $\\frac{\\varepsilon}{3}$-Abschätzung:**\nSei $\\varepsilon > 0$ beliebig vorgegeben.\n1. *Gleichmäßige Konvergenz:* Wegen $f_n \\rightrightarrows f$ existiert ein Index $N \\in \\mathbb{N}$, sodass für alle $n \\ge N$ und alle $x \\in D$ gilt:\n$$|f_n(x) - f(x)| < \\frac{\\varepsilon}{3}$$\nWir fixieren dieses $N$.\n2. *Stetigkeit von $f_N$ in $x_0$:* Da $f_N$ in $x_0$ stetig ist, existiert ein $\\delta > 0$, sodass für alle $x \\in D$ mit $|x - x_0| < \\delta$ gilt:\n$$|f_N(x) - f_N(x_0)| < \\frac{\\varepsilon}{3}$$\n3. *Dreiecksungleichung:* Für alle $x \\in D$ mit $|x - x_0| < \\delta$ folgt:\n$$|f(x) - f(x_0)| \\le |f(x) - f_N(x)| + |f_N(x) - f_N(x_0)| + |f_N(x_0) - f(x_0)| < \\frac{\\varepsilon}{3} + \\frac{\\varepsilon}{3} + \\frac{\\varepsilon}{3} = \\varepsilon$$\nDamit ist $f$ in $x_0$ stetig.",
+    "tips_and_pitfalls": "Punktweise Konvergenz reicht für die Stetigkeit der Grenzfunktion nicht aus (Gegenbeispiel: $f_n(x) = x^n$ auf $[0, 1]$ mit Grenzfunktion $f(x)=0$ für $x<1$ und $f(1)=1$).",
+    "source": {
+      "protocol_index": 39,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p39_q05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Wie lautet die Formel von Cauchy-Hadamard für den Konvergenzradius einer Potenzreihe und warum bleibt der Konvergenzradius bei gliedweiser Differentiation unverändert?",
+    "answer": "**Formel von Cauchy-Hadamard:**\nDer Konvergenzradius $R \\in [0, \\infty]$ der Potenzreihe $\\sum_{n=0}^\\infty a_n (x - x_0)^n$ ist gegeben durch:\n$$R = \\frac{1}{\\limsup_{n \\to \\infty} \\sqrt[n]{|a_n|}}$$\n(mit den Konventionen $\\frac{1}{0} = \\infty$ und $\\frac{1}{\\infty} = 0$).\n\n**Gliedweise Differentiation:**\nDie formal abgeleitete Reihe lautet $\\sum_{n=1}^\\infty n a_n (x - x_0)^{n-1} = \\sum_{k=0}^\\infty (k+1) a_{k+1} (x - x_0)^k$.\nIhr Konvergenzradius $R'$ berechnet sich nach Cauchy-Hadamard zu:\n$$\\frac{1}{R'} = \\limsup_{n \\to \\infty} \\sqrt[n]{n |a_n|} = \\limsup_{n \\to \\infty} \\left( \\sqrt[n]{n} \\cdot \\sqrt[n]{|a_n|} \\right)$$\nDa $\\lim_{n \\to \\infty} \\sqrt[n]{n} = 1$ existiert, gilt nach den Limesregeln:\n$$\\limsup_{n \\to \\infty} \\left( \\sqrt[n]{n} \\cdot \\sqrt[n]{|a_n|} \\right) = \\left(\\lim_{n \\to \\infty} \\sqrt[n]{n}\\right) \\cdot \\limsup_{n \\to \\infty} \\sqrt[n]{|a_n|} = 1 \\cdot \\limsup_{n \\to \\infty} \\sqrt[n]{|a_n|} = \\frac{1}{R}$$\nFolglich gilt $R' = R$: Der Konvergenzradius bleibt bei gliedweiser Differentiation (und analog bei gliedweiser Integration) exakt gleich.",
+    "tips_and_pitfalls": "Der Konvergenzradius $R$ bleibt unverändert, aber das Konvergenzverhalten auf dem *Rand* $|x - x_0| = R$ kann sich ändern (durch Ableiten kann Randkonvergenz verloren gehen).",
+    "source": {
+      "protocol_index": 39,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p39_q06",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 1,
+    "question": "Wie lautet die explizite Lösung des linearen Anfangswertproblems $y'(t) = A y(t)$ mit $y(0) = y_0$ für eine konstante Matrix $A \\in \\mathbb{R}^{n \\times n}$ und wie verifiziert man diese?",
+    "answer": "Die eindeutige Lösung des homogenen linearen Anfangswertproblems\n$$y'(t) = A y(t), \\quad y(0) = y_0$$\nist gegeben durch:\n$$y(t) = \\exp(t A) y_0$$\n\n**Verifikation:**\n1. **Anfangsbedingung:** Für $t = 0$ gilt $\\exp(0 \\cdot A) = \\exp(0) = I_n$, also $y(0) = I_n y_0 = y_0$.\n2. **Differentialgleichung:** Durch gliedweises Differenzieren der absolut konvergenten Matrix-Exponentialreihe $\\exp(tA) = \\sum_{k=0}^\\infty \\frac{t^k A^k}{k!}$ nach $t$ erhält man:\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t} \\exp(tA) = \\sum_{k=1}^\\infty \\frac{k t^{k-1} A^k}{k!} = A \\sum_{k=1}^\\infty \\frac{t^{k-1} A^{k-1}}{(k-1)!} = A \\exp(tA)$$\nDaraus folgt:\n$$y'(t) = \\frac{\\mathrm{d}}{\\mathrm{d}t}(\\exp(tA) y_0) = A \\exp(tA) y_0 = A y(t)$$",
+    "tips_and_pitfalls": "Die Matrixfunktion $\\Phi(t) = \\exp(tA)$ heißt Hauptfundamentalmatrix des Systems (sie erfüllt $\\Phi'(t) = A \\Phi(t)$ und $\\Phi(0) = I_n$).",
+    "source": {
+      "protocol_index": 39,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p39_q07",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie transformiert man eine Differentialgleichung 2. Ordnung $y''(t) = f(y(t), t)$ in ein System 1. Ordnung und warum ist die Lösung für $y(0) = y_0$ ohne Angabe von $y'(0)$ nicht eindeutig?",
+    "answer": "**1. Transformation in ein System 1. Ordnung:**\nMan führt den Zustandsvektor $u(t) = \\begin{pmatrix} u_1(t) \\\\ u_2(t) \\end{pmatrix} := \\begin{pmatrix} y(t) \\\\ y'(t) \\end{pmatrix}$ ein.\nDie Ableitung lautet:\n$$u'(t) = \\begin{pmatrix} u_1'(t) \\\\ u_2'(t) \\end{pmatrix} = \\begin{pmatrix} y'(t) \\\\ y''(t) \\end{pmatrix} = \\begin{pmatrix} u_2(t) \\\\ f(u_1(t), t) \\end{pmatrix} =: F(u(t), t)$$\nDies ist ein System von 2 gekoppelten Differentialgleichungen 1. Ordnung.\n\n**2. Begründung der Nichteindeutigkeit:**\nNach dem Existenz- und Eindeutigkeitssatz von Picard-Lindelöf für Systeme 1. Ordnung erfordert eine eindeutige Lösung die Vorgabe des vollen Anfangsvektors $u(0) = \\begin{pmatrix} u_1(0) \\\\ u_2(0) \\end{pmatrix} = \\begin{pmatrix} y(0) \\\\ y'(0) \\end{pmatrix}$.\nWird nur $y(0) = y_0$ vorgegeben, so ist $u_2(0) = y'(0) = v_0 \\in \\mathbb{R}$ unbestimmt. Da jede Wahl von $v_0$ zu einer anderen Lösungskurve führt, existiert eine ganze Schar von Lösungen.",
+    "tips_and_pitfalls": "Jede explizite DGL $n$-ter Ordnung lässt sich stets in ein System aus $n$ DGLs 1. Ordnung umschreiben und benötigt daher exakt $n$ Anfangsbedingungen $y(t_0), y'(t_0), \\dots, y^{(n-1)}(t_0)$ für eine eindeutige Lösung.",
+    "source": {
+      "protocol_index": 39,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2023
+    }
+  }
+]

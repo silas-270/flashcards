@@ -1,0 +1,110 @@
+[
+  {
+    "id": "p45_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 1,
+    "question": "Was unterscheidet ein euklidisches Skalarprodukt auf einem reellen Vektorraum von einem hermiteschen Skalarprodukt auf einem komplexen Vektorraum? Erläutern Sie die Begriffe Sesquilinearität und hermitesche Symmetrie.",
+    "answer": "**1. Euklidisches Skalarprodukt (auf reellem Vektorraum $V$ über $\\mathbb{R}$):**\nEine Abbildung $\\langle \\cdot, \\cdot \\rangle \\colon V \\times V \\to \\mathbb{R}$ heißt euklidisches Skalarprodukt, wenn gilt:\n- **Bilinear:** Linear in beiden Argumenten.\n- **Symmetrisch:** $\\langle v, w \\rangle = \\langle w, v \\rangle$ für alle $v, w \\in V$.\n- **Positiv definit:** $\\langle v, v \\rangle > 0$ für alle $v \\neq 0$.\n\n**2. Hermitesches Skalarprodukt (auf komplexem Vektorraum $V$ über $\\mathbb{C}$):**\nEine Abbildung $\\langle \\cdot, \\cdot \\rangle \\colon V \\times V \\to \\mathbb{C}$ heißt hermitesches Skalarprodukt, wenn gilt:\n- **Sesquilinear (1,5-linear):** Linear im 1. Argument und semilinear (konjugiert-linear) im 2. Argument:\n  $$\\langle \\lambda u, v \\rangle = \\lambda \\langle u, v \\rangle, \\qquad \\langle u, \\lambda v \\rangle = \\bar{\\lambda} \\langle u, v \\rangle$$\n- **Hermitesch:** $\\langle v, w \\rangle = \\overline{\\langle w, v \\rangle}$ für alle $v, w \\in V$.\n  (Daraus folgt $\\langle v, v \\rangle = \\overline{\\langle v, v \\rangle} \\in \\mathbb{R}$, d.h. $\\langle v, v \\rangle$ ist stets rein reell).\n- **Positiv definit:** $\\langle v, v \\rangle > 0$ für alle $v \\neq 0$.",
+    "tips_and_pitfalls": "Warum Sesquilinearität im Komplexen? Wäre ein Skalarprodukt über $\\mathbb{C}$ rein bilinear, so wäre $\\langle iv, iv \\rangle = i^2 \\langle v, v \\rangle = -\\langle v, v \\rangle$, wodurch keine wohldefinierte positive Norm $\\|v\\| = \\sqrt{\\langle v,v\\rangle}$ existieren könnte. Durch $\\langle iv, iv \\rangle = i \\bar{i} \\langle v, v \\rangle = 1 \\cdot \\langle v, v \\rangle$ bleibt die Norm positiv.",
+    "source": {
+      "protocol_index": 45,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Christoph Knochenhauer"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p45_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Wie ist eine unitäre Matrix definiert, was versteht man unter einer normalen Matrix, und wie lautet der Spektralsatz für normale Matrizen?",
+    "answer": "**1. Unitäre Matrix:**\nEine quadratische Matrix $U \\in \\mathbb{C}^{n \\times n}$ heißt **unitär** ($U \\in U(n)$), wenn gilt:\n$$U^* U = I_n \\iff U^* = U^{-1}$$\nwobei $U^* = \\bar{U}^T$ die adjungierte Matrix ist. Unitäre Matrizen sind Isometrien (längenerhaltend: $\\|Uv\\|_2 = \\|v\\|_2$), und ihre Spalten bilden eine Orthonormalbasis des $\\mathbb{C}^n$.\n\n**2. Normale Matrix:**\nEine Matrix $A \\in \\mathbb{C}^{n \\times n}$ heißt **normal**, wenn sie mit ihrer Adjungierten kommutiert:\n$$A A^* = A^* A$$\nWichtige Klassen normaler Matrizen sind hermitesche ($A^* = A$), schiefhermitesche ($A^* = -A$) und unitäre Matrizen ($A^* = A^{-1}$).\n\n**3. Spektralsatz für normale Matrizen:**\nEine Matrix $A \\in \\mathbb{C}^{n \\times n}$ ist genau dann **unitär diagonalisierbar**, wenn $A$ normal ist.\nDas bedeutet: Es existiert eine unitäre Matrix $U \\in U(n)$ und eine Diagonalmatrix $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n) \\in \\mathbb{C}^{n \\times n}$, sodass:\n$$A = U D U^*$$\nÄquivalent: $\\mathbb{C}^n$ besitzt eine Orthonormalbasis bestehend aus Eigenvektoren von $A$.",
+    "tips_and_pitfalls": "Prüfungsfalle: Hermitesche Matrizen haben rein reelle Eigenwerte. Allgemeine normale Matrizen haben beliebige komplexe Eigenwerte (z.B. unitäre Matrizen auf dem Einheitskreis $|\\lambda|=1$), besitzen aber dennoch eine Orthonormalbasis aus Eigenvektoren.",
+    "source": {
+      "protocol_index": 45,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Christoph Knochenhauer"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p45_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Was besagt der Satz über die Singulärwertzerlegung (SVD) für eine Matrix $A \\in \\mathbb{C}^{m \\times n}$, und wie sind die Singulärwerte definiert?",
+    "answer": "**1. Aussage der Singulärwertzerlegung:**\nZu jeder beliebigen Matrix $A \\in \\mathbb{C}^{m \\times n}$ existieren unitäre Matrizen $U \\in U(m)$ und $V \\in U(n)$ sowie eine reelle Pseudodiagonalmatrix $\\Sigma \\in \\mathbb{R}^{m \\times n}$, sodass:\n$$A = U \\Sigma V^*$$\nDabei hat $\\Sigma$ die Gestalt $\\Sigma = \\begin{pmatrix} \\operatorname{diag}(\\sigma_1, \\dots, \\sigma_r) & 0 \\\\ 0 & 0 \\end{pmatrix}$ mit geordneten Singulärwerten $\\sigma_1 \\ge \\sigma_2 \\ge \\dots \\ge \\sigma_r > 0$, wobei $r = \\operatorname{rang}(A)$ ist.\n\n**2. Definition der Singulärwerte:**\nDie Matrix $A^* A \\in \\mathbb{C}^{n \\times n}$ ist stets hermitesch ($(A^* A)^* = A^* A$) und positiv semidefinit ($v^* (A^* A) v = \\|Av\\|_2^2 \\ge 0$).\nNach dem Spektralsatz besitzt $A^* A$ reelle, nicht-negative Eigenwerte $\\lambda_1 \\ge \\lambda_2 \\ge \\dots \\ge \\lambda_n \\ge 0$.\nDie **Singulärwerte** $\\sigma_i$ von $A$ sind definiert als die nicht-negativen Quadratwurzeln dieser Eigenwerte:\n$$\\sigma_i := \\sqrt{\\lambda_i(A^* A)} \\ge 0 \\quad (i = 1, \\dots, \\min(m,n))$$",
+    "tips_and_pitfalls": "Singulärwerte sind per Definition stets reell und $\\ge 0$ (niemals negativ oder nicht-reell), selbst für komplexe oder nicht-quadratische Matrizen.",
+    "source": {
+      "protocol_index": 45,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Christoph Knochenhauer"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p45_q04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 1,
+    "question": "Zeigen Sie, dass die Funktion $f \\colon \\mathbb{R} \\to \\mathbb{R}$ mit $f(x) = \\frac{x^3}{3} + x + \\frac{1}{2}\\sin(x)\\cos(x)$ global invertierbar (bijektiv) ist.",
+    "answer": "**1. Injektivität via strikte Monotonie:**\nWir leiten $f(x)$ unter Verwendung der Produktregel ab:\n$$f'(x) = x^2 + 1 + \\frac{1}{2}(\\cos^2(x) - \\sin^2(x)) = x^2 + 1 + \\frac{1}{2}\\cos(2x)$$\nDa $x^2 \\ge 0$ und $\\cos(2x) \\ge -1$ für alle $x \\in \\mathbb{R}$ gilt, können wir nach unten abschätzen:\n$$f'(x) \\ge 0 + 1 + \\frac{1}{2}(-1) = 1 - \\frac{1}{2} = \\frac{1}{2} > 0 \\quad \\forall x \\in \\mathbb{R}$$\nDa die Ableitung $f'(x) > 0$ auf ganz $\\mathbb{R}$ strikt positiv ist, ist $f$ **streng monoton wachsend** und folglich **injektiv**.\n\n**2. Surjektivität via Grenzwerte und Zwischenwertsatz:**\nDa $|\\frac{1}{2}\\sin(x)\\cos(x)| \\le \\frac{1}{4}$ beschränkt ist, wird das Grenzverhalten von den Polynomtermen dominiert:\n$$\\lim_{x \\to +\\infty} f(x) = +\\infty, \\qquad \\lim_{x \\to -\\infty} f(x) = -\\infty$$\nDa $f$ als differenzierbare Funktion stetig ist, nimmt $f$ nach dem Zwischenwertsatz alle Werte in $\\mathbb{R}$ an, d.h. $f(\\mathbb{R}) = \\mathbb{R}$. $f$ ist somit **surjektiv**.\n\n**3. Fazit:**\nAls stetige, injektive und surjektive Funktion ist $f \\colon \\mathbb{R} \\to \\mathbb{R}$ bijektiv und global invertierbar mit stetig differenzierbarer Umkehrfunktion.",
+    "tips_and_pitfalls": "Im mündlichen Examen nicht nur die Injektivität ($f' > 0$) zeigen, sondern auch kurz die Surjektivität durch Stetigkeit und Grenzwerte bei $\\pm\\infty$ begründen.",
+    "source": {
+      "protocol_index": 45,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Christoph Knochenhauer"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p45_q05",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Formulieren Sie den Banachschen Fixpunktsatz und beweisen Sie die Eindeutigkeit des Fixpunkts.",
+    "answer": "**1. Formulierung des Banachschen Fixpunktsatzes:**\nSei $(X, d)$ ein vollständiger metrischer Raum und $A \\subseteq X$ eine nicht-leere, **abgeschlossene** Teilmenge.\nSei $T \\colon A \\to A$ eine **strikte Kontraktion**, d.h. es existiert eine Konstante $L \\in [0, 1)$ mit:\n$$d(T(x), T(y)) \\le L \\cdot d(x, y) \\quad \\forall x, y \\in A$$\nDann gilt:\n1. **Existenz & Eindeutigkeit:** $T$ besitzt genau einen Fixpunkt $x^* \\in A$ mit $T(x^*) = x^*$.\n2. **Konvergenz der Fixpunktiteration:** Für jeden Startwert $x_0 \\in A$ konvergiert die Folge $x_{k+1} = T(x_k)$ gegen $x^*$.\n\n**2. Beweis der Eindeutigkeit:**\nSeien $x^*, y^* \\in A$ zwei Fixpunkte von $T$, also $T(x^*) = x^*$ und $T(y^*) = y^*$.\nUnter Ausnutzung der Kontraktionseigenschaft gilt:\n$$d(x^*, y^*) = d(T(x^*), T(y^*)) \\le L \\cdot d(x^*, y^*)$$\nUmstellen liefert:\n$$(1 - L) \\cdot d(x^*, y^*) \\le 0$$\nDa $L < 1$ ist, gilt $(1 - L) > 0$. Da der metrische Abstand per Definition $d(x^*, y^*) \\ge 0$ ist, folgt zwingend:\n$$d(x^*, y^*) = 0 \\iff x^* = y^*$$\nDer Fixpunkt ist somit eindeutig.",
+    "tips_and_pitfalls": "Voraussetzungen genau beachten: Vollständigkeit des Raumes $(X,d)$, Abgeschlossenheit der Teilmenge $A$, Selbstabbildungseigenschaft $T(A) \\subseteq A$ und strikte Kontraktion mit $L < 1$ (die schwächere Bedingung $d(T(x),T(y)) < d(x,y)$ reicht auf unvollständigen Räumen nicht aus).",
+    "source": {
+      "protocol_index": 45,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Christoph Knochenhauer"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p45_q06",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie lautet der Satz über implizite Funktionen für eine $C^1$-Funktion $g \\colon \\mathbb{R}^n \\times \\mathbb{R}^m \\to \\mathbb{R}^m$, und wie leitet man mittels der mehrdimensionalen Kettenregel die Ableitungsformel für die implizite Funktion $y = f(x)$ her?",
+    "answer": "**1. Formulierung des Satzes über implizite Funktionen:**\nSei $U \\subseteq \\mathbb{R}^n \\times \\mathbb{R}^m$ offen und $g \\colon U \\to \\mathbb{R}^m$ stetig differenzierbar. Sei $(x_0, y_0) \\in U$ mit $g(x_0, y_0) = 0$.\nIst die Jacobi-Matrix $D_y g(x_0, y_0) = \\frac{\\partial g}{\\partial y}(x_0, y_0) \\in \\mathbb{R}^{m \\times m}$ invertierbar ($\\det(D_y g(x_0, y_0)) \\neq 0$), so existieren offene Umgebungen $V \\subseteq \\mathbb{R}^n$ von $x_0$ und $W \\subseteq \\mathbb{R}^m$ von $y_0$ sowie eine eindeutige $C^1$-Funktion $f \\colon V \\to W$ mit $f(x_0) = y_0$, sodass für alle $(x, y) \\in V \\times W$ gilt:\n$$g(x, y) = 0 \\iff y = f(x)$$\n\n**2. Herleitung der Ableitungsformel:**\nFür die Funktion $h(x) := g(x, f(x))$ gilt nach Definition $h(x) = 0$ für alle $x \\in V$.\nWir differenzieren $h(x) = 0$ nach $x$ mittels mehrdimensionaler Kettenregel:\n$$0 = Dh(x) = D_x g(x, f(x)) \\cdot I_n + D_y g(x, f(x)) \\cdot Df(x)$$\nUmstellen nach $Df(x)$:\n$$D_y g(x, f(x)) \\cdot Df(x) = - D_x g(x, f(x))$$\nDa $D_y g(x, f(x))$ invertierbar ist, multiplizieren wir von links mit $(D_y g)^{-1}$:\n$$Df(x) = - \\left( D_y g(x, f(x)) \\right)^{-1} D_x g(x, f(x))$$",
+    "tips_and_pitfalls": "Vorzeichen und Reihenfolge der Matrizenmultiplikation beachten: Das Minuszeichen entsteht durch das Umstellen von $g_x + g_y f' = 0$ zu $g_y f' = -g_x$. Bei Matrizen muss von links mit $(g_y)^{-1}$ multipliziert werden.",
+    "source": {
+      "protocol_index": 45,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Christoph Knochenhauer"
+      ],
+      "year": 2024
+    }
+  }
+]

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "p09_01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 1,
+    "question": "Wie lautet die Dimensionsformel (der Rangsatz) für lineare Abbildungen zwischen Vektorräumen?",
+    "answer": "Sei $\\phi \\colon V \\to W$ eine lineare Abbildung und $V$ ein endlichdimensionaler $K$-Vektorraum. Dann gilt:\n$$\\dim(V) = \\dim(\\ker(\\phi)) + \\dim(\\operatorname{im}(\\phi))$$\nIn Worten: Die Dimension des Ausgangsraums $V$ ist gleich dem Defekt $\\operatorname{def}(\\phi) = \\dim(\\ker(\\phi))$ plus dem Rang $\\operatorname{rk}(\\phi) = \\dim(\\operatorname{im}(\\phi))$ der linearen Abbildung.",
+    "tips_and_pitfalls": "Voraussetzung nicht vergessen: $V$ muss endlichdimensional sein. Für den Zielraum $W$ wird keine Endlichdimensionalität vorausgesetzt, da $\\operatorname{im}(\\phi)$ als Untervektorraum eines endlich erzeugten Bildes automatisch endlichdimensional mit $\\dim(\\operatorname{im}(\\phi)) \\le \\dim(V)$ ist.",
+    "source": {
+      "protocol_index": 9,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Robert König"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p09_02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 2,
+    "question": "Wie beweist man die Dimensionsformel $\\dim V = \\dim \\ker(\\phi) + \\dim \\operatorname{im}(\\phi)$ für eine lineare Abbildung $\\phi \\colon V \\to W$ auf einem endlichdimensionalen Vektorraum $V$?",
+    "answer": "1. **Basen wählen**: Sei $k = \\dim(\\ker(\\phi))$ und $(v_1, \\dots, v_k)$ eine Basis von $\\ker(\\phi)$. Sei $r = \\dim(\\operatorname{im}(\\phi))$ und $(w_1, \\dots, w_r)$ eine Basis von $\\operatorname{im}(\\phi)$.\n2. **Urbilder wählen**: Da $w_j \\in \\operatorname{im}(\\phi)$, wähle Urbilder $u_1, \\dots, u_r \\in V$ mit $\\phi(u_j) = w_j$ für alle $j=1,\\dots,r$.\n3. **Behauptung**: $B = (v_1, \\dots, v_k, u_1, \\dots, u_r)$ ist eine Basis von $V$.\n4. **Lineare Unabhängigkeit**: Sei $\\sum_{i=1}^k \\alpha_i v_i + \\sum_{j=1}^r \\beta_j u_j = 0$. Anwendung von $\\phi$ liefert:\n$$0 = \\phi(0) = \\sum_{i=1}^k \\alpha_i \\underbrace{\\phi(v_i)}_{=0} + \\sum_{j=1}^r \\beta_j \\phi(u_j) = \\sum_{j=1}^r \\beta_j w_j$$\nDa $(w_1, \\dots, w_r)$ linear unabhängig sind, folgt $\\beta_1 = \\dots = \\beta_r = 0$. Es verbleibt $\\sum_{i=1}^k \\alpha_i v_i = 0$, woraus wegen der linearen Unabhängigkeit der Basis von $\\ker(\\phi)$ auch $\\alpha_1 = \\dots = \\alpha_k = 0$ folgt.\n5. **Erzeugendensystem**: Für beliebiges $v \\in V$ ist $\\phi(v) \\in \\operatorname{im}(\\phi)$, d.\\,h. $\\phi(v) = \\sum_{j=1}^r \\beta_j w_j = \\phi\\left(\\sum_{j=1}^r \\beta_j u_j\\right)$. Dann gilt $\\phi\\left(v - \\sum_{j=1}^r \\beta_j u_j\\right) = 0$, also $v - \\sum_{j=1}^r \\beta_j u_j \\in \\ker(\\phi)$. Damit existieren $\\alpha_i$ mit $v - \\sum_{j=1}^r \\beta_j u_j = \\sum_{i=1}^k \\alpha_i v_i \\implies v = \\sum_{i=1}^k \\alpha_i v_i + \\sum_{j=1}^r \\beta_j u_j$.\n6. Folglich ist $\\dim V = |B| = k + r = \\dim \\ker(\\phi) + \\dim \\operatorname{im}(\\phi)$.",
+    "tips_and_pitfalls": "In Prüfungen wird oft nach der Beweisidee gefragt. Wesentlich ist der Ansatz: Basis des Kerns wählen, Basis des Bildes wählen, Urbilder der Bildbasis wählen und zeigen, dass die Vereinigung eine Basis des Gesamtraums bildet.",
+    "source": {
+      "protocol_index": 9,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Robert König"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p09_03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 1,
+    "question": "Bildet die Menge der reellen Polynome mit Grad höchstens $n$, $V = \\{p \\in \\mathbb{R}[X] \\mid \\deg(p) \\le n\\}$, einen Vektorraum über $\\mathbb{R}$? Wie begründet man dies?",
+    "answer": "Ja, $V = \\mathbb{R}_{\\le n}[X]$ ist ein $\\mathbb{R}$-Vektorraum. Der einfachste Beweis erfolgt über das **Untervektorraumkriterium** bezüglich des $\\mathbb{R}$-Vektorraums aller Polynome $\\mathbb{R}[X]$:\n1. **Nichtleer**: Das Nullpolynom $0$ hat den Grad $\\deg(0) = -\\infty \\le n$ (bzw. ist per Definition in $V$), also $V \\neq \\emptyset$.\n2. **Abgeschlossenheit bezüglich Addition**: Für $p, q \\in V$ gilt $\\deg(p+q) \\le \\max(\\deg(p), \\deg(q)) \\le n$, also $p+q \\in V$.\n3. **Abgeschlossenheit bezüglich Skalarmultiplikation**: Für $\\lambda \\in \\mathbb{R}$ und $p \\in V$ gilt $\\deg(\\lambda p) \\le \\deg(p) \\le n$, also $\\lambda p \\in V$.\n\nDa $V$ ein Untervektorraum von $\\mathbb{R}[X]$ ist, ist $V$ selbst ein $\\mathbb{R}$-Vektorraum mit $\\dim(V) = n+1$ und Basis $(1, X, X^2, \\dots, X^n)$.",
+    "tips_and_pitfalls": "Typische Falle: Die Menge aller Polynome von *exakt* Grad $n$ ist *kein* Vektorraum! Das Nullpolynom fehlt und die Menge ist nicht additiv abgeschlossen (z.\\,B. $X^2 + (-X^2 + X) = X$, Grad fällt von 2 auf 1). Nur mit 'Grad $\\le n$' liegt ein Vektorraum vor.",
+    "source": {
+      "protocol_index": 9,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Robert König"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p09_04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 2,
+    "question": "Wie bestimmt man die Darstellungsmatrix des Ableitungsoperators $D \\colon \\mathbb{R}_{\\le 2}[X] \\to \\mathbb{R}_{\\le 2}[X], \\, p \\mapsto p'$ bezüglich der geordneten Standardmonombasis $B = (1, X, X^2)$?",
+    "answer": "Zur Bestimmung der Darstellungsmatrix $M_B^B(D)$ berechnet man die Bilder der Basisvektoren unter $D$ und stellt diese als Koordinatenvektoren bezüglich der Basis $B = (1, X, X^2)$ dar (diese bilden die Spalten der Matrix):\n1. $D(1) = 0 = 0\\cdot 1 + 0\\cdot X + 0\\cdot X^2 \\implies$ 1. Spalte: $\\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}$\n2. $D(X) = 1 = 1\\cdot 1 + 0\\cdot X + 0\\cdot X^2 \\implies$ 2. Spalte: $\\begin{pmatrix} 1 \\\\ 0 \\\\ 0 \\end{pmatrix}$\n3. $D(X^2) = 2X = 0\\cdot 1 + 2\\cdot X + 0\\cdot X^2 \\implies$ 3. Spalte: $\\begin{pmatrix} 0 \\\\ 2 \\\\ 0 \\end{pmatrix}$\n\nDie Darstellungsmatrix lautet somit:\n$$M_B^B(D) = \\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$$",
+    "tips_and_pitfalls": "Spalten- vs. Zeilenkonvention beachten: Das Bild des $j$-ten Basisvektors bildet die $j$-te *Spalte* der Darstellungsmatrix.",
+    "source": {
+      "protocol_index": 9,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Robert König"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p09_05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 2,
+    "question": "Untersuchen Sie den Ableitungsoperator $D \\colon V \\to V, \\, p \\mapsto p'$ auf Injektivität und Surjektivität, jeweils für $V = \\mathbb{R}_{\\le 2}[X]$ (endlichdimensional) und $V = \\mathbb{R}[X]$ (unendlichdimensional). Welcher fundamentale Unterschied bezüglich der Dimensionsformel zeigt sich?",
+    "answer": "1. **Fall $V = \\mathbb{R}_{\\le 2}[X]$ (endlichdimensional, $\\dim V = 3$):**\n- **Nicht injektiv**: $\\ker(D) = \\mathbb{R}_{\\le 0}[X] = \\operatorname{span}(1) \\neq \\{0\\}$, da konstante Polynome auf $0$ abgeleitet werden (also $\\dim \\ker(D) = 1$).\n- **Nicht surjektiv**: Nach der Dimensionsformel ist $\\dim \\operatorname{im}(D) = \\dim V - \\dim \\ker(D) = 3 - 1 = 2 < 3$. Das Monom $X^2$ liegt nicht im Bild von $D$, da der Grad bei Ableitung sinkt.\n- Für endlichdimensionale Endomorphismen gilt allgemein die Äquivalenz: injektiv $\\iff$ surjektiv $\\iff$ bijektiv.\n\n2. **Fall $V = \\mathbb{R}[X]$ (unendlichdimensional):**\n- **Nicht injektiv**: Konstante Polynome liegen weiterhin im Kern, $\\ker(D) = \\mathbb{R} \\neq \\{0\\}$.\n- **Surjektiv**: Jedes Polynom $p(X) = \\sum_{k=0}^m a_k X^k \\in \\mathbb{R}[X]$ besitzt eine formale Stammfunktion $q(X) = \\sum_{k=0}^m \\frac{a_k}{k+1} X^{k+1} \\in \\mathbb{R}[X]$ mit $D(q) = p$.\n\n**Fundamentaler Unterschied**: Im unendlichdimensionalen Fall gilt die Äquivalenz von Injektivität und Surjektivität für Endomorphismen nicht mehr. Die klassische Dimensionsformel ist für unendliche Dimensionen in dieser Form nicht direkt anwendbar.",
+    "tips_and_pitfalls": "Prüfer fragen sehr gerne nach Beispielen für lineare Operatoren, die surjektiv aber nicht injektiv sind (z.\\,B. Ableitung auf $\\mathbb{R}[X]$ oder Links-Shift) bzw. injektiv aber nicht surjektiv (z.\\,B. Integration / Rechts-Shift).",
+    "source": {
+      "protocol_index": 9,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Robert König"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p09_06",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Wie ist das Matrixexponential $e^A$ definiert und wie vereinfacht sich dessen Berechnung, wenn die Matrix $A \\in \\mathbb{R}^{n \\times n}$ nilpotent ist?",
+    "answer": "Das Matrixexponential einer quadratischen Matrix $A \\in \\mathbb{R}^{n \\times n}$ ist über die überall absolut konvergente Potenzreihe definiert:\n$$e^A = \\exp(A) = \\sum_{k=0}^\\infty \\frac{A^k}{k!} = I_n + A + \\frac{A^2}{2!} + \\frac{A^3}{3!} + \\dots$$\n\nIst $A$ **nilpotent** mit Nilpotenzindex $m \\in \\mathbb{N}$ (d.\\,h. $A^m = 0$ und $A^{m-1} \\neq 0$, wobei $m \\le n$), so bricht die unendliche Reihe nach endlich vielen Termen ab:\n$$e^A = \\sum_{k=0}^{m-1} \\frac{A^k}{k!} = I_n + A + \\frac{A^2}{2!} + \\dots + \\frac{A^{m-1}}{(m-1)!}$$\nDas Matrixexponential lässt sich somit exakt durch eine endliche Summe von Matrixpotenzen berechnen.",
+    "tips_and_pitfalls": "Der erste Summand für $k=0$ ist die Einheitsmatrix $I = A^0$, nicht die Nullmatrix.",
+    "source": {
+      "protocol_index": 9,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Robert König"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p09_07",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Wie berechnet man das Matrixexponential $e^A$ für eine diagonalisierbare Matrix $A$ und wie geht man im allgemeinen Fall mittels Jordan-Chevalley- bzw. Dunford-Zerlegung vor?",
+    "answer": "1. **Diagonalisierbarer Fall**:\nIst $A$ diagonalisierbar, so existiert eine invertierbare Transformationsmatrix $T$ mit $A = T D T^{-1}$, wobei $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$. Dann gilt:\n$$e^A = e^{T D T^{-1}} = T e^D T^{-1} = T \\begin{pmatrix} e^{\\lambda_1} & & 0 \\\\ & \\ddots & \\\\ 0 & & e^{\\lambda_n} \\end{pmatrix} T^{-1}$$\n\n2. **Allgemeiner Fall (Jordan-Chevalley- / Dunford-Zerlegung)**:\nJede Matrix $A \\in \\mathbb{C}^{n \\times n}$ (bzw. über $\\mathbb{R}$, falls das charakteristische Polynom zerfällt) lässt sich eindeutig zerlegen als\n$$A = S + N$$\nwobei $S$ diagonalisierbar (halbeinfach), $N$ nilpotent ist und beide **kommutieren**: $S N = N S$.\nWegen der Kommutativität gilt das Funktionalgesetz der Exponentialfunktion:\n$$e^A = e^{S+N} = e^S e^N$$\n- $e^S$ wird über Diagonalisierung berechnet ($e^S = T e^{D_S} T^{-1}$).\n- $e^N$ bricht nach höchstens $n$ Termen als endliches Polynom ab: $e^N = \\sum_{k=0}^{n-1} \\frac{N^k}{k!}$.",
+    "tips_and_pitfalls": "Vorsicht: Die Identität $e^{A+B} = e^A e^B$ gilt für Matrizen nur dann, wenn $A$ und $B$ kommutieren ($AB = BA$)! Bei der Dunford-Zerlegung $A = S + N$ ist diese Kommutativität garantiert.",
+    "source": {
+      "protocol_index": 9,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Robert König"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p09_08",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 1,
+    "question": "Warum ist jede reelle symmetrische Matrix $A \\in \\mathbb{R}^{n \\times n}$ (mit $A = A^T$) diagonalisierbar? Welcher zentrale Satz liegt hier zugrunde?",
+    "answer": "Grundlage ist der **Spektralsatz für reelle symmetrische (selbstadjungierte) Matrizen**:\n1. Alle Eigenwerte einer reellen symmetrischen Matrix $A$ sind reell (da für Eigenwerte $\\lambda$ mit $A v = \\lambda v$ gilt: $\\lambda \\|v\\|^2 = v^H A v = v^H A^T v = (A v)^H v = \\bar{\\lambda} \\|v\\|^2 \\implies \\lambda = \\bar{\\lambda}$).\n2. Eigenvektoren zu paarweise verschiedenen Eigenwerten stehen bezüglich des Standardskalarprodukts orthogonal aufeinander.\n3. Es existiert stets eine **Orthonormalbasis** von $\\mathbb{R}^n$ aus Eigenvektoren von $A$.\n4. Folglich existiert eine orthogonale Matrix $Q \\in O(n)$ (mit $Q^{-1} = Q^T$), sodass\n$$Q^T A Q = D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$$\neine reelle Diagonalmatrix ist. Insbesondere ist jede reelle symmetrische Matrix stets (orthogonal) diagonalisierbar.",
+    "tips_and_pitfalls": "Immer erwähnen: Nicht nur diagonalisierbar, sondern sogar *orthogonal* diagonalisierbar über $\\mathbb{R}$ mittels einer Orthonormalbasis aus Eigenvektoren.",
+    "source": {
+      "protocol_index": 9,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Robert König"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p09_09",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie lautet der Satz von Picard-Lindelöf (lokale Version) für gewöhnliche Differentialgleichungen?",
+    "answer": "Sei $D \\subseteq \\mathbb{R} \\times \\mathbb{R}^n$ offen, $(t_0, y_0) \\in D$ und $f \\colon D \\to \\mathbb{R}^n$ eine stetige Funktion, die **lokal Lipschitz-stetig** bezüglich der zweiten Variablen $y$ ist (d.\\,h. zu jedem Punkt existiert eine Umgebung $U \\subseteq D$ und eine Konstante $L \\ge 0$, sodass $\\|f(t, y_1) - f(t, y_2)\\| \\le L \\|y_1 - y_2\\|$ für alle $(t, y_1), (t, y_2) \\in U$).\n\nDann existiert ein $\\delta > 0$, sodass das Anfangswertproblem (AWP)\n$$y'(t) = f(t, y(t)), \\quad y(t_0) = y_0$$\nauf dem kompakten Intervall $I = [t_0 - \\delta, t_0 + \\delta]$ eine eindeutig bestimmte stetig differenzierbare Lösung $y \\colon I \\to \\mathbb{R}^n$ besitzt.",
+    "tips_and_pitfalls": "Unterscheidung beachten: Ist $f$ lediglich stetig (ohne Lipschitz-Stetigkeit), sichert der Satz von Peano nur die *Existenz*, aber nicht die *Eindeutigkeit* der Lösung (Standard-Gegenbeispiel: $y' = \\sqrt{|y|}, y(0)=0$).",
+    "source": {
+      "protocol_index": 9,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Robert König"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p09_10",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 3,
+    "question": "Skizzieren Sie die Beweisidee des Satzes von Picard-Lindelöf unter Verwendung des Banachschen Fixpunktsatzes.",
+    "answer": "Der Beweis gliedert sich in folgende Schritte:\n1. **Äquivalente Integralformulierung**: Durch Integration beider Seiten von $y'(s) = f(s, y(s))$ von $t_0$ bis $t$ ist das AWP äquivalent zur Volterra-Integralgleichung:\n$$y(t) = y_0 + \\int_{t_0}^t f(s, y(s)) \\, ds$$\n2. **Picard-Operator aufsetzen**: Man definiert den Operator $T$ auf einem Funktionenraum $C(I, \\overline{B}_r(y_0))$ durch\n$$(Ty)(t) := y_0 + \\int_{t_0}^t f(s, y(s)) \\, ds$$\n3. **Vollständiger metrischer Raum**: Für ein kompaktes Intervall $I = [t_0-\\delta, t_0+\\delta]$ ist der Raum $C(I, \\mathbb{R}^n)$ mit der Supremumsnorm $\\|y\\|_\\infty = \\sup_{t \\in I} \\|y(t)\\|$ ein Banachraum. Die Teilmenge $X = \\{y \\in C(I, \\mathbb{R}^n) \\mid \\|y - y_0\\|_\\infty \\le r\\}$ ist abgeschlossen und damit vollständig.\n4. **Selbstabbildung**: Für hinreichend kleines $\\delta \\le \\frac{r}{M}$ (wobei $M = \\max \\|f\\|$) gilt $\\|Ty - y_0\\|_\\infty \\le \\delta M \\le r$, also $T(X) \\subseteq X$.\n5. **Kontraktionseigenschaft**: Unter Ausnutzung der Lipschitz-Bedingung $\\|f(s, y_1(s)) - f(s, y_2(s))\\| \\le L \\|y_1(s) - y_2(s)\\|$ folgt für alle $t \\in I$:\n$$\\|(Ty_1)(t) - (Ty_2)(t)\\| \\le \\left|\\int_{t_0}^t L \\|y_1(s) - y_2(s)\\| \\, ds\\right| \\le \\delta L \\|y_1 - y_2\\|_\\infty$$\nAlso $\\|Ty_1 - Ty_2\\|_\\infty \\le \\delta L \\|y_1 - y_2\\|_\\infty$. Wählt man $\\delta < \\frac{1}{L}$, so ist $T$ eine strikte Kontraktion mit Kontraktionskonstante $q = \\delta L < 1$.\n6. **Banachscher Fixpunktsatz**: Nach dem Banachschen Fixpunktsatz existiert genau ein eindeutiger Fixpunkt $y^* \\in X$ mit $Ty^* = y^*$, welcher die eindeutige Lösung des AWP ist. Die Folge der Picard-Iterierten $y_{n+1} = Ty_n$ konvergiert gleichmäßig gegen $y^*$.",
+    "tips_and_pitfalls": "Prüfer prüfen hier gerne die Details: Warum braucht man Vollständigkeit? (Weil Banachscher Fixpunktsatz das fordert). Wie zeigt man Kontraktion? (Standard-Integralabschätzung + Lipschitz-Stetigkeit).",
+    "source": {
+      "protocol_index": 9,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Robert König"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p09_11",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Welcher Funktionenraum und welche Norm werden im Beweis des Satzes von Picard-Lindelöf mit dem Banachschen Fixpunktsatz verwendet und warum?",
+    "answer": "1. **Funktionenraum**: Es wird der Raum der stetigen Funktionen $C(I, \\mathbb{R}^n)$ auf einem kompakten Zeitintervall $I = [t_0 - \\delta, t_0 + \\delta]$ (bzw. eine abgeschlossene Kugel $\\overline{B}_r(y_0) \\subset C(I, \\mathbb{R}^n)$) verwendet.\n2. **Norm**: Als Norm wird die **Supremumsnorm** (Maximumsnorm)\n$$\\|y\\|_\\infty := \\sup_{t \\in I} \\|y(t)\\| = \\max_{t \\in I} \\|y(t)\\|$$\nverwendet.\n3. **Begründung / Eigenschaften**:\n- $(C(I, \\mathbb{R}^n), \\|\\cdot\\|_\\infty)$ ist ein vollständiger normierter Raum (**Banachraum**), da gleichmäßige Konvergenz stetiger Funktionen wieder eine stetige Grenzfunktion liefert.\n- Die Vollständigkeit ist eine zwingende Voraussetzung für die Anwendbarkeit des Banachschen Fixpunktsatzes.\n- Die Normabschätzung des Integrals $\\|\\int_{t_0}^t g(s)\\,ds\\| \\le |t-t_0| \\|g\\|_\\infty$ harmoniert direkt mit der Supremumsnorm, um die Kontraktionseigenschaft für hinreichend kleines $\\delta$ zu beweisen.",
+    "tips_and_pitfalls": "Zusatzwissen: Für den *globalen* Satz von Picard-Lindelöf auf ganz $[t_0, T]$ kann man alternativ die mit einer Exponentialgewichtung versehene **Bielecki-Norm** $\\|y\\|_B := \\sup_{t \\in I} e^{-L|t-t_0|} \\|y(t)\\|$ verwenden, um Kontraktion ohne Verkleinerung des Intervalls $\\delta$ zu erhalten.",
+    "source": {
+      "protocol_index": 9,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Robert König"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p09_12",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Algebraische Strukturen & Grundlagen",
+    "difficulty": 1,
+    "question": "Wie ist ein Flussnetzwerk $N = (G, s, t, c)$ und ein zulässiger $s$-$t$-Fluss definiert? Was versteht man unter Zirkulationen (Kreisflüssen)?",
+    "answer": "1. **Flussnetzwerk**: Ein Netzwerk $N = (G, s, t, c)$ besteht aus einem gerichteten Graphen $G = (V, E)$, einer Quelle $s \\in V$, einer Senke $t \\in V$ ($s \\neq t$) und einer nichtnegativen Kapazitätsfunktion $c \\colon E \\to \\mathbb{R}_{\\ge 0}$.\n2. **Zulässiger $s$-$t$-Fluss**: Eine Funktion $f \\colon E \\to \\mathbb{R}$ heißt zulässiger $s$-$t$-Fluss, falls gilt:\n- **Kapazitätsbeschränkung**: $0 \\le f(e) \\le c(e)$ für alle Kanten $e \\in E$.\n- **Flusserhaltung (Kirchhoffsche Regel)**: Für alle Zwischenknoten $v \\in V \\setminus \\{s, t\\}$ gilt:\n$$\\sum_{e \\in \\delta^-(v)} f(e) = \\sum_{e \\in \\delta^+(v)} f(e)$$\n(Zufluss in $v$ = Abfluss aus $v$, wobei $\\delta^-(v)$ die eingehenden und $\\delta^+(v)$ die ausgehenden Kanten bezeichnen).\n3. **Zirkulationen (Kreisflüsse)**: Ein Fluss, bei dem die Flusserhaltung in *allen* Knoten $v \\in V$ (auch in $s$ und $t$) gilt oder der auf geschlossenen Kreisen zirkuliert, ohne zur Nettoübertragung von $s$ nach $t$ beizutragen. In gerichteten azyklischen Graphen (DAGs) können solche Kreisflüsse nicht auftreten.",
+    "tips_and_pitfalls": "Flusserhaltung gilt nur für innere Knoten $V \\setminus \\{s, t\\}$, nicht für Quelle und Senke! An der Quelle gilt $\\operatorname{Abfluss} - \\operatorname{Zufluss} = \\operatorname{val}(f)$ (Flusswert) und an der Senke $\\operatorname{Zufluss} - \\operatorname{Abfluss} = \\operatorname{val}(f)$.",
+    "source": {
+      "protocol_index": 9,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Robert König"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p09_13",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Algebraische Strukturen & Grundlagen",
+    "difficulty": 2,
+    "question": "Was besagt das Max-Flow-Min-Cut-Theorem und wie lautet der Satz von König für bipartite Graphen als dessen Folgerung?",
+    "answer": "1. **Max-Flow-Min-Cut-Theorem (Ford-Fulkerson)**:\nIn jedem Flussnetzwerk $N = (G, s, t, c)$ ist der maximale Wert eines zulässigen $s$-$t$-Flusses gleich der minimalen Kapazität eines $s$-$t$-Schnitts:\n$$\\max_{f \\text{ zulässig}} \\operatorname{val}(f) = \\min_{(S, T) \\, s\\text{-}t\\text{-Schnitt}} c(S, T)$$\nEin $s$-$t$-Schnitt ist eine Partition $V = S \\dot{\\cup} T$ mit $s \\in S$ und $t \\in T$, und die Schnittkapazität ist $c(S, T) = \\sum_{e = (u,v) \\in E, u \\in S, v \\in T} c(e)$.\n\n2. **Satz von König (bipartites Matching / Knotenüberdeckung)**:\nIn jedem bipartiten Graphen $G = (V_1 \\dot{\\cup} V_2, E)$ gilt:\n$$\\nu(G) = \\tau(G)$$\nd.\\,h. die maximale Kardinalität eines Matchings $\\nu(G)$ (paarweise disjunkte Kanten) ist gleich der minimalen Kardinalität einer Knotenüberdeckung (Vertex Cover) $\\tau(G)$ (Knotenmenge, die jede Kante mindestens einmal überdeckt).\nDieser Satz lässt sich direkt als Spezialfall des Max-Flow-Min-Cut-Theorems auf einem konstruierten Einheitsnetzwerk beweisen.",
+    "tips_and_pitfalls": "Knotenüberdeckung (Vertex Cover) nicht mit Kantenüberdeckung (Edge Cover) verwechseln! Satz von König gilt nur für bipartite Graphen (im Dreiecksgraph $K_3$ ist $\\nu(K_3) = 1$, aber $\\tau(K_3) = 2$).",
+    "source": {
+      "protocol_index": 9,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Robert König"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p09_14",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Wie lässt sich eine lineare homogene Rekursionsgleichung $k$-ter Ordnung (z.\\,B. $x_n = 2x_{n-1} + 5x_{n-2} - x_{n-3}$) in ein lineares Vektorsystem erster Ordnung überführen und formal lösen?",
+    "answer": "1. **Zustandsvektor definieren**:\nMan fasst $k$ aufeinanderfolgende Folgenglieder in einem Vektor zusammen:\n$$z_n := \\begin{pmatrix} x_n \\\\ x_{n-1} \\\\ \\vdots \\\\ x_{n-k+1} \\end{pmatrix} \\in \\mathbb{R}^k$$\n2. **Systemmatrix (Begleitmatrix / Companion Matrix)**:\nDie Rekursion $x_n = a_1 x_{n-1} + a_2 x_{n-2} + \\dots + a_k x_{n-k}$ wird äquivalent zum linearen System 1. Ordnung:\n$$z_n = A \\cdot z_{n-1} \\quad \\text{bzw.} \\quad z_n = A^{n - (k-1)} z_{k-1}$$\nFür das Beispiel $x_n = 2x_{n-1} + 5x_{n-2} - x_{n-3}$ ($k=3$) lautet die Übergangsmatrix:\n$$A = \\begin{pmatrix} 2 & 5 & -1 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 0 \\end{pmatrix}, \\quad \\text{sodass } \\begin{pmatrix} x_n \\\\ x_{n-1} \\\\ x_{n-2} \\end{pmatrix} = \\begin{pmatrix} 2 & 5 & -1 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 0 \\end{pmatrix} \\begin{pmatrix} x_{n-1} \\\\ x_{n-2} \\\\ x_{n-3} \\end{pmatrix}$$\n3. **Formale Lösung**:\nDie Lösung für den $n$-ten Schritt ist $z_n = A^n z_0$, berechenbar über die Eigenwertzerlegung bzw. Jordan-Normalform von $A$.",
+    "tips_and_pitfalls": "Achtung: Die Zeilen unterhalb der ersten Zeile stellen reine Verschiebungen dar ($x_{n-1} = x_{n-1}$, $x_{n-2} = x_{n-2}$), weshalb dort eine Identitätsstruktur (Subdiagonale mit Einsen) steht.",
+    "source": {
+      "protocol_index": 9,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Robert König"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p09_15",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Unter welcher Bedingung an eine quadratische Matrix $A \\in \\mathbb{C}^{n \\times n}$ konvergiert die Folge der Matrixpotenzen gegen die Nullmatrix ($A^k \\to 0$ für $k \\to \\infty$)?",
+    "answer": "Für eine quadratische Matrix $A \\in \\mathbb{C}^{n \\times n}$ sind folgende Aussagen äquivalent:\n1. $\\lim_{k \\to \\infty} A^k = 0$ (die Potenzen konvergieren gegen die Nullmatrix).\n2. Der **Spektralradius** $\\rho(A)$ ist strikt kleiner als 1:\n$$\\rho(A) := \\max \\{|\\lambda| \\mid \\lambda \\in \\sigma(A)\\} < 1$$\n3. Es existiert eine induzierte (submultiplikative) Matrixnorm $\\|\\cdot\\|$, sodass $\\|A\\| < 1$.\n\n**Hinreichendes Kriterium**: Gilt für *irgendeine* submultiplikative Matrixnorm $\\|A\\| < 1$, so folgt sofort $\\rho(A) \\le \\|A\\| < 1$ und damit $A^k \\to 0$.",
+    "tips_and_pitfalls": "Der Spektralradius $\\rho(A)$ selbst ist im Allgemeinen keine Norm (Dreiecksungleichung verletzt), aber es gilt $\\rho(A) = \\inf_{\\|\\cdot\\|} \\|A\\|$ über alle induzierten Matrixnormen und nach Gelfands Formel $\\rho(A) = \\lim_{k \\to \\infty} \\|A^k\\|^{1/k}$.",
+    "source": {
+      "protocol_index": 9,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Robert König"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p09_16",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Wie ist die Spektralnorm (Matrix-2-Norm) $\\|A\\|_2$ einer reellen oder komplexen Matrix definiert und wie lässt sie sich für symmetrische bzw. normale Matrizen berechnen?",
+    "answer": "1. **Definition**:\nDie Spektralnorm $\\|A\\|_2$ ist die durch die euklidische Vektornorm $\\|\\cdot\\|_2$ induzierte Matrixnorm:\n$$\\|A\\|_2 := \\sup_{x \\neq 0} \\frac{\\|Ax\\|_2}{\\|x\\|_2} = \\max_{\\|x\\|_2 = 1} \\|Ax\\|_2$$\n2. **Berechnung über Eigenwerte / Singulärwerte**:\nFür eine beliebige Matrix $A \\in \\mathbb{C}^{m \\times n}$ gilt:\n$$\\|A\\|_2 = \\sqrt{\\rho(A^* A)} = \\sigma_{\\max}(A)$$\nwobei $\\sigma_{\\max}(A)$ der größte Singulärwert von $A$ ist und $A^*$ die hermitesch Adjungierte ($A^T$ im Reellen) bezeichnet.\n3. **Spezialfall: Normale / Symmetrische Matrizen**:\nIst $A$ normal ($A^* A = A A^*$, insbesondere wenn $A$ reell symmetrisch oder hermitesch ist), so gilt $A^* A = A^2$ und folglich:\n$$\\|A\\|_2 = \\rho(A) = \\max_{\\lambda \\in \\sigma(A)} |\\lambda|$$\nIn diesem Fall entspricht die Spektralnorm exakt dem betragsgrößten Eigenwert.",
+    "tips_and_pitfalls": "Für allgemeine (nicht-normale) Matrizen ist $\\|A\\|_2 \\neq \\rho(A)$! Beispiel: $A = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ hat $\\rho(A) = 0$, aber $\\|A\\|_2 = 1$.",
+    "source": {
+      "protocol_index": 9,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Robert König"
+      ],
+      "year": 2022
+    }
+  }
+]

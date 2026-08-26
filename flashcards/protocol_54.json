@@ -1,0 +1,110 @@
+[
+  {
+    "id": "p54_q01",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Wie ist die totale Differenzierbarkeit einer Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}^m$ in einem Punkt $x_0$ definiert? Beweisen Sie, dass totale Differenzierbarkeit die Stetigkeit in $x_0$ impliziert.",
+    "answer": "**1. Definition der totalen Differenzierbarkeit:**\nEine Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}^m$ heißt in $x_0 \\in \\mathbb{R}^n$ **total differenzierbar**, falls eine lineare Abbildung $L \\in \\mathcal{L}(\\mathbb{R}^n, \\mathbb{R}^m)$ existiert, sodass gilt:\n$$\\lim_{h \\to 0} \\frac{\\|f(x_0 + h) - f(x_0) - L(h)\\|}{\\|h\\|} = 0$$\nÄquivalent: $f(x_0 + h) = f(x_0) + L(h) + r(h)$ mit einem Restglied $r(h)$, das $\\lim_{h \\to 0} \\frac{r(h)}{\\|h\\|} = 0$ (also $r(h) = o(\\|h\\|)$) erfüllt.\n\n**2. Beweis, dass totale Differenzierbarkeit Stetigkeit impliziert:**\nZu zeigen ist $\\lim_{h \\to 0} f(x_0 + h) = f(x_0)$, also $\\lim_{h \\to 0} \\|f(x_0 + h) - f(x_0)\\| = 0$.\nUnter Verwendung der Restglieddarstellung und der Dreiecksungleichung gilt:\n$$\\|f(x_0 + h) - f(x_0)\\| = \\|L(h) + r(h)\\| \\le \\|L(h)\\| + \\|r(h)\\|$$\nDa $L$ eine lineare Abbildung zwischen endlichdimensionalen Räumen ist, ist $L$ beschränkt (stetig), d.h. es gibt eine Operatornorm $\\|L\\|_{\\text{op}}$ mit $\\|L(h)\\| \\le \\|L\\|_{\\text{op}} \\|h\\|$.\nDamit folgt:\n$$\\lim_{h \\to 0} \\|f(x_0 + h) - f(x_0)\\| \\le \\lim_{h \\to 0} \\left( \\|L\\|_{\\text{op}} \\|h\\| + \\frac{\\|r(h)\\|}{\\|h\\|} \\|h\\| \\right) = 0 + 0 = 0$$\nFolglich ist $f$ in $x_0$ stetig.",
+    "tips_and_pitfalls": "Im Mehrdimensionalen impliziert die Richtungsdifferenzierbarkeit oder partielle Differenzierbarkeit *keine* Stetigkeit! Erst die totale Differenzierbarkeit (Approximierbarkeit durch eine lineare Abbildung mit $o(\\|h\\|)$-Restglied) garantiert Stetigkeit.",
+    "source": {
+      "protocol_index": 54,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Christian Liedtke"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p54_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Beweisen Sie den Satz über die Äquivalenz aller Normen auf dem $\\mathbb{R}^n$ (bezüglich einer beliebigen Norm $\\|\\cdot\\|$ und der euklidischen Norm $|\\cdot|$).",
+    "answer": "**Satz:** Jede Norm $\\|\\cdot\\|$ auf $\\mathbb{R}^n$ ist äquivalent zur euklidischen Norm $|\\cdot|$, d.h. es existieren Konstanten $c, C > 0$, sodass für alle $x \\in \\mathbb{R}^n$ gilt:\n$$c |x| \\le \\|x\\| \\le C |x|$$\n\n**Beweis:**\n**1. Obere Schranke ($\\|x\\| \\le C |x|$):**\nSei $e_1, \\dots, e_n$ die Standardbasis des $\\mathbb{R}^n$. Für $x = \\sum_{i=1}^n x_i e_i$ gilt nach Dreiecksungleichung und Homogenität:\n$$\\|x\\| = \\left\\| \\sum_{i=1}^n x_i e_i \\right\\| \\le \\sum_{i=1}^n |x_i| \\|e_i\\|$$\nNach der Cauchy-Schwarz-Ungleichung im $\\mathbb{R}^n$ gilt:\n$$\\sum_{i=1}^n |x_i| \\|e_i\\| \\le \\sqrt{\\sum_{i=1}^n |x_i|^2} \\cdot \\sqrt{\\sum_{i=1}^n \\|e_i\\|^2} = |x| \\cdot C \\quad \\text{mit } C := \\sqrt{\\sum_{i=1}^n \\|e_i\\|^2} > 0$$\n\n**2. Untere Schranke ($c |x| \\le \\|x\\|$):**\nAus $\\|x - y\\| \\le C |x - y|$ folgt über die umgekehrte Dreiecksungleichung $|\\|x\\| - \\|y\\|| \\le \\|x - y\\| \\le C |x - y|$, dass die Normfunktion $f \\colon (\\mathbb{R}^n, |\\cdot|) \\to \\mathbb{R},\\; x \\mapsto \\|x\\|$ stetig ist.\nDie euklidische Einheitssphäre $S^{n-1} = \\{x \\in \\mathbb{R}^n \\mid |x| = 1\\}$ ist abgeschlossen und beschränkt, also nach Heine-Borel kompakt.\nNach dem Satz vom Minimum (Weierstraß) nimmt die stetige Funktion $f$ auf $S^{n-1}$ ihr Minimum an:\n$$c := \\min_{u \\in S^{n-1}} \\|u\\|$$\nDa $0 \\notin S^{n-1}$ und $\\|u\\| > 0$ für alle $u \\neq 0$, ist $c > 0$.\nFür jedes $x \\in \\mathbb{R}^n \\setminus \\{0\\}$ ist $\\frac{x}{|x|} \\in S^{n-1}$, folglich gilt:\n$$\\left\\| \\frac{x}{|x|} \\right\\| \\ge c \\implies \\|x\\| \\ge c |x|$$\nFür $x = 0$ gilt die Ungleichung trivial.",
+    "tips_and_pitfalls": "Prof. Bornemann legt großen Wert darauf, durch welche Norm normiert wird: Man dividiert durch die euklidische Norm $|x|$, um auf die kompakte euklidische Einheitssphäre $S^{n-1}$ zu gelangen, da man auf dieser bereits Stetigkeit und Kompaktheit etabliert hat.",
+    "source": {
+      "protocol_index": 54,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Christian Liedtke"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p54_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Wann existiert die Jordannormalform (JNF) einer quadratischen Matrix $A \\in K^{n \\times n}$? Warum sind die algebraischen und geometrischen Vielfachheiten der Eigenwerte nicht immer ausreichend, um die JNF eindeutig festzulegen? Geben Sie ein konkretes Beispiel an.",
+    "answer": "**1. Existenz der JNF:**\nEine Matrix $A \\in K^{n \\times n}$ besitzt genau dann eine Jordannormalform über $K$, wenn ihr charakteristisches Polynom $\\chi_A(X)$ über $K$ vollständig in Linearfaktoren zerfällt. Dies ist über algebraisch abgeschlossenen Körpern wie $\\mathbb{C}$ stets der Fall.\n\n**2. Rolle der Vielfachheiten:**\n- Die **algebraische Vielfachheit** $m_a(\\lambda)$ gibt die Summe der Größen aller Jordanblöcke zum Eigenwert $\\lambda$ an.\n- Die **geometrische Vielfachheit** $m_g(\\lambda) = \\dim \\ker(A - \\lambda I)$ gibt die exakte Anzahl der Jordanblöcke zum Eigenwert $\\lambda$ an.\n\n**3. Gegenbeispiel zur Eindeutigkeit:**\nSei $A \\in \\mathbb{R}^{4 \\times 4}$ mit $\\chi_A(X) = (X - 1)^4$, also $m_a(1) = 4$. Sei ferner $m_g(1) = 2$.\nGesucht sind Partitionen der Zahl $4$ in genau $2$ Summanden (Blockgrößen):\n1. Partition $3 + 1$: Ein 3er- und ein 1er-Block:\n$$J_1 = \\begin{pmatrix} 1 & 1 & 0 & 0 \\\\ 0 & 1 & 1 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 \\end{pmatrix}$$\n2. Partition $2 + 2$: Zwei 2er-Blöcke:\n$$J_2 = \\begin{pmatrix} 1 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & 1 \\end{pmatrix}$$\nBeide Matrizen haben $m_a(1) = 4$ und $m_g(1) = 2$, sind jedoch nicht ähnlich zueinander. Um die JNF eindeutig zu bestimmen, benötigt man die Ränge der Potenzen $(A - \\lambda I)^k$ bzw. das Minimalpolynom $\\mu_A$.",
+    "tips_and_pitfalls": "Klassische Prüfungsfrage: Kennen Sie die Formel für die Anzahl der Jordankästchen der Größe $k$: $N_k(\\lambda) = \\operatorname{rk}(A - \\lambda I)^{k-1} - 2\\operatorname{rk}(A - \\lambda I)^k + \\operatorname{rk}(A - \\lambda I)^{k+1}$.",
+    "source": {
+      "protocol_index": 54,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Christian Liedtke"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p54_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Wie wird das Matrixexponential $\\exp(A)$ für $A \\in \\mathbb{R}^{n \\times n}$ definiert und mithilfe der Jordannormalform berechnet? Warum gilt $\\exp(SJS^{-1}) = S \\exp(J)S^{-1}$?",
+    "answer": "**1. Definition:**\nFür $A \\in \\mathbb{R}^{n \\times n}$ ist das Matrixexponential definiert durch die absolut konvergente Reihe:\n$$\\exp(A) = e^A := \\sum_{k=0}^\\infty \\frac{A^k}{k!}$$\n\n**2. Ähnlichkeitstransformation $\\exp(SJS^{-1}) = S\\exp(J)S^{-1}$:**\nFür Potenzen gilt $(SJS^{-1})^k = S J^k S^{-1}$. Daher gilt für die Partialsummen:\n$$\\sum_{k=0}^N \\frac{(SJS^{-1})^k}{k!} = \\sum_{k=0}^N \\frac{S J^k S^{-1}}{k!} = S \\left( \\sum_{k=0}^N \\frac{J^k}{k!} \\right) S^{-1}$$\nDa die Matrixmultiplikation $X \\mapsto SXS^{-1}$ eine lineare und somit stetige Abbildung auf dem endlichdimensionalen Vektorraum $\\mathbb{R}^{n \\times n}$ ist, vertauscht sie mit dem Grenzwert $N \\to \\infty$.\n\n**3. Berechnung über JNF ($J = D + N$):**\nMan zerlegt die Jordannormalform $J$ in eine Diagonalmatrix $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$ und eine strikt obere Dreiecksmatrix $N$ (nilpotent, $N^m = 0$ für ein $m \\le n$).\nDa $D$ und $N$ **kommutieren** ($DN = ND$), gilt die Funktionalgleichung:\n$$e^J = e^{D + N} = e^D \\cdot e^N$$\nwobei $e^D = \\operatorname{diag}(e^{\\lambda_1}, \\dots, e^{\\lambda_n})$ und $e^N = \\sum_{k=0}^{m-1} \\frac{N^k}{k!}$ als endliche Summe exakt berechenbar ist.",
+    "tips_and_pitfalls": "Prüfungsfalle bei Bornemann/Liedtke: Warum darf man $S$ aus der Reihe ziehen? Begründung: Stetigkeit der linearen Matrixmultiplikation. Und warum gilt $e^{D+N} = e^D e^N$? Nur weil $D$ und $N$ kommutieren ($DN = ND$)!",
+    "source": {
+      "protocol_index": 54,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Christian Liedtke"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p54_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Beweisen Sie mithilfe des Satzes von Cayley-Hamilton, dass für jede Matrix $A \\in \\mathbb{R}^{3 \\times 3}$ das Matrixexponential in der linearen Hülle $\\operatorname{span}\\{I, A, A^2\\}$ liegt.",
+    "answer": "**Beweis:**\n**1. Cayley-Hamilton für $n=3$:**\nNach dem Satz von Cayley-Hamilton wird jede Matrix $A \\in \\mathbb{R}^{3 \\times 3}$ von ihrem charakteristischen Polynom $\\chi_A(t) = -t^3 + c_2 t^2 + c_1 t + c_0$ annulliert:\n$$\\chi_A(A) = -A^3 + c_2 A^2 + c_1 A + c_0 I = 0 \\implies A^3 = c_2 A^2 + c_1 A + c_0 I \\in \\operatorname{span}\\{I, A, A^2\\}$$\n\n**2. Induktion für alle höheren Potenzen:**\n- Induktionsanfang: Für $k=0, 1, 2$ gilt $A^k \\in \\operatorname{span}\\{I, A, A^2\\}$ trivialerweise. Für $k=3$ folgt es aus Cayley-Hamilton.\n- Induktionsschritt: Sei $A^k \\in \\operatorname{span}\\{I, A, A^2\\}$, also $A^k = a_0 I + a_1 A + a_2 A^2$. Dann gilt:\n$$A^{k+1} = A \\cdot A^k = a_0 A + a_1 A^2 + a_2 A^3 = a_0 A + a_1 A^2 + a_2 (c_2 A^2 + c_1 A + c_0 I) \\in \\operatorname{span}\\{I, A, A^2\\}$$\nSomit liegt jede Potenz $A^k$ für alle $k \\in \\mathbb{N}_0$ im Untervektorraum $U := \\operatorname{span}\\{I, A, A^2\\}$.\n\n**3. Konvergenz der Reihe:**\nDa $U \\subset \\mathbb{R}^{3 \\times 3}$ ein endlichdimensionaler Untervektorraum ist, ist $U$ topologisch abgeschlossen. Alle Partialsummen $S_N = \\sum_{k=0}^N \\frac{A^k}{k!}$ liegen in $U$. Da $S_N \\to \\exp(A)$ für $N \\to \\infty$ und $U$ abgeschlossen ist, folgt:\n$$\\exp(A) = \\lim_{N \\to \\infty} S_N \\in U = \\operatorname{span}\\{I, A, A^2\\}$$",
+    "tips_and_pitfalls": "Prüfer möchten den eleganten Beweis über Cayley-Hamilton sehen: Jede Potenz $A^k$ lässt sich als Polynom vom Grad $\\le n-1$ in $A$ darstellen (Polynomdivision durch $\\chi_A$). Der Abschluss des Unterraums garantiert, dass auch der Grenzwert $\\exp(A)$ darin liegt.",
+    "source": {
+      "protocol_index": 54,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Christian Liedtke"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p54_q06",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Formulieren Sie den Satz über implizite Funktionen für eine Gleichung $F(x,y) = 0$. Wie lautet die Formel für die Ableitung der aufgelösten Funktion $g(x)$, und welche Fixpunkt-Theorie liegt dem Beweis zugrunde?",
+    "answer": "**1. Satz über implizite Funktionen:**\nSei $U \\subseteq \\mathbb{R}^n \\times \\mathbb{R}^m$ offen, $F \\colon U \\to \\mathbb{R}^m$ stetig differenzierbar ($C^1$) und $(x_0, y_0) \\in U$ ein Punkt mit $F(x_0, y_0) = 0$.\nIst die Jacobi-Teilmatrix bzgl. $y$\n$$D_y F(x_0, y_0) = \\frac{\\partial F}{\\partial y}(x_0, y_0) \\in \\mathbb{R}^{m \\times m}$$\ninvertierbar, so existieren eine offene Umgebung $V \\subseteq \\mathbb{R}^n$ von $x_0$, eine offene Umgebung $W \\subseteq \\mathbb{R}^m$ von $y_0$ mit $V \\times W \\subseteq U$ und eine eindeutige $C^1$-Funktion $g \\colon V \\to W$ mit $g(x_0) = y_0$, sodass für alle $(x, y) \\in V \\times W$ gilt:\n$$F(x, y) = 0 \\iff y = g(x)$$\n\n**2. Ableitung von $g(x)$ (Kettenregel):**\nDa $F(x, g(x)) = 0$ für alle $x \\in V$ konstant null ist, liefert Differenzieren nach der mehrdimensionalen Kettenregel:\n$$D_x F(x, g(x)) + D_y F(x, g(x)) \\cdot Dg(x) = 0$$\nMultiplikation mit $(D_y F(x, g(x)))^{-1}$ von links ergibt:\n$$Dg(x) = -\\left( D_y F(x, g(x)) \\right)^{-1} D_x F(x, g(x))$$\n\n**3. Beweisidee / Fixpunkt-Theorie:**\nDer Beweis nutzt den **Banach'schen Fixpunktsatz**. Man formuliert die Gleichung $F(x, y) = 0$ für festes $x$ in eine Fixpunktgleichung $T_x(y) = y$ um:\n$$T_x(y) = y - \\left( D_y F(x_0, y_0) \\right)^{-1} F(x, y)$$\nAuf einer hinreichend kleinen abgeschlossenen Kugel um $y_0$ ist $T_x$ eine strikte Kontraktion und besitzt nach Banach genau einen eindeutigen Fixpunkt $y = g(x)$. Alternativ lässt sich der Satz auf den Satz über die lokale Umkehrfunktion für $H(x, y) = (x, F(x, y))$ zurückführen.",
+    "tips_and_pitfalls": "Voraussetzungen nicht vergessen: $F(x_0, y_0) = 0$ und Invertierbarkeit von $\\frac{\\partial F}{\\partial y}(x_0, y_0)$. Das Minuszeichen in der Ableitungsformel $Dg(x) = -(D_y F)^{-1} D_x F$ wird in Prüfungen häufig vergessen!",
+    "source": {
+      "protocol_index": 54,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Christian Liedtke"
+      ],
+      "year": 2025
+    }
+  }
+]

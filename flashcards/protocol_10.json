@@ -1,0 +1,182 @@
+[
+  {
+    "id": "proto10_la1_polynome_folgen",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Algebraische Strukturen & Grundlagen",
+    "difficulty": 2,
+    "question": "Wie wird der Polynomring $K[X]$ über einem Körper $K$ formal-algebraisch mithilfe von Folgen mit endlichem Träger definiert?",
+    "answer": "Formal definiert man ein Polynom über einem Körper $K$ als eine Folge $(a_n)_{n \\in \\mathbb{N}_0}$ mit Koeffizienten $a_n \\in K$, die einen endlichen Träger besitzt, d.h. für fast alle (alle bis auf endlich viele) $n \\in \\mathbb{N}_0$ gilt $a_n = 0$.\n\nAuf der Menge dieser Folgen definiert man:\n1. **Addition:** Komponentenweise, $(a_n) + (b_n) = (a_n + b_n)$\n2. **Multiplikation (Cauchy-Produkt):** $(a_n) \\cdot (b_n) = (c_k)_{k \\in \\mathbb{N}_0}$ mit $c_k = \\sum_{i=0}^k a_i b_{k-i}$.\n\nIdentifiziert man die Unbestimmte $X$ mit der Folge $(0, 1, 0, 0, \\dots)$ und Skalare $a \\in K$ mit $(a, 0, 0, \\dots)$, so lässt sich jede solche Folge $(a_n)$ eindeutig in der vertrauten Polynomdarstellung $\\sum_{n=0}^d a_n X^n$ schreiben.",
+    "tips_and_pitfalls": "Karpfinger fragt gerne nach der formalen Definition aus der Linearen Algebra (Folgen mit endlichem Träger), um zu überprüfen, ob Polynome rein als analytische Funktionen $x \\mapsto f(x)$ oder korrekt als eigenständige algebraische Objekte verstanden werden.",
+    "source": {
+      "protocol_index": 10,
+      "examiners": [
+        "Prof. Dr. Noam Berger-Steiger",
+        "Prof. Dr. Christian Karpfinger"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto10_la1_koerper_definition_z",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Algebraische Strukturen & Grundlagen",
+    "difficulty": 1,
+    "question": "Warum bildet $(\\mathbb{Z}, +, \\cdot)$ keinen Körper, und was ist die grundlegende Anforderung an multiplikative Inverse in einem Körper?",
+    "answer": "Ein kommutativer Ring $(K, +, \\cdot)$ mit $1 \\neq 0$ ist ein Körper, wenn $(K \\setminus \\{0\\}, \\cdot)$ eine abelsche Gruppe bildet. Das bedeutet, dass jedes von Null verschiedene Element $a \\neq 0$ ein multiplikatives Inverses $a^{-1} \\in K$ mit $a \\cdot a^{-1} = 1$ besitzen muss.\n\nIn $\\mathbb{Z}$ besitzen nur die Einheiten $1$ und $-1$ ein multiplikatives Inverses in $\\mathbb{Z}$. Für alle anderen Elemente $a \\in \\mathbb{Z} \\setminus \\{-1, 0, 1\\}$ (z.B. $a = 2$) liegt das multiplikative Inverse $\\frac{1}{a} \\notin \\mathbb{Z}$. Daher ist $\\mathbb{Z}$ zwar ein Integritätsring, aber kein Körper.",
+    "tips_and_pitfalls": "Häufige Prüfungsfalle: Auf die Frage, warum $\\mathbb{Z}$ kein Körper ist, antworten Prüflinge manchmal 'weil 0 kein Inverses hat'. In einem Körper hat die 0 per Definition *nie* ein multiplikatives Inverses. Entscheidend ist, dass Nicht-Null-Elemente wie 2, 3 etc. in $\\mathbb{Z}$ nicht invertierbar sind.",
+    "source": {
+      "protocol_index": 10,
+      "examiners": [
+        "Prof. Dr. Noam Berger-Steiger",
+        "Prof. Dr. Christian Karpfinger"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto10_la1_restklassen_nullteiler",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Algebraische Strukturen & Grundlagen",
+    "difficulty": 2,
+    "question": "Für welche $n \\in \\mathbb{N}_{\\ge 2}$ ist der Restklassenring $\\mathbb{Z}/n\\mathbb{Z}$ ein Körper, und warum ist er für zusammengesetzte Zahlen $n$ kein Körper?",
+    "answer": "Der Restklassenring $\\mathbb{Z}/n\\mathbb{Z}$ ist genau dann ein Körper, wenn $n = p$ eine Primzahl ist (in diesem Fall bezeichnet als $\\mathbb{F}_p = \\mathbb{Z}/p\\mathbb{Z}$).\n\nIst $n$ zusammengesetzt, d.h. $n = a \\cdot b$ mit $1 < a, b < n$, so gilt in $\\mathbb{Z}/n\\mathbb{Z}$:\n$$\\bar{a} \\neq \\bar{0} \\quad \\text{und} \\quad \\bar{b} \\neq \\bar{0}, \\quad \\text{aber} \\quad \\bar{a} \\cdot \\bar{b} = \\overline{a \\cdot b} = \\bar{n} = \\bar{0}$$\nDamit besitzt $\\mathbb{Z}/n\\mathbb{Z}$ echte Nullteiler. Ein Nullteiler $\\bar{a}$ kann niemals multiplikativ invertierbar sein (denn gäbe es ein $\\bar{c}$ mit $\\bar{c} \\cdot \\bar{a} = \\bar{1}$, so folgte $\\bar{b} = \\bar{c} \\cdot \\bar{a} \\cdot \\bar{b} = \\bar{c} \\cdot \\bar{0} = \\bar{0}$, im Widerspruch zu $\\bar{b} \\neq \\bar{0}$).",
+    "tips_and_pitfalls": "Direkt das Konzept der Nullteiler ansprechen: Echte Nullteiler schließen die Existenz multiplikativer Inverser und damit die Körpereigenschaft aus.",
+    "source": {
+      "protocol_index": 10,
+      "examiners": [
+        "Prof. Dr. Noam Berger-Steiger",
+        "Prof. Dr. Christian Karpfinger"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto10_la1_diagonalisierbarkeit_kriterien",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Welche Bedingungen müssen notwendig und hinreichend erfüllt sein, damit eine Matrix $A \\in K^{n \\times n}$ über einem Körper $K$ diagonalisierbar ist?",
+    "answer": "Eine Matrix $A \\in K^{n \\times n}$ ist über dem Körper $K$ genau dann diagonalisierbar, wenn folgende zwei Bedingungen erfüllt sind:\n1. **Vollständiges Zerfallen des charakteristischen Polynoms:** Das charakteristische Polynom $\\chi_A(\\lambda) = \\det(\\lambda I_n - A)$ zerfällt über $K$ vollständig in Linearfaktoren:\n$$\\chi_A(\\lambda) = \\prod_{i=1}^k (\\lambda - \\lambda_i)^{m_a(\\lambda_i)}$$\nmit paarweise verschiedenen Eigenwerten $\\lambda_1, \\dots, \\lambda_k \\in K$.\n2. **Gleichheit der Vielfachheiten:** Für jeden Eigenwert $\\lambda_i$ stimmt die geometrische Vielfachheit $m_g(\\lambda_i) = \\dim \\ker(A - \\lambda_i I_n)$ mit der algebraischen Vielfachheit $m_a(\\lambda_i)$ überein:\n$$m_g(\\lambda_i) = m_a(\\lambda_i) \\quad \\text{für alle } i = 1, \\dots, k$$",
+    "tips_and_pitfalls": "Prüfer bestehen darauf, dass das Zerfallen über dem konkreten Körper $K$ explizit genannt wird (über $\\mathbb{C}$ zerfällt jedes Polynom, über $\\mathbb{R}$ oder endlichen Körpern $\\mathbb{F}_p$ jedoch nicht automatisch).",
+    "source": {
+      "protocol_index": 10,
+      "examiners": [
+        "Prof. Dr. Noam Berger-Steiger",
+        "Prof. Dr. Christian Karpfinger"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto10_la1_diagonalisierbarkeit_f5_beispiel",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Untersuchen Sie die Matrix $A = \\begin{pmatrix} 1 & 4 \\\\ 2 & 1 \\end{pmatrix} \\in \\mathbb{F}_5^{2 \\times 2}$ auf Diagonalisierbarkeit über $\\mathbb{F}_5$.",
+    "answer": "1. **Charakteristisches Polynom aufstellen:**\n$$\\chi_A(\\lambda) = \\det(\\lambda I_2 - A) = \\det \\begin{pmatrix} \\lambda - 1 & -4 \\\\ -2 & \\lambda - 1 \\end{pmatrix} = (\\lambda - 1)^2 - (-4)(-2) = \\lambda^2 - 2\\lambda + 1 - 8$$\nIn $\\mathbb{F}_5$ ist $-8 \\equiv 2 \\pmod 5$, folglich:\n$$\\chi_A(\\lambda) = \\lambda^2 - 2\\lambda + 3$$\n\n2. **Nullstellen in $\\mathbb{F}_5 = \\{0, 1, 2, 3, 4\\}$ prüfen:**\n- $\\lambda = 0: 0^2 - 2(0) + 3 = 3 \\neq 0$\n- $\\lambda = 1: 1^2 - 2(1) + 3 = 2 \\neq 0$\n- $\\lambda = 2: 2^2 - 2(2) + 3 = 3 \\neq 0$\n- $\\lambda = 3: 3^2 - 2(3) + 3 = 9 - 6 + 3 = 6 \\equiv 1 \\neq 0$\n- $\\lambda = 4: 4^2 - 2(4) + 3 = 16 - 8 + 3 = 11 \\equiv 1 \\neq 0$\n\nDa $\\chi_A(\\lambda)$ keine Nullstellen in $\\mathbb{F}_5$ besitzt, zerfällt es nicht in Linearfaktoren über $\\mathbb{F}_5$. $A$ besitzt also keine Eigenwerte in $\\mathbb{F}_5$ und ist **nicht diagonalisierbar** über $\\mathbb{F}_5$.",
+    "tips_and_pitfalls": "In $\\mathbb{F}_p$ sollte man nicht unbedacht die Mitternachtsformel anwenden, da Quadratwurzeln in $\\mathbb{F}_p$ im Allgemeinen nicht definiert bzw. keine Standardoperation sind. Stattdessen setzt man einfach alle $p$ Elemente von $\\mathbb{F}_p$ ein. Zudem Vorzeichen modulo $p$ beachten: $-8 \\equiv +2 \\pmod 5$.",
+    "source": {
+      "protocol_index": 10,
+      "examiners": [
+        "Prof. Dr. Noam Berger-Steiger",
+        "Prof. Dr. Christian Karpfinger"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto10_la1_verschiedene_eigenwerte",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Sei $A \\in K^{n \\times n}$. Warum ist $A$ garantiert diagonalisierbar über $K$, wenn das charakteristische Polynom $\\chi_A$ über $K$ in $n$ paarweise verschiedene Linearfaktoren zerfällt?",
+    "answer": "Zerfällt $\\chi_A(\\lambda)$ über $K$ in $n$ paarweise verschiedene Linearfaktoren $(\\lambda - \\lambda_1)\\dots(\\lambda - \\lambda_n)$, so besitzt $A$ genau $n$ paarweise verschiedene Eigenwerte $\\lambda_1, \\dots, \\lambda_n \\in K$. Für jeden Eigenwert ist damit die algebraische Vielfachheit $m_a(\\lambda_i) = 1$.\n\nFür die geometrische Vielfachheit $m_g(\\lambda_i) = \\dim \\ker(A - \\lambda_i I_n)$ gilt stets die fundamentale Schranke:\n$$1 \\le m_g(\\lambda_i) \\le m_a(\\lambda_i)$$\nDa $m_a(\\lambda_i) = 1$, folgt zwingend $m_g(\\lambda_i) = 1 = m_a(\\lambda_i)$ für alle $i = 1, \\dots, n$.\n\nDa Eigenvektoren zu paarweise verschiedenen Eigenwerten linear unabhängig sind, spannen die zugehörigen Eigenvektoren $v_1, \\dots, v_n$ den gesamten Raum $K^n$ auf. Mit der Transformationsmatrix $S = (v_1 \\mid \\dots \\mid v_n)$ gilt $S^{-1}AS = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$.",
+    "tips_and_pitfalls": "Die Ungleichung $1 \\le m_g(\\lambda) \\le m_a(\\lambda)$ ist die direkte und elegante Begründung, warum bei $m_a=1$ die geometrische Vielfachheit automatisch 1 sein muss.",
+    "source": {
+      "protocol_index": 10,
+      "examiners": [
+        "Prof. Dr. Noam Berger-Steiger",
+        "Prof. Dr. Christian Karpfinger"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto10_la1_skalarmatrix_vielfachheit",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Angenommen, eine Matrix $A \\in K^{n \\times n}$ besitzt nur einen einzigen Eigenwert $\\lambda \\in K$ (d.h. $m_a(\\lambda) = n$). Welche Gestalt muss $A$ haben, wenn $A$ diagonalisierbar ist (d.h. $m_g(\\lambda) = n$)?",
+    "answer": "Wenn $m_g(\\lambda) = \\dim \\ker(A - \\lambda I_n) = n$ ist, so ist der Eigenraum zum Eigenwert $\\lambda$ der gesamte Vektorraum $K^n$, d.h. $\\ker(A - \\lambda I_n) = K^n$.\n\nDas bedeutet, dass für jeden Vektor $v \\in K^n$ gilt:\n$$(A - \\lambda I_n)v = 0$$\nFolglich muss die Abbildungsmatrix selbst die Nullmatrix sein: $A - \\lambda I_n = 0$, also\n$$A = \\lambda I_n = \\begin{pmatrix} \\lambda & & 0 \\\\ & \\ddots & \\\\ 0 & & \\lambda \\end{pmatrix}$$\n$A$ ist somit zwingend eine **Skalarmatrix** und lag bereits vor jeder Basistransformation in Diagonalgestalt vor.",
+    "tips_and_pitfalls": "Falle im Prüfungsprotokoll: Der Prüfling vermutete, dass die transformierte Matrix die Nullmatrix sein müsse. Richtig ist: Eine Matrix mit nur einem Eigenwert $\\lambda$ ist genau dann diagonalisierbar, wenn sie bereits eine Skalarmatrix $\\lambda I_n$ ist.",
+    "source": {
+      "protocol_index": 10,
+      "examiners": [
+        "Prof. Dr. Noam Berger-Steiger",
+        "Prof. Dr. Christian Karpfinger"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto10_ana1_konvexitaet_definition",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Wie sind eine konvexe Menge im $\\mathbb{R}^n$ und eine konvexe Funktion formal definiert?",
+    "answer": "1. **Konvexe Menge:**\nEine Teilmenge $C \\subseteq \\mathbb{R}^n$ heißt *konvex*, wenn für alle $x, y \\in C$ und alle $\\lambda \\in [0, 1]$ gilt:\n$$\\lambda x + (1-\\lambda)y \\in C$$\nAnschaulich bedeutet dies, dass die Verbindungsstrecke zweier beliebiger Punkte in $C$ vollständig in $C$ verläuft.\n\n2. **Konvexe Funktion:**\nSei $C \\subseteq \\mathbb{R}^n$ eine konvexe Menge. Eine Funktion $f: C \\to \\mathbb{R}$ heißt *konvex*, wenn für alle $x, y \\in C$ und alle $\\lambda \\in [0, 1]$ gilt:\n$$f(\\lambda x + (1-\\lambda)y) \\le \\lambda f(x) + (1-\\lambda)f(y)$$\nGeometrisch besagt dies, dass die Sekante zwischen den Punkten $(x, f(x))$ und $(y, f(y))$ stets oberhalb oder auf dem Graphen von $f$ liegt.",
+    "tips_and_pitfalls": "Immer darauf achten, dass eine konvexe Funktion auf einer *konvexen Menge* definiert sein muss, damit $\\lambda x + (1-\\lambda)y$ überhaupt im Definitionsbereich liegt.",
+    "source": {
+      "protocol_index": 10,
+      "examiners": [
+        "Prof. Dr. Noam Berger-Steiger",
+        "Prof. Dr. Christian Karpfinger"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto10_ana1_konvexitaet_ableitung",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Wie lässt sich die Konvexität einer differenzierbaren bzw. zweimal stetig differenzierbaren Funktion $f: I \\to \\mathbb{R}$ auf einem offenen Intervall $I \\subseteq \\mathbb{R}$ über ihre Ableitungen charakterisieren?",
+    "answer": "Sei $I \\subseteq \\mathbb{R}$ ein offenes Intervall und $f: I \\to \\mathbb{R}$:\n\n1. **1. Ableitung (Monotonie der Steigung):**\nIst $f$ differenzierbar, so ist $f$ genau dann konvex auf $I$, wenn die erste Ableitung $f'$ auf $I$ monoton wachsend ist (äquivalent: $f(y) \\ge f(x) + f'(x)(y-x)$ für alle $x, y \\in I$, d.h. der Graph liegt überall über seinen Tangenten).\n\n2. **2. Ableitung (Krümmung):**\nIst $f$ zweimal differenzierbar, so ist $f$ genau dann konvex auf $I$, wenn für alle $x \\in I$ gilt:\n$$f''(x) \\ge 0$$\nDies entspricht einer Linkskrümmung des Funktionsgraphen.",
+    "tips_and_pitfalls": "Häufige Verwechslung in Prüfungen: Konvexität mit $f''(x) < 0$ gleichzusetzen (das wäre Konkavität / Rechtskrümmung). Als Eselsbrücke die Standardparabel $f(x) = x^2$ heranziehen: $f$ ist konvex ('nach oben offen') und $f''(x) = 2 > 0$.",
+    "source": {
+      "protocol_index": 10,
+      "examiners": [
+        "Prof. Dr. Noam Berger-Steiger",
+        "Prof. Dr. Christian Karpfinger"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto10_ana1_loesung_x_hoch_y",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 3,
+    "question": "Beweisen Sie mithilfe einer Kurvendiskussion der Funktion $f(x) = \\frac{x}{\\ln(x)}$ auf $(1, \\infty)$, dass $(x, y) = (2, 4)$ und $(4, 2)$ die einzigen Paare natürlicher Zahlen mit $x \\neq y$ sind, welche die Gleichung $x^y = y^x$ erfüllen.",
+    "answer": "1. **Umformung der Gleichung:**\nFür $x, y \\in \\mathbb{N}_{\\ge 2}$ gilt durch Logarithmieren (da $\\ln$ streng monoton wachsend und somit injektiv ist):\n$$x^y = y^x \\iff \\ln(x^y) = \\ln(y^x) \\iff y \\ln(x) = x \\ln(y) \\iff \\frac{x}{\\ln(x)} = \\frac{y}{\\ln(y)} \\iff f(x) = f(y)$$\nmit $f(x) = \\frac{x}{\\ln(x)}$ auf $(1, \\infty)$.\n\n2. **Kurvendiskussion von $f$:**\n- **Randverhalten:** $\\lim_{x \\searrow 1} f(x) = \\infty$ und $\\lim_{x \\to \\infty} f(x) = \\infty$ (da $x$ schneller wächst als $\\ln(x)$).\n- **Ableitung (Quotientenregel):**\n$$f'(x) = \\frac{\\ln(x) \\cdot 1 - x \\cdot \\frac{1}{x}}{(\\ln(x))^2} = \\frac{\\ln(x) - 1}{(\\ln(x))^2}$$\n- **Extrema & Monotonie:**\n  - $f'(x) = 0 \\iff \\ln(x) = 1 \\iff x = e$.\n  - Für $x \\in (1, e)$ ist $f'(x) < 0$, $f$ ist streng monoton fallend von $\\infty$ bis zum globalen Minimum $f(e) = e$.\n  - Für $x \\in (e, \\infty)$ ist $f'(x) > 0$, $f$ ist streng monoton wachsend von $f(e) = e$ bis $\\infty$.\n\n3. **Schlussfolgerung für natürliche Zahlen:**\nDa $f$ bei $x = e$ ein striktes globales Minimum besitzt, kann $f(x) = f(y)$ mit $x \\neq y$ nur gelten, wenn eine Zahl im Intervall $(1, e)$ und die andere im Intervall $(e, \\infty)$ liegt.\n\nDa $e \\approx 2{,}718$, ist die einzige natürliche Zahl im Intervall $(1, e)$ die Zahl $x = 2$.\n\nDa $f(2) = \\frac{2}{\\ln(2)} = \\frac{4}{2\\ln(2)} = \\frac{4}{\\ln(4)} = f(4)$, ist $y = 4$ der eindeutige Partner im Bereich $(e, \\infty)$.\n\nSomit sind $(2, 4)$ und $(4, 2)$ die einzigen natürlichen Lösungen mit $x \\neq y$.",
+    "tips_and_pitfalls": "Klassische Prüfungsaufgabe von Prof. Berger-Steiger. Entscheidende Schritte: (1) Durch Logarithmieren auf $f(x) = f(y)$ bringen, (2) Minimum bei $x = e$ zeigen, (3) erkennen, dass in $(1, e)$ mit der $2$ nur eine einzige natürliche Zahl liegt.",
+    "source": {
+      "protocol_index": 10,
+      "examiners": [
+        "Prof. Dr. Noam Berger-Steiger",
+        "Prof. Dr. Christian Karpfinger"
+      ],
+      "year": 2022
+    }
+  }
+]

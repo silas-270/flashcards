@@ -1,0 +1,110 @@
+[
+  {
+    "id": "p40_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 1,
+    "question": "Nennen Sie drei zueinander äquivalente Definitionen einer Basis eines Vektorraums $V$ und begründen Sie, warum der Raum der stetigen Funktionen $C([a, b], \\mathbb{R})$ unendlichdimensional ist.",
+    "answer": "**1. Drei äquivalente Definitionen einer Basis:**\nEine Teilmenge $B \\subseteq V$ eines Vektorraums $V$ heißt **Basis**, wenn:\n1. $B$ ein linear unabhängiges Erzeugendensystem von $V$ ist.\n2. $B$ eine **maximal linear unabhängige** Teilmenge von $V$ ist (d.h. für jedes $v \\in V \\setminus B$ ist $B \\cup \\{v\\}$ linear abhängig).\n3. $B$ ein **minimales Erzeugendensystem** von $V$ ist (d.h. für jedes $b \\in B$ ist $\\operatorname{span}(B \\setminus \\{b\\}) \\neq V$).\n\n**2. Warum ist $C([a, b], \\mathbb{R})$ unendlichdimensional?**\nEin Vektorraum ist unendlichdimensional, wenn er für jedes $N \\in \\mathbb{N}$ eine linear unabhängige Teilmenge mit $N$ Elementen enthält.\n- *Begründung über Eigenfunktionen:* Betrachte die Funktionen $f_\\lambda(x) = e^{\\lambda x}$ für $\\lambda \\in \\mathbb{R}$. Diese sind Eigenfunktionen des Ableitungsoperators $\\frac{\\mathrm{d}}{\\mathrm{d}x}$ zu paarweise verschiedenen Eigenwerten $\\lambda$. Da Eigenvektoren zu verschiedenen Eigenwerten stets linear unabhängig sind, ist die Familie $\\{e^{\\lambda x} \\mid \\lambda \\in \\mathbb{R}\\}$ linear unabhängig.\n- Da $C([a, b], \\mathbb{R})$ unendlich viele linear unabhängige Funktionen enthält, kann nach dem Basisaustauschsatz von Steinitz kein endliches Erzeugendensystem existieren.",
+    "tips_and_pitfalls": "Immer präzise bleiben: Auf unendlichdimensionalen Räumen sind Basen im algebraischen Sinn (Hamel-Basen) gemeint, bei denen nur *endliche* Linearkombinationen zugelassen sind.",
+    "source": {
+      "protocol_index": 40,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Noam Berger Steiger"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p40_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 2,
+    "question": "Welche Bedingung muss eine feste stetige Funktion $h \\in C([a, b], \\mathbb{R})$ erfüllen, damit $\\langle f, g \\rangle_h = \\int_a^b h(x) f(x) g(x) \\, \\mathrm{d}x$ ein Skalarprodukt auf $C([a, b], \\mathbb{R})$ definiert?",
+    "answer": "Ein reelles Skalarprodukt ist eine symmetrische, positiv definite Bilinearform.\n\n1. **Bilinearität und Symmetrie:** Wegen der Linearität des Integrals und der Kommutativität der Multiplikation ($h(x) f(x) g(x) = h(x) g(x) f(x)$) ist $\\langle \\cdot, \\cdot \\rangle_h$ für jedes $h$ symmetrisch und bilinear.\n2. **Positive Definitheit:** Es muss für alle $f \\in C([a, b], \\mathbb{R}) \\setminus \\{0\\}$ gelten:\n$$\\langle f, f \\rangle_h = \\int_a^b h(x) f(x)^2 \\, \\mathrm{d}x > 0$$\n\n**Bedingung an $h$:**\nDie Funktion $h$ muss **strikt positiv** auf dem gesamten Intervall $[a, b]$ sein:\n$$\\forall x \\in [a, b] \\colon h(x) > 0$$\n\n*Begründung:* \n- Ist $h(x) > 0$ für alle $x$, so ist der Integrand $h(x) f(x)^2$ stetig, $\\ge 0$ und an Stellen mit $f(x) \\neq 0$ strikt positiv, sodass das Integral $> 0$ ist.\n- Gäbe es ein $x_0$ mit $h(x_0) < 0$ (oder wäre $h \\equiv 0$ auf einem Teilintervall), so könnte man eine Funktion $f \\neq 0$ konstruieren mit $\\langle f, f \\rangle_h \\le 0$, was die positive Definitheit verletzt.",
+    "tips_and_pitfalls": "Prüfungsfalle: $h(x) \\ge 0$ reicht NICHT aus. Ist $h(x)=0$ auf einem Teilintervall $[c, d]$, so liefert jede Funktion $f \\neq 0$, die außerhalb von $[c, d]$ verschwindet, $\\langle f, f \\rangle_h = 0$, was der Nullteilerfreiheit von Skalarprodukten widerspricht.",
+    "source": {
+      "protocol_index": 40,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Noam Berger Steiger"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p40_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 2,
+    "question": "Sei $V = C([a, b], \\mathbb{R})$ mit dem $L^2$-Standard-Skalarprodukt $\\langle f, g \\rangle = \\int_a^b f(x) g(x) \\, \\mathrm{d}x$. Bestimmen Sie für ein festes $c \\in [a, b]$ das orthogonale Komplement des Unterraums $U = \\{f \\in V \\mid f(c) = 0\\}$.",
+    "answer": "**Behauptung:** $U^\\perp = \\{0\\}$.\n\n**Beweis:**\nSei $g \\in U^\\perp$. Nach Definition des orthogonalen Komplements gilt:\n$$\\langle g, f \\rangle = \\int_a^b g(x) f(x) \\, \\mathrm{d}x = 0 \\quad \\forall f \\in U$$\nWir wählen die spezielle Testfunktion $f(x) := (x - c)^2 g(x)$.\n1. Da $f(c) = (c - c)^2 g(c) = 0$ und $f$ stetig ist, gilt $f \\in U$.\n2. Da $g \\in U^\\perp$ und $f \\in U$, muss gelten:\n$$0 = \\langle g, f \\rangle = \\int_a^b g(x) \\cdot (x - c)^2 g(x) \\, \\mathrm{d}x = \\int_a^b (x - c)^2 g(x)^2 \\, \\mathrm{d}x$$\n3. Der Integrand $(x - c)^2 g(x)^2$ ist stetig und überall $\\ge 0$. Da sein Integral verschwindet, muss der Integrand identisch null sein:\n$$(x - c)^2 g(x)^2 = 0 \\quad \\forall x \\in [a, b]$$\n4. Für alle $x \\neq c$ folgt sofort $g(x) = 0$. Wegen der Stetigkeit von $g$ in $c$ folgt auch $g(c) = \\lim_{x \\to c} g(x) = 0$.\nSomit ist $g \\equiv 0$, also $U^\\perp = \\{0\\}$.",
+    "tips_and_pitfalls": "Im Unendlichdimensionalen gilt im Allgemeinen NICHT $(U^\\perp)^\\perp = U$. Hier ist $U \\subsetneq V$ ein echter Unterraum (Hyperebene), aber $U^\\perp = \\{0\\}$ und $(U^\\perp)^\\perp = \\{0\\}^\\perp = V \\neq U$, da $U$ dicht in $L^2([a,b])$ liegt.",
+    "source": {
+      "protocol_index": 40,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Noam Berger Steiger"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p40_q04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Bestimmen Sie alle ganzzahligen Lösungen der Gleichung $x^y = y^x$ für $x, y \\in \\mathbb{Z}_{>1}$ mit $x \\neq y$ mithilfe einer Kurvendiskussion der Funktion $f(x) = \\frac{\\ln(x)}{x}$.",
+    "answer": "**1. Umformung:**\nDa $x, y > 1$, ist Logarithmieren eine Äquivalenzumformung:\n$$x^y = y^x \\iff y \\ln(x) = x \\ln(y) \\iff \\frac{\\ln(x)}{x} = \\frac{\\ln(y)}{y}$$\nWir untersuchen $f(x) = \\frac{\\ln(x)}{x}$ auf $(1, \\infty)$.\n\n**2. Kurvendiskussion:**\nDie Ableitung mittels Quotientenregel lautet:\n$$f'(x) = \\frac{\\frac{1}{x} \\cdot x - \\ln(x) \\cdot 1}{x^2} = \\frac{1 - \\ln(x)}{x^2}$$\n- **Kritischer Punkt:** $f'(x) = 0 \\iff 1 - \\ln(x) = 0 \\iff x = e \\approx 2{,}718$.\n- **Monotonieverhalten:**\n  - Für $x \\in (1, e)$ ist $f'(x) > 0 \\implies f$ ist **streng monoton wachsend**.\n  - Für $x \\in (e, \\infty)$ ist $f'(x) < 0 \\implies f$ ist **streng monoton fallend**.\n- Bei $x = e$ besitzt $f$ sein globales Maximum $f(e) = \\frac{1}{e}$.\n\n**3. Ganzzahlige Lösungen:**\nDamit $f(x) = f(y)$ für $x \\neq y$ gilt, muss eine Zahl links von $e$ und die andere rechts von $e$ liegen.\nDa $x, y \\in \\mathbb{Z}_{>1}$, ist die einzige ganze Zahl im Intervall $(1, e)$ die Zahl $x = 2$.\nEinsetzen von $x = 2$ liefert:\n$$\\frac{\\ln(2)}{2} = \\frac{\\ln(y)}{y} \\iff \\ln(y) = \\frac{y}{2}\\ln(2) = \\ln(2^{y/2}) \\iff y = 2^{y/2} \\iff y^2 = 2^y$$\nFür $y > 2$ ist $y = 4$ die einzige ganzzahlige Lösung ($2^4 = 16 = 4^2$).\nSomit ist $(x, y) = (2, 4)$ bzw. $(4, 2)$ die **einzige ganzzahlige Lösung**.",
+    "tips_and_pitfalls": "Prüfungsfalle: Die Lösung $2^4 = 4^2$ zu erraten reicht nicht; die Eindeutigkeit erfordert den Beweis, dass $x=2$ die einzige ganze Zahl im Monotonieintervall $(1, e)$ ist und dass $f$ für $y > e$ streng monoton fällt.",
+    "source": {
+      "protocol_index": 40,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Noam Berger Steiger"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p40_q05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Zeigen Sie, dass die Gleichung $\\cos(x/2) = x$ auf $\\mathbb{R}$ genau eine reelle Lösung besitzt.",
+    "answer": "Wir betrachten die Hilfsfunktion $g(x) = x - \\cos(x/2)$ auf $\\mathbb{R}$. Nullstellen von $g$ entsprechen Lösungen der Gleichung.\n\n**1. Existenz (Zwischenwertsatz auf $[0, 1]$):**\n$g$ ist auf $[0, 1]$ stetig. Es gilt:\n- $g(0) = 0 - \\cos(0) = -1 < 0$\n- $g(1) = 1 - \\cos(1/2) > 0$ (da $\\cos(1/2) < 1$).\nNach dem **Zwischenwertsatz** existiert mindestens eine Lösung $x^* \\in (0, 1)$.\n\n**2. Eindeutigkeit (Strenge Monotonie):**\nDie Ableitung von $g$ lautet:\n$$g'(x) = 1 - \\left(-\\frac{1}{2}\\sin(x/2)\\right) = 1 + \\frac{1}{2}\\sin(x/2)$$\nDa $|\\sin(x/2)| \\le 1$ für alle $x \\in \\mathbb{R}$ gilt:\n$$g'(x) \\ge 1 - \\frac{1}{2} = \\frac{1}{2} > 0 \\quad \\forall x \\in \\mathbb{R}$$\nDa $g'(x) > 0$ überall auf $\\mathbb{R}$, ist $g$ **streng monoton wachsend** und besitzt somit höchstens eine Nullstelle.\n\n*Alternativ via Banachscher Fixpunktsatz:* Für $\\varphi(x) = \\cos(x/2)$ gilt $|\\varphi'(x)| = |\\frac{1}{2}\\sin(x/2)| \\le \\frac{1}{2} < 1$. Also ist $\\varphi$ eine strikte Kontraktion auf $\\mathbb{R}$ und besitzt genau einen Fixpunkt.",
+    "tips_and_pitfalls": "Der Zwischenwertsatz liefert nur die Existenz. Für die Eindeutigkeit muss zusätzlich die strenge Monotonie ($g' > 0$) oder die Kontraktionseigenschaft nachgewiesen werden.",
+    "source": {
+      "protocol_index": 40,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Noam Berger Steiger"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p40_q06",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Für welche $\\alpha \\in \\mathbb{R}$ konvergiert die Reihe $\\sum_{n=1}^\\infty \\frac{1}{n^\\alpha}$ und wie lässt sich das Konvergenzverhalten nachweisen?",
+    "answer": "**Ergebnis:**\nDie Reihe $\\sum_{n=1}^\\infty \\frac{1}{n^\\alpha}$ konvergiert **genau dann, wenn $\\alpha > 1$**. Für alle $\\alpha \\le 1$ divergiert sie.\n\n**Beweis:**\n1. **Fall $\\alpha \\le 0$:** Die Folge $(n^{-\\alpha})$ ist keine Nullfolge, also divergiert die Reihe trivialerweise.\n2. **Fall $\\alpha = 1$ (Harmonische Reihe):** Divergiert bestimmt gegen $+\\infty$ (z.B. durch die Standard-Minorante $\\sum_{k=1}^{2^m} \\frac{1}{n} \\ge 1 + \\frac{m}{2} \\to \\infty$).\n3. **Fall $0 < \\alpha < 1$:** Für alle $n \\ge 1$ gilt $\\frac{1}{n^\\alpha} > \\frac{1}{n}$. Nach dem Minorantenkriterium mit der harmonischen Reihe divergiert die Reihe.\n4. **Fall $\\alpha > 1$:**\n- *Integralvergleichskriterium:* $f(x) = x^{-\\alpha}$ ist auf $[1, \\infty)$ positiv und monoton fallend. Das uneigentliche Integral\n$$\\int_1^\\infty x^{-\\alpha} \\, \\mathrm{d}x = \\left[ \\frac{x^{1-\\alpha}}{1-\\alpha} \\right]_1^\\infty = \\frac{1}{\\alpha - 1} < \\infty$$\nkonvergiert für $\\alpha > 1$. Somit konvergiert auch die Reihe.\n- *Alternativ (Cauchysches Verdichtungskriterium):* Die verdichtete Reihe $\\sum_{k=0}^\\infty 2^k \\frac{1}{(2^k)^\\alpha} = \\sum_{k=0}^\\infty (2^{1-\\alpha})^k$ ist eine geometrische Reihe mit Basis $q = 2^{1-\\alpha} < 1$, also konvergent.",
+    "tips_and_pitfalls": "Die Reihe $\\sum_{n=1}^\\infty \\frac{1}{n^\\alpha}$ ist die wichtigste Referenzreihe für das Majoranten- und Minorantenkriterium in der Analysis 1.",
+    "source": {
+      "protocol_index": 40,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Noam Berger Steiger"
+      ],
+      "year": 2023
+    }
+  }
+]

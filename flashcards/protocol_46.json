@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p46_q01",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Wie ist die Exponentialreihe definiert, und wie beweist man mithilfe des Quotientenkriteriums, dass sie für jedes $z \\in \\mathbb{C}$ absolut konvergiert (Konvergenzradius $R = \\infty$)?",
+    "answer": "**1. Definition der Exponentialreihe:**\nDie Exponentialfunktion $\\exp \\colon \\mathbb{C} \\to \\mathbb{C}$ ist definiert als die Potenzreihe:\n$$\\exp(z) := \\sum_{n=0}^\\infty \\frac{z^n}{n!} = 1 + z + \\frac{z^2}{2!} + \\frac{z^3}{3!} + \\dots$$\n\n**2. Konvergenzbeweis via Quotientenkriterium:**\nFür $z = 0$ ist die Reihe trivialerweise konvergent ($= 1$). Sei $z \\in \\mathbb{C} \\setminus \\{0\\}$.\nWir setzen $a_n := \\frac{z^n}{n!}$ und betrachten den Betrag des Quotienten aufeinanderfolgender Summanden:\n$$\\left| \\frac{a_{n+1}}{a_n} \\right| = \\left| \\frac{z^{n+1}}{(n+1)!} \\cdot \\frac{n!}{z^n} \\right| = \\frac{|z|^{n+1}}{|z|^n} \\cdot \\frac{n!}{(n+1)n!} = \\frac{|z|}{n+1}$$\nFür den Grenzwert für $n \\to \\infty$ gilt für jedes feste $z \\in \\mathbb{C}$:\n$$\\lim_{n \\to \\infty} \\left| \\frac{a_{n+1}}{a_n} \\right| = \\lim_{n \\to \\infty} \\frac{|z|}{n+1} = |z| \\cdot 0 = 0$$\nDa der Grenzwert $0 < 1$ strikt kleiner als 1 ist, konvergiert die Exponentialreihe nach dem Quotientenkriterium für jedes $z \\in \\mathbb{C}$ absolut.\nDer Konvergenzradius beträgt somit $R = \\infty$.",
+    "tips_and_pitfalls": "Summationsindex beachten: Die Reihe startet bei $n=0$ mit $0! = 1$ und $z^0 = 1$. Beim Aufschreiben des Quotientenkriteriums stets die Betragsstriche $|a_{n+1}/a_n|$ setzen.",
+    "source": {
+      "protocol_index": 46,
+      "examiners": [
+        "Prof. Dr. Christian Liedtke",
+        "Prof. Dr. Christina Kuttler"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p46_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie ist das Matrixexponential $\\exp(A)$ für eine quadratische Matrix $A \\in \\mathbb{K}^{n \\times n}$ definiert, und warum konvergiert die Reihe für jede Matrix absolut?",
+    "answer": "**1. Definition:**\nFür eine Matrix $A \\in \\mathbb{K}^{n \\times n}$ (mit $\\mathbb{K} = \\mathbb{R}$ oder $\\mathbb{C}$) ist das Matrixexponential definiert durch:\n$$\\exp(A) = e^A := \\sum_{k=0}^\\infty \\frac{A^k}{k!} = I_n + A + \\frac{A^2}{2!} + \\dots$$\nmit $A^0 := I_n$.\n\n**2. Konvergenzbeweis:**\nSei $\\|\\cdot\\|$ eine beliebige submultiplikative Matrixnorm auf $\\mathbb{K}^{n \\times n}$ (z.B. die Frobeniusnorm oder eine induzierte Operatornorm), sodass $\\|A^k\\| \\le \\|A\\|^k$ für alle $k \\in \\mathbb{N}_0$ gilt.\nWir betrachten die Reihe der Normen:\n$$\\sum_{k=0}^\\infty \\left\\| \\frac{A^k}{k!} \\right\\| \\le \\sum_{k=0}^\\infty \\frac{\\|A\\|^k}{k!} = e^{\\|A\\|} < \\infty$$\nDa die reelle Exponentialreihe für die Zahl $\\|A\\| \\ge 0$ gegen $e^{\\|A\\|}$ konvergiert und der Raum der Matrizen $\\mathbb{K}^{n \\times n}$ als endlichdimensionaler Vektorraum vollständig (ein Banachraum) ist, folgt aus der absoluten Konvergenz der Reihe $\\sum_{k=0}^\\infty \\frac{A^k}{k!}$ unmittelbar die Konvergenz des Matrixexponentials in $\\mathbb{K}^{n \\times n}$ für jede Matrix $A$.",
+    "tips_and_pitfalls": "Wichtig: Die Funktionalgleichung $e^{A+B} = e^A e^B$ gilt nur für kommutierende Matrizen ($AB = BA$). Gilt $AB \\neq BA$, so ist $e^{A+B} \\neq e^A e^B$ im Allgemeinen falsch.",
+    "source": {
+      "protocol_index": 46,
+      "examiners": [
+        "Prof. Dr. Christian Liedtke",
+        "Prof. Dr. Christina Kuttler"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p46_q03",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Wie bestimmt man die Art eines stationären Punkts $x_0$ einer glatten Funktion $f \\colon \\mathbb{R} \\to \\mathbb{R}$, wenn sowohl die erste als auch die zweite Ableitung verschwinden ($f'(x_0) = f''(x_0) = 0$)?",
+    "answer": "**Kriterium höherer Ordnung via Taylor-Entwicklung:**\nSei $f \\colon (a,b) \\to \\mathbb{R}$ hinreichend oft differenzierbar, und sei $x_0$ ein Punkt mit\n$$f'(x_0) = f''(x_0) = \\dots = f^{(k-1)}(x_0) = 0, \\qquad \\text{aber } f^{(k)}(x_0) \\neq 0$$\nfür eine Ordnung $k \\ge 2$.\nNach der Taylor-Formel gilt für $x$ nahe $x_0$:\n$$f(x) - f(x_0) = \\frac{f^{(k)}(x_0)}{k!} (x - x_0)^k + o(|x - x_0|^k)$$\n\n**Fallunterscheidung:**\n1. **$k$ ist ungerade ($k = 3, 5, \\dots$):**\n   Da $(x - x_0)^k$ bei $x_0$ das Vorzeichen wechselt, wechselt auch $f(x) - f(x_0)$ das Vorzeichen. In $x_0$ liegt **kein lokales Extremum**, sondern ein **Sattelpunkt / Terrassenpunkt** (Wendepunkt mit waagerechter Tangente) vor.\n2. **$k$ ist gerade ($k = 4, 6, \\dots$):**\n   Da $(x - x_0)^k > 0$ für alle $x \\neq x_0$ stets positiv ist:\n   - Ist $f^{(k)}(x_0) > 0$, so liegt ein **isoliertes lokales Minimum** vor.\n   - Ist $f^{(k)}(x_0) < 0$, so liegt ein **isoliertes lokales Maximum** vor.",
+    "tips_and_pitfalls": "Einfache Merkhilfe: $f(x) = x^3$ hat $f'(0)=f''(0)=0, f'''(0)=6 \\neq 0$ ($k=3$ ungerade $\\implies$ Sattelpunkt). $f(x) = x^4$ hat $f^{(4)}(0)=24 > 0$ ($k=4$ gerade $\\implies$ lokales Minimum).",
+    "source": {
+      "protocol_index": 46,
+      "examiners": [
+        "Prof. Dr. Christian Liedtke",
+        "Prof. Dr. Christina Kuttler"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p46_q04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 1,
+    "question": "Wie ist das Taylor-Polynom $T_n(x; x_0)$ vom Grad $n$ einer $n$-mal differenzierbaren Funktion $f$ im Entwicklungspunkt $x_0$ definiert, und wie lautet die Taylor-Formel mit dem Lagrange-Restglied?",
+    "answer": "**1. Definition des Taylor-Polynoms:**\nSei $f \\colon I \\to \\mathbb{R}$ $n$-mal differenzierbar und $x_0 \\in I$. Das $n$-te Taylor-Polynom von $f$ im Punkt $x_0$ ist gegeben durch:\n$$T_n(x; x_0) := \\sum_{k=0}^n \\frac{f^{(k)}(x_0)}{k!} (x - x_0)^k = f(x_0) + f'(x_0)(x - x_0) + \\dots + \\frac{f^{(n)}(x_0)}{n!}(x - x_0)^n$$\n\n**2. Taylor-Formel mit Lagrange-Restglied:**\nIst $f$ auf $I$ sogar $(n+1)$-mal differenzierbar, so gilt für jedes $x \\in I$:\n$$f(x) = T_n(x; x_0) + R_n(x; x_0)$$\nwobei das Restglied nach Lagrange gegeben ist durch:\n$$R_n(x; x_0) = \\frac{f^{(n+1)}(\\xi)}{(n+1)!} (x - x_0)^{n+1}$$\nfür eine Zwischenstelle $\\xi$ strikt zwischen $x_0$ und $x$.\n\n**3. Approximationseigenschaft:**\n$T_n(x; x_0)$ ist das eindeutig bestimmte Polynom vom Grad $\\le n$, dessen Ableitungen bis zur Ordnung $n$ an der Stelle $x_0$ mit denen von $f$ übereinstimmen. Es approximiert $f$ mit einem Fehler der Ordnung $O(|x-x_0|^{n+1})$.",
+    "tips_and_pitfalls": "Taylor-Polynom (endliche Summe vom Grad $n$) und Taylor-Reihe ($n \\to \\infty$) begrifflich sauber trennen. Eine Funktion kann glatt sein ($C^\\infty$), ohne mit ihrer Taylor-Reihe übereinzustimmen (z.B. $f(x) = e^{-1/x^2}$ bei $x_0=0$).",
+    "source": {
+      "protocol_index": 46,
+      "examiners": [
+        "Prof. Dr. Christian Liedtke",
+        "Prof. Dr. Christina Kuttler"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p46_q05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Besitzt jedes reelle Polynom eine reelle Nullstelle? Welche Aussagen liefern der Fundamentalsatz der Algebra und der Zwischenwertsatz bezüglich Nullstellen, und wie funktioniert das Bisektionsverfahren (Intervallschachtelung)?",
+    "answer": "**1. Reelle Polynome und Nullstellen:**\nNein, nicht jedes reelle Polynom besitzt eine reelle Nullstelle (Gegenbeispiel: $p(x) = x^2 + 1 > 0$ für alle $x \\in \\mathbb{R}$).\n*Ausnahme:* Jedes reelle Polynom **ungeraden Grades** besitzt nach dem Zwischenwertsatz mindestens eine reelle Nullstelle, da $\\lim_{x \\to \\pm\\infty} p(x) = \\pm\\infty$ einen Vorzeichenwechsel garantiert.\n\n**2. Fundamentalsatz der Algebra vs. Zwischenwertsatz:**\n- **Fundamentalsatz der Algebra:** Jedes nicht-konstante Polynom $p(z) \\in \\mathbb{C}[z]$ vom Grad $n \\ge 1$ besitzt mindestens eine Nullstelle in den **komplexen Zahlen** $\\mathbb{C}$ (und zerfällt über $\\mathbb{C}$ in genau $n$ Linearfaktoren).\n- **Zwischenwertsatz von Bolzano:** Ist $f \\colon [a,b] \\to \\mathbb{R}$ stetig mit $f(a) \\cdot f(b) < 0$ (Vorzeichenwechsel), so existiert mindestens ein $\\xi \\in (a,b)$ mit $f(\\xi) = 0$.\n\n**3. Bisektionsverfahren (Intervallschachtelung):**\n- Starte mit $[a_0, b_0]$ mit $f(a_0) < 0 < f(b_0)$.\n- Berechne den Mittelpunkt $m_k = \\frac{a_k + b_k}{2}$.\n- Falls $f(m_k) = 0$, ist die Nullstelle gefunden. Falls $f(m_k) < 0$, setze $a_{k+1} = m_k, b_{k+1} = b_k$; falls $f(m_k) > 0$, setze $a_{k+1} = a_k, b_{k+1} = m_k$.\n- Dies liefert eine Intervallschachtelung $[a_0, b_0] \\supseteq [a_1, b_1] \\supseteq \\dots$ mit Intervalllänge $\\frac{b-a}{2^k} \\to 0$.\n- Nach dem Intervallschachtelungsprinzip (Vollständigkeit von $\\mathbb{R}$) existiert ein eindeutiger Grenzwert $\\xi = \\lim a_k = \\lim b_k$ mit $f(\\xi) = 0$.",
+    "tips_and_pitfalls": "Der Fundamentalsatz der Algebra garantiert Nullstellen nur über $\\mathbb{C}$. Um reelle Nullstellen nachzuweisen oder numerisch zu berechnen, nutzt man den Zwischenwertsatz bzw. die Intervallschachtelung.",
+    "source": {
+      "protocol_index": 46,
+      "examiners": [
+        "Prof. Dr. Christian Liedtke",
+        "Prof. Dr. Christina Kuttler"
+      ],
+      "year": 2024
+    }
+  }
+]

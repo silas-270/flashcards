@@ -1,0 +1,110 @@
+[
+  {
+    "id": "proto24_01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 1,
+    "question": "Wie ist die Determinante einer Matrix $A \\in K^{n \\times n}$ axiomatisch als normierte multilineare alternierende Abbildung charakterisiert, und warum verschwindet sie bei linear abhängigen Spalten?",
+    "answer": "**Axiomatische Definition (Weierstraß):**\nDie Determinante ist die eindeutig bestimmte Abbildung $\\det \\colon (K^n)^n \\to K$, die den Spaltenvektoren $(v_1, \\dots, v_n)$ einer Matrix $A$ einen Skalar zuordnet mit:\n1. **Multilineariät:** Linear in jeder einzelnen Spalte: $\\det(\\dots, \\alpha v_j + \\beta w_j, \\dots) = \\alpha \\det(\\dots, v_j, \\dots) + \\beta \\det(\\dots, w_j, \\dots)$.\n2. **Alternierend:** Vertauschen zweier Spalten kehrt das Vorzeichen um: $\\det(\\dots, v_i, \\dots, v_j, \\dots) = -\\det(\\dots, v_j, \\dots, v_i, \\dots)$.\n3. **Normiertheit:** $\\det(I_n) = 1$.\n\n**Folgerung für linear abhängige Spalten:**\n- Sind zwei Spalten gleich ($v_i = v_j$ für $i \\neq j$), folgt durch Vertauschen: $\\det(A) = -\\det(A) \\implies 2\\det(A) = 0 \\implies \\det(A) = 0$ (für $\\operatorname{char}(K) \\neq 2$).\n- Sind die Spalten linear abhängig, so lässt sich o.B.d.A. die erste Spalte als Linearkombination der übrigen darstellen: $v_1 = \\sum_{k=2}^n \\alpha_k v_k$.\n- Nach der Multilinearität gilt dann:\n  $$\\det(v_1, v_2, \\dots, v_n) = \\sum_{k=2}^n \\alpha_k \\det(v_k, v_2, \\dots, v_n) = \\sum_{k=2}^n \\alpha_k \\cdot 0 = 0$$",
+    "tips_and_pitfalls": "Prüfer Scherer legt Wert darauf zu erkennen, dass die Eigenschaft $\\det(A) = 0$ für linear abhängige Spalten ein mathematischer Satz (eine Folgerung) ist, der aus der Definition über das Vorzeichenwechseln bei Spaltentausch und der Multilinearität bewiesen werden muss.",
+    "source": {
+      "protocol_index": 24,
+      "examiners": [
+        "Prof. Dr. Matthias Scherer",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto24_02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 2,
+    "question": "Wie lautet die Leibniz-Formel für die Determinante einer Matrix $A \\in K^{n \\times n}$, und wie beweist man damit $\\det(A) = \\det(A^T)$?",
+    "answer": "**Leibniz-Formel:**\nFür eine Matrix $A = (a_{ij}) \\in K^{n \\times n}$ ist die Determinante gegeben durch:\n$$\\det(A) = \\sum_{\\sigma \\in S_n} \\operatorname{sgn}(\\sigma) \\prod_{i=1}^n a_{\\sigma(i), i}$$\nwobei $S_n$ die symmetrische Gruppe der Permutationen von $\\{1, \\dots, n\\}$ und $\\operatorname{sgn}(\\sigma) \\in \\{+1, -1\\}$ das Signum von $\\sigma$ ist.\n\n**Beweis für $\\det(A) = \\det(A^T)$:**\nFür die transponierte Matrix $A^T = (b_{ij})$ mit $b_{ij} = a_{ji}$ lautet die Leibniz-Formel:\n$$\\det(A^T) = \\sum_{\\sigma \\in S_n} \\operatorname{sgn}(\\sigma) \\prod_{i=1}^n a_{i, \\sigma(i)}$$\nSetzen wir $j = \\sigma(i) \\iff i = \\sigma^{-1}(j)$, so durchläuft für jede feste Permutation $\\sigma$ der Index $j$ genau alle Werte $1, \\dots, n$. Wegen der Kommutativität des Produkts in $K$ gilt:\n$$\\prod_{i=1}^n a_{i, \\sigma(i)} = \\prod_{j=1}^n a_{\\sigma^{-1}(j), j}$$\nDa $\\operatorname{sgn}(\\sigma^{-1}) = \\operatorname{sgn}(\\sigma)$ und mit $\\sigma$ auch $\\tau := \\sigma^{-1}$ die gesamte Gruppe $S_n$ bijektiv durchläuft, folgt:\n$$\\det(A^T) = \\sum_{\\tau \\in S_n} \\operatorname{sgn}(\\tau) \\prod_{j=1}^n a_{\\tau(j), j} = \\det(A)$$",
+    "tips_and_pitfalls": "Die Aussage $\\det(A) = \\det(A^T)$ zeigt, dass alle Determinantensätze für Spalten (z.B. Multilinearität, Zeilenstufenform, Entwicklungssatz) völlig analog auch für Zeilen gelten.",
+    "source": {
+      "protocol_index": 24,
+      "examiners": [
+        "Prof. Dr. Matthias Scherer",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto24_03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie sind Eigenwerte und Eigenvektoren definiert, warum darf der Nullvektor kein Eigenvektor sein, und wie leitet man das charakteristische Polynom her?",
+    "answer": "**Definition:**\nSei $A \\in K^{n \\times n}$. Ein Skalar $\\lambda \\in K$ heißt **Eigenwert** von $A$, wenn ein Vektor $v \\in K^n \\setminus \\{0\\}$ (**Eigenvektor**) existiert mit:\n$$Av = \\lambda v$$\n\n**Warum $v \\neq 0$ gefordert wird:**\nWäre $v = 0$ zugelassen, so würde $A \\cdot 0 = 0 = \\lambda \\cdot 0$ für *jeden* Skalar $\\lambda \\in K$ gelten. Dann wäre jedes Körperelement ein Eigenwert jeder beliebigen Matrix, was die Theorie trivial und unbrauchbar machen würde.\n\n**Herleitung der Eigenwertgleichung $\\det(A - \\lambda I_n) = 0$:**\n$$Av = \\lambda v \\iff Av - \\lambda I_n v = 0 \\iff (A - \\lambda I_n)v = 0$$\nDies ist ein homogenes lineares Gleichungssystem für $v$. Ein nichttrivialer Lösungsvektor $v \\neq 0$ existiert genau dann, wenn:\n$$\\ker(A - \\lambda I_n) \\neq \\{0\\} \\iff (A - \\lambda I_n) \\text{ ist nicht invertierbar} \\iff \\det(A - \\lambda I_n) = 0$$\nDas Polynom $\\chi_A(\\lambda) := \\det(A - \\lambda I_n)$ heißt **charakteristisches Polynom** von $A$; seine Nullstellen sind genau die Eigenwerte.",
+    "tips_and_pitfalls": "Im Protokoll versuchte der Kandidat fälschlicherweise über Diagonalisierbarkeit zu argumentieren. Die Bestimmungsgleichung $\\det(A - \\lambda I) = 0$ folgt direkt aus der Lösbarkeit des homogenen linearen Gleichungssystems $(A - \\lambda I)v = 0$.",
+    "source": {
+      "protocol_index": 24,
+      "examiners": [
+        "Prof. Dr. Matthias Scherer",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto24_04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Wie unterscheiden sich punktweise und gleichmäßige Konvergenz einer Funktionenfolge, und warum impliziert punktweise Konvergenz stetiger Funktionen nicht die Stetigkeit der Grenzfunktion?",
+    "answer": "Seien $f_n, f \\colon D \\to \\mathbb{R}$ Funktionen auf $D \\subseteq \\mathbb{R}$:\n\n1. **Punktweise Konvergenz:**\n   $$\\forall x \\in D \\; \\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall n \\ge N \\colon |f_n(x) - f(x)| < \\varepsilon$$\n   Der Index $N = N(\\varepsilon, x)$ darf von der Stelle $x$ abhängen.\n\n2. **Gleichmäßige Konvergenz:**\n   $$\\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall n \\ge N \\; \\forall x \\in D \\colon |f_n(x) - f(x)| < \\varepsilon \\iff \\lim_{n \\to \\infty} \\|f_n - f\\|_\\infty = 0$$\n   Hier muss ein einheitliches $N = N(\\varepsilon)$ für alle $x \\in D$ gleichzeitig funktionieren.\n\n**Gegenbeispiel (punktweise stetig $\\not\\implies$ Grenzfunktion stetig):**\nBetrachte $f_n \\colon [0, 1] \\to \\mathbb{R}, f_n(x) = x^n$.\nAlle $f_n$ sind stetig auf $[0, 1]$. Die punktweise Grenzfunktion lautet jedoch:\n$$f(x) = \\lim_{n \\to \\infty} x^n = \\begin{cases} 0, & 0 \\le x < 1 \\\\ 1, & x = 1 \\end{cases}$$\n$f$ ist bei $x = 1$ unstetig. Die Konvergenz ist nicht gleichmäßig, da $\\|f_n - f\\|_\\infty = 1$ für alle $n$.\n\n*(Satz: Konvergiert eine Folge stetiger Funktionen $f_n$ gleichmäßig gegen $f$, so ist $f$ stets stetig).*",
+    "tips_and_pitfalls": "Standard-Prüfungsbeispiel $f_n(x) = x^n$ auf $[0,1]$ immer parat haben! Gleichmäßige Konvergenz ist die entscheidende Eigenschaft zur Vertauschung von Grenzwertprozessen: $\\lim_{x \\to x_0} \\lim_{n \\to \\infty} f_n(x) = \\lim_{n \\to \\infty} \\lim_{x \\to x_0} f_n(x)$.",
+    "source": {
+      "protocol_index": 24,
+      "examiners": [
+        "Prof. Dr. Matthias Scherer",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto24_05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Welche Vertauschungssätze gelten bei gleichmäßiger Konvergenz für Integration und Differentiation von Funktionenfolgen?",
+    "answer": "Sei $(f_n)_{n \\in \\mathbb{N}}$ eine Folge von Funktionen auf einem kompakten Intervall $[a, b]$:\n\n**1. Vertauschung von Limes und Integral:**\nSind alle $f_n$ Riemann-integrierbar und konvergiert $f_n \\to f$ **gleichmäßig** auf $[a, b]$, so ist auch die Grenzfunktion $f$ Riemann-integrierbar und es gilt:\n$$\\lim_{n \\to \\infty} \\int_a^b f_n(x) \\, dx = \\int_a^b \\left( \\lim_{n \\to \\infty} f_n(x) \\right) dx = \\int_a^b f(x) \\, dx$$\n\n**2. Vertauschung von Limes und Differentiation:**\nSeien $f_n \\in C^1([a, b])$. Wenn:\n- die Folge der Ableitungen $(f_n')$ **gleichmäßig** gegen eine Funktion $g$ konvergiert, und\n- die Folge $(f_n(x_0))$ an **mindestens einer Stelle** $x_0 \\in [a, b]$ konvergiert,\ndann konvergiert $(f_n)$ gleichmäßig auf $[a, b]$ gegen eine differenzierbare Funktion $f \\in C^1([a, b])$, und es gilt:\n$$f'(x) = \\left( \\lim_{n \\to \\infty} f_n(x) \\right)' = \\lim_{n \\to \\infty} f_n'(x) = g(x)$$",
+    "tips_and_pitfalls": "Prüfungsfalle bei Differentiation: Es reicht *nicht*, dass $f_n$ gleichmäßig konvergiert! Entscheidend ist die gleichmäßige Konvergenz der *Ableitungen* $f_n'$. Gegenbeispiel: $f_n(x) = \\frac{\\sin(n^2 x)}{n} \\to 0$ gleichmäßig, aber $f_n'(x) = n \\cos(n^2 x)$ divergiert unbeschränkt.",
+    "source": {
+      "protocol_index": 24,
+      "examiners": [
+        "Prof. Dr. Matthias Scherer",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto24_06",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Wie ist der Konvergenzradius einer Potenzreihe $\\sum_{k=0}^\\infty c_k (z-a)^k$ definiert (Formel von Cauchy-Hadamard) und welches Konvergenzverhalten liegt auf dem Rand $|z-a| = r$ vor?",
+    "answer": "Eine **Potenzreihe** hat die Form $\\sum_{k=0}^\\infty c_k (z-a)^k$ mit Koeffizienten $c_k \\in \\mathbb{C}$ und Entwicklungspunkt $a \\in \\mathbb{C}$.\n\n**Formel von Cauchy-Hadamard:**\nDer **Konvergenzradius** $r \\in [0, \\infty]$ ist definiert durch:\n$$r := \\frac{1}{\\limsup_{k \\to \\infty} \\sqrt[k]{|c_k|}} \\quad (\\text{mit } \\tfrac{1}{0} = \\infty, \\; \\tfrac{1}{\\infty} = 0)$$\n(Dies folgt direkt aus dem Wurzelkriterium für Reihen).\n\n**Konvergenzverhalten:**\n- **Im Inneren ($|z - a| < r$):** Die Potenzreihe konvergiert absolut und lokal gleichmäßig. Sie stellt eine holomorphe (bzw. beliebig oft reell differenzierbare) Funktion dar.\n- **Außerhalb ($|z - a| > r$):** Die Reihe divergiert (die Summanden bilden keine Nullfolge).\n- **Auf dem Rand ($|z - a| = r$):** Es lässt sich **keine allgemeine Aussage** treffen. Je nach Reihe kann auf dem gesamten Rand Divergenz vorliegen (z.B. $\\sum z^k$), überall Konvergenz (z.B. $\\sum \\frac{z^k}{k^2}$) oder bedingte Konvergenz in einzelnen Punkten (z.B. $\\sum \\frac{z^k}{k}$ divergiert bei $z=1$, konvergiert aber für alle $z \\neq 1$ mit $|z|=1$).",
+    "tips_and_pitfalls": "Im Protokoll vergaß der Prüfling die $k$-te Wurzel und sprach fälschlicherweise von einer Quadratwurzel. Unbedingt präzise $\\sqrt[k]{|c_k|}$ mit dem Limes superior angeben.",
+    "source": {
+      "protocol_index": 24,
+      "examiners": [
+        "Prof. Dr. Matthias Scherer",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2022
+    }
+  }
+]

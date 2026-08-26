@@ -1,0 +1,92 @@
+[
+  {
+    "id": "proto25_01",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie lautet der Satz über inverse Funktionen (Umkehrsatz) und wie wendet man ihn auf eine affine Abbildung $f(x) = Ax + b$ an?",
+    "answer": "**Satz über inverse Funktionen:**\nSei $U \\subseteq \\mathbb{R}^n$ offen und $f \\in C^1(U, \\mathbb{R}^n)$. Sei $x_0 \\in U$ ein Punkt, an dem die Jacobi-Matrix $Df(x_0) \\in \\mathbb{R}^{n \\times n}$ **invertierbar** ist (d.h. $\\det Df(x_0) \\neq 0$).\nDann existieren:\n1. eine offene Umgebung $V \\subseteq U$ von $x_0$ und eine offene Umgebung $W \\subseteq \\mathbb{R}^n$ von $y_0 = f(x_0)$,\n2. sodass $f|_V \\colon V \\to W$ bijektiv ist und die Umkehrfunktion $f^{-1} \\colon W \\to V$ stetig differenzierbar ($C^1$) ist.\n3. Für die Ableitung der Umkehrfunktion gilt: $D(f^{-1})(y_0) = (Df(x_0))^{-1}$.\n\n**Anwendung auf affine Abbildungen $f(x) = Ax + b$ ($A \\in \\mathbb{R}^{n \\times n}, b \\in \\mathbb{R}^n$):**\n- Die Ableitung ist an jeder Stelle $x$ konstant: $Df(x) = A$.\n- Die Jacobi-Matrix ist invertierbar genau dann, wenn $A$ invertierbar ist ($\\det A \\neq 0$).\n- In diesem Fall ist $f$ nicht nur lokal, sondern global invertierbar mit $f^{-1}(y) = A^{-1}(y - b)$.",
+    "tips_and_pitfalls": "Prof. Ulbrich beginnt Prüfungen gerne mit der Querverbindung zwischen Linearer Algebra (Invertierbarkeit von Matrizen) und Analysis (lokale Invertierbarkeit von $C^1$-Funktionen via $\\det Df \\neq 0$).",
+    "source": {
+      "protocol_index": 25,
+      "examiners": [
+        "Prof. Michael Ulbrich",
+        "Prof. Barbara Wohlmuth"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto25_02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Wie wird eine quadratische Form $f(x) = x^T A x$ symmetrisiert, und wie lautet die Hesse-Matrix $H_f(x)$ für eine beliebige Matrix $A \\in \\mathbb{R}^{n \\times n}$?",
+    "answer": "**Quadratische Form und Symmetrisierung:**\nJede reelle quadratische Form $q(x) = x^T A x$ kann durch Zerlegung $A = A_{\\text{sym}} + A_{\\text{skew}}$ mit $A_{\\text{sym}} = \\frac{1}{2}(A + A^T)$ und $A_{\\text{skew}} = \\frac{1}{2}(A - A^T)$ dargestellt werden. Da für alle $x$ gilt:\n$$x^T A_{\\text{skew}} x = (x^T A_{\\text{skew}} x)^T = x^T A_{\\text{skew}}^T x = -x^T A_{\\text{skew}} x \\implies x^T A_{\\text{skew}} x = 0$$\nfolgt $x^T A x = x^T A_{\\text{sym}} x$. Die Matrix $A$ in $x^T A x$ ist also **nicht eindeutig**, die symmetrische Matrix $A_{\\text{sym}}$ hingegen schon.\n\n**Gradient und Hesse-Matrix:**\nFür $f(x) = x^T A x = \\sum_{i,j=1}^n a_{ij} x_i x_j$ gilt:\n- Gradient: $\\nabla f(x) = (A + A^T)x = 2 A_{\\text{sym}} x$.\n- Hesse-Matrix:\n  $$H_f(x) = A + A^T = 2 A_{\\text{sym}}$$\nNur falls $A$ bereits symmetrisch ist ($A = A^T$), vereinfacht sich dies zu $H_f(x) = 2A$.",
+    "tips_and_pitfalls": "Prüfungsfalle bei Prof. Wohlmuth: Zu sagen, die Hesse-Matrix sei $2A$. Für eine nicht-symmetrische Matrix $A$ ist $2A$ nicht symmetrisch, während die Hesse-Matrix nach dem Satz von Schwarz immer symmetrisch sein muss! Die korrekte Antwort lautet $H_f = A + A^T$.",
+    "source": {
+      "protocol_index": 25,
+      "examiners": [
+        "Prof. Michael Ulbrich",
+        "Prof. Barbara Wohlmuth"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto25_03",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 1,
+    "question": "Wie lautet der Satz von Rolle und wie beweist man ihn mithilfe des Satzes von Weierstraß vom Maximum und Minimum?",
+    "answer": "**Satz von Rolle:**\nSei $f \\colon [a, b] \\to \\mathbb{R}$ stetig auf $[a, b]$ und differenzierbar auf $(a, b)$ mit $f(a) = f(b)$.\nDann existiert mindestens ein $\\xi \\in (a, b)$ mit:\n$$f'(\\xi) = 0$$\n\n**Beweis:**\n1. Da $f$ stetig auf dem kompakten Intervall $[a, b]$ ist, nimmt $f$ nach dem **Satz von Weierstraß** sein globales Maximum $M := \\max_{x \\in [a,b]} f(x)$ und globales Minimum $m := \\min_{x \\in [a,b]} f(x)$ an.\n2. **Fall 1 ($M = m$):** $f$ ist konstant auf $[a, b]$. Dann gilt $f'(\\xi) = 0$ für alle $\\xi \\in (a, b)$.\n3. **Fall 2 ($M > m$):** Da $f(a) = f(b)$ gilt, können nicht sowohl Maximum als auch Minimum auf den Randpunkten $\\{a, b\\}$ liegen. Mindestens eines der beiden Extrema wird also in einem inneren Punkt $\\xi \\in (a, b)$ angenommen.\n4. Da $f$ in $\\xi$ ein lokales Extremum besitzt und in $\\xi$ differenzierbar ist, folgt nach dem **notwendigen Kriterium von Fermat** sofort $f'(\\xi) = 0$.",
+    "tips_and_pitfalls": "Der Beweis erfordert kein $C^1$ (keine stetige Differenzierbarkeit), sondern nutzt direkt Weierstraß + Fermat für lokale innere Extrema.",
+    "source": {
+      "protocol_index": 25,
+      "examiners": [
+        "Prof. Michael Ulbrich",
+        "Prof. Barbara Wohlmuth"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto25_04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 1,
+    "question": "Wie lautet der Mittelwertsatz der Differentialrechnung und wie beweist man ihn durch Zurückführung auf den Satz von Rolle?",
+    "answer": "**Mittelwertsatz der Differentialrechnung (MWS):**\nSei $f \\colon [a, b] \\to \\mathbb{R}$ stetig auf $[a, b]$ und differenzierbar auf $(a, b)$. Dann existiert ein Zwischenpunkt $\\xi \\in (a, b)$ mit:\n$$f'(\\xi) = \\frac{f(b) - f(a)}{b - a} \\iff f(b) - f(a) = f'(\\xi)(b - a)$$\n\n**Beweis (Zurückführung auf Rolle):**\nWir subtrahieren von $f$ die Sekantengleichung durch $(a, f(a))$ und $(b, f(b))$ und definieren die Hilfsfunktion $g \\colon [a, b] \\to \\mathbb{R}$:\n$$g(x) := f(x) - f(a) - \\frac{f(b) - f(a)}{b - a}(x - a)$$\n- $g$ ist stetig auf $[a, b]$ und differenzierbar auf $(a, b)$.\n- Es gilt $g(a) = 0$ und $g(b) = f(b) - f(a) - [f(b) - f(a)] = 0$, also $g(a) = g(b) = 0$.\n- Nach dem Satz von Rolle existiert ein $\\xi \\in (a, b)$ mit $g'(\\xi) = 0$.\n- Ableiten von $g$ ergibt $g'(x) = f'(x) - \\frac{f(b) - f(a)}{b - a}$.\n- Wegen $g'(\\xi) = 0$ folgt sofort $f'(\\xi) = \\frac{f(b) - f(a)}{b - a}$.",
+    "tips_and_pitfalls": "Geometrische Anschauung: An der Stelle $\\xi$ ist die Tangentensteigung der Funktion parallel zur Sekantensteigung zwischen den Intervallendpunkten.",
+    "source": {
+      "protocol_index": 25,
+      "examiners": [
+        "Prof. Michael Ulbrich",
+        "Prof. Barbara Wohlmuth"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto25_05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Wie lautet das Quotientenkriterium für unendliche Reihen, und wann liefert der Quotient aufeinanderfolgender Folgenglieder $\\frac{|x_{n+1}|}{|x_n|}$ Konvergenz einer Folge $(x_n)_{n \\in \\mathbb{N}}$ gegen 0?",
+    "answer": "**1. Quotientenkriterium für Reihen $\\sum_{n=1}^\\infty a_n$ ($a_n \\neq 0$):**\n- Gilt $\\limsup_{n \\to \\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| < 1$, so konvergiert die Reihe $\\sum a_n$ **absolut**.\n- Gilt $\\left|\\frac{a_{n+1}}{a_n}\\right| \\ge 1$ für fast alle $n$, so divergiert die Reihe $\\sum a_n$.\n- Ist der Grenzwert 1, so ist keine Entscheidung möglich.\n\n**2. Konvergenz von Folgen $(x_n)_{n \\in \\mathbb{N}}$ gegen 0:**\n- Existiert $q = \\lim_{n \\to \\infty} \\frac{|x_{n+1}|}{|x_n|}$ mit $q < 1$, so ist $(x_n)$ eine **Nullfolge** ($\\lim_{n \\to \\infty} x_n = 0$), da $|x_n| \\le C \\cdot q^n \\to 0$.\n\n**Wichtige Abgrenzungen und Fallen:**\n- Die bloße Bedingung $\\frac{|x_{n+1}|}{|x_n|} < 1$ für alle $n$ garantiert noch *nicht*, dass $x_n \\to 0$. Beispiel: $x_n = \\frac{1}{2} + \\frac{1}{n}$ fällt streng monoton, konvergiert aber gegen $\\frac{1}{2} \\neq 0$.\n- Für $x_n = (-1)^n \\frac{1}{2}$ gilt $\\frac{|x_{n+1}|}{|x_n|} = 1$, die Folge divergiert (oszilliert zwischen $\\pm 1/2$).\n- Für $x_n = (-1)^n \\frac{1}{n}$ gilt ebenfalls $\\lim \\frac{|x_{n+1}|}{|x_n|} = 1$, die Folge konvergiert gegen 0.",
+    "tips_and_pitfalls": "Im Protokoll verwechselte der Kandidat die reine Ungleichung $\\frac{|x_{n+1}|}{|x_n|} < 1$ mit der Limes-Bedingung $\\lim \\frac{|x_{n+1}|}{|x_n|} < 1$. Stets sauber zwischen Folgen-Konvergenz und Reihen-Konvergenzkriterien unterscheiden!",
+    "source": {
+      "protocol_index": 25,
+      "examiners": [
+        "Prof. Michael Ulbrich",
+        "Prof. Barbara Wohlmuth"
+      ],
+      "year": 2022
+    }
+  }
+]

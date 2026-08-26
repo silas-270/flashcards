@@ -1,0 +1,218 @@
+[
+  {
+    "id": "p08_q01",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Welche Standard-Vektorräume von Funktionen und Folgen treten typischerweise in der Analysis auf und welche Kriterien müssen für Untervektorräume erfüllt sein?",
+    "answer": "Typische Vektorräume in der Analysis über $\\mathbb{R}$ sind:\n\n1. **Funktionenräume** auf einem Intervall $[a, b]$:\n   - $C([a, b], \\mathbb{R})$: Vektorraum der stetigen reellwertigen Funktionen.\n   - $B([a, b], \\mathbb{R})$: Vektorraum der beschränkten Funktionen mit der Supremumsnorm $\\|f\\|_\\infty = \\sup_{x \\in [a, b]} |f(x)|$.\n   - $\\mathcal{R}([a, b], \\mathbb{R})$: Vektorraum der Regelfunktionen bzw. Riemann-integrierbaren Funktionen.\n   - $C^k([a, b], \\mathbb{R})$: $k$-mal stetig differenzierbare Funktionen ($k \\in \\mathbb{N} \\cup \\{\\infty\\}$).\n\n2. **Folgenräume**:\n   - $\\mathbb{R}^\\mathbb{N}$: Raum aller reellen Folgen $(a_n)_{n\\in\\mathbb{N}}$ mit komponentenweiser Addition $(a_n) + (b_n) = (a_n + b_n)$ und Skalarmultiplikation $\\lambda (a_n) = (\\lambda a_n)$.\n   - $\\ell^\\infty$: Unterraum der beschränkten reellen Folgen ($\\sup_{n\\in\\mathbb{N}} |a_n| < \\infty$).\n   - $c$: Unterraum der konvergenten reellen Folgen.\n   - $c_0$: Unterraum der Nullfolgen ($\\lim_{n\\to\\infty} a_n = 0$).\n   - $\\ell^p$: Unterraum der $p$-summierbaren Folgen ($\\sum_{n=1}^\\infty |a_n|^p < \\infty$).\n\n**Unterraumkriterium**: Eine Teilmenge $U \\subseteq V$ ist ein Untervektorraum, wenn $U \\neq \\emptyset$ (insbesondere $0 \\in U$), $u_1 + u_2 \\in U$ für alle $u_1, u_2 \\in U$ (Abgeschlossenheit bzgl. Addition) und $\\lambda u \\in U$ für alle $\\lambda \\in \\mathbb{R}, u \\in U$ (Abgeschlossenheit bzgl. Skalarmultiplikation).",
+    "tips_and_pitfalls": "Prüfer fragen gerne nach Beispielen für unendlichdimensionale Vektorräume aus der Analysis. Präzise zwischen dem Gesamtraum aller Folgen $\\mathbb{R}^\\mathbb{N}$ und Unterräumen wie $\\ell^\\infty$ oder $c_0$ unterscheiden und kurz die Abgeschlossenheit begründen (z. B. Summe und Vielfaches beschränkter Folgen sind beschränkt).",
+    "source": {
+      "protocol_index": 8,
+      "examiners": [
+        "Prof. Dr. Stefan Weltge",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "p08_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Unter welchen Bedingungen bildet die Lösungsmenge einer gewöhnlichen Differentialgleichung einen Vektorraum und wann ist dies nicht der Fall?",
+    "answer": "**Vektorraum als Lösungsmenge:**\nDie Lösungsmenge einer Differentialgleichung bildet genau dann einen reellen Vektorraum, wenn die Differentialgleichung **linear und homogen** ist, z. B. $y' = a(t)y$ oder $y' = A(t)y$.\n- *Begründung:* Der Differentialoperator $L(y) := y' - A(t)y$ ist eine lineare Abbildung zwischen Funktionenräumen ($L(\\alpha y_1 + \\beta y_2) = \\alpha L(y_1) + \\beta L(y_2)$). Der Lösungsraum der homogenen Gleichung ist der Kern $\\ker(L) = \\{y \\mid L(y) = 0\\}$, welcher als Kern einer linearen Abbildung stets ein Untervektorraum ist (der Dimension $n$).\n\n**Kein Vektorraum als Lösungsmenge:**\n1. **Anfangswertprobleme (AWP):** Für ein AWP $y' = Ay, y(t_0) = y_0$ mit $y_0 \\neq 0$ besteht die Lösungsmenge aus genau einer Funktion $\\{y^*\\}$. Da $y_0 \\neq 0$, ist die Nullfunktion $y \\equiv 0$ keine Lösung ($y(t_0) = 0 \\neq y_0$). Zudem ist für zwei Lösungen die Summe an der Stelle $t_0$ gleich $2y_0 \\neq y_0$.\n2. **Inhomogene lineare DGLs:** $y' = A(t)y + b(t)$ mit $b(t) \\not\\equiv 0$. Die Lösungsmenge ist ein affiner Raum $y_{\\text{part}} + \\ker(L)$, kein Untervektorraum (die Nullfunktion löst die Gleichung nicht).\n3. **Nichtlineare DGLs:** z. B. $y' = y^2$. Die Summe zweier Lösungen ist im Allgemeinen keine Lösung mehr.",
+    "tips_and_pitfalls": "Im Protokoll nannte der Kandidat spontan ein Anfangswertproblem als Gegenbeispiel für einen Vektorraum (da nur eine Lösung existiert und $0$ nicht enthalten ist). Der Prüfer akzeptierte dies voll, hatte aber auch inhomogene DGLs im Sinn. Beides sollte parat sein!",
+    "source": {
+      "protocol_index": 8,
+      "examiners": [
+        "Prof. Dr. Stefan Weltge",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "p08_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 1,
+    "question": "Wie ist der Lösungsraum eines linearen Gleichungssystems $Ax = b$ über $\\mathbb{R}$ algebraisch strukturiert und welche Lösungsfälle existieren in Abhängigkeit von den Rängen von $A$ und $(A \\mid b)$?",
+    "answer": "**Lösungsfälle (Rangkriterium von Rouché-Capelli):**\nSei $A \\in \\mathbb{R}^{m \\times n}$ und $b \\in \\mathbb{R}^m$.\n1. **Keine Lösung ($\\mathbb{L} = \\emptyset$):** Genau dann, wenn $\\operatorname{rang}(A) < \\operatorname{rang}(A \\mid b)$. In Zeilenstufenform entsteht eine Widerspruchszeile $(0 \\dots 0 \\mid d)$ mit $d \\neq 0$.\n2. **Eindeutige Lösung ($|\\mathbb{L}| = 1$):** Genau dann, wenn $\\operatorname{rang}(A) = \\operatorname{rang}(A \\mid b) = n$ (voller Spaltenrang).\n3. **Unendlich viele Lösungen ($|\\mathbb{L}| = \\infty$):** Genau dann, wenn $\\operatorname{rang}(A) = \\operatorname{rang}(A \\mid b) < n$. Es gibt $n - \\operatorname{rang}(A)$ freie Parameter.\n\n**Algebraische Struktur des Lösungsraums:**\n- Ist $b = 0$ (**homogenes System**), so ist der Lösungsraum $\\mathbb{L}_0 = \\ker(A)$ ein Untervektorraum von $\\mathbb{R}^n$ der Dimension $\\dim \\ker(A) = n - \\operatorname{rang}(A)$ (Dimensionssatz).\n- Ist $b \\neq 0$ (**inhomogenes System**) und das System lösbar mit einer Partikulärlösung $x_{\\text{part}}$ ($Ax_{\\text{part}} = b$), so ist die Lösungsmenge ein **affiner Unterraum**:\n  $$\\mathbb{L} = x_{\\text{part}} + \\ker(A) = \\{ x_{\\text{part}} + x_{\\text{hom}} \\mid Ax_{\\text{hom}} = 0 \\}.$$",
+    "tips_and_pitfalls": "Falle im Protokoll: Der Prüfling verlor sich in algorithmischen Methoden (Smith-Normalform, Gauß-Algorithmus), während der Prüfer nach der fundamentalen algebraischen Struktur fragte: Lösungsmenge = spezielle Lösung + Kern ($x_{\\text{part}} + \\ker(A)$). Auf klare Unterscheidung zwischen Vektorraum (homogen) und affinem Raum (inhomogen) achten.",
+    "source": {
+      "protocol_index": 8,
+      "examiners": [
+        "Prof. Dr. Stefan Weltge",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "p08_q04",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Nennen Sie typische Beispiele für lineare Operatoren auf unendlichdimensionalen Funktionenräumen und erläutern Sie fundamentale Unterschiede zu linearen Abbildungen in endlichdimensionalen Räumen.",
+    "answer": "**Beispiele für lineare Operatoren:**\n1. **Integrationsoperator:** $I: C([a, b]) \\to C([a, b]), \\; (If)(x) := \\int_a^x f(t)\\,dt$.\n   - Linearität: $I(\\alpha f + \\beta g) = \\alpha If + \\beta Ig$.\n   - Stetigkeit bzgl. $\\|\\cdot\\|_\\infty$: $\\|If\\|_\\infty \\le (b-a) \\|f\\|_\\infty$, also stetig mit Operatornorm $\\|I\\| = b-a$.\n2. **Ableitungsoperator:** $D: C^1([a, b]) \\to C([a, b]), \\; Df := f'$.\n   - Linearität: $D(\\alpha f + \\beta g) = \\alpha f' + \\beta g'$.\n   - Unstetigkeit bzgl. $\\|\\cdot\\|_\\infty$: Für $f_n(x) = \\sin(nx)$ gilt $\\|f_n\\|_\\infty = 1$, aber $\\|Df_n\\|_\\infty = \\|n \\cos(nx)\\|_\\infty = n \\to \\infty$. Somit ist $D$ unbeschränkt und unstetig.\n\n**Unterschiede endlich- vs. unendlichdimensional:**\n- **Stetigkeit:** In endlichdimensionalen normierten Räumen ist *jede* lineare Abbildung automatisch stetig. Im Unendlichdimensionalen gibt es unstetige lineare Operatoren.\n- **Basis und Darstellungsmatrizen:** Endlichdimensionale Räume besitzen endliche Basen, und Operatoren entsprechen Matrizen. Unendlichdimensionale Räume besitzen überabzählbare Hamel-Basen (algebraisch) oder Schauder-Basen (topologisch).\n- **Injektivität und Surjektivität:** Für Endomorphismen $T: V \\to V$ in endlichdimensionalen Räumen gilt: $T$ injektiv $\\iff T$ surjektiv $\\iff T$ bijektiv. Im Unendlichdimensionalen gilt dies nicht (z. B. Shift-Operatoren oder Integration/Differentiation: $D$ ist surjektiv auf $C([a,b])$, aber nicht injektiv da $\\ker(D) = \\operatorname{span}(\\mathbf{1})$).",
+    "tips_and_pitfalls": "Der Unterschied bezüglich der Stetigkeit von Ableitung vs. Integration ist ein absoluter Prüfungsklassiker: Integrieren glättet und ist stetig (beschränkt), Differenzieren verstärkt Oszillationen und ist unstetig (unbeschränkt).",
+    "source": {
+      "protocol_index": 8,
+      "examiners": [
+        "Prof. Dr. Stefan Weltge",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "p08_q05",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie lautet der lokale Existenz- und Eindeutigkeitssatz von Picard-Lindelöf für gewöhnliche Differentialgleichungen und wie skizziert man seinen Beweis?",
+    "answer": "**Satz von Picard-Lindelöf (lokale Version):**\nSei $D \\subseteq \\mathbb{R} \\times \\mathbb{R}^n$ offen, $(t_0, y_0) \\in D$ und $f: D \\to \\mathbb{R}^n$ stetig sowie lokal Lipschitz-stetig bezüglich der zweiten Variablen $y$, d. h. zu jedem $(t_0, y_0)$ gibt es eine Umgebung $U \\subseteq D$ und ein $L \\ge 0$ mit\n$$\\|f(t, y_1) - f(t, y_2)\\| \\le L \\|y_1 - y_2\\| \\quad \\forall (t, y_1), (t, y_2) \\in U.$$\nDann existiert ein $\\varepsilon > 0$, sodass das Anfangswertproblem\n$$y'(t) = f(t, y(t)), \\quad y(t_0) = y_0$$\nauf dem Intervall $I = [t_0 - \\varepsilon, t_0 + \\varepsilon]$ eine eindeutige stetig differenzierbare Lösung $y \\in C^1(I, \\mathbb{R}^n)$ besitzt.\n\n**Beweisskizze:**\n1. **Äquivalente Volterra-Integralgleichung:** Eine stetige Funktion $y: I \\to \\mathbb{R}^n$ löst das AWP genau dann, wenn sie die Integralgleichung erfüllt:\n   $$y(t) = y_0 + \\int_{t_0}^t f(s, y(s))\\,ds.$$\n2. **Banachraum aufsetzen:** Betrachte den metrischen Raum $X = \\{y \\in C(I, \\mathbb{R}^n) \\mid \\|y - y_0\\|_\\infty \\le r\\}$ mit Supremumsnorm $\\|y\\|_\\infty = \\sup_{t \\in I} \\|y(t)\\|$. Als abgeschlossene Teilmenge eines Banachraums ist $X$ vollständig.\n3. **Picard-Lindelöf-Operator:** Definiere $(Ty)(t) := y_0 + \\int_{t_0}^t f(s, y(s))\\,ds$.\n4. **Selbstabbildung & Kontraktion:** Wähle $\\varepsilon > 0$ so klein, dass:\n   - $\\|Ty - y_0\\|_\\infty \\le \\varepsilon M \\le r$ mit $M = \\sup_U \\|f\\|$ ($T$ bildet $X$ in sich ab).\n   - $\\|Ty_1 - Ty_2\\|_\\infty \\le L \\varepsilon \\|y_1 - y_2\\|_\\infty$ mit $L \\varepsilon < 1$ ($T$ ist eine strikte Kontraktion).\n5. **Anwendung des Banachschen Fixpunktsatzes:** Es existiert genau ein Fixpunkt $y^* = Ty^* \\in X$, welcher die eindeutige Lösung des AWP darstellt.",
+    "tips_and_pitfalls": "Wichtig: Die Stetigkeit von $f$ sichert nur die Existenz (Satz von Peano). Erst die Lipschitz-Stetigkeit liefert die Kontraktionseigenschaft für den Banachschen Fixpunktsatz und damit die Eindeutigkeit der Lösung.",
+    "source": {
+      "protocol_index": 8,
+      "examiners": [
+        "Prof. Dr. Stefan Weltge",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "p08_q06",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 3,
+    "question": "Formulieren Sie den Banachschen Fixpunktsatz und beweisen Sie die Existenz sowie Eindeutigkeit des Fixpunkts.",
+    "answer": "**Satz (Banachscher Fixpunktsatz):**\nSei $(X, d)$ ein nicht-leerer, vollständiger metrischer Raum und $f: X \\to X$ eine strikte Kontraktion, d. h. es existiert ein $L \\in [0, 1)$ mit\n$$d(f(x), f(y)) \\le L \\cdot d(x, y) \\quad \\forall x, y \\in X.$$\nDann besitzt $f$ genau einen Fixpunkt $x^* \\in X$ (d. h. $f(x^*) = x^*$). Für jeden beliebigen Startpunkt $x_0 \\in X$ konvergiert die Iterationsfolge $x_{n+1} := f(x_n)$ gegen $x^*$, und es gilt die a-priori Fehlerabschätzung $d(x_n, x^*) \\le \\frac{L^n}{1-L} d(x_0, x_1)$.\n\n**Beweis:**\n1. **Iterationsfolge ist Cauchy-Folge:**\n   Für benachbarte Glieder gilt per Induktion: $d(x_n, x_{n+1}) = d(f(x_{n-1}), f(x_n)) \\le L d(x_{n-1}, x_n) \\le \\dots \\le L^n d(x_0, x_1)$.\n   Für $m > n$ folgt mit der Dreiecksungleichung und der geometrischen Reihe:\n   $$d(x_n, x_m) \\le \\sum_{k=n}^{m-1} d(x_k, x_{k+1}) \\le \\sum_{k=n}^{m-1} L^k d(x_0, x_1) \\le L^n d(x_0, x_1) \\sum_{j=0}^\\infty L^j = \\frac{L^n}{1-L} d(x_0, x_1).$$\n   Wegen $L < 1$ konvergiert $\\frac{L^n}{1-L} d(x_0, x_1) \\xrightarrow{n\\to\\infty} 0$. Folglich ist $(x_n)_{n\\in\\mathbb{N}}$ eine Cauchy-Folge in $(X, d)$.\n2. **Existenz des Fixpunkts:**\n   Da $(X, d)$ vollständig ist, existiert der Grenzwert $x^* = \\lim_{n\\to\\infty} x_n \\in X$.\n   Da $f$ lipschitz-stetig (und damit stetig) ist, darf der Limes mit $f$ vertauscht werden:\n   $$x^* = \\lim_{n\\to\\infty} x_{n+1} = \\lim_{n\\to\\infty} f(x_n) = f\\left(\\lim_{n\\to\\infty} x_n\\right) = f(x^*).$$\n   Also ist $x^*$ ein Fixpunkt.\n3. **Eindeutigkeit:**\n   Seien $x^*, y^* \\in X$ zwei Fixpunkte mit $f(x^*) = x^*$ und $f(y^*) = y^*$. Dann gilt:\n   $$d(x^*, y^*) = d(f(x^*), f(y^*)) \\le L \\cdot d(x^*, y^*) \\iff (1 - L) d(x^*, y^*) \\le 0.$$\n   Wegen $1 - L > 0$ und $d(x^*, y^*) \\ge 0$ folgt zwingend $d(x^*, y^*) = 0$, also $x^* = y^*$.",
+    "tips_and_pitfalls": "Häufige Prüfungsnachfrage: Warum ist $(x_n)$ eine Cauchy-Folge? Es reicht nicht zu zeigen, dass $d(x_n, x_{n+1}) \\to 0$ (Gegenbeispiel: $s_n = \\sum_{k=1}^n \\frac{1}{k}$). Man muss zwingend die Dreiecksungleichung für $d(x_n, x_m)$ anwenden und die Konvergenz der geometrischen Reihe $\\sum L^k$ nutzen!",
+    "source": {
+      "protocol_index": 8,
+      "examiners": [
+        "Prof. Dr. Stefan Weltge",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "p08_q07",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie ist der Lösungsraum der Fixpunktgleichung $Ax = x$ für eine quadratische Matrix $A \\in \\mathbb{R}^{n \\times n}$ charakterisiert?",
+    "answer": "Die Gleichung $Ax = x$ lässt sich als homogenes lineares Gleichungssystem umformen:\n$$Ax = 1 \\cdot x \\iff (A - I_n)x = 0.$$\nDer Lösungsraum ist der Kern $\\ker(A - I_n)$:\n- **Fall 1: $\\lambda = 1$ ist ein Eigenwert von $A$** (d. h. $\\det(A - I_n) = 0$).\n  Der Lösungsraum ist genau der **Eigenraum** zum Eigenwert $1$:\n  $$\\operatorname{Eig}(A, 1) = \\ker(A - I_n) = \\{x \\in \\mathbb{R}^n \\mid Ax = x\\}.$$\n  Die Dimension dieses Unterraums entspricht der geometrischen Vielfachheit des Eigenwerts $1$.\n- **Fall 2: $\\lambda = 1$ ist kein Eigenwert von $A$** (d. h. $\\det(A - I_n) \\neq 0$).\n  Die Matrix $(A - I_n)$ ist invertierbar, und der Lösungsraum ist der triviale Unterraum $\\{0\\}$.",
+    "tips_and_pitfalls": "Achtung bei der Begrifflichkeit: Der Eigenraum $\\operatorname{Eig}(A, 1)$ enthält per Definition auch den Nullvektor $0$ (damit er ein Untervektorraum ist), während Eigenvektoren per Definition ungleich null sein müssen ($v \\neq 0$).",
+    "source": {
+      "protocol_index": 8,
+      "examiners": [
+        "Prof. Dr. Stefan Weltge",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "p08_q08",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie ist das Matrixexponential $e^A$ für $A \\in \\mathbb{R}^{n \\times n}$ definiert, warum konvergiert die Reihe für jede Matrix, und wie löst es das lineare System $x' = Ax$?",
+    "answer": "**Definition des Matrixexponentials:**\nFür $A \\in \\mathbb{R}^{n \\times n}$ ist das Matrixexponential definiert als die Potenzreihe\n$$e^A := \\sum_{k=0}^\\infty \\frac{A^k}{k!} = I_n + A + \\frac{A^2}{2!} + \\frac{A^3}{3!} + \\dots$$\n\n**Konvergenzbeweis:**\nWähle eine beliebige submultiplikative Matrixnorm $\\|\\cdot\\|$ auf $\\mathbb{R}^{n \\times n}$ (für die $\\|AB\\| \\le \\|A\\| \\cdot \\|B\\|$ und $\\|A^k\\| \\le \\|A\\|^k$ gilt). Dann gilt:\n$$\\sum_{k=0}^\\infty \\left\\| \\frac{A^k}{k!} \\right\\| \\le \\sum_{k=0}^\\infty \\frac{\\|A\\|^k}{k!} = e^{\\|A\\|} < \\infty.$$\nDa die reelle Exponentialreihe den Konvergenzradius $\\infty$ besitzt und $\\mathbb{R}^{n \\times n}$ als endlichdimensionaler normierter Raum vollständig (ein Banachraum) ist, konvergiert die Reihe absolut und gleichmäßig auf kompakten Teilmengen für *jede* Matrix $A$.\n\n**Lösung des linearen Systems $x'(t) = Ax(t)$:**\n- Gliedweises Differenzieren der Reihe liefert $\\frac{d}{dt} e^{tA} = A e^{tA} = e^{tA} A$.\n- Für das Anfangswertproblem $x'(t) = Ax(t), \\; x(0) = x_0$ ist die eindeutige Lösung gegeben durch:\n  $$x(t) = e^{tA} x_0.$$\n- Die Spalten der Fundamentalmatrix $\\Phi(t) = e^{tA}$ bilden eine Basis des $n$-dimensionalen Lösungsraums des homogenen Systems.",
+    "tips_and_pitfalls": "Wichtige Rechenregel-Falle: $e^{A+B} = e^A e^B$ gilt im Allgemeinen *nur*, wenn $A$ und $B$ kommutieren ($AB = BA$). Zudem: Die Spalten von $e^{tA}$ spannen den gesamten Lösungsraum auf.",
+    "source": {
+      "protocol_index": 8,
+      "examiners": [
+        "Prof. Dr. Stefan Weltge",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "p08_q09",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 3,
+    "question": "Wie lässt sich das Matrixexponential $e^{tA}$ für eine beliebige Matrix $A \\in \\mathbb{R}^{n \\times n}$ mithilfe der Jordan-Normalform berechnen?",
+    "answer": "**Berechnungsschritte via Jordan-Normalform (bzw. Jordan-Chevalley-Zerlegung):**\n\n1. **Transformation auf Jordan-Normalform:**\n   Es existiert eine invertierbare Matrix $S \\in \\mathbb{C}^{n \\times n}$, sodass $A = S J S^{-1}$, wobei $J$ in Jordan-Normalform vorliegt.\n   Wegen $(S J S^{-1})^k = S J^k S^{-1}$ lässt sich die Basistransformation aus der Exponentialreihe herausziehen:\n   $$e^{tA} = e^{t S J S^{-1}} = S e^{tJ} S^{-1}.$$\n\n2. **Zerlegung in Diagonal- und Nilpotent-Anteil:**\n   Die Jordan-Matrix zerfällt in $J = D + N$, wobei $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$ die Diagonalmatrix der Eigenwerte ist und $N$ eine strikte obere Dreiecksmatrix (nilpotent mit $N^m = 0$ für ein $m \\le n$) darstellt.\n   Da $D$ und $N$ blockweise diagonal sind und $\\lambda I_k$ mit jeder $k \\times k$-Matrix kommutiert, gilt $DN = ND$.\n\n3. **Anwendung der Funktionalgleichung:**\n   Da $tD$ und $tN$ kommutieren, gilt:\n   $$e^{tJ} = e^{t(D + N)} = e^{tD} \\cdot e^{tN}.$$\n\n4. **Explizite Berechnung der Teilterme:**\n   - **Diagonalteil:** $e^{tD} = \\operatorname{diag}(e^{t\\lambda_1}, e^{t\\lambda_2}, \\dots, e^{t\\lambda_n})$.\n   - **Nilpotenter Teil:** Da $N^m = 0$, bricht die Reihe nach endlich vielen Termen ab:\n     $$e^{tN} = I + tN + \\frac{t^2}{2!} N^2 + \\dots + \\frac{t^{m-1}}{(m-1)!} N^{m-1}.$$\n\n5. **Zusammensetzen:**\n   $$e^{tA} = S \\cdot e^{tD} \\cdot e^{tN} \\cdot S^{-1}.$$",
+    "tips_and_pitfalls": "Im Protokoll ließ der Prüfer den Kandidaten diese Herleitung ausführlich ohne Unterbrechung erklären. Entscheidend ist die Begründung, warum $e^{t(D+N)} = e^{tD} e^{tN}$ gilt: weil $D$ und $N$ kommutieren ($DN = ND$). Zudem bricht die Reihe für $e^{tN}$ wegen der Nilpotenz nach endlich vielen Schritten ab.",
+    "source": {
+      "protocol_index": 8,
+      "examiners": [
+        "Prof. Dr. Stefan Weltge",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "p08_q10",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 3,
+    "question": "Definieren Sie die Äquivalenz von Normen und beweisen Sie, dass auf einem endlichdimensionalen reellen Vektorraum alle Normen zueinander äquivalent sind.",
+    "answer": "**Definition:**\nZwei Normen $\\|\\cdot\\|_a$ und $\\|\\cdot\\|_b$ auf einem Vektorraum $V$ heißen **äquivalent**, wenn positive Konstanten $c_1, c_2 > 0$ existieren, sodass für alle $x \\in V$ gilt:\n$$c_1 \\|x\\|_a \\le \\|x\\|_b \\le c_2 \\|x\\|_a.$$\n\n**Beweis für $V = \\mathbb{R}^n$:**\nDa Normäquivalenz eine Äquivalenzrelation ist, genügt es zu zeigen, dass jede beliebige Norm $\\|\\cdot\\|$ auf $\\mathbb{R}^n$ zur Maximumsnorm $\\|\\cdot\\|_\\infty$ äquivalent ist.\n\n1. **Obere Schranke:**\n   Sei $x = \\sum_{i=1}^n x_i e_i \\in \\mathbb{R}^n$ bzgl. der Standardbasis $(e_1, \\dots, e_n)$. Mit der Dreiecksungleichung gilt:\n   $$\\|x\\| = \\left\\| \\sum_{i=1}^n x_i e_i \\right\\| \\le \\sum_{i=1}^n |x_i| \\|e_i\\| \\le \\left(\\sum_{i=1}^n \\|e_i\\|\\right) \\max_{i=1,\\dots,n} |x_i| = C_2 \\|x\\|_\\infty$$\n   mit $C_2 := \\sum_{i=1}^n \\|e_i\\| > 0$.\n\n2. **Stetigkeit von $\\|\\cdot\\|$:**\n   Aus der umgekehrten Dreiecksungleichung folgt für alle $x, y \\in \\mathbb{R}^n$:\n   $$|\\|x\\| - \\|y\\|| \\le \\|x - y\\| \\le C_2 \\|x - y\\|_\\infty.$$\n   Folglich ist die Abbildung $\\|\\cdot\\|: (\\mathbb{R}^n, \\|\\cdot\\|_\\infty) \\to \\mathbb{R}$ (Lipschitz-)stetig.\n\n3. **Untere Schranke via Kompaktheit (Satz von Heine-Borel & Satz vom Minimum):**\n   Die Einheitssphäre $S_\\infty := \\{x \\in \\mathbb{R}^n \\mid \\|x\\|_\\infty = 1\\}$ ist bezüglich $\\|\\cdot\\|_\\infty$ abgeschlossen und beschränkt, also nach dem Satz von Heine-Borel **kompakt**.\n   Da $\\|\\cdot\\|$ stetig ist, nimmt sie nach dem Satz von Weierstraß (Extremwertsatz) auf $S_\\infty$ ihr Minimum an:\n   $$C_1 := \\min_{x \\in S_\\infty} \\|x\\| = \\|x^*\\| \\quad \\text{für ein } x^* \\in S_\\infty.$$\n   Da $0 \\notin S_\\infty$ und $\\|\\cdot\\|$ positiv definit ist, gilt $C_1 > 0$.\n\n4. **Abschluss:**\n   Für jedes $x \\neq 0$ liegt $\\frac{x}{\\|x\\|_\\infty}$ auf $S_\\infty$. Daher gilt:\n   $$\\left\\| \\frac{x}{\\|x\\|_\\infty} \\right\\| \\ge C_1 \\iff \\|x\\| \\ge C_1 \\|x\\|_\\infty.$$\n   Zusammen ergibt sich: $C_1 \\|x\\|_\\infty \\le \\|x\\| \\le C_2 \\|x\\|_\\infty$.",
+    "tips_and_pitfalls": "Zentraler Prüfungs-Knackpunkt: Warum nimmt die Norm ihr Minimum auf der Einheitssphäre an? Die Argumentationskette muss lückenlos sitzen: 1. $\\|\\cdot\\|$ ist stetig bzgl. $\\|\\cdot\\|_\\infty$; 2. $S_\\infty$ ist abgeschlossen & beschränkt $\\implies$ kompakt nach Heine-Borel (nur im Endlichdimensionalen!); 3. Stetige Funktion auf Kompaktum nimmt Minimum an; 4. $C_1 > 0$ da $0 \\notin S_\\infty$. Im Unendlichdimensionalen ist die Einheitssphäre nie kompakt (Rieszscher Auswahlsatz), weshalb Normen dort nicht äquivalent sein müssen.",
+    "source": {
+      "protocol_index": 8,
+      "examiners": [
+        "Prof. Dr. Stefan Weltge",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "p08_q11",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie bestimmt man lokale Extrema einer zweimal stetig differenzierbaren Funktion $f: \\mathbb{R}^n \\to \\mathbb{R}$ und wie begründet man die Kriterien mithilfe der mehrdimensionalen Taylor-Entwicklung?",
+    "answer": "**Kriterien für lokale Extrema:**\n1. **Notwendige Bedingung (1. Ordnung):**\n   Ein Punkt $x_0 \\in \\mathbb{R}^n$ kann nur dann ein lokales Extremum sein, wenn er ein kritischer (stationärer) Punkt ist, d. h.\n   $$\\nabla f(x_0) = 0.$$\n   *Geometrische Begründung:* Der Gradient $\\nabla f(x_0)$ zeigt in Richtung des steilsten Anstiegs. Wäre $\\nabla f(x_0) \\neq 0$, so wäre die Richtungsableitung in Gradientenrichtung positiv, und der Funktionswert würde in einer Richtung steigen und in Gegenrichtung fallen.\n\n2. **Hinreichende Bedingung (2. Ordnung via Hesse-Matrix $H_f(x_0)$):**\n   Ist $\\nabla f(x_0) = 0$, so entscheidet die Definitheit der symmetrischen Hesse-Matrix $H_f(x_0) = \\left( \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(x_0) \\right)_{i,j=1}^n$:\n   - $H_f(x_0)$ **positiv definit** ($h^T H_f(x_0) h > 0 \\; \\forall h \\neq 0$) $\\implies$ **striktes lokales Minimum** bei $x_0$.\n   - $H_f(x_0)$ **negativ definit** ($h^T H_f(x_0) h < 0 \\; \\forall h \\neq 0$) $\\implies$ **striktes lokales Maximum** bei $x_0$.\n   - $H_f(x_0)$ **indefinit** (sowohl positive als auch negative Eigenwerte) $\\implies$ **Sattelpunkt** (kein Extremum).\n   - $H_f(x_0)$ **semidefinit** (Eigenwerte $\\ge 0$ oder $\\le 0$, mindestens einer gleich 0) $\\implies$ keine Entscheidung 2. Ordnung möglich (höhere Ableitungen nötig).\n\n**Herleitung via Taylor-Entwicklung:**\nFür $f \\in C^2(\\mathbb{R}^n, \\mathbb{R})$ lautet die Taylor-Formel um $x_0$ mit $h \\in \\mathbb{R}^n$:\n$$f(x_0 + h) = f(x_0) + \\nabla f(x_0)^T h + \\frac{1}{2} h^T H_f(x_0) h + R_2(h),$$\nwobei $\\lim_{h \\to 0} \\frac{R_2(h)}{\\|h\\|^2} = 0$.\nAn einem stationären Punkt verschwindet das lineare Glied $\\nabla f(x_0)^T h = 0$. Für hinreichend kleines $\\|h\\|$ dominiert der quadratische Term:\nIst $H_f(x_0)$ positiv definit, so gibt es $\\lambda_{\\min} > 0$ mit $h^T H_f(x_0) h \\ge \\lambda_{\\min} \\|h\\|^2$. Für $\\|h\\| < \\delta$ gilt daher:\n$$f(x_0 + h) - f(x_0) = \\frac{1}{2} h^T H_f(x_0) h + R_2(h) \\ge \\left(\\frac{1}{2}\\lambda_{\\min} + \\frac{R_2(h)}{\\|h\\|^2}\\right) \\|h\\|^2 > 0,$$\nwomit $f(x_0 + h) > f(x_0)$ für alle $h \\neq 0$ mit $\\|h\\| < \\delta$ gilt (striktes Minimum).",
+    "tips_and_pitfalls": "In mündlichen Prüfungen wird genau diese Herleitung über die mehrdimensionale Taylor-Entwicklung geschätzt: Erst erklären, warum das lineare Glied verschwindet ($\\nabla f = 0$), und dann zeigen, wie die quadratische Form $h^T H_f(x_0) h$ für kleine $\\|h\\|$ das Vorzeichen von $f(x_0+h) - f(x_0)$ bestimmt.",
+    "source": {
+      "protocol_index": 8,
+      "examiners": [
+        "Prof. Dr. Stefan Weltge",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "p08_q12",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 2,
+    "question": "Was beschreibt die Determinante einer Matrix $A \\in \\mathbb{R}^{n \\times n}$ geometrisch und wie erklärt sich der Zusammenhang zwischen $\\det(A) = 0$ und der linearen Abhängigkeit der Spaltenvektoren?",
+    "answer": "**Geometrische Bedeutung:**\nFür eine Matrix $A = (v_1 \\mid v_2 \\mid \\dots \\mid v_n) \\in \\mathbb{R}^{n \\times n}$ beschreibt der Betrag $|\\det(A)|$ das $n$-dimensionale **Volumen des Parallelotops** (Spats), das von den Spaltenvektoren $v_1, \\dots, v_n$ aufgespannt wird:\n$$P(v_1, \\dots, v_n) = \\left\\{ \\sum_{i=1}^n \\alpha_i v_i \\;\\middle|\\; 0 \\le \\alpha_i \\le 1 \\right\\}, \\quad \\operatorname{Vol}_n(P) = |\\det(A)|.$$\nDas Vorzeichen $\\operatorname{sgn}(\\det(A))$ gibt die **Orientierung** der Basis $(v_1, \\dots, v_n)$ an ($+1$ für rechtshändige, $-1$ für linkshändige Systeme).\n\n**Zusammenhang mit linearer Abhängigkeit:**\n- Sind die Spaltenvektoren $v_1, \\dots, v_n$ **linear abhängig**, so lässt sich mindestens ein Vektor $v_k$ als Linearkombination der übrigen darstellen: $v_k = \\sum_{j \\neq k} c_j v_j$.\n- Geometrisch bedeutet dies, dass der Vektor $v_k$ im von den restlichen Vektoren aufgespannten Untervektorraum der Dimension $\\le n-1$ liegt.\n- Das gesamte aufgespannte Parallelotop ist somit in einen echten Unterraum eingebettet und besitzt im $n$-dimensionalen Raum keine \"Höhe\" bzw. \"Dicke\". Sein $n$-dimensionales Volumen ist daher $0$, was $\\det(A) = 0$ impliziert.\n- **Beispiel im $\\mathbb{R}^3$:** Drei linear abhängige Vektoren spannen höchstens eine 2D-Ebene oder eine 1D-Gerade auf. Der 3D-Körper degeneriert zu einer Fläche in der Ebene mit 3D-Volumen $\\operatorname{Vol}_3 = |\\det(A)| = 0$.",
+    "tips_and_pitfalls": "Zur Veranschaulichung im Prüfungsgespräch eignet sich besonders die 2D- (Parallelogrammfläche) und 3D-Anschauung (Spatvolumen). Die Argumentation \"Vektoren liegen in einer Ebene $\\implies$ Höhe ist $0 \\implies$ Spatvolumen ist $0$\" ist anschaulich, präzise und überzeugt Prüfer sofort.",
+    "source": {
+      "protocol_index": 8,
+      "examiners": [
+        "Prof. Dr. Stefan Weltge",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2021
+    }
+  }
+]

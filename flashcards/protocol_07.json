@@ -1,0 +1,146 @@
+[
+  {
+    "id": "protocol_07_card_01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 1,
+    "question": "Was beschreibt die Determinante einer reellen Matrix $A \\in \\mathbb{R}^{n \\times n}$ geometrisch, und welche Bedeutung hat ihr Vorzeichen?",
+    "answer": "Geometrisch beschreibt $|\\det(A)|$ den **Volumenänderungsfaktor** (bzw. Flächeninhaltsfaktor in 2D) der durch $A$ induzierten linearen Abbildung $x \\mapsto Ax$. Das Bild des $n$-dimensionalen Einheitswürfels (das von den Spaltenvektoren von $A$ aufgespannte Spat / Parallelepiped) hat das $n$-dimensionale Volumen $|\\det(A)|$.\n\nDas **Vorzeichen** von $\\det(A)$ kodiert die **Orientierung**:\n- $\\det(A) > 0$: Die Abbildung ist orientierungserhaltend (das Spaltensystem bildet eine positiv orientierte Basis bzw. behält das Rechtssystem/den Drehsinn bei).\n- $\\det(A) < 0$: Die Abbildung kehrt die Orientierung um (z. B. Spiegelung; im 2D-Fall kehrt sich der Umlaufsinn der Basisvektoren um).\n- $\\det(A) = 0$: Das Parallelepiped ist entartet (Volumen 0), die Spaltenvektoren sind linear abhängig.",
+    "tips_and_pitfalls": "Häufige Falle: Die Determinante ist nicht immer positiv! Das Vorzeichen kodiert die Orientierung (Umlaufsinn im $\\mathbb{R}^2$, Händigkeit/Rechtssystem im $\\mathbb{R}^3$). Prof. Lasser empfiehlt für geometrische Intuition das Buch 'Linear Algebra' von Peter Lax.",
+    "source": {
+      "protocol_index": 7,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Johannes Müller"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "protocol_07_card_02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 2,
+    "question": "Wie lautet die Leibniz-Formel für die Determinante einer Matrix $A \\in K^{n \\times n}$, und durch welche drei Axiome lässt sich die Determinante eindeutig charakterisieren?",
+    "answer": "**Leibniz-Formel:**\nFür $A = (a_{ij}) \\in K^{n \\times n}$ ist die Determinante definiert als:\n$$\\det(A) = \\sum_{\\sigma \\in S_n} \\operatorname{sgn}(\\sigma) \\prod_{i=1}^n a_{i, \\sigma(i)}$$\nwobei $S_n$ die symmetrische Gruppe der $n!$ Permutationen von $\\{1, \\dots, n\\}$ und $\\operatorname{sgn}(\\sigma) \\in \\{+1, -1\\}$ das Signum (Parität) der Permutation $\\sigma$ ist.\n\n**Axiomatische Charakterisierung (Weierstraß):**\nDie Determinante $\\det\\colon (K^n)^n \\to K$ ist die eindeutig bestimmte Abbildung auf den Spalten (bzw. Zeilen) einer Matrix, die:\n1. **Multilinear** ist (linear in jeder einzelnen Spalte),\n2. **Alternierend** ist ($\\det(A) = 0$, falls zwei Spalten identisch sind),\n3. **Normiert** ist ($\\det(I_n) = 1$ für die Einheitsmatrix $I_n$).",
+    "tips_and_pitfalls": "Vorsicht bei den Indexgrenzen: Das Produkt läuft von $i=1$ bis $n$ (nicht bei $0$ beginnen, es sei denn man indiziert 0-basiert). Prüfer fragen oft nach den drei Weierstraß-Axiomen (multilinear, alternierend, normiert) als konzeptioneller Definition.",
+    "source": {
+      "protocol_index": 7,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Johannes Müller"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "protocol_07_card_03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie ist das Eigenwertproblem für eine quadratische Matrix $A \\in K^{n \\times n}$ definiert, und wie leitet man daraus die Bestimmungsgleichung über das charakteristische Polynom her?",
+    "answer": "Ein Skalar $\\lambda \\in K$ heißt **Eigenwert** von $A$, wenn ein Vektor $v \\in K^n \\setminus \\{0\\}$ (**Eigenvektor**) existiert mit:\n$$A v = \\lambda v$$\nDies ist äquivalent zu:\n$$(\\lambda I_n - A) v = 0$$\nDa $v \\neq 0$ gefordert ist, bedeutet dies, dass die Matrix $(\\lambda I_n - A)$ einen nichttrivialen Kern besitzt:\n$$\\ker(\\lambda I_n - A) \\neq \\{0\\}$$\nEin lineares homogenes Gleichungssystem besitzt genau dann nichttriviale Lösungen, wenn die Koeffizientenmatrix nicht vollen Rang hat bzw. nicht invertierbar ist, also wenn ihre Determinante verschwindet:\n$$\\det(\\lambda I_n - A) = 0 \\quad (\\text{bzw. } \\det(A - \\lambda I_n) = 0)$$\nDas Polynom $\\chi_A(\\lambda) := \\det(\\lambda I_n - A)$ heißt **charakteristisches Polynom** von $A$. Die Eigenwerte von $A$ sind genau die Nullstellen von $\\chi_A$ in $K$.",
+    "tips_and_pitfalls": "Typische Prüfungsfalle: Beim Eigenvektor $v$ MUSS zwingend $v \\neq 0$ gefordert werden (da $A0 = \\lambda 0$ für alle $\\lambda$ trivialerweise gilt). Für den Eigenwert $\\lambda$ ist $\\lambda = 0$ jedoch zulässig (genau dann, wenn $\\det(A) = 0$).",
+    "source": {
+      "protocol_index": 7,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Johannes Müller"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "protocol_07_card_04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Besitzt jede reelle quadratische Matrix mindestens einen reellen Eigenwert? Begründen Sie anhand eines Standard-Gegenbeispiels.",
+    "answer": "**Nein.** Reelle Matrizen müssen im Allgemeinen keine reellen Eigenwerte besitzen.\n\n**Standard-Gegenbeispiel:**\nBetrachte die 2D-Drehmatrix um einen Winkel $\\theta \\notin \\{k\\pi : k \\in \\mathbb{Z}\\}$ (z. B. Drehung um $\\theta = \\frac{\\pi}{2}$ bzw. $90^\\circ$):\n$$R_{\\pi/2} = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$$\n\n**Begründung:**\n1. **Geometrisch:** Eine Drehung um $90^\\circ$ dreht jeden Vektor $v \\neq 0$ orthogonal zu seiner Ausgangsrichtung. Es gibt keinen reellen Vektor, der durch $R_{\\pi/2}$ lediglich skaliert wird ($R_{\\pi/2} v = \\lambda v$).\n2. **Algebraisch:** Das charakteristische Polynom lautet:\n$$\\chi(\\lambda) = \\det(\\lambda I_2 - R_{\\pi/2}) = \\det \\begin{pmatrix} \\lambda & 1 \\\\ -1 & \\lambda \\end{pmatrix} = \\lambda^2 + 1$$\nDie Nullstellen sind $\\lambda_{1,2} = \\pm i \\in \\mathbb{C} \\setminus \\mathbb{R}$. Da $\\chi$ keine reellen Nullstellen hat, existieren keine reellen Eigenwerte.",
+    "tips_and_pitfalls": "Gegenbeispiele immer parat haben! Prüfer fragen sehr gerne nach der Drehmatrix. Zusatzwissen: Jede reelle Matrix mit ungerader Dimension $n$ hat nach dem Zwischenwertsatz (Polynom ungeraden Grades) stets mindestens einen reellen Eigenwert.",
+    "source": {
+      "protocol_index": 7,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Johannes Müller"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "protocol_07_card_05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Wie ist die Konvergenz einer unendlichen Reihe definiert, und wie berechnet man den Konvergenzradius einer Potenzreihe $\\sum_{k=0}^\\infty c_k (x-a)^k$ nach Cauchy-Hadamard?",
+    "answer": "**Konvergenz einer unendlichen Reihe:**\nEine unendliche Reihe $\\sum_{k=0}^\\infty a_k$ konvergiert genau dann gegen einen Grenzwert $S$, wenn die Folge der Partialsummen $(s_n)_{n\\in\\mathbb{N}_0}$ mit $s_n := \\sum_{k=0}^n a_k$ konvergiert:\n$$\\sum_{k=0}^\\infty a_k = \\lim_{n \\to \\infty} s_n = S$$\n\n**Konvergenzradius einer Potenzreihe:**\nFür eine Potenzreihe $\\sum_{k=0}^\\infty c_k (x-a)^k$ mit Entwicklungspunkt $a \\in \\mathbb{R}$ (oder $\\mathbb{C}$) ist der **Konvergenzradius** $R \\in [0, \\infty]$ nach der **Formel von Cauchy-Hadamard** gegeben durch:\n$$R = \\frac{1}{\\limsup_{k \\to \\infty} \\sqrt[k]{|c_k|}}$$\n(mit den Vereinbarungen $\\frac{1}{0} = \\infty$ und $\\frac{1}{\\infty} = 0$).\n\n**Konvergenzverhalten:**\n- Für $|x - a| < R$ konvergiert die Reihe absolut.\n- Für $|x - a| > R$ divergiert die Reihe.\n- Für $|x - a| = R$ ist eine gesonderte Untersuchung der Randpunkte erforderlich.",
+    "tips_and_pitfalls": "Typischer Fehler im Protokoll: Potenzreihen beginnen standardmäßig bei $k=0$ (für den konstanten Term $c_0$). Bei Cauchy-Hadamard steht zwingend der Limes Superior $\\limsup$, da der gewöhnliche Limes der Wurzeln nicht immer existieren muss.",
+    "source": {
+      "protocol_index": 7,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Johannes Müller"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "protocol_07_card_06",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Bleibt die Stetigkeit unter punktweiser Konvergenz einer Folge stetiger Funktionen stets erhalten? Nennen Sie ein Standard-Gegenbeispiel und grenzen Sie punktweise von gleichmäßiger Konvergenz ab.",
+    "answer": "**Nein.** Der punktweise Limes einer Folge stetiger Funktionen ist im Allgemeinen **nicht** stetig.\n\n**Standard-Gegenbeispiel:**\nBetrachte die Folge stetiger Funktionen $f_n\\colon [0, 1] \\to \\mathbb{R}$ mit $f_n(x) = x^n$.\n- Für $x \\in [0, 1)$ gilt $\\lim_{n \\to \\infty} x^n = 0$.\n- Für $x = 1$ gilt $\\lim_{n \\to \\infty} 1^n = 1$.\nDie punktweise Grenzfunktion\n$$f(x) = \\begin{cases} 0, & x \\in [0, 1) \\\\ 1, & x = 1 \\end{cases}$$\nist bei $x = 1$ unstetig (Sprungstelle).\n\n**Unterschied zur gleichmäßigen Konvergenz:**\n- **Punktweise Konvergenz:** $\\forall x \\in D \\; \\forall \\varepsilon > 0 \\; \\exists N(x, \\varepsilon) \\in \\mathbb{N} \\; \\forall n \\ge N(x, \\varepsilon)\\colon |f_n(x) - f(x)| < \\varepsilon$. Der Index $N$ darf von $x$ abhängen.\n- **Gleichmäßige Konvergenz:** $\\forall \\varepsilon > 0 \\; \\exists N(\\varepsilon) \\in \\mathbb{N} \\; \\forall n \\ge N(\\varepsilon) \\; \\forall x \\in D\\colon |f_n(x) - f(x)| < \\varepsilon$, bzw. $\\lim_{n\\to\\infty} \\|f_n - f\\|_\\infty = 0$. Hier hängt $N$ nur von $\\varepsilon$ ab.",
+    "tips_and_pitfalls": "Das Gegenbeispiel $f_n(x) = x^n$ auf $[0,1]$ sollte man sofort parat haben und skizzieren können. Um Stetigkeit zu erhalten, wird die stärkere Eigenschaft der gleichmäßigen Konvergenz benötigt.",
+    "source": {
+      "protocol_index": 7,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Johannes Müller"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "protocol_07_card_07",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 3,
+    "question": "Beweisen Sie: Konvergiert eine Folge stetiger Funktionen $f_n\\colon D \\to \\mathbb{R}$ gleichmäßig gegen eine Grenzfunktion $f\\colon D \\to \\mathbb{R}$, so ist $f$ auf $D$ stetig.",
+    "answer": "**Beweis mittels $\\frac{\\varepsilon}{3}$-Abschätzung:**\nSei $a \\in D$ und $\\varepsilon > 0$ beliebig vorgegeben.\n\n1. **Gleichmäßige Konvergenz:**\nDa $f_n \\to f$ gleichmäßig auf $D$ konvergiert, existiert ein Index $N \\in \\mathbb{N}$, sodass für alle $x \\in D$ gilt:\n$$|f_N(x) - f(x)| < \\frac{\\varepsilon}{3}$$\nInsbesondere gilt dies auch an der Stelle $a$: $|f_N(a) - f(a)| < \\frac{\\varepsilon}{3}$.\n\n2. **Stetigkeit von $f_N$ im Punkt $a$:**\nDa $f_N$ stetig in $a$ ist, existiert ein $\\delta > 0$, sodass für alle $x \\in D$ mit $|x - a| < \\delta$ gilt:\n$$|f_N(x) - f_N(a)| < \\frac{\\varepsilon}{3}$$\n\n3. **Dreiecksungleichung (Einschieben von $f_N(x)$ und $f_N(a)$):**\nFür alle $x \\in D$ mit $|x - a| < \\delta$ folgt:\n$$\\begin{aligned}\n|f(x) - f(a)| &= |(f(x) - f_N(x)) + (f_N(x) - f_N(a)) + (f_N(a) - f(a))| \\\\\n&\\le |f(x) - f_N(x)| + |f_N(x) - f_N(a)| + |f_N(a) - f(a)| \\\\\n&< \\frac{\\varepsilon}{3} + \\frac{\\varepsilon}{3} + \\frac{\\varepsilon}{3} = \\varepsilon\n\\end{aligned}$$\nDamit ist $f$ stetig im Punkt $a$. Da $a \\in D$ beliebig gewählt war, ist $f$ auf ganz $D$ stetig.",
+    "tips_and_pitfalls": "Klassischer $\\varepsilon/3$-Beweis: Prüfer achten penibel auf die Reihenfolge der Quantoren! Erst $N$ via gleichmäßige Konvergenz wählen (unabhängig von $x$), dann $\\delta$ via Stetigkeit von $f_N$ im Punkt $a$ wählen. Der Trick besteht im geschickten Addieren und Subtrahieren von $f_N(x)$ und $f_N(a)$.",
+    "source": {
+      "protocol_index": 7,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Johannes Müller"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "protocol_07_card_08",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 3,
+    "question": "Wie beweist man, dass der Raum der stetigen Funktionen $(\\mathcal{C}([a, b]), \\|\\cdot\\|_\\infty)$ mit der Supremumsnorm ein Banachraum ist?",
+    "answer": "Ein normierter Raum heißt **Banachraum**, wenn er vollständig ist (d. h. jede Cauchyfolge konvergiert gegen ein Element des Raumes).\n\n**Beweisschritte:**\nSei $(f_n)_{n\\in\\mathbb{N}}$ eine Cauchyfolge in $(\\mathcal{C}([a,b]), \\|\\cdot\\|_\\infty)$, d. h. $\\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall n, m \\ge N\\colon \\|f_n - f_m\\|_\\infty < \\varepsilon$.\n\n1. **Punktweise Grenzfunktion konstruieren:**\nFür jedes feste $x \\in [a,b]$ gilt $|f_n(x) - f_m(x)| \\le \\|f_n - f_m\\|_\\infty < \\varepsilon$. Folglich ist $(f_n(x))_{n\\in\\mathbb{N}}$ eine reelle Cauchyfolge in $(\\mathbb{R}, |\\cdot|)$. Wegen der Vollständigkeit von $\\mathbb{R}$ existiert der Grenzwert:\n$$f(x) := \\lim_{n \\to \\infty} f_n(x)$$\n\n2. **Gleichmäßige Konvergenz $f_n \\to f$ zeigen:**\nIm Cauchy-Kriterium $|f_n(x) - f_m(x)| < \\varepsilon$ lässt man $m \\to \\infty$ laufen. Da der Betrag stetig ist, folgt:\n$$|f_n(x) - f(x)| \\le \\varepsilon \\quad \\forall n \\ge N, \\; \\forall x \\in [a,b]$$\nDies bedeutet $\\|f_n - f\\|_\\infty \\le \\varepsilon$ für alle $n \\ge N$, also $f_n \\to f$ gleichmäßig bzgl. $\\|\\cdot\\|_\\infty$.\n\n3. **Stetigkeit der Grenzfunktion $f$:**\nDa die $f_n$ stetig sind und $f_n \\to f$ gleichmäßig konvergiert, ist nach dem Stetigkeitssatz für gleichmäßige Grenzwerte auch $f \\in \\mathcal{C}([a,b])$.\n\nSomit besitzt jede Cauchyfolge in $\\mathcal{C}([a,b])$ einen Grenzwert in $\\mathcal{C}([a,b])$, der Raum ist vollständig.",
+    "tips_and_pitfalls": "Prof. Müller bezeichnete Schritt 1 als 'Ehrenrettung der punktweisen Konvergenz': Man nutzt punktweise Konvergenz und die Vollständigkeit von $\\mathbb{R}$, um die Kandidatenfunktion $f$ überhaupt erst zu definieren. Anschließend zeigt man $\\|f_n - f\\|_\\infty \\to 0$ und nutzt den $\\varepsilon/3$-Satz für $f \\in \\mathcal{C}^0$.",
+    "source": {
+      "protocol_index": 7,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Johannes Müller"
+      ],
+      "year": 2021
+    }
+  }
+]

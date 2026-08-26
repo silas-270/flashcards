@@ -1,0 +1,164 @@
+[
+  {
+    "id": "p69_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 1,
+    "question": "Wie wird die Darstellungsmatrix $M_{\\mathcal{B}_W}^{\\mathcal{B}_V}(\\Phi)$ einer linearen Abbildung $\\Phi \\colon V \\to W$ bezüglich geordneter Basen $\\mathcal{B}_V$ und $\\mathcal{B}_W$ konstruiert, und warum sind Linearität und Basiseigenschaften für die Wohldefiniertheit essenziell?",
+    "answer": "**1. Konstruktion der Darstellungsmatrix:**\nSeien $\\mathcal{B}_V = (v_1, \\dots, v_n)$ eine Basis von $V$ und $\\mathcal{B}_W = (w_1, \\dots, w_m)$ eine Basis von $W$.\nFür jeden Basisvektor $v_j \\in \\mathcal{B}_V$ lässt sich das Bild $\\Phi(v_j) \\in W$ eindeutig als Linearkombination der Basisvektoren von $\\mathcal{B}_W$ darstellen:\n$$\\Phi(v_j) = \\sum_{i=1}^m a_{ij} w_i$$\nDie Koeffizienten $(a_{1j}, a_{2j}, \\dots, a_{mj})^T$ bilden die **$j$-te Spalte** der Darstellungsmatrix $M_{\\mathcal{B}_W}^{\\mathcal{B}_V}(\\Phi) \\in K^{m \\times n}$.\n\n**2. Warum Linearität und Basiseigenschaften essenziell sind:**\n- **Basiseigenschaft von $\\mathcal{B}_V$:** Jeder Vektor $x \\in V$ besitzt eine eindeutige Darstellung $x = \\sum_{j=1}^n x_j v_j$. Durch die Werte $\\Phi(v_j)$ auf der Basis ist $\\Phi$ auf ganz $V$ eindeutig festgelegt.\n- **Linearität von $\\Phi$ (Additivität und Homogenität):** $\\Phi(x) = \\Phi\\left(\\sum_{j=1}^n x_j v_j\\right) = \\sum_{j=1}^n x_j \\Phi(v_j) = \\sum_{j=1}^n x_j \\sum_{i=1}^m a_{ij} w_i = \\sum_{i=1}^m \\left( \\sum_{j=1}^n a_{ij} x_j \\right) w_i$. Dies entspricht exakt dem Matrix-Vektor-Produkt $A x$.\n- **Basiseigenschaft von $\\mathcal{B}_W$ (Lineare Unabhängigkeit):** Garantiert die Eindeutigkeit der Matrixeinträge $a_{ij}$.",
+    "tips_and_pitfalls": "Spaltenkonvention merken: Die Bilder der Basisvektoren des *Definitionsraums* werden in die Spalten der Matrix geschrieben, dargestellt bezüglich der Basis des *Zielraums*.",
+    "source": {
+      "protocol_index": 69,
+      "examiners": [
+        "Prof. Dr. Lorenz Panny",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p69_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 1,
+    "question": "Wann heißen Vektoren in einem Prähilbertraum orthogonal, und wie beweist man, dass jedes Orthogonalsystem aus Nicht-Null-Vektoren $\\{s_1, \\dots, s_n\\}$ linear unabhängig ist?",
+    "answer": "**1. Definition:**\nZwei Vektoren $v, w$ in einem Vektorraum mit Skalarprodukt $\\langle \\cdot, \\cdot \\rangle$ heißen **orthogonal** ($v \\perp w$), wenn $\\langle v, w \\rangle = 0$.\nEine Menge $\\{s_1, \\dots, s_n\\}$ heißt **Orthogonalsystem**, wenn $\\langle s_i, s_j \\rangle = 0$ für alle $i \\neq j$.\n\n**2. Beweis der linearen Unabhängigkeit:**\nSei $\\{s_1, \\dots, s_n\\}$ ein Orthogonalsystem mit $s_k \\neq 0$ für alle $k$. Sei eine Linearkombination der Null gegeben:\n$$\\sum_{k=1}^n \\lambda_k s_k = 0$$\nWir bilden für ein beliebiges, festes $j \\in \\{1, \\dots, n\\}$ das Skalarprodukt mit $s_j$:\n$$0 = \\langle 0, s_j \\rangle = \\left\\langle \\sum_{k=1}^n \\lambda_k s_k, s_j \\right\\rangle = \\sum_{k=1}^n \\lambda_k \\langle s_k, s_j \\rangle$$\nDa $\\langle s_k, s_j \\rangle = 0$ für alle $k \\neq j$, vereinfacht sich die Summe zu:\n$$0 = \\lambda_j \\langle s_j, s_j \\rangle = \\lambda_j \\|s_j\\|^2$$\nDa $s_j \\neq 0$ ist, folgt aus der positiven Definitheit des Skalarprodukts $\\|s_j\\|^2 > 0$. Daraus folgt zwingend:\n$$\\lambda_j = 0$$\nDa dies für jedes $j \\in \\{1, \\dots, n\\}$ gilt, sind alle Koeffizienten null, und das System ist linear unabhängig.",
+    "tips_and_pitfalls": "Wesentliche Voraussetzung: Das System darf den Nullvektor nicht enthalten ($s_k \\neq 0$). Bei $s_j = 0$ wäre $\\|s_j\\|^2 = 0$ und $\\lambda_j$ beliebig wählbar.",
+    "source": {
+      "protocol_index": 69,
+      "examiners": [
+        "Prof. Dr. Lorenz Panny",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p69_q03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Gegeben sei der Raum $C([0, 1], \\mathbb{R})$ mit dem $L^2$-Skalarprodukt $\\langle f, g \\rangle = \\int_0^1 f(x)g(x)\\,\\mathrm{d}x$. Beweisen Sie: Wenn $f, g \\in C([0, 1], \\mathbb{R})$ nicht-negativ sind ($f(x) \\ge 0, g(x) \\ge 0$) und orthogonal zueinander stehen ($\\langle f, g \\rangle = 0$), dann gilt $f(x) \\cdot g(x) = 0$ für alle $x \\in [0, 1]$.",
+    "answer": "**Behauptung:** Für $f, g \\in C([0, 1])$ mit $f \\ge 0, g \\ge 0$ und $\\int_0^1 f(x)g(x)\\,\\mathrm{d}x = 0$ gilt $f(x)g(x) = 0$ für alle $x \\in [0, 1]$.\n\n**Beweis durch Widerspruch:**\nDefiniere $h(x) := f(x)g(x)$. Da $f$ und $g$ stetig und nicht-negativ sind, ist $h \\in C([0, 1])$ mit $h(x) \\ge 0$ für alle $x \\in [0, 1]$.\n\nAngenommen, es gibt einen Punkt $x_0 \\in [0, 1]$ mit $h(x_0) > 0$. \nSetze $\\varepsilon := \\frac{h(x_0)}{2} > 0$. Da $h$ stetig ist, existiert ein $\\delta > 0$, sodass für alle $x \\in [0, 1] \\cap (x_0 - \\delta, x_0 + \\delta)$ gilt:\n$$h(x) > h(x_0) - \\varepsilon = \\frac{h(x_0)}{2} > 0$$\nSei $I = [a, b] \\subseteq [0, 1] \\cap (x_0 - \\delta, x_0 + \\delta)$ ein echtes Teilintervall mit Länge $b - a > 0$. Dann lässt sich das Integral wie folgt nach unten abschätzen:\n$$\\int_0^1 h(x)\\,\\mathrm{d}x = \\int_{[0, 1] \\setminus I} h(x)\\,\\mathrm{d}x + \\int_I h(x)\\,\\mathrm{d}x \\ge 0 + \\int_a^b \\frac{h(x_0)}{2}\\,\\mathrm{d}x = \\frac{h(x_0)}{2} (b - a) > 0$$\nDies steht im direkten Widerspruch zur Voraussetzung $\\int_0^1 f(x)g(x)\\,\\mathrm{d}x = 0$.\nFolglich muss $f(x)g(x) = 0$ für alle $x \\in [0, 1]$ gelten.",
+    "tips_and_pitfalls": "Prüfer möchten hier die saubere Nutzung der Stetigkeit sehen: Eine stetige, nicht-negative Funktion, die an einer Stelle echt positiv ist, ist auf einer ganzen Umgebung echt positiv, womit ihr Integral strikt positiv sein muss.",
+    "source": {
+      "protocol_index": 69,
+      "examiners": [
+        "Prof. Dr. Lorenz Panny",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p69_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 3,
+    "question": "Betrachten Sie den linearen Differentialoperator $D^2 = \\frac{\\mathrm{d}^2}{\\mathrm{d}x^2}$ auf dem Vektorraum $C^\\infty(\\mathbb{R}, \\mathbb{R})$. Welche reellen Eigenwerte und Eigenfunktionen besitzt $D^2$, und wie folgt daraus, dass $\\dim(C^\\infty(\\mathbb{R})) = \\infty$ überabzählbar unendlich ist?",
+    "answer": "**1. Eigenwerte und Eigenfunktionen von $D^2 f = \\mu f$:**\n- **Positive Eigenwerte $\\mu = \\lambda^2 > 0$ (für $\\lambda > 0$):**\n  Die Funktionen $f_\\lambda(x) = e^{\\lambda x}$ (sowie $e^{-\\lambda x}, \\sinh(\\lambda x), \\cosh(\\lambda x)$) erfüllen:\n  $$D^2 e^{\\lambda x} = \\frac{\\mathrm{d}^2}{\\mathrm{d}x^2} e^{\\lambda x} = \\lambda^2 e^{\\lambda x}$$\n  Jedes $\\mu > 0$ ist also ein Eigenwert.\n- **Eigenwert $\\mu = 0$:**\n  Konstante Funktionen $f(x) = 1$ (und lineare $f(x) = x$) erfüllen $D^2 f = 0$.\n- **Negative Eigenwerte $\\mu = -\\omega^2 < 0$ (für $\\omega > 0$):**\n  Die trigonometrischen Funktionen $g_\\omega(x) = \\sin(\\omega x)$ und $\\cos(\\omega x)$ erfüllen:\n  $$D^2 \\sin(\\omega x) = -\\omega^2 \\sin(\\omega x)$$\n  Jedes $\\mu < 0$ ist somit ebenfalls ein Eigenwert.\n\n**2. Beweis der überabzählbaren Unendlichdimensionalität:**\nBetrachte die Familie von Funktionen $\\mathcal{F} = \\{e^{\\lambda x} \\mid \\lambda \\in \\mathbb{R}^+\\}$.\nFür jedes $\\lambda > 0$ ist $e^{\\lambda x}$ ein Eigenvektor zum Eigenwert $\\lambda^2$. Da für verschiedene $\\lambda_1 \\neq \\lambda_2$ auch die Eigenwerte $\\lambda_1^2 \\neq \\lambda_2^2$ verschieden sind, und Eigenvektoren zu paarweise verschiedenen Eigenwerten stets linear unabhängig sind, ist $\\mathcal{F}$ eine Familie linear unabhängiger Vektoren.\nDa die Indexmenge $\\mathbb{R}^+$ überabzählbar ist, enthält $C^\\infty(\\mathbb{R})$ ein überabzählbares System linear unabhängiger Vektoren. Eine Hamel-Basis von $C^\\infty(\\mathbb{R})$ muss daher überabzählbar viele Elemente besitzen, d.h. $\\dim(C^\\infty(\\mathbb{R})) = \\infty$ (überabzählbar).",
+    "tips_and_pitfalls": "Ein extrem eleganter Beweis für die Unendlichdimensionalität von Funktionenräumen: Man nutzt das fundamentale Resultat der Linearen Algebra, dass Eigenvektoren zu verschiedenen Eigenwerten linear unabhängig sind.",
+    "source": {
+      "protocol_index": 69,
+      "examiners": [
+        "Prof. Dr. Lorenz Panny",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p69_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Algebraische Strukturen & Grundlagen",
+    "difficulty": 2,
+    "question": "Was ist die Smith-Normalform einer ganzzahligen Matrix $A \\in \\mathbb{Z}^{m \\times n}$, wie lässt sie sich über Minoren berechnen, und wie liefert die Smith-Normalform einer $1 \\times n$-Matrix einen konstruktiven Beweis für das Lemma von Bézout?",
+    "answer": "**1. Definition der Smith-Normalform:**\nFür jede Matrix $A \\in \\mathbb{Z}^{m \\times n}$ über einem Hauptidealring (wie $\\mathbb{Z}$) existieren invertierbare ganzzahlige Matrizen $S \\in \\mathrm{GL}_m(\\mathbb{Z})$ und $T \\in \\mathrm{GL}_n(\\mathbb{Z})$, sodass:\n$$S A T = D = \\operatorname{diag}(d_1, d_2, \\dots, d_r, 0, \\dots, 0)$$\nmit Diagonalelementen $d_i \\in \\mathbb{N}_{\\ge 1}$, die die Teilbarkeitsbedingung $d_1 \\mid d_2 \\mid \\dots \\mid d_r$ erfüllen.\n\n**2. Berechnung über Determinantenminoren:**\nSei $\\Delta_k(A)$ der größte gemeinsame Teiler ($\\mathrm{ggT}$) aller $k \\times k$-Minoren (Unterdeterminanten) von $A$. Dann gilt:\n$$d_1 = \\Delta_1(A), \\quad d_1 d_2 = \\Delta_2(A), \\quad \\dots, \\quad d_1 d_2 \\dots d_k = \\Delta_k(A) \\implies d_k = \\frac{\\Delta_k(A)}{\\Delta_{k-1}(A)}$$\n\n**3. Zusammenhang mit dem Lemma von Bézout:**\nBetrachte eine $1 \\times n$-Matrix $A = (a_1, a_2, \\dots, a_n) \\in \\mathbb{Z}^{1 \\times n}$.\n- Der $1 \\times 1$-Minor-ggT ist $\\Delta_1(A) = \\mathrm{ggT}(a_1, \\dots, a_n) = d_1$.\n- Da $m=1$, ist die Smith-Normalform $S A T = (d_1, 0, \\dots, 0)$, wobei $S = (1)$ trivial ist.\n- Aus $A T = (d_1, 0, \\dots, 0)$ folgt beim Betrachten der ersten Spalte von $T = (t_{ij})$:\n$$\\sum_{j=1}^n a_j t_{j1} = d_1 = \\mathrm{ggT}(a_1, \\dots, a_n)$$\nDa $T \\in \\mathrm{GL}_n(\\mathbb{Z})$ ganzzahlige Einträge $t_{j1} \\in \\mathbb{Z}$ besitzt, liefert dies genau die **Bézout-Identität** $\\sum_{j=1}^n a_j x_j = \\mathrm{ggT}(a_1, \\dots, a_n)$.",
+    "tips_and_pitfalls": "Die Berechnung der Elementarteiler $d_k$ über Minoren vermeidet die aufwendigen euklidischen Zeilen- und Spaltenoperationen. Für $1 \\times n$-Matrizen ist das Verfahren identisch mit dem erweiterten euklidischen Algorithmus.",
+    "source": {
+      "protocol_index": 69,
+      "examiners": [
+        "Prof. Dr. Lorenz Panny",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p69_q06",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Formulieren Sie den Satz von Picard-Lindelöf für ein Anfangswertproblem $y'(t) = f(t, y(t)), y(t_0) = y_0$, und erläutern Sie das Verfahren der Picard-Iteration.",
+    "answer": "**1. Satz von Picard-Lindelöf:**\nSei $I \\subset \\mathbb{R}$ ein kompaktes Intervall mit $t_0 \\in I$, $G \\subseteq \\mathbb{R}^n$ offen mit $y_0 \\in G$, und $f \\colon I \\times G \\to \\mathbb{R}^n$ eine stetige Funktion, die bezüglich der zweiten Variablen gleichmäßig **Lipschitz-stetig** ist:\n$$\\|f(t, y_1) - f(t, y_2)\\| \\le L \\|y_1 - y_2\\| \\quad \\forall t \\in I, \\; y_1, y_2 \\in G$$\nDann existiert ein Intervall $J = [t_0 - \\delta, t_0 + \\delta] \\subseteq I$, auf dem das Anfangswertproblem\n$$y'(t) = f(t, y(t)), \\quad y(t_0) = y_0$$\neine **eindeutige** stetig differenzierbare Lösung $y \\colon J \\to G$ besitzt.\n\n**2. Picard-Iteration:**\nDas AWP ist äquivalent zur Volterra-Integralgleichung $y(t) = y_0 + \\int_{t_0}^t f(s, y(s))\\,\\mathrm{d}s = (T y)(t)$.\nDie Lösung wird als Fixpunkt des Integraloperators $T$ durch sukzessive Approximation konstruiert:\n$$y_0(t) = y_0, \\quad y_{k+1}(t) = y_0 + \\int_{t_0}^t f(s, y_k(s))\\,\\mathrm{d}s \\quad (k \\ge 0)$$\nNach dem Banachschen Fixpunktsatz konvergiert die Funktionenfolge $(y_k)_{k \\in \\mathbb{N}}$ auf $J$ **gleichmäßig** gegen die eindeutige Lösung $y(t)$.",
+    "tips_and_pitfalls": "Wichtig: Stetigkeit von $f$ allein liefert nach dem Satz von Peano nur die Existenz, aber NICHT die Eindeutigkeit. Für die Eindeutigkeit ist die Lipschitz-Stetigkeit in $y$ unerlässlich.",
+    "source": {
+      "protocol_index": 69,
+      "examiners": [
+        "Prof. Dr. Lorenz Panny",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p69_q07",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Wie ist die gleichmäßige Konvergenz einer Funktionenfolge $(f_k)_{k \\in \\mathbb{N}}$ definiert, und welche zentralen Sätze über Stetigkeit, Integration und Differentiation der Grenzfunktion gelten unter gleichmäßiger Konvergenz?",
+    "answer": "**1. Definition der gleichmäßigen Konvergenz:**\nEine Folge von Funktionen $f_k \\colon D \\to \\mathbb{R}$ konvergiert auf $D$ **gleichmäßig** gegen $f \\colon D \\to \\mathbb{R}$ ($f_k \\rightrightarrows f$), wenn:\n$$\\lim_{k \\to \\infty} \\sup_{x \\in D} |f_k(x) - f(x)| = 0 \\iff \\forall \\varepsilon > 0 \\; \\exists K \\in \\mathbb{N} \\; \\forall k \\ge K \\; \\forall x \\in D \\colon |f_k(x) - f(x)| < \\varepsilon$$\n\n**2. Zentrale Vertauschungssätze:**\n- **Stetigkeit der Grenzfunktion:** Sind alle $f_k$ stetig und konvergiert $f_k \\rightrightarrows f$ gleichmäßig auf $D$, so ist auch die Grenzfunktion $f$ **stetig** auf $D$.\n- **Vertauschung von Limes und Integral:** Sind $f_k \\in C([a, b])$ und $f_k \\rightrightarrows f$ gleichmäßig auf $[a, b]$, so gilt:\n$$\\lim_{k \\to \\infty} \\int_a^b f_k(x)\\,\\mathrm{d}x = \\int_a^b \\left( \\lim_{k \\to \\infty} f_k(x) \\right) \\mathrm{d}x = \\int_a^b f(x)\\,\\mathrm{d}x$$\n- **Vertauschung von Limes und Ableitung:** Seien $f_k \\colon [a, b] \\to \\mathbb{R}$ stetig differenzierbar. Konvergiert $f_k(x_0)$ für mindestens ein $x_0 \\in [a, b]$ und konvergiert die Folge der Ableitungen **gleichmäßig** $f_k' \\rightrightarrows g$ auf $[a, b]$, so konvergiert $f_k \\rightrightarrows f$ gleichmäßig auf $[a, b]$, $f$ ist differenzierbar und es gilt $f'(x) = g(x) = \\lim_{k \\to \\infty} f_k'(x)$.",
+    "tips_and_pitfalls": "Prüfungsfalle bei Differentiation: Es reicht NICHT, dass $f_k$ gleichmäßig konvergiert; die Ableitungsfolge $f_k'$ muss gleichmäßig konvergieren! (Klassisches Gegenbeispiel: $f_k(x) = \\frac{\\sin(k^2 x)}{k} \\rightrightarrows 0$, aber $f_k'(x) = k \\cos(k^2 x)$ divergiert unbeschränkt).",
+    "source": {
+      "protocol_index": 69,
+      "examiners": [
+        "Prof. Dr. Lorenz Panny",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p69_q08",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wann ist eine lineare Abbildung $x \\mapsto Ax$ auf $(\\mathbb{R}^n, \\|\\cdot\\|)$ eine Kontraktion im Sinne des Banachschen Fixpunktsatzes, und wie hängt diese Bedingung mit der Operatornorm bzw. den Singulärwerten von $A$ zusammen?",
+    "answer": "**1. Kontraktionsbedingung:**\nDie Abbildung $f(x) = Ax$ ist eine **strikt kontrahierende Selbstabbildung** auf $(\\mathbb{R}^n, \\|\\cdot\\|)$, wenn eine Konstante $\\lambda \\in [0, 1)$ existiert mit:\n$$\\|Ax - Ay\\| \\le \\lambda \\|x - y\\| \\quad \\forall x, y \\in \\mathbb{R}^n$$\nWegen der Linearität von $A$ ist dies äquivalent zu:\n$$\\|A(x - y)\\| \\le \\lambda \\|x - y\\| \\iff \\sup_{z \\neq 0} \\frac{\\|Az\\|}{\\|z\\|} \\le \\lambda < 1$$\n\n**2. Zusammenhang mit der Matrixnorm und Singulärwerten:**\n- Der Ausdruck $\\|A\\| := \\sup_{z \\neq 0} \\frac{\\|Az\\|}{\\|z\\|}$ ist genau die von der Vektornorm induzierte **Operatornorm** (Matrixnorm). $A$ ist also genau dann eine Kontraktion, wenn:\n$$\\|A\\| < 1$$\n- Bezüglich der euklidischen Norm $\\|\\cdot\\|_2$ ist die Matrixnorm gleich dem maximalen **Singulärwert** von $A$:\n$$\\|A\\|_2 = \\sigma_{\\max}(A) = \\sqrt{\\lambda_{\\max}(A^T A)}$$\nDie Kontraktionseigenschaft bezüglich der euklidischen Norm ist somit äquivalent zu:\n$$\\sigma_{\\max}(A) < 1$$",
+    "tips_and_pitfalls": "Achtung: Der Betrag des betragsgrößten Eigenwerts (Spektralradius $\\rho(A)$) genügt im Allgemeinen nicht, um eine Kontraktion bezüglich der 2-Norm zu garantieren (außer bei normalen/symmetrischen Matrizen, wo $\\|A\\|_2 = \\rho(A)$ gilt). Maßgeblich für die Norm ist der größte Singulärwert $\\sigma_{\\max}(A)$.",
+    "source": {
+      "protocol_index": 69,
+      "examiners": [
+        "Prof. Dr. Lorenz Panny",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p69_q09",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Wie sind die Singulärwerte einer Matrix $A \\in \\mathbb{R}^{m \\times n}$ definiert, und unter welchen Basiswechseln (Transformationsmatrizen $S$) bleiben die Singulärwerte invariant?",
+    "answer": "**1. Definition der Singulärwerte:**\nFür eine Matrix $A \\in \\mathbb{R}^{m \\times n}$ ist die Matrix $A^T A \\in \\mathbb{R}^{n \\times n}$ symmetrisch und positiv semidefinit. Ihre Eigenwerte sind somit alle reell und nicht-negativ: $\\lambda_1 \\ge \\lambda_2 \\ge \\dots \\ge \\lambda_n \\ge 0$.\nDie **Singulärwerte** $\\sigma_1, \\dots, \\sigma_n$ von $A$ sind definiert als:\n$$\\sigma_i = \\sqrt{\\lambda_i(A^T A)}$$\n\n**2. Invarianz unter Basiswechseln:**\n- Unter einem **allgemeinen Basiswechsel** (Ähnlichkeitstransformation $B = S A S^{-1}$ mit $S \\in \\mathrm{GL}_n(\\mathbb{R})$) bleiben Singulärwerte im Allgemeinen **nicht invariant**, da $(S A S^{-1})^T (S A S^{-1}) = S^{-T} A^T S^T S A S^{-1}$ im Allgemeinen nicht ähnlich zu $A^T A$ ist.\n- Die Singulärwerte sind jedoch **invariant unter orthogonalen Transformationen** (isometrischen Basiswechseln): Sind $U \\in O(m)$ und $V \\in O(n)$ orthogonale Matrizen ($U^T U = I_m, V^T V = I_n$), so hat die Matrix $\\tilde{A} = U A V^T$ exakt dieselben Singulärwerte wie $A$, denn:\n$$\\tilde{A}^T \\tilde{A} = (U A V^T)^T (U A V^T) = V A^T U^T U A V^T = V (A^T A) V^{-1}$$\nwas ähnlich zu $A^T A$ ist und daher identische Eigenwerte besitzt.",
+    "tips_and_pitfalls": "Eigenwerte sind invariant unter beliebigen Ähnlichkeitstransformationen $S A S^{-1}$. Singulärwerte messen geometrische Längenverzerrungen (Halbachsen des Bild-Ellipsoids) und sind daher nur invariant unter Isometrien (orthogonalen/unitären Abbildungen).",
+    "source": {
+      "protocol_index": 69,
+      "examiners": [
+        "Prof. Dr. Lorenz Panny",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2025
+    }
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "p57_q01",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Wie sind Konvergenz und Cauchy-Eigenschaft einer reellen Folge $(a_n)_{n \\in \\mathbb{N}}$ definiert? Warum konvergiert jede Cauchy-Folge in $\\mathbb{R}$, aber nicht in einem allgemeinen metrischen Raum (z.B. $\\mathbb{Q}$)?",
+    "answer": "**1. Definitionen:**\n- **Konvergenz:** Eine Folge $(a_n)$ konvergiert gegen $a \\in \\mathbb{R}$, falls:\n$$\\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall n \\ge N \\colon |a_n - a| < \\varepsilon$$\n- **Cauchy-Folge:** Eine Folge $(a_n)$ heißt Cauchy-Folge, falls:\n$$\\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall n, m \\ge N \\colon |a_n - a_m| < \\varepsilon$$\n\n**2. Zusammenhang und Vollständigkeit:**\n- In jedem metrischen Raum ist jede konvergente Folge eine Cauchy-Folge (folgt direkt aus der Dreiecksungleichung $|a_n - a_m| \\le |a_n - a| + |a - a_m| < 2\\varepsilon$).\n- Die Umkehrung (jede Cauchy-Folge konvergiert) gilt **nur in vollständigen Räumen** (Banachräumen).\n- $\\mathbb{R}$ ist nach Konstruktion (z.B. über Dedekindsche Schnitte oder Äquivalenzklassen von rationalen Cauchy-Folgen) **vollständig** (Cauchy-Kriterium).\n- In $\\mathbb{Q}$ gilt dies nicht: Die Heron-Folge $x_1 = 1$, $x_{n+1} = \\frac{1}{2}\\left(x_n + \\frac{2}{x_n}\\right)$ besteht ausschließlich aus rationalen Zahlen und ist eine Cauchy-Folge. Ihr Grenzwert ist $\\sqrt{2} \\notin \\mathbb{Q}$, sodass die Folge in $\\mathbb{Q}$ divergiert.",
+    "tips_and_pitfalls": "Prüfungsfalle bei Hoffmann: 'Gilt Cauchy-Folge $\\implies$ konvergent immer?' Antwort: Nur in vollständigen metrischen Räumen! Konvergente Folgen sind immer Cauchy-Folgen, aber die Existenz des Grenzwerts im Grundraum hängt von der Vollständigkeit des Raumes ab.",
+    "source": {
+      "protocol_index": 57,
+      "examiners": [
+        "Prof. Dr. Claudia Czado",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p57_q02",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Untersuchen Sie die rekursiv definierte Folge $a_1 = a \\in [0, 2]$ und $a_{n+1} = \\sqrt{\\frac{1}{2}a_n^2 + 2}$ auf Beschränktheit, Monotonie und Konvergenz. Bestimmen Sie den Grenzwert.",
+    "answer": "**1. Beschränktheit ($0 \\le a_n \\le 2$ für alle $n \\in \\mathbb{N}$):**\nBeweis per vollständiger Induktion:\n- *Induktionsanfang ($n=1$):* $a_1 = a \\in [0, 2]$ gilt nach Voraussetzung.\n- *Induktionsschritt ($n \\to n+1$):* Sei $0 \\le a_n \\le 2$. Dann gilt:\n$$0 \\le a_n^2 \\le 4 \\implies 2 \\le \\frac{1}{2}a_n^2 + 2 \\le \\frac{1}{2}(4) + 2 = 4 \\implies \\sqrt{2} \\le a_{n+1} = \\sqrt{\\frac{1}{2}a_n^2 + 2} \\le \\sqrt{4} = 2$$\nSomit gilt $0 \\le a_n \\le 2$ für alle $n \\in \\mathbb{N}$.\n\n**2. Monotonie ($a_{n+1} \\ge a_n$):**\nDa $a_n \\ge 0$ und $a_{n+1} \\ge 0$, ist $a_{n+1} \\ge a_n$ äquivalent zu:\n$$a_{n+1}^2 \\ge a_n^2 \\iff \\frac{1}{2}a_n^2 + 2 \\ge a_n^2 \\iff 2 \\ge \\frac{1}{2}a_n^2 \\iff a_n^2 \\le 4 \\iff a_n \\le 2$$\nDa $a_n \\le 2$ nach Schritt 1 für alle $n$ erfüllt ist, ist die Folge monoton wachsend.\n\n**3. Konvergenz und Grenzwert:**\nNach dem Monotoniekriterium konvergiert jede beschränkte, monotone Folge. Sei $b := \\lim_{n \\to \\infty} a_n$.\nWegen $a_n \\in [0, 2]$ gilt $b \\in [0, 2]$. Aufgrund der Stetigkeit der Wurzelfunktion und Quadratur gilt:\n$$b = \\lim_{n \\to \\infty} a_{n+1} = \\sqrt{\\frac{1}{2} \\left(\\lim_{n \\to \\infty} a_n\\right)^2 + 2} = \\sqrt{\\frac{1}{2}b^2 + 2}$$\n$$b^2 = \\frac{1}{2}b^2 + 2 \\iff \\frac{1}{2}b^2 = 2 \\iff b^2 = 4 \\implies b = 2 \\quad (\\text{da } b \\ge 0)$$\nDer Grenzwert der Folge ist somit $2$.",
+    "tips_and_pitfalls": "Prüfer verlangen eine zweistufige Argumentation: Man darf nicht sofort den Limes $b = \\sqrt{\\frac{1}{2}b^2+2}$ ansetzen, ohne zuvor die Existenz des Grenzwerts über Beschränktheit und Monotonie bewiesen zu haben.",
+    "source": {
+      "protocol_index": 57,
+      "examiners": [
+        "Prof. Dr. Claudia Czado",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p57_q03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Gegeben sei die Funktion $f(x, y) = x + \\frac{y}{x}$ auf $\\{(x,y) \\in \\mathbb{R}^2 : x > 0\\}$. Bestimmen Sie das Taylorpolynom 1. Ordnung am Punkt $(1, 1)$, den Gradienten, die Hessematrix und untersuchen Sie $f$ auf lokale Extremstellen.",
+    "answer": "**1. Funktionswert und partielle Ableitungen:**\n- $f(1, 1) = 1 + \\frac{1}{1} = 2$\n- $\\frac{\\partial f}{\\partial x}(x, y) = 1 - \\frac{y}{x^2} \\implies \\frac{\\partial f}{\\partial x}(1, 1) = 1 - 1 = 0$\n- $\\frac{\\partial f}{\\partial y}(x, y) = \\frac{1}{x} \\implies \\frac{\\partial f}{\\partial y}(1, 1) = 1$\n\n**2. Taylorpolynom 1. Ordnung in $(1, 1)$:**\n$$T_1(x, y) = f(1, 1) + \\nabla f(1, 1)^T \\begin{pmatrix} x - 1 \\\\ y - 1 \\end{pmatrix} = 2 + 0 \\cdot (x - 1) + 1 \\cdot (y - 1) = 2 + (y - 1) = 1 + y$$\n\n**3. Gradient und Hessematrix:**\n$$\\nabla f(x, y) = \\begin{pmatrix} 1 - \\frac{y}{x^2} \\\\ \\frac{1}{x} \\end{pmatrix}, \\qquad H_f(x, y) = \\begin{pmatrix} \\frac{2y}{x^3} & -\\frac{1}{x^2} \\\\ -\\frac{1}{x^2} & 0 \\end{pmatrix}$$\nDie Hessematrix ist symmetrisch nach dem Satz von Schwarz, da $f \\in C^2$.\n\n**4. Untersuchung auf Extremstellen:**\nNotwendige Bedingung für lokale Extrema ist $\\nabla f(x, y) = 0$:\n$$\\begin{cases} 1 - \\frac{y}{x^2} = 0 \\\\ \\frac{1}{x} = 0 \\end{cases}$$\nDie zweite Gleichung $\\frac{1}{x} = 0$ besitzt keine Lösung in $\\mathbb{R}$ für $x > 0$.\nFolglich besitzt $f$ **keine kritischen Punkte** und somit **keine lokalen Extremstellen**.",
+    "tips_and_pitfalls": "Prüferin Czado legt Wert auf präzise Aussagen: Antworten Sie auf die Frage nach Extremstellen nicht mit 'wahrscheinlich keine', sondern begründen Sie strikt über die Unlösbarkeit von $\\frac{1}{x} = 0$.",
+    "source": {
+      "protocol_index": 57,
+      "examiners": [
+        "Prof. Dr. Claudia Czado",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p57_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Wie ist die positive Definitheit einer reellen symmetrischen Matrix $A \\in \\mathbb{R}^{n \\times n}$ definiert, und wie beweist man die Äquivalenz zur Bedingung, dass alle Eigenwerte von $A$ strikt positiv sind?",
+    "answer": "**1. Definition:**\nEine reelle symmetrische Matrix $A \\in \\mathbb{R}^{n \\times n}$ ($A = A^T$) heißt **positiv definit** ($A > 0$), falls für alle Vektoren $h \\in \\mathbb{R}^n \\setminus \\{0\\}$ gilt:\n$$\\langle h, Ah \\rangle = h^T A h > 0$$\n\n**2. Beweis der Äquivalenz ($A > 0 \\iff \\forall i \\colon \\lambda_i > 0$):**\nNach dem **Spektralsatz** für reelle symmetrische Matrizen existiert eine orthogonale Matrix $S \\in O(n)$ ($S^T = S^{-1}$), sodass $A = S D S^T$ mit einer Diagonalmatrix $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$ reeller Eigenwerte.\n\n- **$(\\impliedby)$ Alle $\\lambda_i > 0 \\implies A$ positiv definit:**\n  Sei $h \\in \\mathbb{R}^n \\setminus \\{0\\}$. Setze $y := S^T h$. Da $S^T$ invertierbar ist und $h \\neq 0$, ist auch $y \\neq 0$.\n  $$h^T A h = h^T (S D S^T) h = (S^T h)^T D (S^T h) = y^T D y = \\sum_{i=1}^n \\lambda_i y_i^2$$\n  Da alle $\\lambda_i > 0$ und mindestens eine Komponente $y_j \\neq 0$ (also $y_j^2 > 0$) ist, gilt:\n  $$\\sum_{i=1}^n \\lambda_i y_i^2 \\ge \\left( \\min_{1 \\le i \\le n} \\lambda_i \\right) \\sum_{i=1}^n y_i^2 = \\lambda_{\\min} \\|y\\|^2 > 0$$\n\n- **$(\\implies) A$ positiv definit $\\implies$ alle $\\lambda_i > 0$:**\n  Sei $\\lambda_i$ ein Eigenwert mit zugehörigem Eigenvektor $v_i \\neq 0$ ($A v_i = \\lambda_i v_i$).\n  Da $A$ positiv definit ist und $v_i \\neq 0$, gilt:\n  $$0 < v_i^T A v_i = v_i^T (\\lambda_i v_i) = \\lambda_i \\|v_i\\|^2 \\implies \\lambda_i = \\frac{v_i^T A v_i}{\\|v_i\\|^2} > 0$$",
+    "tips_and_pitfalls": "Wichtig im mündlichen Examen: Die orthogonale Diagonalisierbarkeit $A = SDS^T$ mit $S^{-1} = S^T$ beruht darauf, dass $A$ symmetrisch ist. Nicht vergessen zu betonen, dass $h \\neq 0$ gefordert ist.",
+    "source": {
+      "protocol_index": 57,
+      "examiners": [
+        "Prof. Dr. Claudia Czado",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p57_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 1,
+    "question": "Nennen Sie die zentralen Rechenregeln und algebraischen Eigenschaften der Determinante $\\det \\colon K^{n \\times n} \\to K$ (Multilinearität, Alternieren, Verhalten bei Transposition und Zeilen-/Spaltenoperationen).",
+    "answer": "**Zentrale Eigenschaften der Determinante:**\n1. **Multilinearität:** Die Determinante ist linear in jeder Zeile und jeder Spalte (bei Festhalten der übrigen Zeilen/Spalten).\n2. **Alternierend (Vorzeichenwechsel):** Das Vertauschen zweier Zeilen oder zweier Spalten kehrt das Vorzeichen der Determinante um:\n$$\\det(\\dots, v_j, \\dots, v_i, \\dots) = -\\det(\\dots, v_i, \\dots, v_j, \\dots)$$\nInsbesondere gilt $\\det(A) = 0$, falls zwei Zeilen oder Spalten identisch sind.\n3. **Normierung:** $\\det(I_n) = 1$.\n4. **Transposition:** $\\det(A^T) = \\det(A)$. (Daher überträgt sich jede Zeileneigenschaft identisch auf die Spalten).\n5. **Determinantenmultiplikationssatz:** $\\det(A \\cdot B) = \\det(A) \\cdot \\det(B)$.\n6. **Invertierbarkeit:** $A$ ist invertierbar $\\iff \\det(A) \\neq 0$, und es gilt $\\det(A^{-1}) = \\frac{1}{\\det(A)}$.\n7. **Elementare Zeilen-/Spaltenoperationen:**\n   - Addition eines Vielfachen einer Zeile/Spalte zu einer anderen verändert den Wert der Determinante **nicht**.\n   - Multiplikation einer Zeile/Spalte mit einem Skalar $\\lambda \\in K$ multipliziert die Determinante mit $\\lambda$.\n8. **Leibniz-Formel:** $\\det(A) = \\sum_{\\sigma \\in S_n} \\operatorname{sgn}(\\sigma) \\prod_{i=1}^n a_{i, \\sigma(i)}$.",
+    "tips_and_pitfalls": "Vergessen Sie nicht: Wegen $\\det(A^T) = \\det(A)$ gelten alle Gesetze für Zeilen (z.B. Vorzeichenwechsel beim Tausch) exakt genauso für Spalten.",
+    "source": {
+      "protocol_index": 57,
+      "examiners": [
+        "Prof. Dr. Claudia Czado",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p57_q06",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Berechnen Sie die Ableitung $\\left. \\frac{\\mathrm{d}}{\\mathrm{d}t} \\right|_{t=0} \\det(I_n + t A)$ für eine Matrix $A \\in \\mathbb{R}^{n \\times n}$ (Jacobi-Formel) und begründen Sie das Ergebnis.",
+    "answer": "**Ergebnis:**\n$$\\left. \\frac{\\mathrm{d}}{\\mathrm{d}t} \\right|_{t=0} \\det(I_n + t A) = \\operatorname{Spur}(A) = \\sum_{i=1}^n a_{ii}$$\n\n**Beweis mittels Multilinearität und Produktregel:**\nSei $e_j$ der $j$-te Einheitsvektor und $a_j$ die $j$-te Spalte von $A$. Die $j$-te Spalte der Matrix $(I_n + tA)$ lautet $v_j(t) = e_j + t a_j$.\nDa die Determinante multilinear in den Spalten ist, gilt nach der Produktregel:\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t} \\det(v_1(t), \\dots, v_n(t)) = \\sum_{j=1}^n \\det(v_1(t), \\dots, v_{j-1}(t), v'_j(t), v_{j+1}(t), \\dots, v_n(t))$$\nDa $v'_j(t) = a_j$ konstant ist, werten wir an der Stelle $t = 0$ aus ($v_k(0) = e_k$):\n$$\\left. \\frac{\\mathrm{d}}{\\mathrm{d}t} \\right|_{t=0} \\det(I_n + t A) = \\sum_{j=1}^n \\det(e_1, \\dots, e_{j-1}, a_j, e_{j+1}, \\dots, e_n)$$\nIn der Matrix $(e_1, \\dots, a_j, \\dots, e_n)$ stehen in allen Spalten außer der $j$-ten die Einheitsvektoren. Entwickelt man nach der $j$-ten Spalte (oder berechnet die Dreiecksdeterminante), so ist ihr Wert genau der Diagonaleintrag $a_{jj}$.\nSummiert über alle $j = 1, \\dots, n$ ergibt sich:\n$$\\sum_{j=1}^n a_{jj} = \\operatorname{Spur}(A)$$\n\n*(Alternativ über Leibniz-Formel: $\\det(I_n + tA) = \\prod_{i=1}^n (1 + t a_{ii}) + \\mathcal{O}(t^2) = 1 + t \\sum_{i=1}^n a_{ii} + \\mathcal{O}(t^2)$).*",
+    "tips_and_pitfalls": "Beliebte Prüfungsfrage bei Hoffmann: Zeigt das Zusammenspiel von Analysis (Ableitung multilinearer Abbildungen) und Linearer Algebra (Spur und Determinante). Die allgemeine Jacobi-Formel lautet $\\frac{\\mathrm{d}}{\\mathrm{d}t}\\det(B(t)) = \\det(B(t)) \\operatorname{Spur}(B(t)^{-1} B'(t))$.",
+    "source": {
+      "protocol_index": 57,
+      "examiners": [
+        "Prof. Dr. Claudia Czado",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2025
+    }
+  }
+]

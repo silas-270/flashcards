@@ -1,0 +1,146 @@
+[
+  {
+    "id": "p70_q01",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Was besagt der Satz vom Maximum und Minimum (Extremwertsatz von Weierstraß), und wie unterscheiden sich strikt konvexe Funktionen von periodischen Funktionen hinsichtlich ihrer Extremstellen?",
+    "answer": "**1. Satz vom Maximum und Minimum (Weierstraß):**\nSei $K$ ein kompakter topologischer Raum (z.B. ein abgeschlossenes, beschränktes Intervall $[a, b] \\subset \\mathbb{R}$) und $f \\colon K \\to \\mathbb{R}$ eine stetige Funktion. Dann ist das Bild $f(K)$ kompakt, d.h. $f$ ist beschränkt und nimmt ihr globales Minimum sowie ihr globales Maximum an:\n$$\\exists x_{\\min}, x_{\\max} \\in K \\colon f(x_{\\min}) = \\min_{x \\in K} f(x) \\quad \\text{und} \\quad f(x_{\\max}) = \\max_{x \\in K} f(x)$$\n\n**2. Vergleich strikt konvexer vs. periodischer Funktionen:**\n- **Strikt konvexe Funktionen (z.B. $f(x) = x^2$):** Eine strikt konvexe Funktion auf einer konvexen Menge besitzt **höchstens eine** lokale Minimumsstelle, welche dann automatisch das eindeutige globale Minimum ist.\n- **Periodische Funktionen (z.B. $f(x) = \\sin(x)$ auf $\\mathbb{R}$):** Besitzen **unendlich viele** globale Minimal- und Maximalstellen (z.B. $x_{\\min} = -\\frac{\\pi}{2} + 2\\pi k, k \\in \\mathbb{Z}$), die sich periodisch wiederholen.",
+    "tips_and_pitfalls": "Beide Voraussetzungen sind unverzichtbar: Ist der Definitionsbereich nicht kompakt (z.B. $(0, 1)$ oder $\\mathbb{R}$) oder die Funktion unstetig, muss kein Minimum/Maximum existieren (z.B. $f(x) = \\frac{1}{x}$ auf $(0, 1)$ oder $f(x) = x$ auf $(0, 1)$).",
+    "source": {
+      "protocol_index": 70,
+      "examiners": [
+        "Prof. Dr. Fabian J. Theis",
+        "Prof. Dr. Barbara Wohlmuth"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p70_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Wie ist die Hesse-Matrix $H_f(x)$ einer zweimal stetig differenzierbaren Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$ definiert, warum ist sie stets symmetrisch, und wie charakterisiert ihre Definitheit lokale Minima?",
+    "answer": "**1. Definition der Hesse-Matrix:**\nFür eine $C^2$-Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$ ist die Hesse-Matrix die Matrix aller zweiten partiellen Ableitungen:\n$$H_f(x) = \\left( \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(x) \\right)_{i, j = 1, \\dots, n} \\in \\mathbb{R}^{n \\times n}$$\n\n**2. Symmetrie nach dem Satz von Schwarz:**\nDa $f$ zweimal stetig differenzierbar ist, gilt nach dem **Satz von Schwarz** $\\frac{\\partial^2 f}{\\partial x_i \\partial x_j} = \\frac{\\partial^2 f}{\\partial x_j \\partial x_i}$. Daher ist $H_f(x)$ stets eine reelle **symmetrische Matrix** ($H_f(x) = H_f(x)^T$).\n(Eine Matrix wie $\\begin{pmatrix} 5 & 1 \\\\ -1 & 3 \\end{pmatrix}$ kann niemals die Hesse-Matrix einer $C^2$-Funktion sein, da sie nicht symmetrisch ist.)\n\n**3. Charakterisierung lokaler Minima:**\nIst $x_*$ ein stationärer Punkt ($\\nabla f(x_*) = 0$):\n- Ist $H_f(x_*)$ **positiv definit** (d.h. $\\langle h, H_f(x_*) h \\rangle > 0$ für alle $h \\neq 0$, äquivalent: alle Eigenwerte $\\lambda_i > 0$), so ist $x_*$ ein **striktes lokales Minimum**.\n- Ist $H_f(x_*)$ negativ definit, liegt ein lokales Maximum vor.\n- Ist $H_f(x_*)$ indefinit, liegt ein Sattelpunkt vor.",
+    "tips_and_pitfalls": "Prüfer testen gerne, ob man sofort erkennt, dass nichtsymmetrische Matrizen als Hesse-Matrizen von $C^2$-Funktionen ausgeschlossen sind. Das Definitheitskriterium setzt zwingend $\\nabla f(x_*) = 0$ voraus.",
+    "source": {
+      "protocol_index": 70,
+      "examiners": [
+        "Prof. Dr. Fabian J. Theis",
+        "Prof. Dr. Barbara Wohlmuth"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p70_q03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Welche geometrische Bedeutung hat der Gradient $\\nabla f(x)$ einer differenzierbaren Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$, und wie beweist man, dass der Gradient orthogonal auf den Tangentialvektoren einer Niveaumenge steht?",
+    "answer": "**1. Geometrische Bedeutung des Gradienten:**\n- Der Gradient $\\nabla f(x) = \\left( \\frac{\\partial f}{\\partial x_1}(x), \\dots, \\frac{\\partial f}{\\partial x_n}(x) \\right)^T$ zeigt in die Richtung des **steilsten Anstiegs** von $f$.\n- Der Betrag $\\|\\nabla f(x)\\|$ gibt die maximale Richtungsableitung (die maximale Steigung) an.\n- Der negative Gradient $-\\nabla f(x)$ zeigt in die Richtung des steilsten Abstiegs (Grundlage von Gradientenabstiegsverfahren).\n\n**2. Orthogonalität auf Niveaumengen (Beweis):**\nBetrachte eine Niveaumenge $N_c = \\{x \\in \\mathbb{R}^n \\mid f(x) = c\\}$. Sei $\\gamma \\colon (-\\varepsilon, \\varepsilon) \\to \\mathbb{R}^n$ eine differenzierbare Kurve, die vollständig in der Niveaumenge verläuft (d.h. $f(\\gamma(t)) = c$ für alle $t$) mit $\\gamma(0) = x_*$.\nDer Vektor $\\gamma'(0)$ ist ein **Tangentialvektor** an die Niveaumenge im Punkt $x_*$.\nDifferenzieren der konstanten Funktion $(f \\circ \\gamma)(t) = c$ nach $t$ an der Stelle $t = 0$ liefert nach der mehrdimensionalen Kettenregel:\n$$0 = \\frac{\\mathrm{d}}{\\mathrm{d}t} (f(\\gamma(t))) \\Big|_{t=0} = \\langle \\nabla f(\\gamma(0)), \\gamma'(0) \\rangle = \\langle \\nabla f(x_*), \\gamma'(0) \\rangle$$\nDas Skalarprodukt ist null, was beweist, dass $\\nabla f(x_*)$ senkrecht auf jedem Tangentialvektor $\\gamma'(0)$ der Niveaumenge steht.",
+    "tips_and_pitfalls": "Klassischer und sehr beliebter Prüfungsbeweis: Das Differenzieren der Niveaulinien-Identität $f(\\gamma(t)) = c$ mittels mehrdimensionaler Kettenregel liefert sofort $\\langle \\nabla f(x_*), \\gamma'(0) \\rangle = 0$.",
+    "source": {
+      "protocol_index": 70,
+      "examiners": [
+        "Prof. Dr. Fabian J. Theis",
+        "Prof. Dr. Barbara Wohlmuth"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p70_q04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Formulieren Sie den Zwischenwertsatz für stetige Funktionen auf einem reellen Intervall $[a, b]$, und skizzieren Sie die Beweisidee mittels Intervallschachtelung (Bisektion).",
+    "answer": "**1. Aussage des Zwischenwertsatzes:**\nSei $f \\colon [a, b] \\to \\mathbb{R}$ eine stetige Funktion. Liegt ein Wert $c \\in \\mathbb{R}$ strikt zwischen $f(a)$ und $f(b)$ (also $f(a) < c < f(b)$ oder $f(b) < c < f(a)$), so existiert mindestens eine Zwischenstelle $\\xi \\in (a, b)$ mit:\n$$f(\\xi) = c$$\n\n**2. Beweisskizze mittels Bisektion (Nullstellensatz von Bolzano):**\nO.B.d.A. sei $f(a) < 0 < f(b)$ und $c = 0$.\n1. Man konstruiert induktiv eine Intervallschachtelung $[a_n, b_n]$ mit $[a_0, b_0] = [a, b]$:\n   - Berechne den Mittelpunkt $m_n = \\frac{a_n + b_n}{2}$.\n   - Ist $f(m_n) = 0$, ist man fertig ($\\xi = m_n$).\n   - Ist $f(m_n) < 0$, setze $[a_{n+1}, b_{n+1}] = [m_n, b_n]$.\n   - Ist $f(m_n) > 0$, setze $[a_{n+1}, b_{n+1}] = [a_n, m_n]$.\n2. Nach Konstruktion gilt stets $f(a_n) \\le 0 \\le f(b_n)$ und die Intervalllänge $b_n - a_n = \\frac{b-a}{2^n} \\to 0$.\n3. Nach dem Intervallschachtelungsprinzip (Vollständigkeit von $\\mathbb{R}$) existiert ein eindeutiger gemeinsamer Grenzwert $\\xi = \\lim a_n = \\lim b_n$.\n4. Da $f$ stetig ist, folgt mit den Grenzwertsätzen: $f(\\xi) = \\lim f(a_n) \\le 0$ und $f(\\xi) = \\lim f(b_n) \\ge 0$, woraus $f(\\xi) = 0$ folgt.",
+    "tips_and_pitfalls": "Der Zwischenwertsatz ist eine topologische Konsequenz des Zusammenhangs von Intervallen in $\\mathbb{R}$. Der Bisektionsbeweis ist konstruktiv und zeigt direkt den Zusammenhang zur Vollständigkeit der reellen Zahlen.",
+    "source": {
+      "protocol_index": 70,
+      "examiners": [
+        "Prof. Dr. Fabian J. Theis",
+        "Prof. Dr. Barbara Wohlmuth"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p70_q05",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Formulieren Sie den Banachschen Fixpunktsatz auf einem vollständigen metrischen Raum (bzw. Banachraum), und nennen Sie eine fundamentale Anwendung in der Analysis.",
+    "answer": "**1. Formulierung des Banachschen Fixpunktsatzes:**\nSei $(X, d)$ ein vollständiger metrischer Raum (z.B. eine abgeschlossene Teilmenge eines Banachraums $(V, \\|\\cdot\\|)$ mit Metrik $d(x, y) = \\|x - y\\|$). \nSei $F \\colon X \\to X$ eine **strikte Kontraktion**, d.h. es existiert eine Konstante $\\lambda \\in [0, 1)$ mit:\n$$d(F(x), F(y)) \\le \\lambda \\, d(x, y) \\quad \\forall x, y \\in X$$\nDann besitzt $F$ **genau einen** Fixpunkt $x_* \\in X$ (d.h. $F(x_*) = x_*$).\nZudem konvergiert für jeden beliebigen Startwert $x_0 \\in X$ die Picard-Folge $x_{k+1} = F(x_k)$ gegen $x_*$ mit der Fehlerabschätzung $d(x_k, x_*) \\le \\frac{\\lambda^k}{1-\\lambda} d(x_1, x_0)$.\n\n**2. Fundamentale Anwendung in der Analysis:**\n- **Satz von Picard-Lindelöf:** Beweis der Existenz und Eindeutigkeit von Lösungen gewöhnlicher Differentialgleichungen $y' = f(t, y)$ durch Auffassen der äquivalenten Integralgleichung $(Ty)(t) = y_0 + \\int_{t_0}^t f(s, y(s))\\,\\mathrm{d}s$ als Kontraktion auf dem Banachraum $C([t_0-\\delta, t_0+\\delta], \\mathbb{R}^n)$ mit Bielecki- bzw. Supremumsnorm.\n- **Satz über implizite und inverse Funktionen** in der mehrdimensionalen Analysis.",
+    "tips_and_pitfalls": "Typische Prüfungsfalle: Unbedingt auf die *Vollständigkeit* des Raumes $X$ und die Selbstabbildungseigenschaft $F(X) \\subseteq X$ hinweisen. Auf nicht-vollständigen Räumen (z.B. $\\mathbb{Q}$) oder bei schwacher Kontraktion $d(F(x), F(y)) < d(x, y)$ ohne $\\lambda < 1$ gilt der Satz nicht.",
+    "source": {
+      "protocol_index": 70,
+      "examiners": [
+        "Prof. Dr. Fabian J. Theis",
+        "Prof. Dr. Barbara Wohlmuth"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p70_q06",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Warum divergiert die harmonische Reihe $\\sum_{n=1}^\\infty \\frac{1}{n}$, warum versagt hierbei das Quotientenkriterium, und warum reicht das Nullfolgenkriterium für Reihenkonvergenz nicht aus?",
+    "answer": "**1. Versagen des Quotientenkriteriums:**\nFür $a_n = \\frac{1}{n}$ gilt:\n$$\\lim_{n \\to \\infty} \\left| \\frac{a_{n+1}}{a_n} \\right| = \\lim_{n \\to \\infty} \\frac{\\frac{1}{n+1}}{\\frac{1}{n}} = \\lim_{n \\to \\infty} \\frac{n}{n+1} = 1$$\nDa der Grenzwert exakt $1$ ist ($q = 1$), liefert das Quotienten- (und ebenso das Wurzel-) Kriterium **keine Aussage** über Konvergenz oder Divergenz.\n\n**2. Nullfolgenkriterium ist nur notwendig:**\nDas Nullfolgenkriterium besagt: Konvergiert $\\sum a_n$, so ist $(a_n)$ eine Nullfolge ($a_n \\to 0$). Die Umkehrung ist falsch: Dass $a_n = \\frac{1}{n} \\to 0$ gegen Null konvergiert, garantiert noch keine Konvergenz der Reihe.\n\n**3. Beweis der Divergenz (Oresme / Verdichtung):**\nMan fasst Terme in Zweierpotenzen zusammen (Minorantenkriterium):\n$$\\sum_{n=1}^\\infty \\frac{1}{n} = 1 + \\frac{1}{2} + \\underbrace{\\left(\\frac{1}{3} + \\frac{1}{4}\\right)}_{> \\frac{2}{4} = \\frac{1}{2}} + \\underbrace{\\left(\\frac{1}{5} + \\frac{1}{6} + \\frac{1}{7} + \\frac{1}{8}\\right)}_{> \\frac{4}{8} = \\frac{1}{2}} + \\dots > 1 + \\frac{1}{2} + \\frac{1}{2} + \\frac{1}{2} + \\dots = \\infty$$\nDa die Teilsummen unbeschränkt wachsen, divergiert die harmonische Reihe bestimmt gegen $\\infty$.",
+    "tips_and_pitfalls": "Prüfungsfalle: $a_n \\to 0$ ist eine *notwendige*, aber keine *hinreichende* Bedingung für die Konvergenz von $\\sum a_n$. Das Gegenbeispiel $\\sum \\frac{1}{n}$ muss man im Schlaf beherrschen.",
+    "source": {
+      "protocol_index": 70,
+      "examiners": [
+        "Prof. Dr. Fabian J. Theis",
+        "Prof. Dr. Barbara Wohlmuth"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p70_q07",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Wie beweist man die Konvergenz der alternierenden harmonischen Reihe $\\sum_{n=1}^\\infty \\frac{(-1)^{n+1}}{n}$ (a) mit dem Leibniz-Kriterium und (b) elementar durch Zusammenfassen benachbarter Glieder?",
+    "answer": "**1. Beweis mit dem Leibniz-Kriterium:**\nEine alternierende Reihe $\\sum_{n=1}^\\infty (-1)^{n+1} a_n$ konvergiert nach Leibniz, wenn die Folge $(a_n)$ reell, monoton fallend und eine Nullfolge ist:\n- $a_n = \\frac{1}{n} > 0$ für alle $n \\in \\mathbb{N}$.\n- Monotonie: $\\frac{1}{n+1} < \\frac{1}{n}$ für alle $n \\in \\mathbb{N}$, also monoton fallend.\n- Nullfolge: $\\lim_{n \\to \\infty} \\frac{1}{n} = 0$.\nNach dem Leibniz-Kriterium konvergiert die Reihe (ihr Grenzwert ist $\\ln(2)$).\n\n**2. Elementarer Beweis durch Paarbildung:**\nMan fasst jeweils zwei aufeinanderfolgende Glieder zusammen:\n$$a_{2k-1} - a_{2k} = \\frac{1}{2k-1} - \\frac{1}{2k} = \\frac{2k - (2k-1)}{(2k-1)2k} = \\frac{1}{(2k-1)2k}$$\nDie Reihe der zusammengefassten Terme $\\sum_{k=1}^\\infty \\frac{1}{(2k-1)2k}$ lässt sich nach oben durch die konvergente Reihe $\\sum_{k=1}^\\infty \\frac{1}{k^2}$ abschätzen:\n$$\\frac{1}{(2k-1)2k} \\le \\frac{1}{(2k-1)^2} \\le \\frac{1}{k^2}$$\nNach dem Majorantenkriterium konvergiert die Reihe der Partialsummen gerader Ordnung $s_{2m} = \\sum_{k=1}^m \\frac{1}{(2k-1)2k}$, und wegen $s_{2m+1} = s_{2m} + \\frac{1}{2m+1} \\to \\lim s_{2m}$ konvergiert die gesamte alternierende harmonische Reihe.",
+    "tips_and_pitfalls": "Die alternierende harmonische Reihe ist das Standardbeispiel für eine *bedingt konvergente* Reihe (sie konvergiert, aber nicht absolut, da $\\sum |a_n| = \\sum \\frac{1}{n} = \\infty$).",
+    "source": {
+      "protocol_index": 70,
+      "examiners": [
+        "Prof. Dr. Fabian J. Theis",
+        "Prof. Dr. Barbara Wohlmuth"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p70_q08",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Wie lautet die Potenzreihenentwicklung der Exponentialfunktion $\\exp(x)$, und wie beweist man, dass ihr Konvergenzradius $R = \\infty$ ist (sie also für alle $x \\in \\mathbb{C}$ absolut konvergiert)?",
+    "answer": "**1. Definition als Potenzreihe:**\nDie Exponentialfunktion ist für alle $x \\in \\mathbb{C}$ definiert durch:\n$$\\exp(x) = \\sum_{n=0}^\\infty \\frac{x^n}{n!} = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\dots$$\n\n**2. Beweis der Konvergenz für alle $x$ via Quotientenkriterium:**\nFür ein festes $x \\in \\mathbb{C} \\setminus \\{0\\}$ betrachten wir die Glieder $a_n = \\frac{x^n}{n!}$ und prüfen den Betragsquotienten:\n$$\\left| \\frac{a_{n+1}}{a_n} \\right| = \\left| \\frac{x^{n+1}}{(n+1)!} \\cdot \\frac{n!}{x^n} \\right| = \\frac{|x|^{n+1}}{|x|^n} \\cdot \\frac{n!}{(n+1) n!} = \\frac{|x|}{n+1}$$\nFür $n \\to \\infty$ gilt für jedes feste $x \\in \\mathbb{C}$:\n$$\\lim_{n \\to \\infty} \\left| \\frac{a_{n+1}}{a_n} \\right| = \\lim_{n \\to \\infty} \\frac{|x|}{n+1} = 0 < 1$$\nNach dem Quotientenkriterium konvergiert die Reihe $\\sum_{n=0}^\\infty \\frac{x^n}{n!}$ für jedes $x \\in \\mathbb{C}$ absolut.\nFolglich ist der Konvergenzradius $R = \\infty$.\n(Alternativ nach Cauchy-Hadamard: $R = \\lim_{n \\to \\infty} \\left|\\frac{a_n}{a_{n+1}}\\right| = \\lim (n+1) = \\infty$.)",
+    "tips_and_pitfalls": "Prüfungsfalle: Bei Potenzreihen ist das Quotientenkriterium $\\lim \\left|\\frac{a_{n+1}}{a_n}\\right| = \\frac{|x|}{n+1} \\to 0$ deutlich einfacher und fehlerfreier durchzurechnen als das Wurzelkriterium, bei dem $\\sqrt[n]{n!} \\to \\infty$ formal über Stirling oder Abschätzungen $n! \\ge (n/2)^{n/2}$ bewiesen werden müsste.",
+    "source": {
+      "protocol_index": 70,
+      "examiners": [
+        "Prof. Dr. Fabian J. Theis",
+        "Prof. Dr. Barbara Wohlmuth"
+      ],
+      "year": 2025
+    }
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "p35_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Was besagt die Singulärwertzerlegung (SVD) für eine reelle quadratische Matrix $A \\in \\mathbb{R}^{n \\times n}$ und welcher Zusammenhang besteht zwischen den Singulärwerten und der Determinante $\\det(A)$?",
+    "answer": "**1. Singulärwertzerlegung:**\nZu jeder Matrix $A \\in \\mathbb{R}^{n \\times n}$ existieren orthogonale Matrizen $U, V \\in O(n)$ sowie eine Diagonalmatrix $\\Sigma = \\operatorname{diag}(\\sigma_1, \\dots, \\sigma_n) \\in \\mathbb{R}^{n \\times n}$ mit $\\sigma_1 \\ge \\sigma_2 \\ge \\dots \\ge \\sigma_n \\ge 0$, sodass gilt:\n$$A = U \\Sigma V^T$$\nDie Diagonaleinträge $\\sigma_i \\ge 0$ heißen **Singulärwerte** von $A$. Sie sind die Quadratwurzeln der Eigenwerte der positiv semidefiniten, symmetrischen Matrix $A^T A$.\n\n**2. Zusammenhang mit der Determinante:**\nNach dem Determinantenmultiplikationssatz gilt:\n$$\\det(A) = \\det(U) \\cdot \\det(\\Sigma) \\cdot \\det(V^T)$$\nDa $U, V \\in O(n)$ orthogonal sind, gilt $\\det(U) \\in \\{-1, +1\\}$ und $\\det(V^T) = \\det(V) \\in \\{-1, +1\\}$.\nDa $\\det(\\Sigma) = \\prod_{i=1}^n \\sigma_i \\ge 0$, folgt betragsmäßig:\n$$|\\det(A)| = |\\det(U)| \\cdot \\det(\\Sigma) \\cdot |\\det(V^T)| = 1 \\cdot \\left(\\prod_{i=1}^n \\sigma_i\\right) \\cdot 1 = \\prod_{i=1}^n \\sigma_i = \\det(\\Sigma)$$\nInsbesondere ist $A$ genau dann invertierbar, wenn alle Singulärwerte echt positiv sind ($\\sigma_n > 0$).",
+    "tips_and_pitfalls": "Häufige Prüfungsfalle: Singulärwerte sind stets $\\ge 0$ (nicht strikt positiv, für die Nullmatrix sind alle Singulärwerte 0). Zudem gilt $\\det(A) = \\det(\\Sigma)$ nur bis auf das Vorzeichen $\\pm 1$, da $\\det(U)\\det(V) = \\pm 1$ sein kann; exakt gilt stets $|\\det(A)| = \\det(\\Sigma)$.",
+    "source": {
+      "protocol_index": 35,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p35_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 1,
+    "question": "Wie ist die Frobeniusnorm einer Matrix $A \\in \\mathbb{R}^{m \\times n}$ definiert und wie lässt sie sich mithilfe der Spur (Trace) des Matrixprodukts $A^T A$ darstellen?",
+    "answer": "**Definition:**\nDie Frobeniusnorm einer Matrix $A = (a_{ij}) \\in \\mathbb{R}^{m \\times n}$ ist definiert durch:\n$$\\|A\\|_F = \\sqrt{\\sum_{i=1}^m \\sum_{j=1}^n |a_{ij}|^2}$$\n\n**Darstellung über die Spur:**\nDer $j$-te Diagonaleintrag des quadratischen Matrixprodukts $A^T A \\in \\mathbb{R}^{n \\times n}$ lautet:\n$$(A^T A)_{jj} = \\sum_{i=1}^m (A^T)_{ji} a_{ij} = \\sum_{i=1}^m a_{ij}^2$$\nBildet man die Spur (Summe aller Diagonalelemente), so ergibt sich:\n$$\\operatorname{tr}(A^T A) = \\sum_{j=1}^n (A^T A)_{jj} = \\sum_{j=1}^n \\sum_{i=1}^m a_{ij}^2 = \\|A\\|_F^2$$\nSomit gilt:\n$$\\|A\\|_F = \\sqrt{\\operatorname{tr}(A^T A)} = \\sqrt{\\operatorname{tr}(A A^T)}$$\n(Für komplexe Matrizen $A \\in \\mathbb{C}^{m \\times n}$ gilt analog $\\|A\\|_F = \\sqrt{\\operatorname{tr}(A^H A)}$).",
+    "tips_and_pitfalls": "Die Frobeniusnorm wird durch das Frobenius-Skalarprodukt $\\langle A, B \\rangle_F = \\operatorname{tr}(A^T B)$ induziert. Wegen der Zyklizität der Spur gilt stets $\\operatorname{tr}(A^T A) = \\operatorname{tr}(A A^T)$, auch wenn $A$ nicht quadratisch ist.",
+    "source": {
+      "protocol_index": 35,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p35_q03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Wie ist die totale Differenzierbarkeit einer Funktion $f \\colon U \\to \\mathbb{R}^m$ auf einer offenen Menge $U \\subseteq \\mathbb{R}^n$ in einem Punkt $x_0 \\in U$ definiert?",
+    "answer": "Eine Funktion $f \\colon U \\to \\mathbb{R}^m$ heißt im Punkt $x_0 \\in U$ **total differenzierbar** (oder Fréchet-differenzierbar), wenn eine lineare Abbildung $L \\in \\mathcal{L}(\\mathbb{R}^n, \\mathbb{R}^m)$ existiert, sodass gilt:\n$$\\lim_{h \\to 0} \\frac{\\|f(x_0 + h) - f(x_0) - L(h)\\|}{\\|h\\|} = 0$$\n(wobei $h \\in \\mathbb{R}^n \\setminus \\{0\\}$ mit $x_0 + h \\in U$ und $\\|\\cdot\\|$ beliebige Normen auf $\\mathbb{R}^n$ bzw. $\\mathbb{R}^m$ bezeichnen).\n\nDie lineare Abbildung $L$ ist eindeutig bestimmt und heißt **totale Ableitung** (oder Fréchet-Differential) von $f$ an der Stelle $x_0$, bezeichnet mit $Df(x_0)$ oder $\\mathrm{d}f(x_0)$. Bezüglich der Standardbasen wird $L$ durch die Jacobi-Matrix $J_f(x_0) \\in \\mathbb{R}^{m \\times n}$ repräsentiert ($L(h) = J_f(x_0) \\cdot h$).",
+    "tips_and_pitfalls": "Typische Prüfungsfalle (im Protokoll aufgetreten): Der Grenzwert muss zwingend gleich 0 sein, nicht einfach nur existieren oder einen beliebigen Wert annehmen. Im Zähler steht der Fehler der linearen Approximation, im Nenner die Schrittweite $\\|h\\|$.",
+    "source": {
+      "protocol_index": 35,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p35_q04",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Wann heißen zwei Normen $\\|\\cdot\\|_a$ und $\\|\\cdot\\|_b$ auf einem Vektorraum $V$ äquivalent, und welche fundamentale Aussage gilt für Normen auf dem $\\mathbb{R}^n$?",
+    "answer": "**1. Definition der Normäquivalenz:**\nZwei Normen $\\|\\cdot\\|_a$ und $\\|\\cdot\\|_b$ auf einem reellen oder komplexen Vektorraum $V$ heißen **äquivalent**, wenn es zwei positive Konstanten $c, C > 0$ gibt, sodass für alle $x \\in V$ gilt:\n$$c \\|x\\|_a \\le \\|x\\|_b \\le C \\|x\\|_a$$\n\n**2. Normäquivalenzsatz auf $\\mathbb{R}^n$:**\nAuf jedem **endlichdimensionalen** Vektorraum (insbesondere auf $\\mathbb{R}^n$) sind **alle** Normen zueinander äquivalent.\n\n**3. Wichtige Folgerungen:**\n- **Konvergenz:** Eine Folge $(x_k)_{k \\in \\mathbb{N}} \\subset \\mathbb{R}^n$ konvergiert bezüglich einer Norm genau dann, wenn sie bezüglich jeder anderen Norm gegen denselben Grenzwert konvergiert.\n- **Topologie:** Die Begriffe Offenheit, Abgeschlossenheit und Kompaktheit von Teilmengen sind unabhängig von der gewählten Norm.\n- **Stetigkeit:** Eine Funktion zwischen endlichdimensionalen Räumen ist bezüglich einer Norm genau dann stetig, wenn sie es bezüglich jeder anderen Norm ist.",
+    "tips_and_pitfalls": "Die Äquivalenz aller Normen gilt AUSSCHLIESSLICH auf endlichdimensionalen Vektorräumen! Auf unendlichdimensionalen Funktionenräumen (z.B. $C([0,1])$ mit $\\|\\cdot\\|_\\infty$ und $\\|\\cdot\\|_1$) sind Normen im Allgemeinen nicht äquivalent.",
+    "source": {
+      "protocol_index": 35,
+      "examiners": [
+        "Prof. Dr. Caroline Lasser",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2023
+    }
+  }
+]

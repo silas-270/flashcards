@@ -1,0 +1,110 @@
+[
+  {
+    "id": "proto13_la1_eigenwerte_dreiecksmatrix",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie berechnet man die Eigenwerte einer oberen (oder unteren) Dreiecksmatrix $A \\in K^{n \\times n}$ und warum entsprechen sie genau den Diagonaleinträgen?",
+    "answer": "1. **Berechnung über das charakteristische Polynom:**\nDie Eigenwerte von $A$ sind per Definition die Nullstellen des charakteristischen Polynoms:\n$$\\chi_A(\\lambda) = \\det(\\lambda I_n - A)$$\n\n2. **Begründung:**\nIst $A$ eine obere Dreiecksmatrix mit Diagonaleinträgen $a_{11}, \\dots, a_{nn}$, so ist auch $\\lambda I_n - A$ eine obere Dreiecksmatrix:\n$$\\lambda I_n - A = \\begin{pmatrix} \\lambda - a_{11} & -a_{12} & \\dots & -a_{1n} \\\\ 0 & \\lambda - a_{22} & \\dots & -a_{2n} \\\\ \\vdots & & \\ddots & \\vdots \\\\ 0 & \\dots & 0 & \\lambda - a_{nn} \\end{pmatrix}$$\nDa die Determinante einer Dreiecksmatrix gleich dem Produkt ihrer Diagonalelemente ist, zerfällt das charakteristische Polynom direkt in Linearfaktoren:\n$$\\chi_A(\\lambda) = \\prod_{i=1}^n (\\lambda - a_{ii}) = (\\lambda - a_{11})(\\lambda - a_{22})\\dots(\\lambda - a_{nn})$$\nDie Nullstellen von $\\chi_A(\\lambda)$ und damit die **Eigenwerte von $A$ sind genau die Diagonaleinträge** $\\lambda_i = a_{ii}$ ($i = 1, \\dots, n$). Die algebraische Vielfachheit jedes Eigenwerts entspricht seiner Häufigkeit auf der Hauptdiagonale.",
+    "tips_and_pitfalls": "Wichtig: Die Diagonaleinträge sind nur bei Dreiecks- und Diagonalmatrizen direkt die Eigenwerte, nicht bei beliebigen Matrizen!",
+    "source": {
+      "protocol_index": 13,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto13_la1_lgs_dreiecksmatrix_rueckwaertseinsetzen",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 1,
+    "question": "Unter welcher Bedingung besitzt das lineare Gleichungssystem $Ax = b$ mit oberer Dreiecksmatrix $A \\in K^{n \\times n}$ eine eindeutige Lösung, und wie lautet der Algorithmus des Rückwärtseinsetzens (Back-Substitution)?",
+    "answer": "1. **Bedingung für eindeutige Lösbarkeit:**\nDas Gleichungssystem $Ax = b$ ist für jede rechte Seite $b \\in K^n$ genau dann eindeutig lösbar, wenn $A$ invertierbar ist, also:\n$$\\det(A) = \\prod_{i=1}^n a_{ii} \\neq 0 \\iff a_{ii} \\neq 0 \\quad \\text{für alle } i = 1, \\dots, n$$\nEs darf somit kein Diagonalelement gleich $0$ sein.\n\n2. **Rückwärtseinsetzen (Back-Substitution):**\nDa $a_{ii} \\neq 0$, löst man das System zeilenweise von unten nach oben ($i = n, n-1, \\dots, 1$) auf:\n- **Letzte Zeile ($i=n$):** $a_{nn} x_n = b_n \\implies x_n = \\frac{b_n}{a_{nn}}$\n- **Allgemeine Zeile $i$:** $a_{ii} x_i + \\sum_{j=i+1}^n a_{ij} x_j = b_i$\n$$\\implies x_i = \\frac{1}{a_{ii}} \\left( b_i - \\sum_{j=i+1}^n a_{ij} x_j \\right) \\quad \\text{für } i = n-1, n-2, \\dots, 1$$\n\n3. **Komplexität:** Das Rückwärtseinsetzen benötigt lediglich $\\mathcal{O}(n^2)$ Rechenoperationen (im Gegensatz zu $\\mathcal{O}(n^3)$ für die vorangehende Gauß-Elimination / LR-Zerlegung).",
+    "tips_and_pitfalls": "Häufiger Flüchtigkeitsfehler im Protokoll: Beim Auflösen $a_{nn} x_n = b_n$ durch $a_{nn}$ dividieren (multiplikatives Inverses), nicht subtrahieren.",
+    "source": {
+      "protocol_index": 13,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto13_ana1_wurzelkriterium_beweis",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Formulieren Sie das Wurzelkriterium für unendliche Reihen $\\sum_{k=0}^\\infty a_k$ und skizzieren Sie den Beweis unter Verwendung der geometrischen Reihe und des Majorantenkriteriums.",
+    "answer": "1. **Satz (Wurzelkriterium):**\nSei $\\sum_{k=0}^\\infty a_k$ eine Reihe mit komplexen oder reellen Koeffizienten und\n$$q := \\limsup_{k \\to \\infty} \\sqrt[k]{|a_k|}$$\n- Ist $q < 1$, so konvergiert die Reihe $\\sum_{k=0}^\\infty a_k$ **absolut**.\n- Ist $q > 1$, so **divergiert** die Reihe (die Glieder $(a_k)$ bilden keine Nullfolge).\n- Ist $q = 1$, liefert das Wurzelkriterium **keine Entscheidung** (z.B. $\\sum \\frac{1}{k}$ divergent mit $q=1$, $\\sum \\frac{1}{k^2}$ konvergent mit $q=1$).\n\n2. **Beweisskizze für den Konvergenzfall ($q < 1$):**\n- Wähle eine reelle Zahl $c$ mit $q < c < 1$.\n- Nach der Definition des $\\limsup$ existiert ein Index $N \\in \\mathbb{N}$, sodass für alle $k \\ge N$ gilt:\n$$\\sqrt[k]{|a_k|} \\le c \\iff |a_k| \\le c^k$$\n- Da $0 \\le c < 1$, konvergiert die **geometrische Reihe** $\\sum_{k=N}^\\infty c^k = \\frac{c^N}{1-c}$.\n- Nach dem **Majorantenkriterium** konvergiert die Reihe $\\sum_{k=0}^\\infty |a_k|$ und somit $\\sum_{k=0}^\\infty a_k$ absolut.",
+    "tips_and_pitfalls": "Beim Beweis unbedingt den $\\limsup$ verwenden und betonen, dass $c$ strikt zwischen $q$ und $1$ gewählt werden muss ($q < c < 1$), um eine konvergente geometrische Majorante zu erhalten.",
+    "source": {
+      "protocol_index": 13,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto13_la1_matrizen_kein_koerper",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Algebraische Strukturen & Grundlagen",
+    "difficulty": 1,
+    "question": "Warum bilden der Matrizenring $\\operatorname{Mat}_n(\\mathbb{R})$ ($n \\ge 2$) und die Teilmenge der invertierbaren Matrizen $\\operatorname{GL}_n(\\mathbb{R})$ jeweils keinen Körper bezüglich der gewöhnlichen Matrizenoperationen?",
+    "answer": "1. **$\\operatorname{Mat}_n(\\mathbb{R})$ für $n \\ge 2$:**\n- **Nicht jedes Nicht-Null-Element ist invertierbar:** Es gibt viele Matrizen $A \\neq 0$ mit $\\det(A) = 0$ (z.B. Singulärmatrizen oder nilpotente Matrizen wie $\\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$). Diese besitzen kein multiplikatives Inverses.\n- **Echte Nullteiler:** Es existieren $A, B \\neq 0$ mit $A B = 0$, was in einem Körper ausgeschlossen ist.\n- **Nicht-Kommutativität:** Die Multiplikation ist für $n \\ge 2$ nicht kommutativ.\n\n2. **$\\operatorname{GL}_n(\\mathbb{R})$ (Allgemeine lineare Gruppe):**\n- $(\\operatorname{GL}_n(\\mathbb{R}), \\cdot)$ ist zwar eine Gruppe bezüglich der Multiplikation, aber $(\\operatorname{GL}_n(\\mathbb{R}), +, \\cdot)$ bildet keinen Körper, da $\\operatorname{GL}_n(\\mathbb{R})$ **nicht abgeschlossen bezüglich der Addition** ist.\n- Das neutrale Element der Addition (die Nullmatrix $0$) ist nicht in $\\operatorname{GL}_n(\\mathbb{R})$ enthalten, da $\\det(0) = 0$.\n- Die Summe zweier invertierbarer Matrizen ist i. Allg. nicht invertierbar (z.B. $I_n + (-I_n) = 0 \\notin \\operatorname{GL}_n(\\mathbb{R})$).",
+    "tips_and_pitfalls": "Klassische Falle: '$\\operatorname{GL}_n(\\mathbb{R})$ enthält alle invertierbaren Matrizen, ist das dann ein Körper?' Nein, weil die additive Gruppenstruktur komplett zusammenbricht (keine $0$, keine Abgeschlossenheit unter $+$).",
+    "source": {
+      "protocol_index": 13,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto13_ana1_cosh_konvexitaet",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Zeigen Sie, dass die Funktion $f(x) = \\cosh(x) = \\frac{e^x + e^{-x}}{2}$ auf ganz $\\mathbb{R}$ strikt konvex ist, sowohl über Ableitungskriterien als auch über die Definition.",
+    "answer": "1. **Nachweis über die 2. Ableitung:**\n- Erste Ableitung: $\\cosh'(x) = \\sinh(x) = \\frac{e^x - e^{-x}}{2}$.\n- Zweite Ableitung: $\\cosh''(x) = \\cosh(x) = \\frac{e^x + e^{-x}}{2}$.\nDa die Exponentialfunktion stets strikt positiv ist ($e^x > 0$ für alle $x \\in \\mathbb{R}$), gilt:\n$$\\cosh''(x) > 0 \\quad \\text{für alle } x \\in \\mathbb{R}$$\nDa die zweite Ableitung auf dem offenen Intervall $\\mathbb{R}$ überall strikt positiv ist, ist $\\cosh$ strikt konvex.\n\n2. **Nachweis über die Monotonie der 1. Ableitung:**\nDa $\\sinh'(x) = \\cosh(x) > 0$ für alle $x \\in \\mathbb{R}$, ist $\\sinh = \\cosh'$ auf ganz $\\mathbb{R}$ **streng monoton wachsend**. Die strenge Monotonie der 1. Ableitung ist äquivalent zur strikten Konvexität von $\\cosh$.\n\n3. **Nachweis direkt über die Definition:**\nFür beliebige $x \\neq y$ und $\\lambda \\in (0, 1)$ folgt aus der strikten Konvexität von $x \\mapsto e^x$ und $x \\mapsto e^{-x}$:\n$$e^{\\lambda x + (1-\\lambda)y} < \\lambda e^x + (1-\\lambda)e^y \\quad \\text{und} \\quad e^{-(\\lambda x + (1-\\lambda)y)} < \\lambda e^{-x} + (1-\\lambda)e^{-y}$$\nDurch Addition beider Ungleichungen und Division durch 2 folgt direkt $\\cosh(\\lambda x + (1-\\lambda)y) < \\lambda \\cosh(x) + (1-\\lambda)\\cosh(y)$.",
+    "tips_and_pitfalls": "Vorzeichenfalle: Beim hyperbolischen Cosinus ist $\\cosh'(x) = +\\sinh(x)$ (kein Minuszeichen wie bei der trigonometrischen Funktion $\\cos'(x) = -\\sin(x)$!). Zudem bedeutet $f''(x) > 0$ Konvexität (Links- bzw. Aufwärtskrümmung).",
+    "source": {
+      "protocol_index": 13,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto13_ana2_strikt_konvex_eindeutiges_minimum",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Beweisen Sie ohne Differenzierbarkeitsannahmen: Ist $C \\subseteq \\mathbb{R}^n$ eine konvexe Menge und $f: C \\to \\mathbb{R}$ eine strikt konvexe Funktion, so besitzt $f$ höchstens ein globales Minimum auf $C$.",
+    "answer": "1. **Definition der strikten Konvexität:**\n$f: C \\to \\mathbb{R}$ heißt *strikt konvex*, wenn für alle $x, y \\in C$ mit $x \\neq y$ und alle $\\lambda \\in (0, 1)$ gilt:\n$$f(\\lambda x + (1-\\lambda)y) < \\lambda f(x) + (1-\\lambda)f(y)$$\n\n2. **Beweis der Eindeutigkeit des Minimums per Widerspruch:**\nAngenommen, $f$ besäße zwei verschiedene globale Minimalstellen $x_1, x_2 \\in C$ mit $x_1 \\neq x_2$.\nSei $m := f(x_1) = f(x_2) = \\min_{x \\in C} f(x)$ der minimale Funktionswert.\n\nDa $C$ konvex ist, liegt der Mittelpunkt $x_0 := \\frac{1}{2} x_1 + \\frac{1}{2} x_2$ ebenfalls in $C$.\nWenden wir die Definition der strikten Konvexität mit $\\lambda = \\frac{1}{2} \\in (0, 1)$ an:\n$$f(x_0) = f\\left(\\frac{1}{2} x_1 + \\frac{1}{2} x_2\\right) < \\frac{1}{2} f(x_1) + \\frac{1}{2} f(x_2) = \\frac{1}{2} m + \\frac{1}{2} m = m$$\nDies bedeutet $f(x_0) < m$. Dies steht im direkten Widerspruch dazu, dass $m = \\min_{x \\in C} f(x)$ der kleinste Funktionswert von $f$ auf $C$ ist.\n\nFolglich ist die Annahme falsch und $f$ kann **höchstens eine** globale Minimalstelle auf $C$ besitzen.",
+    "tips_and_pitfalls": "Klassische Prüfungsfrage von Prof. Fornasier. Wichtig: Nicht versuchen, über Ableitungen ($f'(x) = 0$) zu argumentieren, wenn Differenzierbarkeit nicht vorausgesetzt ist. Der Beweis funktioniert rein algebraisch über die Ungleichung mit $\\lambda = 1/2$.",
+    "source": {
+      "protocol_index": 13,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2022
+    }
+  }
+]

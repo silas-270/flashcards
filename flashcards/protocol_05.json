@@ -1,0 +1,254 @@
+[
+  {
+    "id": "proto05_01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 1,
+    "question": "Wie ist die von einer Vektornorm \\|\\cdot\\| induzierte Matrixnorm (Operatornorm) für eine Matrix $A \\in \\mathbb{K}^{m \\times n}$ definiert und welche grundlegenden Eigenschaften besitzt sie?",
+    "answer": "Seien $(V, \\|\\cdot\\|_V)$ und $(W, \\|\\cdot\\|_W)$ normierte Vektorräume über $\\mathbb{K}$. Die durch diese Vektornormen induzierte Operatornorm (Matrixnorm) einer Matrix bzw. linearen Abbildung $A \\in \\mathbb{K}^{m \\times n}$ ist definiert als:\n\n$$\\|A\\| := \\sup_{x \\in V, x \\neq 0} \\frac{\\|Ax\\|_W}{\\|x\\|_V} = \\sup_{\\|x\\|_V = 1} \\|Ax\\|_W = \\max_{\\|x\\|_V = 1} \\|Ax\\|_W$$\n\n(Das Supremum wird im Endlichdimensionalen stets als Maximum angenommen, da die Einheitssphäre kompakt ist).\n\n**Wichtige Eigenschaften jeder induzierten Matrixnorm:**\n1. **Normaxiome:** Definitheit ($\\|A\\| = 0 \\iff A = 0$), absolute Homogenität ($\\|\\alpha A\\| = |\\alpha| \\cdot \\|A\\|$), Dreiecksungleichung ($\\|A + B\\| \\le \\|A\\| + \\|B\\|$).\n2. **Verträglichkeit mit der Vektornorm:** $\\|Ax\\|_W \\le \\|A\\| \\cdot \\|x\\|_V$ für alle $x \\in V$.\n3. **Submultiplikativität:** $\\|AB\\| \\le \\|A\\| \\cdot \\|B\\|$ für passende Matrizen $A, B$.\n4. **Norm der Einheitsmatrix:** $\\|I_n\\| = 1$.",
+    "tips_and_pitfalls": "Im Prüfungsprotokoll fragt Prof. Callies direkt nach dem formalen Aufschreiben der Definition. Wichtig: Niemals vergessen zu erwähnen, dass das Supremum über alle Vektoren mit \\|x\\|=1 (oder x \\neq 0) gebildet wird. Ein beliebter Folgepunkt ist die Eigenschaft \\|I_n\\| = 1, die induzierte Normen von allgemeinen Matrixnormen (wie der Frobeniusnorm) unterscheidet.",
+    "source": {
+      "protocol_index": 5,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto05_02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Was versteht man unter der Spektralnorm einer Matrix $A \\in \\mathbb{K}^{m \\times n}$, wie ist sie definiert und wie berechnet man sie über Eigenwerte?",
+    "answer": "Die **Spektralnorm** $\\|A\\|_2$ ist die von der euklidischen Vektornorm $\\|\\cdot\\|_2$ induzierte Matrixnorm:\n\n$$\\|A\\|_2 := \\sup_{x \\neq 0} \\frac{\\|Ax\\|_2}{\\|x\\|_2} = \\max_{\\|x\\|_2 = 1} \\|Ax\\|_2$$\n\n**Berechnung über Eigenwerte:**\n- Sie entspricht der Quadratwurzel des maximalen Eigenwerts der positiv semidefiniten, hermiteschen (bzw. symmetrischen) Matrix $A^* A$ (bzw. $A^T A$ im Reellen):\n  $$\\|A\\|_2 = \\sqrt{\\lambda_{\\max}(A^* A)} = \\sigma_{\\max}(A)$$\n  wobei $\\sigma_{\\max}(A)$ der größte Singulärwert von $A$ ist.\n- **Spezialfall normaler/symmetrischer Matrizen:** Ist $A$ normal ($A^* A = A A^*$, z.B. hermitesch oder reell symmetrisch), so vereinfacht sich die Spektralnorm zum Spektralradius:\n  $$\\|A\\|_2 = \\max_i |\\lambda_i(A)|$$",
+    "tips_and_pitfalls": "Typische Prüfungsfalle im Protokoll: Der Prüfling verwechselte die 2-Norm zunächst mit der Spalten- und Zeilensummennorm und behauptete dann, \\|A\\|_2 sei der größte Eigenwert von A oder von A^T A. Unbedingt präzise bleiben: Es ist die Quadratwurzel aus dem größten Eigenwert von A^T A (bzw. maximaler Singulärwert).",
+    "source": {
+      "protocol_index": 5,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto05_03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 2,
+    "question": "Wie ist die Frobeniusnorm einer Matrix definiert und warum ist sie keine von einer Vektornorm induzierte Matrixnorm?",
+    "answer": "Die **Frobeniusnorm** $\\|A\\|_F$ einer Matrix $A = (a_{ij}) \\in \\mathbb{K}^{m \\times n}$ ist definiert als die euklidische Norm aller Matrixeinträge bzw. über die Spur:\n\n$$\\|A\\|_F := \\sqrt{\\sum_{i=1}^m \\sum_{j=1}^n |a_{ij}|^2} = \\sqrt{\\operatorname{tr}(A^* A)}$$\n\n**Eigenschaften:**\n- Sie ist submultiplikativ: $\\|AB\\|_F \\le \\|A\\|_F \\|B\\|_F$.\n- Sie wird induziert durch das Frobenius-Skalarprodukt $\\langle A, B \\rangle_F = \\operatorname{tr}(A^* B)$.\n\n**Warum sie keine induzierte Operatornorm ist:**\nFür jede von einer Vektornorm induzierte Matrixnorm muss für die Einheitsmatrix $I_n \\in \\mathbb{K}^{n \\times n}$ zwingend gelten:\n$$\\|I_n\\| = \\sup_{\\|x\\|=1} \\|I_n x\\| = 1$$\nFür die Frobeniusnorm der Einheitsmatrix gilt jedoch:\n$$\\|I_n\\|_F = \\sqrt{\\sum_{i=1}^n 1^2} = \\sqrt{n}$$\nFür alle Dimensionen $n \\ge 2$ ist $\\sqrt{n} \\neq 1$, folglich kann die Frobeniusnorm keine induzierte Matrixnorm sein.",
+    "tips_and_pitfalls": "Im Protokoll riet der Prüfling fälschlicherweise 'größter Eintrag der Matrix' (was der Maximumnorm \\|A\\|_\\max = \\max |a_{ij}| entspricht, die nicht einmal submultiplikativ ist). Ein zentrales Argument in Prüfungen für 'Nicht jede Matrixnorm ist induziert' ist stets der Test \\|I_n\\| = 1 vs. \\|I_n\\|_F = \\sqrt{n}.",
+    "source": {
+      "protocol_index": 5,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto05_04",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Wie ist die lineare Approximation (totale Differenzierbarkeit) einer Funktion $f \\colon U \\to \\mathbb{R}^m$ ($U \\subseteq \\mathbb{R}^n$ offen) an einer Stelle $a \\in U$ definiert und wie hängt sie mit der Jacobi-Matrix zusammen?",
+    "answer": "Eine Funktion $f \\colon U \\to \\mathbb{R}^m$ heißt an der Stelle $a \\in U$ **(total) differenzierbar**, wenn eine lineare Abbildung $L \\in \\mathcal{L}(\\mathbb{R}^n, \\mathbb{R}^m)$ existiert, sodass:\n\n$$\\lim_{x \\to a} \\frac{\\|f(x) - f(a) - L(x - a)\\|}{\\|x - a\\|} = 0$$\n\nÄquivalent: $f(x) = f(a) + L(x - a) + o(\\|x - a\\|)$ für $x \\to a$.\n\n**Zusammenhang mit der Jacobi-Matrix:**\n- Die darstellende Matrix der linearen Abbildung $L = Df(a)$ bzgl. der Standardbasen ist die **Jacobi-Matrix** (Funktionalmatrix) $J_f(a) \\in \\mathbb{R}^{m \\times n}$:\n  $$J_f(a) = \\begin{pmatrix} \\frac{\\partial f_1}{\\partial x_1}(a) & \\dots & \\frac{\\partial f_1}{\\partial x_n}(a) \\\\ \\vdots & \\ddots & \\vdots \\\\ \\frac{\\partial f_m}{\\partial x_1}(a) & \\dots & \\frac{\\partial f_m}{\\partial x_n}(a) \\end{pmatrix}$$\n- Für reellwertige Funktionen ($m=1$) entspricht die lineare Approximation dem Skalarprodukt mit dem Gradienten:\n  $$L(x - a) = \\langle \\nabla f(a), x - a \\rangle = \\nabla f(a)^T (x - a)$$",
+    "tips_and_pitfalls": "Differenzierbarkeit im Mehrdimensionalen bedeutet stets die Existenz einer linearen Approximation mit kleinem Fehler o(\\|x-a\\|) und ist wesentlich stärker als bloße Richtungsdifferenzierbarkeit oder die Existenz partieller Ableitungen.",
+    "source": {
+      "protocol_index": 5,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto05_05",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie lautet die mehrdimensionale Taylor-Formel für eine $k$-mal stetig differenzierbare Funktion $f \\colon U \\to \\mathbb{R}$ in Multiindex-Schreibweise?",
+    "answer": "Sei $U \\subseteq \\mathbb{R}^n$ offen und $f \\in C^k(U, \\mathbb{R})$. Das Taylor-Polynom vom Grad $k$ an der Entwicklungsstelle $a \\in U$ lautet in Multiindex-Notation:\n\n$$T_k(a; x) = \\sum_{|\\alpha| \\le k} \\frac{\\partial^\\alpha f(a)}{\\alpha!} (x - a)^\\alpha$$\n\n**Bedeutung der Multiindex-Notation für $\\alpha = (\\alpha_1, \\dots, \\alpha_n) \\in \\mathbb{N}_0^n$:**\n- Betrag / Ordnung: $|\\alpha| = \\sum_{i=1}^n \\alpha_i$\n- Fakultät: $\\alpha! = \\alpha_1! \\cdot \\alpha_2! \\dotsm \\alpha_n!$\n- Vektorpotenz: $(x - a)^\\alpha = (x_1 - a_1)^{\\alpha_1} (x_2 - a_2)^{\\alpha_2} \\dotsm (x_n - a_n)^{\\alpha_n}$\n- Partielle Ableitung: $\\partial^\\alpha f(a) = \\frac{\\partial^{|\\alpha|} f}{\\partial x_1^{\\alpha_1} \\dots \\partial x_n^{\\alpha_n}}(a)$\n\nMit Lagrange-Restglied lautet die Taylor-Formel:\n$$f(x) = T_k(a; x) + \\sum_{|\\alpha| = k+1} \\frac{\\partial^\\alpha f(a + \\xi(x - a))}{\\alpha!} (x - a)^\\alpha \\quad \\text{für ein } \\xi \\in (0, 1)$$",
+    "tips_and_pitfalls": "Prof. Callies verlangt im Protokoll explizit das Aufschreiben der exakten Multiindex-Formel. Man sollte sicher sein bei den Definitionen von |\\alpha|, \\alpha! und (x-a)^\\alpha.",
+    "source": {
+      "protocol_index": 5,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto05_06",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie beweist man die mehrdimensionale Taylor-Formel und welche geometrische Eigenschaft muss der Definitionsbereich $U$ um den Entwicklungspunkt besitzen?",
+    "answer": "**Beweisidee (Rückführung auf den 1D-Fall):**\n1. Man fixiert den Entwicklungspunkt $a \\in U$ und den Zielpunkt $x \\in U$.\n2. Man betrachtet die eindimensionale Hilfsfunktion $g \\colon [0, 1] \\to \\mathbb{R}$, definiert durch:\n   $$g(t) := f(a + t(x - a))$$\n3. Man wendet den klassischen 1D-Satz von Taylor auf $g$ an der Stelle $t=0$ an: $g(1) = \\sum_{j=0}^k \\frac{g^{(j)}(0)}{j!} + R_k$.\n4. Mittels der mehrdimensionalen Kettenregel berechnet man die Ableitungen $g^{(j)}(t)$ und sortiert die Summanden mit dem Multinomialsatz in die Multiindex-Form um.\n\n**Notwendige geometrische Eigenschaft von $U$:**\nDamit $g(t)$ für alle $t \\in [0, 1]$ überhaupt definiert ist, muss die gesamte Verbindungsstrecke\n$$S(a, x) := \\{a + t(x - a) \\mid t \\in [0, 1]\\} \\subseteq U$$\nvollständig im Definitionsbereich $U$ liegen. Daher verlangt man typischerweise, dass $U$ **konvex** (oder zumindest sternförmig bezüglich $a$) ist.",
+    "tips_and_pitfalls": "Prof. Callies fragt im Protokoll gezielt: 'Wenn ich meine Definitionsmenge einschränke, was muss ich dann beachten?' Der Prüfling antwortete erst unsicher mit 'normiert'. Die Prüfer wollen hier das Stichwort **konvex** (bzw. sternförmig) hören, damit die Verbindungsstrecke in der Menge liegt.",
+    "source": {
+      "protocol_index": 5,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto05_07",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Wie lautet die Taylor-Entwicklung einer Funktion $f \\in C^2(U, \\mathbb{R})$ bis zur 2. Ordnung in Matrix-Vektor-Schreibweise unter Verwendung von Gradient und Hesse-Matrix?",
+    "answer": "Für eine Funktion $f \\in C^2(U, \\mathbb{R})$ lautet das Taylor-Polynom 2. Ordnung an der Stelle $a \\in U$:\n\n$$T_2(a; x) = f(a) + \\langle \\nabla f(a), x - a \\rangle + \\frac{1}{2} (x - a)^T H_f(a) (x - a)$$\n\nwobei:\n- $\\nabla f(a) = \\left( \\frac{\\partial f}{\\partial x_1}(a), \\dots, \\frac{\\partial f}{\\partial x_n}(a) \\right)^T$ der Gradient (Spaltenvektor) ist,\n- $H_f(a) \\in \\mathbb{R}^{n \\times n}$ die **Hesse-Matrix** der zweiten partiellen Ableitungen ist:\n  $$(H_f(a))_{ij} = \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(a)$$\n- Der Term $\\frac{1}{2} (x - a)^T H_f(a) (x - a) = \\frac{1}{2} \\sum_{i,j=1}^n \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(a) (x_i - a_i)(x_j - a_j)$ entspricht genau der Summe über alle Multiindizes mit $|\\alpha| = 2$.",
+    "tips_and_pitfalls": "Nicht den Faktor 1/2 vor dem quadratischen Term vergessen. Für die gemischten Ableitungen i != j treten die Terme doppelt auf, was sich mit 1/2 zu 1 kürzt.",
+    "source": {
+      "protocol_index": 5,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto05_08",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Welche Symmetrieeigenschaft besitzt die Hesse-Matrix $H_f(a)$ einer $C^2$-Funktion und welche Konsequenzen bzgl. Diagonalisierbarkeit ergeben sich daraus nach dem Spektralsatz?",
+    "answer": "**1. Symmetrie (Satz von Schwarz):**\nIst $f \\colon U \\to \\mathbb{R}$ zweimal stetig differenzierbar ($C^2$), so besagt der Satz von Schwarz, dass partielle Ableitungen vertauschbar sind:\n$$\\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(a) = \\frac{\\partial^2 f}{\\partial x_j \\partial x_i}(a) \\quad \\text{für alle } 1 \\le i, j \\le n$$\nFolglich ist die Hesse-Matrix $H_f(a) \\in \\mathbb{R}^{n \\times n}$ **reell symmetrisch** ($H_f(a)^T = H_f(a)$).\n\n**2. Folgerung aus dem Spektralsatz:**\nNach dem Spektralsatz für reell symmetrische Matrizen gilt:\n- Alle Eigenwerte von $H_f(a)$ sind reell.\n- Eigenräume zu verschiedenen Eigenwerten stehen orthogonal aufeinander.\n- $H_f(a)$ ist **orthogonal diagonalisierbar**: Es existiert eine orthogonale Matrix $S \\in O(n)$ (mit $S^{-1} = S^T$), sodass\n  $$D = S^T H_f(a) S = S^{-1} H_f(a) S$$\n  eine reelle Diagonalmatrix $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$ ist.",
+    "tips_and_pitfalls": "Prof. Warzel hakt im Protokoll nach: 'Was heißt orthogonal diagonalisierbar?' Die exakte Antwort lautet: Es existiert eine orthogonale Matrix S (S^{-1} = S^T), deren Spalten eine Orthonormalbasis aus Eigenvektoren von H_f(a) bilden, sodass S^T H_f(a) S = D diagonal ist.",
+    "source": {
+      "protocol_index": 5,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto05_09",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Warum kann man eine Matrix zur Bestimmung ihrer Eigenwerte nicht einfach mit dem Gauß-Algorithmus (Zeilenumformungen) in Diagonalform bringen? Wie wirken sich Gauß-Umformungen auf Eigenwerte aus?",
+    "answer": "**1. Unterschied zwischen Zeilenäquivalenz und Ähnlichkeit:**\n- Der Gauß-Algorithmus wendet elementare Zeilenumformungen an, was der Multiplikation von links mit invertierbaren Elementarmatrizen $M$ entspricht: $A \\mapsto MA$.\n- Um die Eigenwerte einer Matrix zu erhalten, benötigt man jedoch eine **Ähnlichkeitstransformation**:\n  $$A \\mapsto S^{-1} A S$$\n\n**2. Wirkung auf Eigenwerte:**\nSei $x$ ein Eigenvektor von $A$ zum Eigenwert $\\lambda$, d.h. $Ax = \\lambda x$. Multipliziert man diese Gleichung von links mit einer Gauß-Transformationsmatrix $M$, folgt:\n$$M A x = M (\\lambda x) = \\lambda (M x)$$\nDamit $\\lambda$ weiterhin Eigenwert von $MA$ wäre (mit Eigenvektor $x$), müsste gelten:\n$$(MA)x = \\lambda x$$\nDies ist aber nur der Fall, wenn $Mx = x$ gilt, was für allgemeine Elementarmatrizen $M$ falsch ist.\n\n**Fazit:** Gauß-Zeilenumformungen erhalten den Rang und den Lösungsraum des homogenen LGS ($Ax = 0 \\iff MAx = 0$), verändern jedoch im Allgemeinen das charakteristische Polynom, die Eigenwerte und die Eigenräume.",
+    "tips_and_pitfalls": "Prof. Callies lässt den Prüfling die Eigenwertgleichung Ax = \\lambda x aufschreiben und M von links multiplizieren. Diesen kurzen, schlagkräftigen Beweis MAx = \\lambda Mx != \\lambda x sollte man sofort parat haben.",
+    "source": {
+      "protocol_index": 5,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto05_10",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie sind die algebraische und geometrische Vielfachheit eines Eigenwerts definiert? Welche Beziehung besteht zwischen ihnen und wann sind sie für alle Eigenwerte gleich?",
+    "answer": "Sei $A \\in \\mathbb{K}^{n \\times n}$ und $\\lambda \\in \\mathbb{K}$ ein Eigenwert von $A$.\n\n**1. Algebraische Vielfachheit $e_a(\\lambda)$:**\nDie Vielfachheit von $\\lambda$ als Nullstelle des charakteristischen Polynoms $\\chi_A(t) = \\det(t I_n - A)$:\n$$\\chi_A(t) = (t - \\lambda)^{e_a(\\lambda)} \\cdot q(t) \\quad \\text{mit } q(\\lambda) \\neq 0$$\n\n**2. Geometrische Vielfachheit $e_g(\\lambda)$:**\nDie Dimension des zugehörigen Eigenraums $\\operatorname{Eig}(A, \\lambda) = \\ker(A - \\lambda I_n)$:\n$$e_g(\\lambda) = \\dim \\ker(A - \\lambda I_n) = n - \\operatorname{rg}(A - \\lambda I_n)$$\n\n**Zusammenhang:**\n- Es gilt stets: $1 \\le e_g(\\lambda) \\le e_a(\\lambda)$.\n- **Gleichheit:** $e_g(\\lambda) = e_a(\\lambda)$ für alle Eigenwerte gilt genau dann, wenn die Matrix über $\\mathbb{K}$ **diagonalisierbar** ist (z.B. für alle normalen Matrizen über $\\mathbb{C}$ oder reell symmetrischen Matrizen über $\\mathbb{R}$).",
+    "tips_and_pitfalls": "Klassische Grundlagenfrage. Man sollte die Definitionen sofort fehlerfrei über \\det(tI-A) und \\dim \\ker(A-\\lambda I) angeben können.",
+    "source": {
+      "protocol_index": 5,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto05_11",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Nennen Sie ein einfaches Beispiel einer Matrix mit $e_g(\\lambda) < e_a(\\lambda)$ und erklären Sie, wie sich algebraische und geometrische Vielfachheit direkt an der Jordan-Normalform ablesen lassen.",
+    "answer": "**1. Standard-Beispiel (Jordan-Block $J_2(1)$):**\n$$A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$$\n- Charakteristisches Polynom: $\\chi_A(t) = (t - 1)^2 \\implies \\lambda = 1$ hat algebraische Vielfachheit $e_a(1) = 2$.\n- Eigenraum: $\\ker(A - I_2) = \\ker \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix} = \\operatorname{span}\\left( \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix} \\right) \\implies e_g(1) = 1$.\n- Da $e_g(1) = 1 < 2 = e_a(1)$, ist $A$ nicht diagonalisierbar.\n\n**2. Ablesen an der Jordan-Normalform (JNF):**\nBesteht die JNF aus Jordan-Kästchen $J_k(\\lambda)$ auf der Diagonale, so gilt für jeden Eigenwert $\\lambda$:\n- **Geometrische Vielfachheit $e_g(\\lambda)$:** Entspricht der **Anzahl der Jordan-Kästchen** zum Eigenwert $\\lambda$ (da jedes Kästchen genau einen linear unabhängigen Eigenvektor liefert).\n- **Algebraische Vielfachheit $e_a(\\lambda)$:** Entspricht der **Summe der Größen aller Jordan-Kästchen** zum Eigenwert $\\lambda$.",
+    "tips_and_pitfalls": "Im Protokoll freute sich Callies sehr darüber, dass der Prüfling das Beispiel direkt als Jordan-Block identifizierte und die Vielfachheiten über die Kästchen begründete. Merke: Anzahl Kästchen = geometrische Vielfachheit, Gesamtgröße der Kästchen = algebraische Vielfachheit.",
+    "source": {
+      "protocol_index": 5,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto05_12",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 3,
+    "question": "Eine Matrix $A \\in \\mathbb{C}^{4 \\times 4}$ habe nur einen Eigenwert $\\lambda$ mit algebraischer Vielfachheit $e_a(\\lambda) = 4$ und geometrischer Vielfachheit $e_g(\\lambda) = 2$. Welche möglichen Jordan-Normalformen existieren für $A$ (bis auf Permutation der Blöcke)?",
+    "answer": "Die Jordan-Normalform ist eine Blockdiagonalmatrix aus Jordan-Kästchen $J_k(\\lambda)$.\n- Da $e_g(\\lambda) = 2$ gilt, besteht die JNF aus genau **2 Jordan-Kästchen**.\n- Da $e_a(\\lambda) = 4$ ist, muss die Summe der Größen beider Kästchen $k_1 + k_2 = 4$ mit $k_1, k_2 \\ge 1$ sein.\n\nDie ganzzahligen Partitionen von 4 in 2 Summanden lauten:\n1. **Fall $3 + 1 = 4$:** Ein $3 \\times 3$-Kästchen und ein $1 \\times 1$-Kästchen:\n   $$J_1 = \\begin{pmatrix} \\lambda & 1 & 0 & 0 \\\\ 0 & \\lambda & 1 & 0 \\\\ 0 & 0 & \\lambda & 0 \\\\ 0 & 0 & 0 & \\lambda \\end{pmatrix}$$\n2. **Fall $2 + 2 = 4$:** Zwei $2 \\times 2$-Kästchen:\n   $$J_2 = \\begin{pmatrix} \\lambda & 1 & 0 & 0 \\\\ 0 & \\lambda & 0 & 0 \\\\ 0 & 0 & \\lambda & 1 \\\\ 0 & 0 & 0 & \\lambda \\end{pmatrix}$$\n\nBis auf Vertauschung der Reihenfolge der Diagonalblöcke gibt es genau diese 2 nicht-ähnlichen Jordan-Normalformen.",
+    "tips_and_pitfalls": "Im Protokoll zeichnete der Prüfling drei Matrizen auf (wovon die dritte nur die vertauschten Blöcke diag(J_1(\\lambda), J_3(\\lambda)) darstellte). Betone in der Prüfung, dass die Blockgrößen den Partitionen der algebraischen Vielfachheit in e_g Summanden entsprechen.",
+    "source": {
+      "protocol_index": 5,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto05_13",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Gegeben sei eine Funktion $f \\in C^2(\\mathbb{R}^2, \\mathbb{R})$ mit einem kritischen Punkt bei $(0,0)$, d.h. $\\nabla f(0,0) = 0$. Die Hesse-Matrix $H_f(0,0)$ besitze einen strikt positiven und einen strikt negativen Eigenwert ($\\lambda_1 > 0 > \\lambda_2$). Welche Art von kritischem Punkt liegt vor und wie lässt sich das Verhalten geometrisch begründen?",
+    "answer": "**1. Klassifikation des kritischen Punkts:**\nDa die Hesse-Matrix $H_f(0,0)$ Eigenwerte mit unterschiedlichem Vorzeichen besitzt, ist die zugehörige quadratische Form **indefinit** (insbesondere $\\det(H_f(0,0)) = \\lambda_1 \\lambda_2 < 0$).\nDa $\\nabla f(0,0) = 0$ gilt, liegt bei $(0,0)$ ein **Sattelpunkt** vor (also weder ein lokales Minimum noch ein lokales Maximum).\n\n**2. Geometrische Begründung über Eigenrichtungen:**\n- In Richtung des Eigenvektors $v_1$ zu $\\lambda_1 > 0$ ist die Richtungsableitung 2. Ordnung positiv: $\\partial_{v_1}^2 f(0,0) = \\lambda_1 > 0$. Entlang dieser Schnittgeraden hat die Funktion ein striktes lokales Minimum.\n- In Richtung des Eigenvektors $v_2$ zu $\\lambda_2 < 0$ ist die Richtungsableitung 2. Ordnung negativ: $\\partial_{v_2}^2 f(0,0) = \\lambda_2 < 0$. Entlang dieser Schnittgeraden hat die Funktion ein striktes lokales Maximum.\n- Prototyp: Der Sattel $f(x, y) = x^2 - y^2$.",
+    "tips_and_pitfalls": "Wichtig: Die Aussage über Sattelpunkt/Extremum gilt nur an kritischen Punkten (wo \\nabla f(x_0) = 0 ist). Der Prüfling im Protokoll verknüpfte dies sofort richtig mit der Indefinitheit.",
+    "source": {
+      "protocol_index": 5,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto05_14",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Beweisen Sie mithilfe der mehrdimensionalen Kettenregel, dass der Gradient $\\nabla f(x_0)$ einer differenzierbaren Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$ in jedem Punkt $x_0$ orthogonal auf der Niveaumenge $N_c = \\{x \\in \\mathbb{R}^n \\mid f(x) = c\\}$ (mit $c = f(x_0)$) steht.",
+    "answer": "**Beweis:**\n1. Sei $N_c = \\{x \\in \\mathbb{R}^n \\mid f(x) = c\\}$ die Niveaumenge zum Wert $c = f(x_0)$.\n2. Sei $\\gamma \\colon (-\\varepsilon, \\varepsilon) \\to \\mathbb{R}^n$ eine beliebige differenzierbare Kurve, die ganz auf der Niveaumenge verläuft (d.h. $\\gamma(t) \\in N_c$ für alle $t$) mit $\\gamma(0) = x_0$.\n   Der Vektor $v := \\gamma'(0)$ ist somit ein Tangentialvektor an die Niveaumenge in $x_0$.\n3. Da $\\gamma(t) \\in N_c$ für alle $t$, ist die zusammengesetzte Funktion $(f \\circ \\gamma)(t) = f(\\gamma(t)) = c$ konstant.\n4. Ihre Ableitung nach $t$ bei $t=0$ verschwindet daher identisch. Nach der mehrdimensionalen Kettenregel gilt:\n   $$0 = \\frac{d}{dt}(f(\\gamma(t)))\\Big|_{t=0} = Df(\\gamma(0)) \\cdot \\gamma'(0) = \\langle \\nabla f(x_0), \\gamma'(0) \\rangle = \\langle \\nabla f(x_0), v \\rangle$$\n5. Da das Skalarprodukt für jeden Tangentialvektor $v \\in T_{x_0} N_c$ gleich 0 ist, steht der Gradient $\\nabla f(x_0)$ senkrecht auf dem Tangentialraum der Niveaumenge in $x_0$.",
+    "tips_and_pitfalls": "Im Protokoll hilft Prof. Callies dem Prüfling, indem er vorschlägt, eine Kurve \\gamma(t) auf der Niveaulinie zu betrachten und die Kettenregel auf f \\circ \\gamma anzuwenden. Dieser Standardbeweis d/dt f(\\gamma(t)) = \\langle \\nabla f, \\gamma' \\rangle = 0 ist eine sehr beliebte Prüfungsfrage.",
+    "source": {
+      "protocol_index": 5,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2021
+    }
+  }
+]

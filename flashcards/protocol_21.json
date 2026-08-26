@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p21_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Algebraische Strukturen & Grundlagen",
+    "difficulty": 1,
+    "question": "Welche klassischen Matrixgruppen über $\\mathbb{R}$ bzw. $\\mathbb{C}$ gibt es, wie sind sie definiert und welche geometrische Bedeutung haben die Gruppen $\\mathrm{O}(n)$ und $\\operatorname{SO}(n)$?",
+    "answer": "**Klassische Matrixgruppen:**\n1. **Allgemeine lineare Gruppe $\\operatorname{GL}(n, \\mathbb{K})$:**\n   $$\\operatorname{GL}(n, \\mathbb{K}) = \\{ A \\in \\mathbb{K}^{n \\times n} \\mid \\det(A) \\neq 0 \\}$$\n   Gruppe aller invertierbaren $n \\times n$ Matrizen bzgl. der Matrixmultiplikation.\n2. **Orthogonale Gruppe $\\mathrm{O}(n)$:**\n   $$\\mathrm{O}(n) = \\{ A \\in \\mathbb{R}^{n \\times n} \\mid A^T A = I_n \\}$$\n   Matrizen, deren Spalten- und Zeilenvektoren eine Orthonormalbasis von $\\mathbb{R}^n$ bzgl. des Standardskalarprodukts bilden ($\\langle Ax, Ay \\rangle = \\langle x, y \\rangle$). Da $\\det(A^T A) = (\\det A)^2 = 1$, gilt $\\det(A) \\in \\{+1, -1\\}$.\n3. **Spezielle orthogonale Gruppe $\\operatorname{SO}(n)$:**\n   $$\\operatorname{SO}(n) = \\{ A \\in \\mathrm{O}(n) \\mid \\det(A) = +1 \\}$$\n   Untergruppe der orientierungserhaltenden Isometrien (reine Drehungen).\n4. **Unitäre Gruppe $\\mathrm{U}(n)$:**\n   $$\\mathrm{U}(n) = \\{ A \\in \\mathbb{C}^{n \\times n} \\mid A^* A = I_n \\}$$\n   Isometrien des komplexen Standardraums $\\mathbb{C}^n$ ($|\\det(A)| = 1$).\n5. **Spezielle unitäre Gruppe $\\operatorname{SU}(n)$:**\n   $$\\operatorname{SU}(n) = \\{ A \\in \\mathrm{U}(n) \\mid \\det(A) = +1 \\}$$\n\n**Geometrische Bedeutung im $\\mathbb{R}^2$:**\n- Matrizen in $\\operatorname{SO}(2)$ sind **Drehmatrizen** um den Ursprung mit Drehwinkel $\\alpha$:\n  $$R_\\alpha = \\begin{pmatrix} \\cos\\alpha & -\\sin\\alpha \\\\ \\sin\\alpha & \\cos\\alpha \\end{pmatrix}, \\quad \\det(R_\\alpha) = \\cos^2\\alpha + \\sin^2\\alpha = 1$$\n- Matrizen in $\\mathrm{O}(2)$ mit $\\det = -1$ beschreiben **Achsenspiegelungen** an einer Ursprungsgeraden.",
+    "tips_and_pitfalls": "Orthogonale Matrizen erhalten Längen und Winkel: $\\|Ax\\|_2 = \\|x\\|_2$. $\\operatorname{SO}(n)$ ist der Kern des Gruppenhomomorphismus $\\det \\colon \\mathrm{O}(n) \\to \\{+1, -1\\}$ und damit ein Normalteiler vom Index 2 in $\\mathrm{O}(n)$.",
+    "source": {
+      "protocol_index": 21,
+      "examiners": [
+        "Prof. Dr. Jürgen Richter-Gebert",
+        "Prof. Dr. Christina Kuttler"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p21_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Algebraische Strukturen & Grundlagen",
+    "difficulty": 2,
+    "question": "Wie kann die symmetrische Gruppe $S_n$ (Permutationsgruppe von $n$ Elementen) als Untergruppe von $\\mathrm{O}(n)$ durch Permutationsmatrizen dargestellt werden? Wie viele Elemente besitzt $S_n$?",
+    "answer": "**1. Ordnung der symmetrischen Gruppe:**\nDie symmetrische Gruppe $S_n = \\{ \\sigma \\colon \\{1, \\dots, n\\} \\to \\{1, \\dots, n\\} \\mid \\sigma \\text{ bijektiv} \\}$ besteht aus allen Permutationen einer $n$-elementigen Menge. Ihre Gruppenordnung ist:\n$$|S_n| = n! = n \\cdot (n-1) \\cdots 2 \\cdot 1$$\n\n**2. Darstellung durch Permutationsmatrizen:**\nZu jeder Permutation $\\sigma \\in S_n$ ist die zugehörige **Permutationsmatrix** $P_\\sigma \\in \\mathbb{R}^{n \\times n}$ definiert durch die Bilder der Standard-Einheitsvektoren:\n$$P_\\sigma e_j := e_{\\sigma(j)} \\quad \\iff \\quad (P_\\sigma)_{ij} = \\delta_{i, \\sigma(j)} = \\begin{cases} 1 & \\text{falls } i = \\sigma(j) \\\\ 0 & \\text{sonst} \\end{cases}$$\n\n**Beispiel in $S_3$:**\n- Identität $\\operatorname{id}$: $I_3 = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$\n- Transposition $(2\\;3)$: $P_{(2\\;3)} = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 1 & 0 \\end{pmatrix}$\n- Zyklus $(1\\;2\\;3)$: $P_{(1\\;2\\;3)} = \\begin{pmatrix} 0 & 0 & 1 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 0 \\end{pmatrix}$\n\n**3. Eigenschaften:**\n1. **Orthogonalität:** Jede Spalte und jede Zeile enthält genau eine $1$ und sonst Nullen. Folglich gilt $P_\\sigma^T P_\\sigma = I_n$, also $P_\\sigma \\in \\mathrm{O}(n)$.\n2. **Gruppenhomomorphismus / Einbettung:** Die Abbildung $\\Phi \\colon S_n \\to \\mathrm{O}(n), \\sigma \\mapsto P_\\sigma$ ist ein injektiver Gruppenhomomorphismus: $P_{\\sigma \\circ \\tau} = P_\\sigma P_\\tau$.\n3. **Determinante:** $\\det(P_\\sigma) = \\operatorname{sgn}(\\sigma) \\in \\{+1, -1\\}$.",
+    "tips_and_pitfalls": "Prüfungsfalle im Protokoll: Auf die Aufforderung, Elemente von $S_n$ als Matrizen aufzuschreiben, darf man nicht die zweizeilige Permutations-Wertetabelle notieren, sondern muss echte $n \\times n$ quadratische Permutationsmatrizen angeben!",
+    "source": {
+      "protocol_index": 21,
+      "examiners": [
+        "Prof. Dr. Jürgen Richter-Gebert",
+        "Prof. Dr. Christina Kuttler"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p21_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Algebraische Strukturen & Grundlagen",
+    "difficulty": 2,
+    "question": "Wie lauten die Lösungen der Gleichung $z^n = 1$ in $\\mathbb{C}$ ($n$-te Einheitswurzeln), welche geometrische Gestalt bilden sie in der komplexen Zahlenebene und welche algebraische Gruppenstruktur liegt vor?",
+    "answer": "**1. Lösungen der Gleichung $z^n = 1$:**\nMittels der Polardarstellung $z = r e^{i\\varphi}$ und der Eulerschen Formel lauten die $n$ verschiedenen komplexen Lösungen (die **$n$-ten Einheitswurzeln**):\n$$z_k = e^{i \\frac{2\\pi k}{n}} = \\cos\\left(\\frac{2\\pi k}{n}\right) + i \\sin\\left(\\frac{2\\pi k}{n}\right) \\quad \\text{für } k = 0, 1, \\dots, n-1$$\n\n**2. Geometrische Gestalt in der Gaußschen Zahlenebene:**\n- Alle $n$ Wurzeln haben Betrag $|z_k| = 1$ und liegen somit auf dem Einheitskreis $S^1 \\subset \\mathbb{C}$.\n- Sie teilen den Kreis in $n$ gleich große Kreisbögen mit Winkelabstand $\\Delta\\varphi = \\frac{2\\pi}{n}$ und bilden die Eckpunkte eines **regelmäßigen $n$-Ecks**, wobei ein Eckpunkt stets bei $z_0 = 1$ liegt.\n- **Konkrete Fälle:**\n  - $n=3$ (3. Einheitswurzeln): $z_0 = 1$, $z_1 = e^{i \\frac{2\\pi}{3}} = -\\frac{1}{2} + i \\frac{\\sqrt{3}}{2}$, $z_2 = e^{i \\frac{4\\pi}{3}} = -\\frac{1}{2} - i \\frac{\\sqrt{3}}{2}$ (gleichseitiges Dreieck).\n  - $n=4$ (4. Einheitswurzeln): $1, i, -1, -i$ (Quadrat).\n\n**3. Algebraische Gruppenstruktur:**\nDie Menge $\\mu_n := \\{ z \\in \\mathbb{C} \\mid z^n = 1 \\}$ bildet bezüglich der komplexen Multiplikation eine abelsche Untergruppe von $(\\mathbb{C} \\setminus \\{0\\}, \\cdot)$.\n- $\\mu_n$ ist eine **zyklische Gruppe** der Ordnung $n$, erzeugt von der primitiven Einheitswurzel $\\zeta = e^{i \\frac{2\\pi}{n}}$:\n  $$\\mu_n = \\langle \\zeta \\rangle = \\{1, \\zeta, \\zeta^2, \\dots, \\zeta^{n-1}\\} \\cong (\\mathbb{Z}/n\\mathbb{Z}, +)$$\n- Geometrisch entspricht die Multiplikation mit $\\zeta$ einer Drehung in der Ebene um den Winkel $\\frac{2\\pi}{n}$.",
+    "tips_and_pitfalls": "Im Protokoll versuchte der Prüfling $1$ und $i$ für die Drehungen der $S_3$ einzusetzen. $1$ und $i$ erzeugen jedoch die 4. Einheitswurzeln (Quadrat $\\mathbb{Z}/4\\mathbb{Z}$). Für 3-zählige Symmetrien benötigt man die 3. Einheitswurzeln $e^{i 2\\pi/3}$ und $e^{i 4\\pi/3}$.",
+    "source": {
+      "protocol_index": 21,
+      "examiners": [
+        "Prof. Dr. Jürgen Richter-Gebert",
+        "Prof. Dr. Christina Kuttler"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p21_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Wie berechnet man das Matrixexponential $e^{tA}$ für eine diagonalisierbare Matrix $A = V D V^{-1}$ und wie vereinfacht sich dadurch die Auswertung?",
+    "answer": "**1. Herleitung über Potenzreihen:**\nSei $A \\in \\mathbb{K}^{n \\times n}$ diagonalisierbar mit $A = V D V^{-1}$, wobei $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$ und $V$ die Matrix der Eigenvektoren ist.\nFür jede Potenz $k \\in \\mathbb{N}_0$ gilt:\n$$A^k = (V D V^{-1})^k = (V D V^{-1})(V D V^{-1}) \\cdots (V D V^{-1}) = V D^k V^{-1}$$\nEinsetzen in die Exponentialreihe für $tA$:\n$$e^{tA} = \\sum_{k=0}^\\infty \\frac{(tA)^k}{k!} = \\sum_{k=0}^\\infty \\frac{t^k V D^k V^{-1}}{k!} = V \\left( \\sum_{k=0}^\\infty \\frac{t^k D^k}{k!} \\right) V^{-1} = V e^{tD} V^{-1}$$\n\n**2. Berechnung von $e^{tD}$ für eine Diagonalmatrix:**\nDa $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$ diagonal ist, gilt $D^k = \\operatorname{diag}(\\lambda_1^k, \\dots, \\lambda_n^k)$.\nDie Exponentialreihe wirkt elementweise auf die Diagonaleinträge:\n$$e^{tD} = \\operatorname{diag}\\left( \\sum_{k=0}^\\infty \\frac{(t\\lambda_1)^k}{k!}, \\dots, \\sum_{k=0}^\\infty \\frac{(t\\lambda_n)^k}{k!} \\right) = \\begin{pmatrix} e^{t\\lambda_1} & 0 & \\dots & 0 \\\\ 0 & e^{t\\lambda_2} & \\dots & 0 \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ 0 & 0 & \\dots & e^{t\\lambda_n} \\end{pmatrix}$$\n\n**3. Gesamtergebnis:**\n$$e^{tA} = V \\begin{pmatrix} e^{t\\lambda_1} & & 0 \\\\ & \\ddots & \\\\ 0 & & e^{t\\lambda_n} \\end{pmatrix} V^{-1}$$\nDie unendliche Reihe bricht damit auf eine einfache Matrixmultiplikation zusammen.",
+    "tips_and_pitfalls": "Gilt direkt so nur für diagonalisierbare Matrizen. Bei nicht-diagonalisierbaren Matrizen nutzt man die Jordan-Normalform $A = V J V^{-1}$ mit $J = D + N$ ($N$ nilpotent, $DN = ND$), wodurch $e^{tJ} = e^{tD} e^{tN}$ mit endlichem Polynom $e^{tN} = I + tN + \\dots + \\frac{t^{m-1} N^{m-1}}{(m-1)!}$ berechnet werden kann.",
+    "source": {
+      "protocol_index": 21,
+      "examiners": [
+        "Prof. Dr. Jürgen Richter-Gebert",
+        "Prof. Dr. Christina Kuttler"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p21_q05",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Gegeben sei das autonome lineare Differentialgleichungssystem $\\dot{y} = A y$ mit $A = \\begin{pmatrix} -1 & 0 \\\\ 0 & -2 \\end{pmatrix}$. Wie lautet die explizite Lösung zum Anfangswert $y(0) = y_0$, wie verhält sich das System für $t \\to \\infty$, und unter welcher allgemeinen Bedingung an die Eigenwerte von $A$ ist die Ruhelage $y^* = 0$ asymptotisch stabil?",
+    "answer": "**1. Explizite Lösung:**\nDa $A = \\operatorname{diag}(-1, -2)$ bereits diagonal ist, lautet das Matrixexponential:\n$$e^{tA} = \\begin{pmatrix} e^{-t} & 0 \\\\ 0 & e^{-2t} \\end{pmatrix}$$\nDie eindeutige Lösung des Anfangswertproblems $\\dot{y} = Ay, y(0) = y_0 = \\begin{pmatrix} y_{0,1} \\\\ y_{0,2} \\end{pmatrix}$ ist:\n$$y(t) = e^{tA} y_0 = \\begin{pmatrix} y_{0,1} e^{-t} \\\\ y_{0,2} e^{-2t} \\end{pmatrix}$$\n\n**2. Grenzverhalten für $t \\to \\infty$:**\nDa $\\lim_{t \\to \\infty} e^{-t} = 0$ und $\\lim_{t \\to \\infty} e^{-2t} = 0$, gilt für jeden beliebigen Startwert $y_0 \\in \\mathbb{R}^2$:\n$$\\lim_{t \\to \\infty} y(t) = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$$\nDie Lösungen konvergieren für $t \\to \\infty$ exponentiell schnell gegen den Ursprung. Für $t \\to -\\infty$ divergieren alle nichttrivialen Lösungen ($y_0 \\neq 0$) gegen Unendlich.\n\n**3. Allgemeines Kriterium für asymptotische Stabilität:**\nFür ein allgemeines homogenes lineares System $\\dot{y} = A y$ mit $A \\in \\mathbb{R}^{n \\times n}$ ist die Ruhelage $y^* = 0$ genau dann **asymptotisch stabil** (d. h. $\\lim_{t\\to\\infty} y(t) = 0$ für alle $y_0$), wenn alle Eigenwerte $\\lambda_i$ von $A$ **strikt negativen Realteil** besitzen:\n$$\\operatorname{Re}(\\lambda_i) < 0 \\quad \\forall i = 1, \\dots, n$$\n- Ist für mindestens einen Eigenwert $\\operatorname{Re}(\\lambda) > 0$, so ist die Ruhelage **instabil**.\n- Gilt $\\operatorname{Re}(\\lambda_i) \\le 0$ für alle $i$ und haben rein imaginäre Eigenwerte ($\\operatorname{Re}(\\lambda) = 0$) identische geometrische und algebraische Vielfachheit, so ist das System **marginal / Ljapunow-stabil**.",
+    "tips_and_pitfalls": "Entscheidend für das Langzeitverhalten ist der Realteil der Eigenwerte $\\operatorname{Re}(\\lambda)$: Negativer Realteil bedeutet exponentielles Abklingen / Stabilität, positiver Realteil exponentielles Anwachsen / Instabilität. Imaginärteile $\\operatorname{Im}(\\lambda) \\neq 0$ bewirken Oszillationen / Rotationen im Phasenraum.",
+    "source": {
+      "protocol_index": 21,
+      "examiners": [
+        "Prof. Dr. Jürgen Richter-Gebert",
+        "Prof. Dr. Christina Kuttler"
+      ],
+      "year": 2022
+    }
+  }
+]

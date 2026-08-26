@@ -1,0 +1,218 @@
+[
+  {
+    "id": "proto06_01",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Wie modelliert man eine topographische Landschaft (z. B. ein Gebirge) mathematisch als reellwertige Funktion mehrerer Veränderlicher und wie charakterisiert man Punkte bzw. Bereiche, an denen das Gelände horizontal eben ist (z. B. ein 'Fußballfeld', auf dem ein Ball nicht wegrollt)?",
+    "answer": "1. **Modellierung als Skalarfeld (Höhenfunktion)**:\nEine Landschaft auf einem zweidimensionalen Gebiet $U \\subseteq \\mathbb{R}^2$ wird durch ein Skalarfeld $f: U \\to \\mathbb{R}, (x, y) \\mapsto f(x, y)$ modelliert, wobei $(x, y)$ die horizontalen Koordinaten (Länge, Breite) und $f(x, y)$ die Höhe an diesem Punkt angeben.\n\n2. **Charakterisierung ebener Punkte**:\nEin Punkt $(x_0, y_0) \\in U$ ist lokal horizontal eben (stationärer bzw. kritischer Punkt), wenn der Gradient dort verschwindet:\n$$\\nabla f(x_0, y_0) = \\begin{pmatrix} \\frac{\\partial f}{\\partial x}(x_0, y_0) \\\\ \\frac{\\partial f}{\\partial y}(x_0, y_0) \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$$\nDie Tangentialebene liegt dort parallel zur $xy$-Ebene.\n\n3. **Ausgedehntes ebenes Areal (z. B. Fußballfeld)**:\nDamit ein ganzes Areal $B \\subseteq U$ vollkommen eben ist, muss $\\nabla f(x, y) = 0$ für alle $(x, y) \\in B$ gelten, d. h. die Funktion $f$ ist auf der Zusammenhangskomponente von $B$ konstant.",
+    "tips_and_pitfalls": "Prüferinnen wie Prof. Kuttler nutzen gerne anschauliche Einstiegsbeispiele (wie eine Hügellandschaft). Wichtig ist, präzise zwischen einem einzelnen stationären Punkt (wo $\\nabla f=0$ gilt) und einem flachen Gebiet (wo $\\nabla f=0$ auf einer offenen Menge gilt) zu unterscheiden.",
+    "source": {
+      "protocol_index": 6,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Mathias Drton"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto06_02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Welche geometrische Bedeutung hat der Gradient $\\nabla f(x_0)$ eines stetig differenzierbaren Skalarfeldes $f: U \\subseteq \\mathbb{R}^n \\to \\mathbb{R}$ in einem Punkt $x_0$, und wie steht er zu den Niveaumengen (Höhenlinien) von $f$?",
+    "answer": "Für ein stetig differenzierbares Skalarfeld $f: U \\to \\mathbb{R}$ mit $\\nabla f(x_0) \\neq 0$ gilt:\n\n1. **Richtung des steilsten Anstiegs**:\nDie Richtungsableitung in Richtung eines Einheitsvektors $v \\in \\mathbb{R}^n$ ($\\|v\\| = 1$) ist gegeben durch:\n$$D_v f(x_0) = \\langle \\nabla f(x_0), v \\rangle = \\|\\nabla f(x_0)\\| \\cos(\\sphericalangle(\\nabla f(x_0), v))$$\nNach der Cauchy-Schwarz-Ungleichung wird dieser Wert maximal für $v = \\frac{\\nabla f(x_0)}{\\|\\nabla f(x_0)\\|}$. Der Gradient $\\nabla f(x_0)$ zeigt also stets in Richtung des steilsten Anstiegs, und seine euklidische Norm $\\|\\nabla f(x_0)\\|$ ist der maximale Steigungswert.\n\n2. **Orthogonalität zu Niveaumengen**:\nSei $N_c = \\{x \\in U \\mid f(x) = c\\}$ die Niveaumenge durch $x_0$ (wobei $c = f(x_0)$). Der Gradient $\\nabla f(x_0)$ steht senkrecht auf dem Tangentialraum von $N_c$ in $x_0$.\n\n*Beweis*: Sei $\\gamma: (-\\varepsilon, \\varepsilon) \\to N_c$ eine differenzierbare Kurve auf der Niveaumenge mit $\\gamma(0) = x_0$. Da $f(\\gamma(t)) = c$ konstant ist, liefert die mehrdimensionale Kettenregel:\n$$0 = \\left. \\frac{d}{dt} f(\\gamma(t)) \\right|_{t=0} = \\langle \\nabla f(\\gamma(0)), \\gamma'(0) \\rangle = \\langle \\nabla f(x_0), \\gamma'(0) \\rangle$$\nDa $\\gamma'(0)$ ein beliebiger Tangentialvektor an $N_c$ ist, steht $\\nabla f(x_0)$ orthogonal auf der Niveaumenge.",
+    "tips_and_pitfalls": "Den Beweis der Orthogonalität über die Kettenregel mit einer Testkurve $\\gamma(t)$ auf der Niveaulinie unbedingt parat haben! Er ist kurz, elegant und wird in mündlichen Prüfungen extrem gerne gehört.",
+    "source": {
+      "protocol_index": 6,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Mathias Drton"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto06_03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Welche notwendigen und hinreichenden Bedingungen 2. Ordnung gelten für lokale Extrema (insbesondere lokale Maxima) einer zweimal stetig differenzierbaren Funktion $f: U \\subseteq \\mathbb{R}^n \\to \\mathbb{R}$ auf einer offenen Menge $U$?",
+    "answer": "Sei $f \\in C^2(U, \\mathbb{R})$ und $x_0 \\in U$.\n\n1. **Notwendige Bedingung 1. Ordnung**:\nIst $x_0$ ein lokales Extremum, so gilt:\n$$\\nabla f(x_0) = 0 \\quad (\\text{stationärer bzw. kritischer Punkt})$$\n\n2. **Notwendige Bedingung 2. Ordnung**:\n- Ist $x_0$ ein lokales Maximum, so ist die Hesse-Matrix $H_f(x_0) = \\left(\\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(x_0)\\right)_{i,j=1}^n$ negativ semidefinit ($H_f(x_0) \\le 0$).\n- Ist $x_0$ ein lokales Minimum, so ist $H_f(x_0)$ positiv semidefinit ($H_f(x_0) \\ge 0$).\n\n3. **Hinreichende Bedingung 2. Ordnung**:\nSei $\\nabla f(x_0) = 0$.\n- Ist $H_f(x_0)$ **negativ definit** ($H_f(x_0) < 0$), so besitzt $f$ in $x_0$ ein **striktes lokales Maximum**.\n- Ist $H_f(x_0)$ **positiv definit** ($H_f(x_0) > 0$), so besitzt $f$ in $x_0$ ein **striktes lokales Minimum**.\n- Ist $H_f(x_0)$ **indefinit**, so liegt ein **Sattelpunkt** vor.\n- Ist $H_f(x_0)$ nur semidefinit (mit mindestens einem Eigenwert $\\lambda = 0$), liefert das Kriterium 2. Ordnung keine Entscheidung (Extremum oder Sattelpunkt höherer Ordnung möglich).",
+    "tips_and_pitfalls": "Häufige Verwechslung: Negativ semidefinit ist nur eine *notwendige* Bedingung, keine hinreichende! Für die hinreichende Bedingung eines strikten lokalen Maximums muss die Hesse-Matrix *negativ definit* sein.",
+    "source": {
+      "protocol_index": 6,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Mathias Drton"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto06_04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 1,
+    "question": "Wie ist die Definitheit einer symmetrischen Matrix $A \\in \\mathbb{R}^{n \\times n}$ definiert und über welche Kriterien (Eigenwerte, quadratische Form, Hauptminoren) kann sie bestimmt werden?",
+    "answer": "Sei $A \\in \\mathbb{R}^{n \\times n}$ eine reelle symmetrische Matrix ($A = A^T$).\n\n1. **Definition über die quadratische Form $q(x) = x^T A x$**:\n- **Positiv definit ($A > 0$)**: $x^T A x > 0$ für alle $x \\in \\mathbb{R}^n \\setminus \\{0\\}$.\n- **Positiv semidefinit ($A \\ge 0$)**: $x^T A x \\ge 0$ für alle $x \\in \\mathbb{R}^n$.\n- **Negativ definit ($A < 0$)**: $x^T A x < 0$ für alle $x \\in \\mathbb{R}^n \\setminus \\{0\\}$ (äquivalent zu $-A > 0$).\n- **Negativ semidefinit ($A \\le 0$)**: $x^T A x \\le 0$ für alle $x \\in \\mathbb{R}^n$ (äquivalent zu $-A \\ge 0$).\n- **Indefinit**: Es gibt $x, y \\in \\mathbb{R}^n$ mit $x^T A x > 0$ und $y^T A y < 0$.\n\n2. **Eigenwertkriterium** (nach dem Spektralsatz sind alle Eigenwerte $\\lambda_i \\in \\mathbb{R}$):\n- $A > 0 \\iff$ alle Eigenwerte $\\lambda_i > 0$.\n- $A \\ge 0 \\iff$ alle Eigenwerte $\\lambda_i \\ge 0$.\n- $A < 0 \\iff$ alle Eigenwerte $\\lambda_i < 0$.\n- $A$ indefinit $\\iff A$ besitzt sowohl strikt positive als auch strikt negative Eigenwerte.\n\n3. **Sylvester-Kriterium (Hauptminoren)**:\n- $A > 0 \\iff$ alle führenden Hauptminoren sind positiv: $\\det(A_k) > 0$ für alle $k = 1, \\dots, n$.\n- $A < 0 \\iff$ die führenden Hauptminoren alternieren im Vorzeichen: $(-1)^k \\det(A_k) > 0$, d. h. $\\det(A_1) < 0, \\det(A_2) > 0, \\det(A_3) < 0, \\dots$",
+    "tips_and_pitfalls": "Achtung bei Semidefinitheit: Es reicht *nicht*, nur führende Hauptminoren auf $\\ge 0$ zu prüfen (Gegenbeispiel: $\\begin{pmatrix} 0 & 0 \\\\ 0 & -1 \\end{pmatrix}$ hat führende Hauptminoren $0$ und $0$, ist aber indefinit/negativ semidefinit). Für Semidefinitheit ist das Eigenwertkriterium die sicherste Methode!",
+    "source": {
+      "protocol_index": 6,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Mathias Drton"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto06_05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie sind Eigenwert, Eigenvektor und Eigenraum eines Endomorphismus bzw. einer quadratischen Matrix $A \\in K^{n \\times n}$ definiert und welche geometrische Interpretation besitzen sie?",
+    "answer": "Sei $V$ ein $K$-Vektorraum und $F \\in \\operatorname{End}(V)$ (bzw. $A \\in K^{n \\times n}$).\n\n1. **Definitionen**:\n- Ein Skalar $\\lambda \\in K$ heißt **Eigenwert** von $A$, wenn ein Vektor $v \\in V \\setminus \\{0\\}$ existiert mit:\n$$A v = \\lambda v$$\n- Der Vektor $v \\neq 0$ heißt zu $\\lambda$ gehöriger **Eigenvektor**.\n- Der Untervektorraum $\\operatorname{Eig}(A, \\lambda) := \\operatorname{Kern}(A - \\lambda I_n) = \\{v \\in V \\mid A v = \\lambda v\\}$ heißt **Eigenraum** von $A$ zum Eigenwert $\\lambda$.\n\n2. **Geometrische Interpretation**:\nDie lineare Abbildung bildet den vom Eigenvektor erzeugten eindimensionalen Unterraum $\\operatorname{span}(v)$ in sich selbst ab. Vektoren auf dieser Richtungsgeraden werden lediglich um den Faktor $\\lambda$ skaliert (gestreckt, gestaucht oder bei $\\lambda < 0$ invertiert), ohne ihre Richtungslinie im Raum zu verändern.",
+    "tips_and_pitfalls": "Prüfungsfalle: Der Nullvektor $v = 0$ ist *nie* ein Eigenvektor (sonst wäre jedes $\\lambda \\in K$ trivialerweise ein Eigenwert). Ein Eigenwert $\\lambda$ darf hingegen sehr wohl $0$ sein: $\\lambda = 0$ ist genau dann ein Eigenwert von $A$, wenn $\\operatorname{Kern}(A) \\neq \\{0\\}$, also wenn $A$ nicht invertierbar ist.",
+    "source": {
+      "protocol_index": 6,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Mathias Drton"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto06_06",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie funktioniert das Verfahren des steilsten Anstiegs (Gradient Ascent) zur numerischen Extremwertsuche und warum garantiert es im Allgemeinen nicht das Finden eines globalen Maximums?",
+    "answer": "1. **Funktionsweise des Gradientenanstiegs**:\nUm ein Maximum eines differenzierbaren Skalarfeldes $f: \\mathbb{R}^n \\to \\mathbb{R}$ zu finden, nutzt man aus, dass $\\nabla f(x)$ in Richtung des steilsten Anstiegs zeigt. Ausgehend von einem Startpunkt $x^{(0)}$ iteriert man mit Schrittweiten $\\alpha_k > 0$:\n$$x^{(k+1)} = x^{(k)} + \\alpha_k \\nabla f(x^{(k)})$$\nDas Verfahren stoppt, wenn $\\|\\nabla f(x^{(k)})\\| < \\varepsilon$ (stationärer Punkt).\n\n2. **Lokale vs. globale Maxima**:\n- Das Verfahren ist rein **lokal**: Es folgt dem lokalen Gradientenfeld und konvergiert bei geeigneter Schrittweitenwahl gegen ein *lokales Maximum* (oder bleibt im ungünstigen Fall an einem Sattelpunkt hängen).\n- Bei nicht-konkaven Funktionen (z. B. Landschaften mit mehreren Hügeln/Gipfeln) kann das Verfahren nicht über Täler hinwegsehen.\n- Um ein **globales Maximum** zu finden, benötigt man entweder globale Konkavitätseigenschaften oder globale Optimierungsstrategien (z. B. Multi-Start-Gradientenverfahren mit vielen zufällig verteilten Startpunkten).",
+    "tips_and_pitfalls": "Im Dialog fragte die Prüferin: 'Wie finden wir jetzt die höchste Bergspitze?' Der Prüfling antwortete treffend, dass man dem Gradienten folgt, dies aber nur ein lokales Maximum liefert und man die Suche von vielen Punkten aus wiederholen muss.",
+    "source": {
+      "protocol_index": 6,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Mathias Drton"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto06_07",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 2,
+    "question": "Gegeben seien zwei Vektoren $v, w \\in \\mathbb{R}^n \\setminus \\{0\\}$. Welchen Rang hat die Matrix $A = v w^T \\in \\mathbb{R}^{n \\times n}$ und wie lässt sich dies anhand ihrer Spaltenstruktur bzw. ihres Bildes begründen?",
+    "answer": "Die Matrix $A = v w^T$ hat den **Rang 1** (sofern $v \\neq 0$ und $w \\neq 0$).\n\n**Begründung über die Spalten**:\nSei $w = \\begin{pmatrix} w_1 \\\\ \\vdots \\\\ w_n \\end{pmatrix}$. Die $j$-te Spalte von $A$ ist:\n$$A e_j = (v w^T) e_j = v (w^T e_j) = w_j v$$\nJede Spalte von $A$ ist somit ein skalares Vielfaches desselben Vektors $v$:\n$$A = \\begin{pmatrix} w_1 v & w_2 v & \\dots & w_n v \\end{pmatrix}$$\nDa $w \\neq 0$ ist, ist mindestens ein $w_j \\neq 0$, wodurch mindestens eine Spalte ungleich null ist. Alle anderen Spalten sind linear abhängig von dieser Spalte.\n\n**Begründung über das Bild**:\nFür jeden Vektor $x \\in \\mathbb{R}^n$ gilt:\n$$A x = (v w^T) x = v (w^T x) = \\langle w, x \\rangle v \\in \\operatorname{span}(v)$$\nDa $w \\neq 0$ und $v \\neq 0$, ist $\\operatorname{Bild}(A) = \\operatorname{span}(v)$. Es folgt:\n$$\\operatorname{Rang}(A) = \\dim(\\operatorname{Bild}(A)) = 1$$",
+    "tips_and_pitfalls": "Klassiker bei Prof. Drton: Eine scheinbar abstrakte Matrixkonstruktion wie $A = v w^T$ wird vorgelegt. Der Schlüssel zum schnellen Verständnis liegt darin, die Matrix auf die Standardbasisvektoren $e_j$ oder einen Testvektor $x$ anzuwenden.",
+    "source": {
+      "protocol_index": 6,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Mathias Drton"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto06_08",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 2,
+    "question": "Seien $v, w \\in \\mathbb{R}^n \\setminus \\{0\\}$ und $A = v w^T \\in \\mathbb{R}^{n \\times n}$. Wie lautet der Kern $\\operatorname{Kern}(A)$ dieser Matrix und welche Dimension hat er?",
+    "answer": "Der Kern von $A = v w^T$ ist das orthogonale Komplement des Vektors $w$ bezüglich des Standardskalarprodukts:\n$$\\operatorname{Kern}(A) = w^\\perp = \\{x \\in \\mathbb{R}^n \\mid \\langle w, x \\rangle = 0\\}$$\n\n**Beweis**:\nNach Definition des Kerns gilt:\n$$x \\in \\operatorname{Kern}(A) \\iff A x = 0 \\iff v (w^T x) = 0 \\iff \\langle w, x \\rangle v = 0$$\nDa $v \\neq 0$ vorausgesetzt ist, ist dies äquivalent zu $\\langle w, x \\rangle = 0$, also $x \\perp w$.\n\n**Dimension**:\nNach dem Dimensionssatz für lineare Abbildungen (Rangsatz) gilt:\n$$\\dim \\operatorname{Kern}(A) = n - \\operatorname{Rang}(A) = n - 1$$",
+    "tips_and_pitfalls": "Typische Prüfungsfalle im Protokoll: Der Prüfling meinte fälschlich, der Kern sei $V \\setminus \\operatorname{Bild}(A)$. Das mengentheoretische Komplement eines Unterraums ist *niemals* ein Unterraum (enthält nicht die 0). Der Kern ist der orthogonale Raum $w^\\perp$ (bzw. bei allgemeinem Körper der Annihilator des Zeilenraums).",
+    "source": {
+      "protocol_index": 6,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Mathias Drton"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto06_09",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 3,
+    "question": "Gegeben seien zwei Rang-1-Matrizen $A = v w^T$ und $B = a b^T$ in $\\mathbb{R}^{n \\times n}$ ($n \\ge 2$). Welchen Rang kann die Summe $C = A + B$ annehmen und wie hängt der Kern von $C$ mit den Kernen von $A$ und $B$ zusammen?",
+    "answer": "1. **Zusammenhang der Kerne**:\nFür jeden Vektor $z \\in \\operatorname{Kern}(A) \\cap \\operatorname{Kern}(B)$ gilt:\n$$C z = (A + B)z = A z + B z = 0 + 0 = 0 \\implies z \\in \\operatorname{Kern}(C)$$\nEs gilt also stets $\\operatorname{Kern}(A) \\cap \\operatorname{Kern}(B) \\subseteq \\operatorname{Kern}(A + B)$.\n\n2. **Rang der Summe (Subadditivität des Ranges)**:\nDa das Bild der Summe eine Teilmenge der Summe der Bilder ist, gilt allgemein:\n$$\\operatorname{Rang}(A + B) \\le \\operatorname{Rang}(A) + \\operatorname{Rang}(B) = 1 + 1 = 2$$\nDa $\\operatorname{Bild}(C) \\subseteq \\operatorname{span}(v, a)$, kann der Rang von $C$ folgende Werte annehmen:\n- **Rang 2**: Wenn $\\{v, a\\}$ linear unabhängig sind und $\\{w, b\\}$ linear unabhängig sind (d. h. die Spalten- und Zeilenräume spannen jeweils eine 2-dimensionale Ebene auf).\n- **Rang 1**: Wenn $a \\in \\operatorname{span}(v)$ und $b \\in \\operatorname{span}(w)$ (mit $C \\neq 0$), oder wenn durch Linearkombination eine Dimension wegfällt.\n- **Rang 0**: Wenn $B = -A$ (d. h. $a b^T = -v w^T$), sodass $C = 0$ ist.",
+    "tips_and_pitfalls": "In der Prüfung führte Prof. Drton den Prüfling über die Kern-Betrachtung $C z = A z + B z$ an die Struktur der Summe heran. Wichtig ist: Nicht einfach pauschal Rang 2 sagen, sondern die Bedingungen für lineare Abhängigkeit der Vektorenpaare $\\{v, a\\}$ und $\\{w, b\\}$ diskutieren!",
+    "source": {
+      "protocol_index": 6,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Mathias Drton"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto06_10",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Auf welche verschiedenen Arten kann die reelle bzw. komplexe Exponentialfunktion $\\exp(x)$ definiert bzw. dargestellt werden?",
+    "answer": "Die Exponentialfunktion $\\exp: \\mathbb{K} \\to \\mathbb{K}$ (für $\\mathbb{K} \\in \\{\\mathbb{R}, \\mathbb{C}\\}$) besitzt mehrere äquivalente Darstellungen:\n\n1. **Potenzreihe (Standarddefinition)**:\n$$\\exp(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!} = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\dots$$\n(Konvergiert absolut für alle $x \\in \\mathbb{C}$ mit Konvergenzradius $R = \\infty$; lässt sich direkt auf Matrizen verallgemeinern).\n\n2. **Grenzwert einer Folge (Zinseszins-Formel)**:\n$$\\exp(x) = \\lim_{n \\to \\infty} \\left(1 + \\frac{x}{n}\\right)^n$$\n\n3. **Potenz der Eulerschen Zahl**:\n$$\\exp(x) = e^x \\quad \\text{mit } e := \\exp(1) = \\sum_{k=0}^\\infty \\frac{1}{k!} = \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n$$\n\n4. **Eulersche Formel / Trigonometrische Darstellung (für $x \\in \\mathbb{R}$)**:\n$$\\exp(ix) = \\cos(x) + i \\sin(x)$$\n\n5. **Umkehrfunktion des natürlichen Logarithmus**:\n$$\\exp = \\ln^{-1} \\quad \\text{wobei } \\ln(x) = \\int_1^x \\frac{1}{t}\\,dt \\text{ für } x > 0$$",
+    "tips_and_pitfalls": "Frau Kuttler fragte im Dialog mehrfach nach: 'Wie kann die Exponentialfunktion noch gebildet werden?' Es lohnt sich, alle Zugänge (Reihe, Grenzwert, Potenz von $e$, Umkehrfunktion des Logarithmus, DGL) parat zu haben.",
+    "source": {
+      "protocol_index": 6,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Mathias Drton"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto06_11",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie lässt sich die Exponentialfunktion als eindeutige Lösung eines Anfangswertproblems einer gewöhnlichen Differentialgleichung charakterisieren?",
+    "answer": "Die reelle Exponentialfunktion $f(x) = \\exp(x) = e^x$ ist die **eindeutige Lösung** des linearen Anfangswertproblems (AWP):\n$$\\begin{cases} y'(x) = y(x) \\\\ y(0) = 1 \\end{cases}$$\n\n**Eigenschaften und Verallgemeinerung**:\n1. **Differentialeigenschaft**: Die Ableitung der Exponentialfunktion ist gleich der Funktion selbst: $(\\exp(x))' = \\exp(x)$.\n2. **Allgemeine Lösung**: Jede differenzierbare Funktion $y: \\mathbb{R} \\to \\mathbb{R}$, die $y' = y$ erfüllt, ist von der Form $y(x) = c \\cdot e^x$ mit einer Konstanten $c = y(0)$.\n3. **Eindeutigkeit**: Folgt aus dem Satz von Picard-Lindelöf oder direkt durch Ableiten von $g(x) = y(x) e^{-x}$:\n$$g'(x) = y'(x) e^{-x} - y(x) e^{-x} = (y(x) - y(x)) e^{-x} = 0 \\implies g(x) = c \\implies y(x) = c e^x$$",
+    "tips_and_pitfalls": "Im Protokoll war dies die rettende Hilfestellung von Frau Kuttler ('Wie ist die Ableitung der Exponentialfunktion?'). Die Eigenschaft $y' = y$ mit $y(0)=1$ ist eine fundamentale Charakterisierung in Analysis 1 und 2.",
+    "source": {
+      "protocol_index": 6,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Mathias Drton"
+      ],
+      "year": 2021
+    }
+  },
+  {
+    "id": "proto06_12",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Wie ist das Matrixexponential $\\exp(A)$ für eine quadratische Matrix $A \\in \\mathbb{R}^{n \\times n}$ definiert und welche grundlegenden Eigenschaften besitzt es?",
+    "answer": "1. **Definition**:\nFür jede quadratische Matrix $A \\in \\mathbb{R}^{n \\times n}$ (oder $\\mathbb{C}^{n \\times n}$) ist das Matrixexponential über die absolut konvergente Reihe definiert:\n$$\\exp(A) = e^A := \\sum_{k=0}^\\infty \\frac{A^k}{k!} = I_n + A + \\frac{A^2}{2!} + \\frac{A^3}{3!} + \\dots$$\nwobei $A^0 = I_n$ die Einheitsmatrix ist.\n\n2. **Wichtige Eigenschaften**:\n- **Invertierbarkeit**: $\\exp(A)$ ist stets invertierbar mit $(\\exp(A))^{-1} = \\exp(-A)$.\n- **Determinante (Jacobi-Formel)**:\n$$\\det(\\exp(A)) = e^{\\operatorname{Spur}(A)}$$\n- **Funktionalgleichung**: Falls $A$ und $B$ kommutieren ($AB = BA$), gilt $\\exp(A + B) = \\exp(A)\\exp(B)$. (Gilt im Allgemeinen *nicht*, wenn $AB \\neq BA$!).\n- **Diagonalisierbarkeit**: Ist $A = T D T^{-1}$ mit $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$, so ist $\\exp(A) = T \\operatorname{diag}(e^{\\lambda_1}, \\dots, e^{\\lambda_n}) T^{-1}$.\n- **Differentialgleichungsschnittstelle**: Die Abbildung $t \\mapsto \\exp(tA)$ löst das Matrix-Anfangswertproblem $\\dot{X}(t) = A X(t)$ mit $X(0) = I_n$.",
+    "tips_and_pitfalls": "Im Dialog hob der Prüfling hervor, dass die Reihendefinition von $\\exp(x)$ den großen Vorteil hat, direkt für Matrizen $A \\in \\mathbb{R}^{n \\times n}$ anwendbar zu sein. Bei Matrixexponentialen ist die Prüfungsfalle schlechthin: $\\exp(A+B) = \\exp(A)\\exp(B)$ gilt *nur*, wenn $A$ und $B$ vertauschen ($AB = BA$)!",
+    "source": {
+      "protocol_index": 6,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Mathias Drton"
+      ],
+      "year": 2021
+    }
+  }
+]

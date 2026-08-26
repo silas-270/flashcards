@@ -1,0 +1,182 @@
+[
+  {
+    "id": "p29_q01",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Wie ist die Konvergenz einer reellen Folge $(a_n)_{n \\in \\mathbb{N}}$ gegen einen Grenzwert $a \\in \\mathbb{R}$ formal mittels des $\\varepsilon$-$N$-Kriteriums definiert?",
+    "answer": "Eine reelle Zahlenfolge $(a_n)_{n \\in \\mathbb{N}}$ konvergiert gegen den Grenzwert $a \\in \\mathbb{R}$ (Schreibweise: $\\lim_{n \\to \\infty} a_n = a$ oder $a_n \\to a$), falls gilt:\n$$\\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall n \\ge N \\colon |a_n - a| < \\varepsilon$$\n\n**Geometrische Interpretation:**\nZu jedem noch so kleinen Fehlerschlauch ($\\varepsilon$-Umgebung) $(a - \\varepsilon, a + \\varepsilon)$ um den Grenzwert $a$ gibt es einen Schwellenindex $N$, ab dem **alle** nachfolgenden Folgenglieder innerhalb dieses Schlauches liegen. Außerhalb der $\\varepsilon$-Umgebung dürfen höchstens endlich viele Folgenglieder ($a_1, \\dots, a_{N-1}$) liegen.",
+    "tips_and_pitfalls": "Achten Sie exakt auf die Quantorenreihenfolge: Der Index $N$ hängt von $\\varepsilon$ ab ($N = N(\\varepsilon)$), darf aber nicht von $n$ abhängen. Zudem muss die Ungleichung $|a_n - a| < \\varepsilon$ für *alle* $n \\ge N$ gelten.",
+    "source": {
+      "protocol_index": 29,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p29_q02",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Beweisen Sie: Jede konvergente Folge $(a_n)_{n \\in \\mathbb{N}}$ in $\\mathbb{R}$ ist beschränkt.",
+    "answer": "**Behauptung:** Ist $(a_n)_{n \\in \\mathbb{N}}$ konvergent mit Grenzwert $a \\in \\mathbb{R}$, dann existiert eine Konstante $C > 0$, sodass $|a_n| \\le C$ für alle $n \\in \\mathbb{N}$.\n\n**Beweis:**\n1. Da $(a_n)$ gegen $a$ konvergiert, wählen wir speziell $\\varepsilon = 1$.\n2. Nach der Definition der Konvergenz existiert ein Index $N \\in \\mathbb{N}$, sodass für alle $n \\ge N$ gilt:\n$$|a_n - a| < 1$$\n3. Nach der umgekehrten Dreiecksungleichung gilt $|a_n| - |a| \\le |a_n - a| < 1$, also:\n$$|a_n| < |a| + 1 \\quad \\forall n \\ge N$$\n4. Für die ersten $N-1$ Glieder betrachten wir die endliche Menge $\\{|a_1|, |a_2|, \\dots, |a_{N-1}|\\}$.\n5. Setze $C := \\max\\{|a_1|, |a_2|, \\dots, |a_{N-1}|, |a| + 1\\}$.\n6. Dann gilt offensichtlich $|a_n| \\le C$ für alle $n \\in \\mathbb{N}$. Somit ist die Folge beschränkt.",
+    "tips_and_pitfalls": "Häufige Prüfungsfrage: Gilt auch die Umkehrung? Nein! Eine beschränkte Folge muss nicht konvergieren (Standardgegenbeispiel: $a_n = (-1)^n$, beschränkt durch $C=1$, aber divergent).",
+    "source": {
+      "protocol_index": 29,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p29_q03",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Formulieren Sie den Satz von Bolzano-Weierstraß für reelle Zahlenfolgen und skizzieren Sie die Beweisidee mittels Intervallschachtelung (Bisektion).",
+    "answer": "**Satz von Bolzano-Weierstraß:**\nJede beschränkte reelle Zahlenfolge $(a_n)_{n \\in \\mathbb{N}}$ besitzt mindestens eine konvergente Teilfolge (bzw. mindestens einen Häufungspunkt).\n\n**Beweisidee (Bisektionsverfahren / Intervallschachtelung):**\n1. Da $(a_n)$ beschränkt ist, existiert ein kompaktes Startintervall $I_0 = [a_0, b_0]$ mit $a_n \\in I_0$ für alle $n \\in \\mathbb{N}$.\n2. Man halbiert $I_0$ in der Mitte. Mindestens eine der beiden Hälften muss unendlich viele Folgenglieder enthalten. Diese Hälfte wählt man als $I_1 = [a_1, b_1]$ und wählt ein erstes Teilfolgenglied $a_{n_1} \\in I_1$.\n3. Induktiv halbiert man $I_k$ weiter zu $I_{k+1}$ mit unendlich vielen Folgengliedern und wählt $a_{n_{k+1}} \\in I_{k+1}$ mit $n_{k+1} > n_k$.\n4. Die Intervalle bilden eine Intervallschachtelung mit Intervalllänge $|I_k| = \\frac{b_0 - a_0}{2^k} \\to 0$.\n5. Nach dem Intervallschachtelungsprinzip (Vollständigkeit von $\\mathbb{R}$) konvergieren die Intervallgrenzen gegen einen eindeutigen gemeinsamen Grenzwert $x^* = \\lim a_k = \\lim b_k$.\n6. Nach dem Einschließungskriterium (Sandwich-Satz) konvergiert auch die ausgewählte Teilfolge: $a_{n_k} \\to x^*$ für $k \\to \\infty$.",
+    "tips_and_pitfalls": "Der Satz von Bolzano-Weierstraß ist eine direkte Konsequenz der Vollständigkeit von $\\mathbb{R}$. In nicht-vollständigen Räumen wie $\\mathbb{Q}$ ist der Satz falsch (z.B. Folge rationaler Näherungen an $\\sqrt{2}$).",
+    "source": {
+      "protocol_index": 29,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p29_q04",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Formulieren Sie den Banachschen Fixpunktsatz in einem Banachraum für eine abgeschlossene Teilmenge und skizzieren Sie die Beweisidee für Existenz und Eindeutigkeit des Fixpunkts.",
+    "answer": "**Banachscher Fixpunktsatz:**\nSei $(V, \\|\\cdot\\|)$ ein Banachraum (vollständiger normierter Raum) und $A \\subseteq V$ eine nichtleere, abgeschlossene Teilmenge. Sei $F \\colon A \\to A$ eine **strikte Kontraktion**, d.h. es existiert eine Konstante $\\lambda \\in [0, 1)$, sodass gilt:\n$$\\|F(x) - F(y)\\| \\le \\lambda \\|x - y\\| \\quad \\forall x, y \\in A$$\nDann besitzt $F$ genau einen Fixpunkt $x^* \\in A$ mit $F(x^*) = x^*$.\n\n**Beweisidee:**\n1. **Existenz:** Wähle ein beliebiges $x_0 \\in A$ und definiere die Folge $(x_n)_{n \\in \\mathbb{N}_0}$ rekursiv durch $x_{n+1} = F(x_n)$.\n2. Mittels Induktion zeigt man $\\|x_{n+1} - x_n\\| \\le \\lambda^n \\|x_1 - x_0\\|$.\n3. Über die Teleskopsumme und die geometrische Reihe gilt für $m > n$:\n$$\\|x_m - x_n\\| \\le \\sum_{k=n}^{m-1} \\|x_{k+1} - x_k\\| \\le \\frac{\\lambda^n}{1 - \\lambda} \\|x_1 - x_0\\| \\xrightarrow{n \\to \\infty} 0$$\nFolglich ist $(x_n)$ eine Cauchy-Folge.\n4. Da $V$ vollständig ist, existiert der Grenzwert $x^* = \\lim_{n \\to \\infty} x_n \\in V$. Da $A$ abgeschlossen ist, liegt $x^* \\in A$.\n5. Wegen der Stetigkeit von $F$ folgt $F(x^*) = F(\\lim x_n) = \\lim F(x_n) = \\lim x_{n+1} = x^*$.\n6. **Eindeutigkeit:** Sind $x, y \\in A$ zwei Fixpunkte, so gilt $\\|x - y\\| = \\|F(x) - F(y)\\| \\le \\lambda \\|x - y\\|$. Wegen $\\lambda < 1$ erzwingt $(1 - \\lambda)\\|x - y\\| \\le 0$, dass $\\|x - y\\| = 0$, also $x = y$.",
+    "tips_and_pitfalls": "Wichtige Prüfungsdetails:\n1. Die Kontraktionskonstante muss strikt kleiner 1 sein ($\\lambda \\in [0, 1)$). Für schwache Nicht-Expansion $\\lambda = 1$ (z.B. $f(x) = x + 1$ auf $\\mathbb{R}$) existiert i.A. kein Fixpunkt.\n2. Die Abgeschlossenheit von $A$ (bzw. Vollständigkeit) ist unverzichtbar, da der Grenzwert sonst außerhalb von $A$ liegen könnte.",
+    "source": {
+      "protocol_index": 29,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p29_q05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 2,
+    "question": "Wie ist das Riemann-Integral einer Funktion $f \\colon [a, b] \\to \\mathbb{R}$ definiert und warum garantiert die Stetigkeit von $f$ auf dem kompakten Intervall $[a, b]$ die Riemann-Integrierbarkeit?",
+    "answer": "**Definition (über Ober- und Untersummen / Riemann-Summen):**\nFür eine beschränkte Funktion $f \\colon [a, b] \\to \\mathbb{R}$ und eine Zerlegung $Z = \\{a = x_0 < x_1 < \\dots < x_n = b\\}$ sind die Untersumme $U(f, Z) = \\sum_{j=1}^n \\inf_{x \\in [x_{j-1}, x_j]} f(x) (x_j - x_{j-1})$ und die Obersumme $O(f, Z) = \\sum_{j=1}^n \\sup_{x \\in [x_{j-1}, x_j]} f(x) (x_j - x_{j-1})$ definiert. $f$ heißt **Riemann-integrierbar**, wenn Unter- und Oberintegral übereinstimmen:\n$$\\sup_Z U(f, Z) = \\inf_Z O(f, Z) =: \\int_a^b f(x) \\, \\mathrm{d}x$$\nÄquivalent: Für jede Folge von Zerlegungen mit Feinheit $|Z_k| \\to 0$ konvergieren alle Riemann-Zwischensummen $\\sum_{j=1}^n f(\\xi_j) \\Delta x_j$ gegen denselben Grenzwert (unabhängig von den Stützstellen $\\xi_j \\in [x_{j-1}, x_j]$).\n\n**Rolle der Stetigkeit und Kompaktheit:**\n1. Nach dem **Satz von Heine** ist jede auf dem kompakten Intervall $[a, b]$ stetige Funktion $f$ **gleichmäßig stetig**.\n2. Zu jedem $\\varepsilon > 0$ existiert daher ein $\\delta > 0$, sodass $|f(x) - f(x')| < \\frac{\\varepsilon}{b-a}$ für alle $|x - x'| < \\delta$.\n3. Wählt man eine Zerlegung $Z$ mit Feinheit $< \\delta$, so gilt $\\sup_{[x_{j-1}, x_j]} f - \\inf_{[x_{j-1}, x_j]} f \\le \\frac{\\varepsilon}{b-a}$.\n4. Damit folgt:\n$$O(f, Z) - U(f, Z) = \\sum_{j=1}^n \\left(\\sup_{[x_{j-1}, x_j]} f - \\inf_{[x_{j-1}, x_j]} f\\right) (x_j - x_{j-1}) \\le \\frac{\\varepsilon}{b-a} \\sum_{j=1}^n (x_j - x_{j-1}) = \\varepsilon$$\nDa $\\varepsilon > 0$ beliebig war, ist das Riemann-Kriterium erfüllt und $f$ ist integrierbar.",
+    "tips_and_pitfalls": "Im mündlichen Examen nicht nur sagen 'weil die Funktion stetig ist', sondern den präzisen logischen Schritt benennen: Kompaktheit von $[a,b] + \\text{Stetigkeit} \\implies \\text{Gleichmäßige Stetigkeit}$ (Satz von Heine), was die Konvergenz von Obersumme und Untersumme erzwingt.",
+    "source": {
+      "protocol_index": 29,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p29_q06",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 1,
+    "question": "Formulieren Sie den Hauptsatz der Differential- und Integralrechnung (HDI). Warum sind Stammfunktionen nur bis auf eine additive Konstante eindeutig?",
+    "answer": "**Hauptsatz der Differential- und Integralrechnung:**\nSei $f \\colon [a, b] \\to \\mathbb{R}$ eine stetige Funktion.\n\n1. **Teil 1 (Integralfunktion als Stammfunktion):**\nDie durch $F(x) := \\int_a^x f(t) \\, \\mathrm{d}t$ definierte Funktion ist auf $[a, b]$ differenzierbar mit $F'(x) = f(x)$.\n\n2. **Teil 2 (Berechnung bestimmter Integrale):**\nIst $G \\colon [a, b] \\to \\mathbb{R}$ eine beliebige Stammfunktion von $f$ (d.h. $G'(x) = f(x)$ für alle $x \\in [a, b]$), so gilt:\n$$\\int_a^b f(t) \\, \\mathrm{d}t = G(b) - G(a) = [G(x)]_a^b$$\n\n**Eindeutigkeit bis auf Konstante:**\nSind $F$ und $G$ zwei Stammfunktionen derselben Funktion $f$ auf einem Intervall $[a, b]$, so gilt $(F - G)'(x) = F'(x) - G'(x) = f(x) - f(x) = 0$. Nach dem Mittelwertsatz der Differentialrechnung ist eine Funktion mit überall verschwindender Ableitung auf einem zusammenhängenden Intervall zwingend konstant, d.h. $F(x) - G(x) = C \\implies F(x) = G(x) + C$.",
+    "tips_and_pitfalls": "Beim Ableiten einer Stammfunktion $F(x) + C$ fällt die Konstante wegen $\\frac{\\mathrm{d}}{\\mathrm{d}x} C = 0$ weg. Beachten Sie, dass die Eindeutigkeit bis auf eine Konstante nur auf *Intervallen* gilt; auf disjunkten Definitionsbereichen (z.B. $\\mathbb{R} \\setminus \\{0\\}$) können die Konstanten auf den einzelnen Komponenten verschieden sein.",
+    "source": {
+      "protocol_index": 29,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p29_q07",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 2,
+    "question": "Wie ist die Determinante einer Matrix $A \\in K^{n \\times n}$ über die Leibniz-Formel definiert und warum ist diese Formel für größere Matrizen numerisch ineffizient?",
+    "answer": "**Leibniz-Formel:**\nFür eine Matrix $A = (a_{ij}) \\in K^{n \\times n}$ ist die Determinante definiert als:\n$$\\det(A) = \\sum_{\\sigma \\in S_n} \\operatorname{sgn}(\\sigma) \\prod_{i=1}^n a_{i, \\sigma(i)}$$\nwobei $S_n$ die symmetrische Gruppe aller Permutationen der Menge $\\{1, \\dots, n\\}$ ist und $\\operatorname{sgn}(\\sigma) \\in \\{+1, -1\\}$ das Signum (Vorzeichen) der Permutation bezeichnet.\n\n**Rechenaufwand und Ineffizienz:**\n- Die symmetrische Gruppe $S_n$ besitzt genau $|S_n| = n!$ Elemente.\n- Jeder Summand erfordert $n-1$ Multiplikationen, sodass insgesamt $\\mathcal{O}(n \\cdot n!)$ Rechenoperationen anfallen.\n- Wegen des extrem schnellen Wachstums der Fakultät (z.B. $10! \\approx 3{,}6 \\cdot 10^6$, $20! \\approx 2{,}4 \\cdot 10^{18}$) ist die Auswertung der Leibniz-Formel für $n \\ge 10$ praktisch unbrauchbar.\n- In der Praxis berechnet man Determinanten stattdessen über den Gauß-Algorithmus ($LU$-Zerlegung) mit einem Aufwand von nur $\\mathcal{O}(n^3)$.",
+    "tips_and_pitfalls": "Auch der Laplacesche Entwicklungssatz hat ohne Nullen in der Matrix eine Komplexität von $\\mathcal{O}(n!)$ und eignet sich primär für dünn besetzte Matrizen oder Handrechnungen bei $n \\le 3$.",
+    "source": {
+      "protocol_index": 29,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p29_q08",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 1,
+    "question": "Wie verhält sich die Determinante $\\det(A)$ unter den drei Typen elementarer Zeilenoperationen des Gauß-Algorithmus und wie wird damit die Determinante berechnet?",
+    "answer": "Elementare Zeilenumformungen entsprechen der Linksmultiplikation mit Elementarmatrizen $E$, für die $\\det(EA) = \\det(E) \\cdot \\det(A)$ gilt:\n\n1. **Typ 1 (Vertauschen zweier Zeilen):**\nDie Determinante ändert ihr Vorzeichen: $\\det(A') = -\\det(A)$.\n2. **Typ 2 (Multiplikation einer Zeile mit $\\alpha \\in K \\setminus \\{0\\}$):**\nDie Determinante skaliert mit $\\alpha$: $\\det(A') = \\alpha \\cdot \\det(A)$.\n3. **Typ 3 (Addition eines Vielfachen einer Zeile zu einer anderen Zeile):**\nDie Determinante bleibt unverändert: $\\det(A') = \\det(A)$.\n\n**Berechnung der Determinante:**\nMan bringt $A$ durch Zeilenumformungen auf obere Dreiecksgestalt $R$. Da die Determinante einer oberen Dreiecksmatrix das Produkt der Diagonalelemente ist, gilt:\n$$\\det(A) = (-1)^k \\cdot \\prod_{i=1}^n r_{ii}$$\nwobei $k$ die Anzahl der durchgeführten Zeilenvertauschungen ist (vorausgesetzt, es wurden nur Operationen vom Typ 1 und 3 verwendet).",
+    "tips_and_pitfalls": "Häufige Verwechslung: Multipliziert man die *gesamte Matrix* $A \\in K^{n \\times n}$ mit einem Skalar $\\alpha$, so gilt $\\det(\\alpha A) = \\alpha^n \\det(A)$, da in jeder der $n$ Zeilen der Faktor $\\alpha$ ausgeklammert wird.",
+    "source": {
+      "protocol_index": 29,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p29_q09",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 1,
+    "question": "Wie ist eine positiv definite reelle symmetrische Matrix $A \\in \\mathbb{R}^{n \\times n}$ definiert und welche äquivalenten Kriterien charakterisieren positive Definitheit?",
+    "answer": "**Definition:**\nEine reelle symmetrische Matrix $A \\in \\mathbb{R}^{n \\times n}$ ($A = A^T$) heißt **positiv definit** (Schreibweise $A > 0$), falls für alle Vektoren $x \\in \\mathbb{R}^n \\setminus \\{0\\}$ gilt:\n$$x^T A x = \\langle x, Ax \\rangle > 0$$\n\n**Äquivalente Kriterien:**\n1. **Eigenwertkriterium:** Alle Eigenwerte von $A$ sind strikt positiv, d.h. $\\lambda_i > 0$ für alle $i = 1, \\dots, n$.\n2. **Hauptminoren-Kriterium (Sylvester-Kriterium):** Alle führenden Hauptminoren sind strikt positiv:\n$$\\det(A_k) > 0 \\quad \\text{für alle } k = 1, \\dots, n$$\nwobei $A_k = (a_{ij})_{1 \\le i, j \\le k}$ die linke obere $k \\times k$-Untermatrix von $A$ ist.\n3. **Cholesky-Zerlegung:** Es existiert eine eindeutige obere Dreiecksmatrix $R$ mit positiven Diagonaleinträgen, sodass $A = R^T R$.\n4. **Skalarprodukt:** Die Bilinearform $\\langle x, y \\rangle_A := x^T A y$ definiert ein echtes Skalarprodukt auf $\\mathbb{R}^n$.",
+    "tips_and_pitfalls": "Falle beim Sylvester-Kriterium: Für *positive Semidefinitheit* ($x^T A x \\ge 0$) reicht es **nicht** aus, nur die führenden Hauptminoren auf $\\det(A_k) \\ge 0$ zu prüfen (Gegenbeispiel: $A = \\begin{pmatrix} 0 & 0 \\\\ 0 & -1 \\end{pmatrix}$, führende Hauptminoren 0 und 0, aber nicht positiv semidefinit). Für Semidefinitheit müssen *alle* Hauptminoren $\\ge 0$ sein.",
+    "source": {
+      "protocol_index": 29,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p29_q10",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Gegeben sei die Matrix in Jordannormalform $J = \\begin{pmatrix} 7 & 1 & 0 & 0 \\\\ 0 & 7 & 0 & 0 \\\\ 0 & 0 & 7 & 1 \\\\ 0 & 0 & 0 & 7 \\end{pmatrix}$. Bestimmen Sie die algebraische und geometrische Vielfachheit des Eigenwerts 7, die Blockstruktur und die Konstruktion der Jordanbasis.",
+    "answer": "**Analyse der Matrix $J$:**\n1. **Eigenwert und algebraische Vielfachheit:**\nDas charakteristische Polynom lautet $\\chi_J(X) = (X - 7)^4$. Der einzige Eigenwert ist $\\lambda = 7$ mit **algebraischer Vielfachheit** $m_a(7) = 4$.\n\n2. **Geometrische Vielfachheit und Blockanzahl:**\nDie Matrix $J - 7I_4 = \\begin{pmatrix} 0 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 1 \\\\ 0 & 0 & 0 & 0 \\end{pmatrix}$ hat Rang 2.\nDamit ist die **geometrische Vielfachheit**:\n$$m_g(7) = \\dim \\ker(J - 7I_4) = 4 - \\operatorname{Rang}(J - 7I_4) = 4 - 2 = 2$$\nDa $m_g(7) = 2$ ist, zerfällt die Matrix in genau $2$ Jordankästchen.\n\n3. **Blockstruktur:**\nDie Matrix besteht aus zwei $2 \\times 2$ Jordankästchen $J_2(7) = \\begin{pmatrix} 7 & 1 \\\\ 0 & 7 \\end{pmatrix}$.\n\n4. **Konstruktion der Jordanbasis:**\nDa die maximale Blockgröße 2 ist, wählt man zwei linear unabhängige Vektoren $v_1, v_2 \\in \\ker((J - 7I)^2) \\setminus \\ker(J - 7I)$. Die Jordanbasis wird dann durch die beiden Jordan-Ketten gebildet:\n$$\\{(J - 7I)v_1, v_1, (J - 7I)v_2, v_2\\}$$\nwobei $(J - 7I)v_1$ und $(J - 7I)v_2$ die beiden linear unabhängigen echten Eigenvektoren sind.",
+    "tips_and_pitfalls": "Merksätze zur Jordannormalform:\n- Die Anzahl der Jordankästchen zum Eigenwert $\\lambda$ entspricht der geometrischen Vielfachheit $m_g(\\lambda) = \\dim \\ker(A - \\lambda I)$.\n- Die Summe der Größen aller Kästchen zu $\\lambda$ entspricht der algebraischen Vielfachheit $m_a(\\lambda)$.\n- Die Größe des größten Jordankästchens entspricht der Potenz von $(X - \\lambda)$ im Minimalpolynom $\\mu_A(X)$.",
+    "source": {
+      "protocol_index": 29,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2023
+    }
+  }
+]

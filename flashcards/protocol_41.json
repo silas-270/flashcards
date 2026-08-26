@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p41_q01",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie ist die totale (Fréchet-)Differenzierbarkeit einer Funktion $f \\colon U \\to \\mathbb{R}^m$ auf einer offenen Menge $U \\subseteq \\mathbb{R}^n$ in einem Punkt $x \\in U$ definiert, und wie beweist man, dass aus totaler Differenzierbarkeit stets die Stetigkeit von $f$ in $x$ folgt?",
+    "answer": "**1. Definition der totalen Differenzierbarkeit:**\nEine Funktion $f \\colon U \\to \\mathbb{R}^m$ heißt im Punkt $x \\in U$ **total differenzierbar**, wenn eine lineare Abbildung $T = Df(x) \\in \\mathcal{L}(\\mathbb{R}^n, \\mathbb{R}^m)$ existiert, sodass für die Restgliedfunktion $r(h) := f(x+h) - f(x) - Df(x)h$ gilt:\n$$\\lim_{h \\to 0} \\frac{\\|r(h)\\|}{\\|h\\|} = 0 \\iff \\lim_{h \\to 0} \\frac{\\|f(x+h) - f(x) - Df(x)h\\|}{\\|h\\|} = 0$$\n\n**2. Beweis der Stetigkeit:**\nZu zeigen ist $\\lim_{h \\to 0} \\|f(x+h) - f(x)\\| = 0$.\nWir stellen $f(x+h) - f(x) = r(h) + Df(x)h$ dar und wenden die Dreiecksungleichung an:\n$$\\|f(x+h) - f(x)\\| = \\|r(h) + Df(x)h\\| \\le \\|r(h)\\| + \\|Df(x)h\\|$$\nDa $Df(x)$ eine lineare Abbildung zwischen endlichdimensionalen Räumen ist, ist sie beschränkt mit der Operatornorm $\\|Df(x)\\|_{\\mathrm{op}} = C < \\infty$, also $\\|Df(x)h\\| \\le C \\|h\\|$.\nZudem gilt nach Definition des Restglieds:\n$$\\|r(h)\\| = \\frac{\\|r(h)\\|}{\\|h\\|} \\cdot \\|h\\| \\xrightarrow{h \\to 0} 0 \\cdot 0 = 0$$\nDaraus folgt:\n$$\\lim_{h \\to 0} \\|f(x+h) - f(x)\\| \\le \\lim_{h \\to 0} (\\|r(h)\\| + C\\|h\\|) = 0 + 0 = 0$$\nSomit gilt $\\lim_{h \\to 0} f(x+h) = f(x)$, was genau die Stetigkeit von $f$ in $x$ bedeutet.",
+    "tips_and_pitfalls": "Wichtig für das mündliche Examen: Der Punkt $x$ ist fest, und $h$ ist das variable Argument der linearen Abbildung $Df(x)$. Aus der bloßen Existenz aller Richtungsableitungen oder partiellen Ableitungen folgt im Allgemeinen noch keine Stetigkeit – aus der totalen Differenzierbarkeit jedoch immer.",
+    "source": {
+      "protocol_index": 41,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Marco Cicalese"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p41_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Gegeben sei eine reelle Matrix $A \\in \\mathbb{R}^{n \\times n}$. Betrachten Sie das Problem, die quadratische Form $f(x) = x^T A x$ auf der Einheitssphäre $S^{n-1} = \\{x \\in \\mathbb{R}^n \\mid \\|x\\|_2 = 1\\}$ zu maximieren. Warum existiert ein globales Maximum, und wie leitet man dieses mithilfe von Lagrange-Multiplikatoren her?",
+    "answer": "**1. Existenz des Maximums:**\nDie Einheitssphäre $S^{n-1} = \\{x \\in \\mathbb{R}^n \\mid \\|x\\|_2 = 1\\}$ ist als Urbild der abgeschlossenen Menge $\\{1\\}$ unter der stetigen Normfunktion abgeschlossen und offensichtlich beschränkt, also nach dem Satz von Heine-Borel kompakt. Die Funktion $f(x) = x^T A x$ ist als Polynom stetig. Nach dem Satz von Weierstraß nimmt $f$ auf $S^{n-1}$ sein globales Maximum und Minimum an.\n\n**2. Lagrange-Ansatz:**\nWir formulieren die Nebenbedingung als $g(x) = \\|x\\|_2^2 - 1 = x^T x - 1 = 0$. Die Gradienten lauten:\n$$\\nabla g(x) = 2x, \\qquad \\nabla f(x) = (A + A^T)x$$\nDa $\\nabla g(x) = 2x \\neq 0$ für alle $x \\in S^{n-1}$, ist die Regularitätsbedingung überall erfüllt. Die Lagrange-Bedingung $\\nabla f(x) = \\lambda \\nabla g(x)$ liefert:\n$$(A + A^T)x = \\lambda (2x) \\iff \\frac{A + A^T}{2} x = \\lambda x$$\nNotwendig für ein Extremum ist also, dass $x$ ein normierter Eigenvektor des symmetrischen Teils $A_{\\mathrm{sym}} = \\frac{1}{2}(A + A^T)$ zum Eigenwert $\\lambda$ ist.\n\n**3. Maximalwert:**\nDa $x^T A x = x^T A_{\\mathrm{sym}} x$ gilt, ergibt sich für jeden normierten Eigenvektor $x$ ($x^T x = 1$):\n$$f(x) = x^T (A_{\\mathrm{sym}} x) = x^T (\\lambda x) = \\lambda \\|x\\|_2^2 = \\lambda$$\nDas globale Maximum entspricht somit genau dem größten Eigenwert $\\lambda_{\\max}\\left(\\frac{A+A^T}{2}\\right)$, und die Maximalstellen sind die zugehörigen normierten Eigenvektoren.",
+    "tips_and_pitfalls": "Häufige Prüfungsfalle: Der Gradient von $x^T A x$ ist $(A + A^T)x$ und nur dann gleich $2Ax$, wenn $A$ symmetrisch ist ($A = A^T$). Da $x^T A x = x^T \\left(\\frac{A+A^T}{2}\\right) x$ für jede quadratische Form gilt, hängt der Wert ausschließlich vom symmetrischen Anteil von $A$ ab.",
+    "source": {
+      "protocol_index": 41,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Marco Cicalese"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p41_q03",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 1,
+    "question": "Sei $f \\colon \\mathbb{R} \\to \\mathbb{R}$ eine Funktion mit der Eigenschaft $|f(x)| \\le x^2$ für alle $x \\in \\mathbb{R}$. Zeigen Sie, dass $f$ im Punkt $x = 0$ differenzierbar ist, und bestimmen Sie $f'(0)$.",
+    "answer": "**1. Funktionswert bei $x = 0$:**\nAus der Ungleichung folgt $0 \\le |f(0)| \\le 0^2 = 0$, woraus sofort $f(0) = 0$ folgt.\n\n**2. Differenzenquotient im Punkt $x = 0$:**\nFür $h \\neq 0$ betrachten wir den Betrag des Differenzenquotienten:\n$$\\left| \\frac{f(h) - f(0)}{h} \\right| = \\left| \\frac{f(h)}{h} \\right| = \\frac{|f(h)|}{|h|} \\le \\frac{h^2}{|h|} = |h|$$\n\n**3. Grenzübergang (Einschnürungssatz):**\nDa $0 \\le \\left| \\frac{f(h) - f(0)}{h} \\right| \\le |h|$ und $\\lim_{h \\to 0} |h| = 0$ gilt, folgt nach dem Sandwichsatz:\n$$\\lim_{h \\to 0} \\frac{f(h) - f(0)}{h} = 0$$\nFolglich ist $f$ in $x = 0$ differenzierbar mit der Ableitung $f'(0) = 0$.",
+    "tips_and_pitfalls": "Nicht versuchen, Ableitungsregeln auf $x^2$ anzuwenden, da $f$ nicht explizit gegeben ist. Der Beweis muss zwingend über die Definition des Differenzenquotienten geführt werden.",
+    "source": {
+      "protocol_index": 41,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Marco Cicalese"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p41_q04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Konstruieren Sie eine Funktion $f \\colon \\mathbb{R} \\to \\mathbb{R}$, die im Punkt $x = 0$ differenzierbar ist, aber in jedem Punkt $x \\neq 0$ unstetig (und damit nirgends sonst differenzierbar) ist.",
+    "answer": "**Konstruktion:**\nWir modifizieren die Dirichlet-Funktion durch Multiplikation mit $x^2$:\n$$f(x) = \\begin{cases} 0, & \\text{falls } x \\in \\mathbb{Q} \\\\ x^2, & \\text{falls } x \\in \\mathbb{R} \\setminus \\mathbb{Q} \\end{cases}$$\n\n**Nachweis der Eigenschaften:**\n1. **Differenzierbarkeit in $x = 0$:**\nEs gilt stets $0 \\le f(x) \\le x^2$, also $|f(x)| \\le x^2$ und $f(0) = 0$. Für den Differenzenquotienten gilt für $h \\neq 0$:\n$$0 \\le \\left| \\frac{f(h) - f(0)}{h} \\right| \\le \\frac{h^2}{|h|} = |h| \\xrightarrow{h \\to 0} 0$$\nFolglich existiert $f'(0) = 0$, $f$ ist in $0$ differenzierbar.\n\n2. **Unstetigkeit für alle $x_0 \\neq 0$:**\nSei $x_0 \\neq 0$. Da $\\mathbb{Q}$ und $\\mathbb{R} \\setminus \\mathbb{Q}$ beide dicht in $\\mathbb{R}$ liegen, existiert eine rationale Folge $(q_n) \\to x_0$ und eine irrationale Folge $(r_n) \\to x_0$. Für die Grenzwerte gilt:\n$$\\lim_{n \\to \\infty} f(q_n) = \\lim_{n \\to \\infty} 0 = 0, \\qquad \\lim_{n \\to \\infty} f(r_n) = \\lim_{n \\to \\infty} r_n^2 = x_0^2 \\neq 0$$\nDa die Grenzwerte verschieden sind, existiert $\\lim_{x \\to x_0} f(x)$ nicht. $f$ ist in keinem Punkt $x_0 \\neq 0$ stetig und somit dort auch nicht differenzierbar.",
+    "tips_and_pitfalls": "Der Multiplikator $x^2$ drückt die Oszillation der Dirichlet-Funktion nahe $0$ so stark zusammen, dass der Differenzenquotient konvergiert. Mit dem Vorfaktor $x^1$ wäre die Funktion bei $0$ zwar stetig, aber noch nicht differenzierbar.",
+    "source": {
+      "protocol_index": 41,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Marco Cicalese"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p41_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 2,
+    "question": "Welche Dimension hat der Körper der reellen Zahlen $\\mathbb{R}$ aufgefasst als Vektorraum über dem Körper der rationalen Zahlen $\\mathbb{Q}$ ($\\dim_{\\mathbb{Q}} \\mathbb{R}$)? Begründen Sie das Ergebnis.",
+    "answer": "**Ergebnis:**\n$$\\dim_{\\mathbb{Q}} \\mathbb{R} = \\infty$$\n(Genauer ist die Hamel-Dimension überabzählbar unendlich mit der Mächtigkeit des Kontinuums $2^{\\aleph_0} = |\\mathbb{R}|$).\n\n**Begründung 1 (Mächtigkeitsargument):**\nAngenommen, $\\dim_{\\mathbb{Q}} \\mathbb{R}$ wäre endlich ($n$) oder abzählbar unendlich ($\\aleph_0$) mit Basis $B = \\{b_1, b_2, \\dots\\}$.\nJedes Element $x \\in \\mathbb{R}$ lässt sich als eindeutige endliche Linearkombination von Elementen aus $B$ mit Koeffizienten in $\\mathbb{Q}$ darstellen.\nDa $\\mathbb{Q}$ abzählbar ist und die Menge aller endlichen Teilmengen einer abzählbaren Menge abzählbar ist, wäre $\\mathbb{R}$ als Vektorraum abzählbar.\nDies steht im direkten Widerspruch zu Cantors zweitem Diagonalargument, nach dem $\\mathbb{R}$ überabzählbar ist. Folglich muss $\\dim_{\\mathbb{Q}} \\mathbb{R}$ unendlich (sogar überabzählbar) sein.\n\n**Begründung 2 (Konstruktion linear unabhängiger Elemente):**\nDie unendliche Familie $\\{\\ln(p) \\mid p \\text{ ist Primzahl}\\} \\subset \\mathbb{R}$ ist linear unabhängig über $\\mathbb{Q}$:\nSei $\\sum_{i=1}^k q_i \\ln(p_i) = 0$ mit $q_i = \\frac{a_i}{b} \\in \\mathbb{Q}$. Multiplikation mit dem Hauptnenner $b$ liefert $\\sum_{i=1}^k a_i \\ln(p_i) = 0 \\iff \\ln(p_1^{a_1} \\cdots p_k^{a_k}) = 0 \\iff p_1^{a_1} \\cdots p_k^{a_k} = 1$.\nNach dem Fundamentalsatz der Arithmetik (Eindeutigkeit der Primfaktorzerlegung) folgt $a_1 = \\dots = a_k = 0$, also $q_i = 0$. Da es unendlich viele Primzahlen gibt, enthält $\\mathbb{R}$ ein unendliches System linear unabhängiger Vektoren über $\\mathbb{Q}$.",
+    "tips_and_pitfalls": "Prüfungsfalle: $\\dim_{\\mathbb{R}} \\mathbb{R} = 1$, aber $\\dim_{\\mathbb{Q}} \\mathbb{R} = \\infty$. Eine Hamel-Basis von $\\mathbb{R}$ über $\\mathbb{Q}$ existiert nur unter Annahme des Auswahlaxioms (Zornsches Lemma) und kann nicht explizit konstruiert werden.",
+    "source": {
+      "protocol_index": 41,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Marco Cicalese"
+      ],
+      "year": 2024
+    }
+  }
+]

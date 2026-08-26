@@ -1,0 +1,92 @@
+[
+  {
+    "id": "proto12_la1_determinante_dreiecksmatrix_induktion",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 2,
+    "question": "Beweisen Sie mittels vollständiger Induktion über $n \\in \\mathbb{N}$ unter Verwendung des Laplace'schen Entwicklungssatzes, dass die Determinante einer oberen Dreiecksmatrix $A \\in K^{n \\times n}$ gleich dem Produkt ihrer Diagonalelemente ist: $\\det(A) = \\prod_{i=1}^n a_{ii}$.",
+    "answer": "Sei $A = (a_{ij})_{1 \\le i, j \\le n} \\in K^{n \\times n}$ eine obere Dreiecksmatrix ($a_{ij} = 0$ für $i > j$).\n\n1. **Induktionsanfang ($n=1$):**\nFür eine $1 \\times 1$-Matrix $A = (a_{11})$ gilt per Definition der Determinante $\\det(A) = a_{11} = \\prod_{i=1}^1 a_{ii}$.\n\n2. **Induktionsschritt ($n \\to n+1$):**\nDie Aussage gelte für alle oberen Dreiecksmatrizen der Größe $n \\times n$ (Induktionsvoraussetzung).\nSei nun $A' \\in K^{(n+1) \\times (n+1)}$ eine obere Dreiecksmatrix:\n$$A' = \\begin{pmatrix} a_{11} & \\dots & a_{1n} & a_{1, n+1} \\\\ 0 & \\ddots & \\vdots & \\vdots \\\\ \\vdots & \\ddots & a_{nn} & a_{n, n+1} \\\\ 0 & \\dots & 0 & a_{n+1, n+1} \\end{pmatrix}$$\nWir entwickeln $\\det(A')$ nach der $(n+1)$-ten Zeile (letzte Zeile). In dieser Zeile sind alle Einträge bis auf den letzten gleich 0 ($a_{n+1, j}' = 0$ für $j = 1, \\dots, n$).\nNach dem Laplace'schen Entwicklungssatz gilt:\n$$\\det(A') = \\sum_{j=1}^{n+1} (-1)^{(n+1)+j} a_{n+1, j}' \\det(A'_{n+1, j}) = (-1)^{2(n+1)} a_{n+1, n+1}' \\det(A'_{n+1, n+1})$$\nDa $(-1)^{2(n+1)} = 1$ und die Streichungsmatrix $B := A'_{n+1, n+1} \\in K^{n \\times n}$ genau die obere $n \\times n$-Dreiecksmatrix mit den Diagonalelementen $a_{11}, \\dots, a_{nn}$ ist, folgt nach Induktionsvoraussetzung:\n$$\\det(A') = a_{n+1, n+1} \\cdot \\det(B) = a_{n+1, n+1} \\prod_{i=1}^n a_{ii} = \\prod_{i=1}^{n+1} a_{ii}$$\nDamit ist die Aussage für alle $n \\in \\mathbb{N}$ bewiesen.",
+    "tips_and_pitfalls": "Klassische Prüfungsfrage von Prof. Fornasier. Man kann alternativ auch nach der 1. Spalte entwickeln – das Prinzip bleibt identisch, da in der 1. Spalte alle Einträge unterhalb von $a_{11}$ null sind.",
+    "source": {
+      "protocol_index": 12,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto12_la1_algebraische_grundstrukturen",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Algebraische Strukturen & Grundlagen",
+    "difficulty": 1,
+    "question": "Welche algebraischen Strukturen (Halbgruppe, Monoid, Gruppe, Ring, Körper) bilden die Mengen $\\mathbb{N}, \\mathbb{Z}, \\mathbb{Z}/n\\mathbb{Z}, \\mathbb{Q}$ und $\\mathbb{C}$ bezüglich der Standard-Addition und -Multiplikation?",
+    "answer": "1. **$\\mathbb{N}$ (mit $0$):** $(\\mathbb{N}, +)$ ist ein kommutatives Monoid, aber keine Gruppe (keine additiven Inversen). Folglich weder Ring noch Körper.\n2. **$\\mathbb{Z}$:** $(\\mathbb{Z}, +, \\cdot)$ ist ein kommutativer Ring mit $1$ (Integritätsring). Kein Körper, da nur die Einheiten $\\{\\pm 1\\}$ multiplikativ invertierbar sind.\n3. **$\\mathbb{Z}/n\\mathbb{Z}$ (Restklassenring):**\n   - Für beliebiges $n \\ge 2$ ein kommutativer Ring mit $\\bar{1}$.\n   - Genau dann ein **Körper** (bezeichnet als $\\mathbb{F}_p$), wenn $n = p$ eine **Primzahl** ist. Für zusammengesetztes $n = a \\cdot b$ existieren echte Nullteiler ($\\bar{a} \\cdot \\bar{b} = \\bar{0}$ mit $\\bar{a}, \\bar{b} \\neq \\bar{0}$), die Invertierbarkeit ausschließen.\n4. **$\\mathbb{Q}$:** Ein angeordneter Körper. Jedoch **nicht vollständig** (es existieren Cauchy-Folgen in $\\mathbb{Q}$, deren Grenzwert irrational ist, z.B. gegen $\\sqrt{2}$).\n5. **$\\mathbb{C}$:** Ein algebraisch abgeschlossener, vollständiger Körper. Jedoch **nicht anordenbar** (es existiert keine mit der Körperstruktur verträgliche totale Ordnung, da in jedem angeordneten Körper $i^2 = -1 < 0$ im Widerspruch zu $x^2 \\ge 0$ stünde).",
+    "tips_and_pitfalls": "Wolf und Fornasier fragen gerne nach den strukturellen Unterschieden zwischen Zahlbereichen: $\\mathbb{Q}$ (angeordnet, nicht vollständig), $\\mathbb{R}$ (vollständig und angeordnet), $\\mathbb{C}$ (vollständig, nicht anordenbar).",
+    "source": {
+      "protocol_index": 12,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto12_ana1_punktweise_gleichmaessige_konvergenz_sin",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Untersuchen Sie die Funktionenfolge $f_n(x) = \\sin\\left(\\frac{x}{n}\\right)$ auf punktweise und gleichmäßige Konvergenz auf (a) $D_1 = \\mathbb{R}$ und (b) $D_2 = [0, 1]$.",
+    "answer": "1. **Punktweise Konvergenz auf $\\mathbb{R}$:**\nFür jedes feste $x \\in \\mathbb{R}$ gilt $\\lim_{n \\to \\infty} \\frac{x}{n} = 0$. Da der Sinus stetig ist und $\\sin(0) = 0$, folgt:\n$$f(x) = \\lim_{n \\to \\infty} f_n(x) = \\lim_{n \\to \\infty} \\sin\\left(\\frac{x}{n}\\right) = \\sin(0) = 0$$\nDie Folge konvergiert punktweise auf ganz $\\mathbb{R}$ gegen die Nullfunktion $f \\equiv 0$.\n\n2. **Gleichmäßige Konvergenz auf $D_1 = \\mathbb{R}$:**\nNein, die Konvergenz ist **nicht gleichmäßig** auf $\\mathbb{R}$.\nWähle zu jedem $n \\in \\mathbb{N}$ die Stelle $x_n = n \\frac{\\pi}{2} \\in \\mathbb{R}$. Dann gilt:\n$$|f_n(x_n) - f(x_n)| = \\left|\\sin\\left(\\frac{n \\pi / 2}{n}\\right) - 0\\right| = \\sin\\left(\\frac{\\pi}{2}\\right) = 1$$\nSomit gilt für die Supremumsnorm:\n$$\\|f_n - f\\|_{\\infty, \\mathbb{R}} = \\sup_{x \\in \\mathbb{R}} \\left|\\sin\\left(\\frac{x}{n}\\right)\\right| = 1 \\not\\to 0 \\quad (n \\to \\infty)$$\n\n3. **Gleichmäßige Konvergenz auf $D_2 = [0, 1]$:**\nJa, die Konvergenz ist **gleichmäßig** auf $[0, 1]$.\nDa $|\\sin(t)| \\le |t|$ für alle $t \\in \\mathbb{R}$, gilt für alle $x \\in [0, 1]$:\n$$|f_n(x) - f(x)| = \\sin\\left(\\frac{x}{n}\\right) \\le \\frac{x}{n} \\le \\frac{1}{n}$$\nFolglich gilt für die Supremumsnorm auf $[0, 1]$:\n$$\\|f_n - f\\|_{\\infty, [0, 1]} = \\sup_{x \\in [0, 1]} \\left|\\sin\\left(\\frac{x}{n}\\right)\\right| = \\sin\\left(\\frac{1}{n}\\right) \\le \\frac{1}{n} \\xrightarrow{n \\to \\infty} 0$$",
+    "tips_and_pitfalls": "Klassisches Argument: Um Nicht-Gleichmäßigkeit auf unbeschränkten Gebieten zu beweisen, wählt man eine Folge von Stellen $x_n$, die mit $n$ ins Unendliche wächst, sodass das Argument des Sinus konstant bleibt (hier $x_n / n = \\pi/2$).",
+    "source": {
+      "protocol_index": 12,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto12_ana2_lagrange_multiplikatoren",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie lautet der Satz über Lagrange-Multiplikatoren zur Bestimmung lokaler Extrema unter Gleichungsnebenbedingungen $g(x) = 0$, und welche Regularitätsbedingung muss an der Extremalstelle erfüllt sein?",
+    "answer": "Seien $U \\subseteq \\mathbb{R}^n$ offen und $f: U \\to \\mathbb{R}$ sowie $g = (g_1, \\dots, g_m)^T: U \\to \\mathbb{R}^m$ ($m < n$) stetig differenzierbare Funktionen ($C^1$).\nSei $M = \\{x \\in U : g(x) = 0\\}$ die durch die Nebenbedingungen definierte Menge.\n\n1. **Regularitätsbedingung (Constraint Qualification):**\nIn der Extremalstelle $x_0 \\in M$ muss die Jacobi-Matrix $J_g(x_0) = Dg(x_0) \\in \\mathbb{R}^{m \\times n}$ maximalen Rang haben:\n$$\\operatorname{Rang}(Dg(x_0)) = m$$\nDies ist äquivalent dazu, dass die Gradienten der Nebenbedingungen $\\nabla g_1(x_0), \\dots, \\nabla g_m(x_0)$ linear unabhängig sind.\n\n2. **Notwendige Bedingung 1. Ordnung:**\nBesitzt die Einschränkung $f|_M$ in $x_0 \\in M$ ein lokales Extremum und ist die Regularitätsbedingung erfüllt, so existieren eindeutig bestimmte **Lagrange-Multiplikatoren** $\\lambda = (\\lambda_1, \\dots, \\lambda_m)^T \\in \\mathbb{R}^m$, sodass für die Lagrange-Funktion $L(x, \\lambda) = f(x) - \\langle \\lambda, g(x) \\rangle = f(x) - \\sum_{i=1}^m \\lambda_i g_i(x)$ gilt:\n$$\\nabla_x L(x_0, \\lambda) = 0 \\iff \\nabla f(x_0) = \\sum_{i=1}^m \\lambda_i \\nabla g_i(x_0) = Dg(x_0)^T \\lambda$$\n\n3. **Geometrische Bedeutung:**\nDer Gradient $\\nabla f(x_0)$ steht senkrecht auf dem Tangentialraum $T_{x_0} M = \\ker(Dg(x_0))$ und liegt somit im orthogonalen Komplement $(T_{x_0} M)^\\perp = \\operatorname{Bild}(Dg(x_0)^T) = \\operatorname{span}\\{\\nabla g_1(x_0), \\dots, \\nabla g_m(x_0)\\}$.",
+    "tips_and_pitfalls": "Niemals die Regularitätsbedingung (Rang der Nebenbedingungen $= m$) vergessen! Ist diese nicht erfüllt, können Extrema existieren, ohne dass Multiplikatoren $\\lambda$ existieren (singuläre Punkte der Nebenbedingung).",
+    "source": {
+      "protocol_index": 12,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto12_ana2_satz_von_schwarz",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Wie lautet der Satz von Schwarz über die Vertauschbarkeit partieller Ableitungen und welche Glattheitsvoraussetzungen sind dafür erforderlich?",
+    "answer": "1. **Satz von Schwarz (Satz von Clairaut):**\nSei $U \\subseteq \\mathbb{R}^n$ offen und $f: U \\to \\mathbb{R}$ eine **zweimal stetig partiell differenzierbare** Funktion ($f \\in C^2(U)$).\nDann sind alle zweiten partiellen Ableitungen vertauschbar, d.h. für alle $i, j \\in \\{1, \\dots, n\\}$ und alle $x \\in U$ gilt:\n$$\\partial_i \\partial_j f(x) = \\partial_j \\partial_i f(x) \\quad \\left( \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(x) = \\frac{\\partial^2 f}{\\partial x_j \\partial x_i}(x) \\right)$$\n\n2. **Folgerung:**\nDie Hesse-Matrix $H_f(x) = (\\partial_i \\partial_j f(x))_{1 \\le i, j \\le n}$ ist an jeder Stelle $x \\in U$ eine **symmetrische Matrix** ($H_f(x)^T = H_f(x)$).\n\n3. **Glattheitsvoraussetzung:**\nDie Stetigkeit der zweiten partiellen Ableitungen ist essenziell. Sind die partiellen Ableitungen zweiter Ordnung lediglich existent, aber in einem Punkt unstetig, können gemischte Ableitungen voneinander abweichen (Standard-Gegenbeispiel: $f(x,y) = \\frac{xy(x^2-y^2)}{x^2+y^2}$ für $(x,y) \\neq (0,0)$ und $f(0,0)=0$, wo $\\partial_x \\partial_y f(0,0) = -1 \\neq 1 = \\partial_y \\partial_x f(0,0)$).",
+    "tips_and_pitfalls": "Prüfer fragen gezielt nach den Voraussetzungen: Nicht nur zweifache Differenzierbarkeit, sondern *zweimal stetige* Differenzierbarkeit ($C^2$) nennen.",
+    "source": {
+      "protocol_index": 12,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Michael Wolf"
+      ],
+      "year": 2022
+    }
+  }
+]

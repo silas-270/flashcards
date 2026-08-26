@@ -1,0 +1,182 @@
+[
+  {
+    "id": "p04_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 1,
+    "question": "Sei $C^\\infty(\\mathbb{R}, \\mathbb{R})$ der reelle Vektorraum der unendlich oft differenzierbaren Funktionen. Zeigen Sie, dass die Ableitungsabbildung $D \\colon C^\\infty(\\mathbb{R}, \\mathbb{R}) \\to C^\\infty(\\mathbb{R}, \\mathbb{R}), f \\mapsto f'$ eine lineare Abbildung ist.",
+    "answer": "Eine Abbildung $\\varphi \\colon V \\to W$ zwischen $\\mathbb{R}$-Vektorräumen ist linear, wenn sie additiv und homogen ist. Für beliebige $f, g \\in C^\\infty(\\mathbb{R}, \\mathbb{R})$ und $\\alpha \\in \\mathbb{R}$ gilt:\n\n1. **Additivität:**\n$$D(f + g) = (f + g)' = f' + g' = D(f) + D(g)$$\n(nach der Summenregel der Differentialrechnung).\n\n2. **Homogenität:**\n$$D(\\alpha f) = (\\alpha f)' = \\alpha f' = \\alpha D(f)$$\n(nach der Faktorregel der Differentialrechnung).\n\nDa die Ableitung einer glatten Funktion $f \\in C^\\infty(\\mathbb{R}, \\mathbb{R})$ stets wieder glatt ist ($f' \\in C^\\infty(\\mathbb{R}, \\mathbb{R})$), ist $D$ ein wohldefinierter Endomorphismus auf $C^\\infty(\\mathbb{R}, \\mathbb{R})$.",
+    "tips_and_pitfalls": "Im Prüfungsgespräch genügt es oft, die beiden Linearitätsbedingungen (Additivität und Homogenität) formal anzuschreiben und auf die elementaren Ableitungsregeln zu verweisen.",
+    "source": {
+      "protocol_index": 4,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2020
+    }
+  },
+  {
+    "id": "p04_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 1,
+    "question": "Wie ist der Kern einer linearen Abbildung $\\varphi \\colon V \\to W$ allgemein definiert, und wie lautet der Kern des Ableitungsoperators $D \\colon C^\\infty(\\mathbb{R}, \\mathbb{R}) \\to C^\\infty(\\mathbb{R}, \\mathbb{R}), f \\mapsto f'$ konkret?",
+    "answer": "1. **Allgemeine Definition des Kerns:**\nFür eine lineare Abbildung $\\varphi \\colon V \\to W$ zwischen $K$-Vektorräumen ist der Kern die Urbildmenge des Nullvektors $0_W \\in W$:\n$$\\ker(\\varphi) := \\{v \\in V \\mid \\varphi(v) = 0_W\\}$$\nDer Kern ist stets ein Untervektorraum von $V$.\n\n2. **Konkreter Kern des Ableitungsoperators $D$:**\n$$\\ker(D) = \\{f \\in C^\\infty(\\mathbb{R}, \\mathbb{R}) \\mid D(f) = 0\\} = \\{f \\in C^\\infty(\\mathbb{R}, \\mathbb{R}) \\mid f'(x) = 0 \\text{ für alle } x \\in \\mathbb{R}\\}$$\nDa auf dem Intervall $\\mathbb{R}$ genau diejenigen Funktionen die Ableitung $0$ besitzen, die konstant sind, gilt:\n$$\\ker(D) = \\{f \\colon \\mathbb{R} \\to \\mathbb{R} \\mid f(x) = c \\text{ für ein } c \\in \\mathbb{R}\\} = \\operatorname{span}(\\mathbf{1})$$\nDer Kern von $D$ ist also der 1-dimensionale Untervektorraum aller konstanten Funktionen.",
+    "tips_and_pitfalls": "Im Funktionenraum ist das Nullelement die Nullfunktion $f_0(x) \\equiv 0$. Beachten Sie, dass die Folgerung $f'(x) = 0 \\implies f(x) = c$ voraussetzt, dass der Definitionsbereich zusammenhängend (ein Intervall wie $\\mathbb{R}$) ist.",
+    "source": {
+      "protocol_index": 4,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2020
+    }
+  },
+  {
+    "id": "p04_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie sind Eigenwert, Eigenvektor und Eigenraum eines Endomorphismus $\\varphi \\colon V \\to V$ definiert? Warum muss der Nullvektor als Eigenvektor zwingend ausgeschlossen werden?",
+    "answer": "Sei $V$ ein Vektorraum über einem Körper $K$ und $\\varphi \\in \\operatorname{End}_K(V)$.\n\n1. **Eigenwert und Eigenvektor:**\nEin Skalar $\\lambda \\in K$ heißt **Eigenwert** von $\\varphi$, falls ein Vektor $v \\in V \\setminus \\{0\\}$ existiert mit\n$$\\varphi(v) = \\lambda v$$\nEin solcher Vektor $v \\neq 0$ heißt **Eigenvektor** von $\\varphi$ zum Eigenwert $\\lambda$.\n\n2. **Eigenraum:**\nDer Eigenraum zu einem Eigenwert $\\lambda \\in K$ ist definiert als:\n$$E_\\lambda(\\varphi) := \\ker(\\varphi - \\lambda \\operatorname{id}_V) = \\{v \\in V \\mid \\varphi(v) = \\lambda v\\}$$\nEr besteht aus allen Eigenvektoren zum Eigenwert $\\lambda$ zusammen mit dem Nullvektor $0 \\in V$ und bildet einen Untervektorraum von $V$.\n\n3. **Grund für den Ausschluss des Nullvektors:**\nFür den Nullvektor $v = 0$ gilt stets $\\varphi(0) = 0 = \\lambda \\cdot 0$ für *jedes* $\\lambda \\in K$. Ließe man $v = 0$ als Eigenvektor zu, wäre jedes beliebige Körperelement ein Eigenwert jedes Endomorphismus. Der Begriff des Eigenwerts würde dadurch mathematisch trivial und unbrauchbar.",
+    "tips_and_pitfalls": "Klassische Prüfungsfalle: In der Definition des Eigenvektors die Bedingung $v \\neq 0$ nicht vergessen! Im Eigenraum $E_\\lambda(\\varphi)$ hingegen ist der Nullvektor enthalten, damit dieser ein Untervektorraum ist ($E_\\lambda(\\varphi) = \\text{Eigenvektoren zu } \\lambda \\cup \\{0\\}$).",
+    "source": {
+      "protocol_index": 4,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2020
+    }
+  },
+  {
+    "id": "p04_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Bestimmen Sie alle reellen Eigenwerte und die zugehörigen Eigenräume des Ableitungsoperators $D \\colon C^\\infty(\\mathbb{R}, \\mathbb{R}) \\to C^\\infty(\\mathbb{R}, \\mathbb{R}), f \\mapsto f'$.",
+    "answer": "Die Eigenwertgleichung für $D$ lautet:\n$$D(f) = \\lambda f \\iff f'(x) = \\lambda f(x) \\quad (x \\in \\mathbb{R})$$\nfür ein $\\lambda \\in \\mathbb{R}$ und eine Funktion $f \\neq 0$.\n\n1. **Eigenwerte:**\nFür jedes beliebige $\\lambda \\in \\mathbb{R}$ ist die Differentialgleichung $f' = \\lambda f$ durch die Funktion $f(x) = e^{\\lambda x}$ lösbar. Da $e^{\\lambda x} \\in C^\\infty(\\mathbb{R}, \\mathbb{R})$ und $e^{\\lambda x} > 0$ (also insbesondere $f \\neq 0$), gilt $D(e^{\\lambda x}) = \\lambda e^{\\lambda x}$.\nSomit ist **jede reelle Zahl $\\lambda \\in \\mathbb{R}$ ein Eigenwert** von $D$.\n\n2. **Eigenräume:**\nFür ein festes $\\lambda \\in \\mathbb{R}$ besteht der Eigenraum $E_\\lambda(D)$ aus allen glatten Lösungen der Differentialgleichung $f' - \\lambda f = 0$:\n$$E_\\lambda(D) = \\{c e^{\\lambda x} \\mid c \\in \\mathbb{R}\\} = \\operatorname{span}(x \\mapsto e^{\\lambda x})$$\nJeder Eigenraum $E_\\lambda(D)$ ist somit ein 1-dimensionaler Untervektorraum von $C^\\infty(\\mathbb{R}, \\mathbb{R})$.",
+    "tips_and_pitfalls": "Im unendlichdimensionalen Funktionenraum kann ein Endomorphismus ein kontinuierliches Spektrum besitzen (hier ganz $\\mathbb{R}$). Vergessen Sie nicht, dass der Eigenraum alle skalaren Vielfachen $c e^{\\lambda x}$ umfasst, inklusive $c=0$, und die Dimension $1$ hat.",
+    "source": {
+      "protocol_index": 4,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2020
+    }
+  },
+  {
+    "id": "p04_q05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 3,
+    "question": "Beweisen Sie streng, dass der Eigenraum $E_1(D) = \\{f \\in C^\\infty(\\mathbb{R}, \\mathbb{R}) \\mid f' = f\\}$ des Ableitungsoperators $D$ genau der 1-dimensionale Unterraum $\\operatorname{span}(e^x)$ ist, indem Sie eine geeignete Hilfsfunktion betrachten.",
+    "answer": "Zu zeigen ist: Jede Funktion $g \\in C^\\infty(\\mathbb{R}, \\mathbb{R})$ mit $g' = g$ ist von der Form $g(x) = c e^x$ für ein $c \\in \\mathbb{R}$.\n\n**Beweis:**\n1. Sei $g \\in E_1(D)$ beliebig, d.h. $g'(x) = g(x)$ für alle $x \\in \\mathbb{R}$.\n2. Da $e^x > 0$ für alle $x \\in \\mathbb{R}$ gilt (die Exponentialfunktion besitzt keine Nullstellen), ist die Hilfsfunktion\n$$h(x) := \\frac{g(x)}{e^x} = g(x) e^{-x}$$\nauf ganz $\\mathbb{R}$ wohldefiniert und differenzierbar.\n3. Wir leiten $h(x)$ mit der Quotientenregel (oder Produktregel) ab:\n$$h'(x) = \\frac{g'(x)e^x - g(x)e^x}{(e^x)^2} = \\frac{g(x)e^x - g(x)e^x}{e^{2x}} = \\frac{0}{e^{2x}} = 0 \\quad \\text{für alle } x \\in \\mathbb{R}$$\n(wobei im Zähler $g'(x) = g(x)$ verwendet wurde).\n4. Da $\\mathbb{R}$ ein zusammenhängendes Intervall ist und $h'(x) = 0$ für alle $x \\in \\mathbb{R}$ gilt, folgt aus dem Mittelwertsatz der Differentialrechnung, dass $h$ eine konstante Funktion sein muss: $h(x) = c$ für ein $c \\in \\mathbb{R}$.\n5. Multiplikation mit $e^x$ liefert $g(x) = c e^x$.\n\nDa umgekehrt für jedes $c \\in \\mathbb{R}$ gilt $(c e^x)' = c e^x$, ist $E_1(D) = \\{c e^x \\mid c \\in \\mathbb{R}\\} = \\operatorname{span}(e^x)$, womit $\\dim(E_1(D)) = 1$ gezeigt ist.",
+    "tips_and_pitfalls": "Prüferhinweis von Prof. Weltge: Wenn man beweisen soll, dass $g' = g \\implies g(x) = c e^x$, betrachtet man $h(x) = g(x)/e^x$. Begründen Sie stets explizit die Wohldefiniertheit ($e^x \\neq 0$ überall) und die Konstanz durch $h'=0$ auf dem zusammenhängenden Intervall $\\mathbb{R}$.",
+    "source": {
+      "protocol_index": 4,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2020
+    }
+  },
+  {
+    "id": "p04_q06",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Nennen und erläutern Sie zentrale Konzepte der mehrdimensionalen Analysis, bei denen Matrizen und lineare Abbildungen aus der Linearen Algebra eine tragende Rolle spielen.",
+    "answer": "1. **Totales Differential und Jacobi-Matrix:**\nEine Abbildung $f \\colon U \\subseteq \\mathbb{R}^n \\to \\mathbb{R}^m$ ist in $x_0$ total differenzierbar, wenn eine lineare Abbildung $Df(x_0) \\in \\mathcal{L}(\\mathbb{R}^n, \\mathbb{R}^m)$ existiert, die das lokale Verhalten von $f$ linear approximiert:\n$$\\lim_{h \\to 0} \\frac{\\|f(x_0 + h) - f(x_0) - Df(x_0)(h)\\|}{\\|h\\|} = 0$$\nDie darstellende Matrix dieser linearen Abbildung bezüglich der Standardbasen ist die **Jacobi-Matrix** (Funktionalmatrix) $J_f(x_0) = \\left( \\frac{\\partial f_i}{\\partial x_j}(x_0) \\right) \\in \\mathbb{R}^{m \\times n}$.\n\n2. **Gradient:**\nFür eine reellwertige Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$ ist das totale Differential $Df(x_0)$ eine Linearform ($1 \\times n$-Matrix). Der **Gradient** $\\nabla f(x_0) = (J_f(x_0))^T \\in \\mathbb{R}^n$ stellt diese Linearform über das Standardskalarprodukt dar: $Df(x_0)(h) = \\langle \\nabla f(x_0), h \\rangle$.\n\n3. **Hesse-Matrix:**\nFür zweimal stetig differenzierbare Funktionen $f \\colon U \\subseteq \\mathbb{R}^n \\to \\mathbb{R}$ beschreibt die symmetrische **Hesse-Matrix** $H_f(x_0) = \\left( \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(x_0) \\right) \\in \\mathbb{R}^{n \\times n}$ die quadratische Form des Taylor-Polynoms zweiter Ordnung (Krümmung, Extremwertkriterien via Definitheit).\n\n4. **Matrixexponentialfunktion:**\nFür $A \\in \\mathbb{R}^{n \\times n}$ ist $\\exp(A) = \\sum_{k=0}^\\infty \\frac{A^k}{k!}$ die Fundamentallösung des linearen Differentialgleichungssystems $\\dot{x}(t) = A x(t)$ mit $x(t) = \\exp(t A) x(0)$.",
+    "tips_and_pitfalls": "Prüfer stellen gerne verbindende Fragen zwischen LA und Analysis: Das totale Differential ist primär eine *lineare Abbildung* (bester lokaler linearer Approximant), deren Koordinatendarstellung die Jacobi-Matrix ist.",
+    "source": {
+      "protocol_index": 4,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2020
+    }
+  },
+  {
+    "id": "p04_q07",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Was ist die geometrische und analytische Bedeutung des Gradienten $\\nabla f(x)$ einer differenzierbaren Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$? Warum verschwindet der Gradient an lokalen Extremstellen?",
+    "answer": "1. **Richtung des steilsten Anstiegs:**\nDie Richtungsableitung von $f$ im Punkt $x$ in Richtung eines Einheitsvektors $v \\in \\mathbb{R}^n$ ($\\|v\\| = 1$) ist gegeben durch:\n$$\\partial_v f(x) = \\langle \\nabla f(x), v \\rangle = \\|\\nabla f(x)\\| \\cos(\\angle(\\nabla f(x), v))$$\nNach der Cauchy-Schwarz-Ungleichung wird dieser Ausdruck maximal für $v = \\frac{\\nabla f(x)}{\\|\\nabla f(x)\\|}$ mit dem Wert $\\|\\nabla f(x)\\|$. Somit zeigt $\\nabla f(x)$ in die **Richtung des steilsten Anstiegs**, und $-\\nabla f(x)$ in die **Richtung des steilsten Abstiegs**.\n\n2. **Orthogonalität auf Niveaumengen:**\nDer Gradient $\\nabla f(x)$ steht stets senkrecht auf der Niveaumenge $N_c = \\{y \\in \\mathbb{R}^n \\mid f(y) = f(x)\\}$ im Punkt $x$.\n\n3. **Verschwinden an Extremstellen:**\nLiegt in $x_0$ ein lokales Minimum oder Maximum im Inneren des Definitionsbereichs vor, so muss die Funktion in jede Richtung eine Richtungsableitung von $0$ haben (notwendiges Kriterium im Eindimensionalen für jeden Schnitt $t \\mapsto f(x_0 + t v)$). Da $\\partial_v f(x_0) = \\langle \\nabla f(x_0), v \\rangle = 0$ für alle Richtungen $v$ gelten muss, folgt zwingend $\\nabla f(x_0) = 0$ (stationärer Punkt). Anschaulich kann man auf einem Berggipfel oder Talboden in keine Richtung mehr weiter auf- bzw. absteigen.",
+    "tips_and_pitfalls": "Anschauliche Vorstellung: Eine Funktion $f(x,y)$ wird wie eine Hügellandschaft visualisiert. Der Gradient ist der Vektor auf der Karte, der genau in Richtung des steilsten Berganstiegs weist.",
+    "source": {
+      "protocol_index": 4,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2020
+    }
+  },
+  {
+    "id": "p04_q08",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie funktioniert das Gradientenverfahren (Gradient Descent) zur Optimierung, wie lautet die Iterationsvorschrift, und wie wählt man die Schrittweite bei einer Funktion mit $L$-Lipschitz-stetigem Gradienten?",
+    "answer": "Das Gradientenverfahren ist ein iteratives Verfahren zur Auffindung lokaler Minima einer differenzierbaren Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$.\n\n1. **Iterationsvorschrift:**\nAusgehend von einem Startpunkt $x_0 \\in \\mathbb{R}^n$ wird die Folge\n$$x_{k+1} = x_k - \\tau_k \\nabla f(x_k) \\quad (k \\in \\mathbb{N}_0)$$\nberechnet, wobei $\\tau_k > 0$ die Schrittweite (Lernrate) darstellt. Der Schritt erfolgt in die negative Gradientenrichtung ($-\\nabla f(x_k)$), also in Richtung des steilsten Abstiegs.\n\n2. **Schrittweitenwahl bei $L$-Lipschitz-stetigem Gradienten:**\nIst der Gradient $\\nabla f$ $L$-Lipschitz-stetig (d.h. $\\|\\nabla f(x) - \\nabla f(y)\\| \\le L \\|x - y\\|$ für alle $x, y \\in \\mathbb{R}^n$), so gilt nach dem Abstiegslemma (Descent Lemma):\n$$f(x_{k+1}) \\le f(x_k) - \\tau_k \\left(1 - \\frac{L \\tau_k}{2}\\right) \\|\\nabla f(x_k)\\|^2$$\nWählt man eine konstante Schrittweite $\\tau = \\frac{1}{L}$ (bzw. $0 < \\tau < \\frac{2}{L}$), so ist ein garantierter Abstieg gewährleistet:\n$$f(x_{k+1}) \\le f(x_k) - \\frac{1}{2L} \\|\\nabla f(x_k)\\|^2$$\n\n3. **Anschauung:**\nEin großes $L$ entspricht starker Krümmung / stark variierendem Gefälle; hier müssen kleine Schritte $\\tau = 1/L$ gewählt werden, um ein Überschießen oder Oszillieren zu verhindern. Bei flachem Gefälle (kleines $L$) kann die Schrittweite größer gewählt werden, um zügig voranzukommen.",
+    "tips_and_pitfalls": "Präzisierung: Die $L$-Lipschitz-Stetigkeit wird für den *Gradienten* $\\nabla f$ (auch als $L$-Glattheit bezeichnet) gefordert, nicht für die Funktion $f$ selbst, da $L$ die maximale Krümmung / zweite Ableitung beschränkt.",
+    "source": {
+      "protocol_index": 4,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2020
+    }
+  },
+  {
+    "id": "p04_q09",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Welche notwendigen und hinreichenden Optimalitätsbedingungen erster und zweiter Ordnung gelten für lokale Extrema einer zweimal stetig differenzierbaren Funktion $f \\colon U \\to \\mathbb{R}$ ($U \\subseteq \\mathbb{R}^n$ offen)?",
+    "answer": "Sei $U \\subseteq \\mathbb{R}^n$ offen und $f \\in C^2(U, \\mathbb{R})$.\n\n1. **Notwendige Bedingung 1. Ordnung:**\nIst $x_0 \\in U$ ein lokales Extremum (Minimum oder Maximum), so gilt:\n$$\\nabla f(x_0) = 0 \\quad (x_0 \\text{ ist ein stationärer bzw. kritischer Punkt})$$\n\n2. **Notwendige Bedingungen 2. Ordnung:**\n- Ist $x_0 \\in U$ ein lokales Minimum, so ist die Hesse-Matrix $H_f(x_0)$ **positiv semidefinit** ($H_f(x_0) \\ge 0$, d.h. $\\langle h, H_f(x_0) h \\rangle \\ge 0$ für alle $h \\in \\mathbb{R}^n$).\n- Ist $x_0 \\in U$ ein lokales Maximum, so ist die Hesse-Matrix $H_f(x_0)$ **negativ semidefinit** ($H_f(x_0) \\le 0$, d.h. $\\langle h, H_f(x_0) h \\rangle \\le 0$ für alle $h \\in \\mathbb{R}^n$).\n\n3. **Hinreichende Bedingungen 2. Ordnung:**\nSei $x_0 \\in U$ ein stationärer Punkt ($\\nabla f(x_0) = 0$).\n- Ist $H_f(x_0)$ **positiv definit** ($H_f(x_0) > 0$, d.h. alle Eigenwerte sind $> 0$), so besitzt $f$ in $x_0$ ein **striktes lokales Minimum**.\n- Ist $H_f(x_0)$ **negativ definit** ($H_f(x_0) < 0$, d.h. alle Eigenwerte sind $< 0$), so besitzt $f$ in $x_0$ ein **striktes lokales Maximum**.\n- Ist $H_f(x_0)$ **indefinit** (es gibt sowohl positive als auch negative Eigenwerte), so liegt in $x_0$ ein **Sattelpunkt** (kein Extremum) vor.\n- Ist $H_f(x_0)$ semidefinit, aber nicht definit (mindestens ein Eigenwert ist $0$), so liefert das Kriterium 2. Ordnung keine Entscheidung.",
+    "tips_and_pitfalls": "Wichtiger Unterschied: Notwendig für ein Minimum ist nur *Semidefinitheit* ($H_f(x_0) \\ge 0$), nicht Definitheit (Gegenbeispiel: $f(x) = x^4$ bei $x=0$, Minimum mit $f''(0) = 0$). Für die hinreichende Bedingung ist *strikte Definitheit* erforderlich.",
+    "source": {
+      "protocol_index": 4,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2020
+    }
+  },
+  {
+    "id": "p04_q10",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 3,
+    "question": "Beweisen Sie mithilfe der mehrdimensionalen Taylor-Formel, dass für ein lokales Minimum einer zweimal stetig differenzierbaren Funktion $f \\colon U \\to \\mathbb{R}$ die Hesse-Matrix $H_f(x_0)$ positiv semidefinit sein muss.",
+    "answer": "Sei $U \\subseteq \\mathbb{R}^n$ offen und $f \\in C^2(U, \\mathbb{R})$. Sei $x_0 \\in U$ ein lokales Minimum. Dann gilt $\\nabla f(x_0) = 0$ und es existiert ein $\\varepsilon > 0$, sodass $f(x_0 + h) \\ge f(x_0)$ für alle $h \\in \\mathbb{R}^n$ mit $\\|h\\| < \\varepsilon$.\n\n**Beweis:**\n1. Nach dem Satz von Taylor mit Peano-Restglied (Entwicklung 2. Ordnung bzw. Entwicklung 1. Ordnung mit Restglied 2. Ordnung) gilt für $h \\to 0$:\n$$f(x_0 + h) = f(x_0) + \\langle \\nabla f(x_0), h \\rangle + \\frac{1}{2} \\langle h, H_f(x_0) h \\rangle + r(h)$$\nwobei für das Restglied $\\lim_{h \\to 0} \\frac{r(h)}{\\|h\\|^2} = 0$ gilt (d.h. $r(h) = o(\\|h\\|^2)$).\n\n2. Wegen $\\nabla f(x_0) = 0$ folgt für alle $\\|h\\| < \\varepsilon$:\n$$f(x_0 + h) - f(x_0) = \\frac{1}{2} \\langle h, H_f(x_0) h \\rangle + r(h) \\ge 0$$\n\n3. Sei nun $v \\in \\mathbb{R}^n \\setminus \\{0\\}$ ein beliebiger fester Richtungsvektor. Für hinreichend kleines $t > 0$ wählen wir $h = t v$ (mit $\\|t v\\| = t \\|v\\| < \\varepsilon$):\n$$\\frac{1}{2} \\langle t v, H_f(x_0)(t v) \\rangle + r(t v) = \\frac{1}{2} t^2 \\langle v, H_f(x_0) v \\rangle + r(t v) \\ge 0$$\n\n4. Wir dividieren die Ungleichung durch $t^2 > 0$:\n$$\\frac{1}{2} \\langle v, H_f(x_0) v \\rangle + \\frac{r(t v)}{t^2} \\ge 0$$\n\n5. Da $\\lim_{t \\to 0^+} \\frac{r(t v)}{t^2} = \\lim_{t \\to 0^+} \\frac{r(t v)}{\\|t v\\|^2} \\|v\\|^2 = 0 \\cdot \\|v\\|^2 = 0$, liefert der Grenzübergang $t \\to 0^+$:\n$$\\frac{1}{2} \\langle v, H_f(x_0) v \\rangle \\ge 0 \\iff \\langle v, H_f(x_0) v \\rangle \\ge 0$$\n\nDa der Vektor $v \\in \\mathbb{R}^n$ beliebig gewählt war, ist $H_f(x_0)$ positiv semidefinit.",
+    "tips_and_pitfalls": "Prüferhinweis von Prof. Weltge: Es reicht die Taylor-Entwicklung mit quadratischem Term und Restglied $o(\\|h\\|^2)$. Der Schlüssel im Beweis ist der Richtungsansatz $h = tv$, die Division durch $t^2$ und der Grenzübergang $t \\to 0^+$, wodurch das Restglied verschwindet und die Ungleichung für die quadratische Form $\\langle v, H_f(x_0) v \\rangle \\ge 0$ übrig bleibt.",
+    "source": {
+      "protocol_index": 4,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2020
+    }
+  }
+]

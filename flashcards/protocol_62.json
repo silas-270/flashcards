@@ -1,0 +1,128 @@
+[
+  {
+    "id": "p62_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 2,
+    "question": "Wie ist das $L^2$-Skalarprodukt $\\langle f, g \\rangle = \\int_a^b f(x)g(x)\\,dx$ auf dem Vektorraum $C([a, b], \\mathbb{R})$ definiert und wie beweist man dessen positive Definitheit?",
+    "answer": "**1. Definition des Skalarprodukts:**\nFür stetige Funktionen $f, g \\in C([a, b], \\mathbb{R})$ ist das reelle $L^2$-Skalarprodukt definiert durch:\n$$\\langle f, g \\rangle = \\int_a^b f(x) g(x) \\, dx$$\nDie Eigenschaften Bilinearität und Symmetrie folgen unmittelbar aus der Linearität und Kommutativität des Integrals.\n\n**2. Beweis der positiven Definitheit:**\nZu zeigen: $\\langle f, f \\rangle \\ge 0$ für alle $f$, und $\\langle f, f \\rangle = 0 \\implies f = 0$.\n1. Da $f(x)^2 \\ge 0$ für alle $x \\in [a, b]$, ist $\\langle f, f \\rangle = \\int_a^b f(x)^2 \\, dx \\ge 0$.\n2. Sei nun $\\int_a^b f(x)^2 \\, dx = 0$. Angenommen, $f \\neq 0$, d.h. es existiert ein $x_0 \\in [a, b]$ mit $f(x_0) \\neq 0$, also $f(x_0)^2 = c > 0$.\n3. Da $f$ stetig ist, ist auch $f^2$ stetig. Nach dem Stetigkeitskriterium existiert ein $\\delta > 0$ und ein Teilintervall $I = [x_0 - \\delta, x_0 + \\delta] \\cap [a, b]$ der Länge $\\ell > 0$, sodass $f(x)^2 \\ge \\frac{c}{2}$ für alle $x \\in I$.\n4. Aufgrund der Monotonie und Positivität des Integrals folgt:\n$$\\int_a^b f(x)^2 \\, dx \\ge \\int_I f(x)^2 \\, dx \\ge \\int_I \\frac{c}{2} \\, dx = \\frac{c}{2} \\cdot \\ell > 0$$\nDies widerspricht $\\int_a^b f(x)^2 \\, dx = 0$. Also muss $f(x) = 0$ für alle $x \\in [a, b]$ gelten.",
+    "tips_and_pitfalls": "Vorsicht: Die Stetigkeit von $f$ ist essenziell! Für unstetige (z. B. Lebesgue-integrierbare) Funktionen folgt aus $\\int f^2 = 0$ nur $f = 0$ fast überall, weshalb man im $L^2$ Äquivalenzklassen modulo Nullmengen betrachtet.",
+    "source": {
+      "protocol_index": 62,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Christian Kühn"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p62_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Algebraische Strukturen & Grundlagen",
+    "difficulty": 2,
+    "question": "Wie viele Nullstellen hat das Polynom $P(x) = x^2 - \\bar{1}$ im Restklassenring $\\mathbb{Z}/8\\mathbb{Z}$? Warum können über allgemeinen Ringen mehr als $\\deg(P)$ Nullstellen existieren und wo scheitert der klassische Beweis für Körper?",
+    "answer": "**1. Nullstellen in $\\mathbb{Z}/8\\mathbb{Z}$:**\nWir testen alle 8 Elemente von $\\mathbb{Z}/8\\mathbb{Z} = \\{\\bar{0}, \\bar{1}, \\bar{2}, \\bar{3}, \\bar{4}, \\bar{5}, \\bar{6}, \\bar{7}\\}$:\n- $\\bar{1}^2 = \\bar{1} \\implies \\bar{1}^2 - \\bar{1} = \\bar{0}$\n- $\\bar{3}^2 = \\bar{9} = \\bar{1} \\implies \\bar{3}^2 - \\bar{1} = \\bar{0}$\n- $\\bar{5}^2 = \\bar{25} = \\bar{1} \\implies \\bar{5}^2 - \\bar{1} = \\bar{0}$\n- $\\bar{7}^2 = \\bar{49} = \\bar{1} \\implies \\bar{7}^2 - \\bar{1} = \\bar{0}$\n(Die geraden Elemente ergeben $\\bar{0}^2 - \\bar{1} = \\bar{7}$, $\\bar{2}^2 - \\bar{1} = \\bar{3}$, $\\bar{4}^2 - \\bar{1} = \\bar{7}$, $\\bar{6}^2 - \\bar{1} = \\bar{3}$).\nDas quadratische Polynom $P(x) = x^2 - \\bar{1}$ hat in $\\mathbb{Z}/8\\mathbb{Z}$ genau **vier Nullstellen**: $\\{\\bar{1}, \\bar{3}, \\bar{5}, \\bar{7}\\}$, obwohl $\\deg(P) = 2$.\n\n**2. Warum der Beweis für Körper hier scheitert:**\nÜber einem Körper $K$ folgt aus $(x - \\bar{1})(x + \\bar{1}) = \\bar{0}$, dass entweder $x - \\bar{1} = \\bar{0}$ oder $x + \\bar{1} = \\bar{0}$ gilt, da Körper nullteilerfrei sind ($a \\cdot b = 0 \\implies a = 0 \\lor b = 0$).\nIm Ring $\\mathbb{Z}/8\\mathbb{Z}$ gibt es jedoch echte **Nullteiler**: Z. B. für $x = \\bar{3}$ ist $(x - \\bar{1})(x + \\bar{1}) = \\bar{2} \\cdot \\bar{4} = \\bar{8} = \\bar{0}$, obwohl weder $\\bar{2} = \\bar{0}$ noch $\\bar{4} = \\bar{0}$ ist.",
+    "tips_and_pitfalls": "Klassische Prüfungsfrage zu algebraischen Grundbegriffen. Der Satz 'Ein Polynom vom Grad $n$ hat höchstens $n$ Nullstellen' gilt nur über Integritätsbereichen (insbesondere Körpern), niemals zwingend über Ringen mit Nullteilern.",
+    "source": {
+      "protocol_index": 62,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Christian Kühn"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p62_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Warum ist die Matrix $J = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$ nicht diagonalisierbar, während jede reelle symmetrische Matrix $A \\in \\mathbb{R}^{n \\times n}$ ($A = A^T$) orthogonal diagonalisierbar ist?",
+    "answer": "**1. Nicht-Diagonalisierbarkeit von $J$:**\n- Charakteristisches Polynom: $\\chi_J(\\lambda) = \\det(\\lambda I_2 - J) = \\lambda^2$.\n- Einziger Eigenwert ist $\\lambda = 0$ mit algebraischer Vielfachheit $m_a(0) = 2$.\n- Der Eigenraum ist der Kern von $J - 0 I_2 = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$:\n$$J \\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ x \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix} \\implies x = 0$$\nDer Eigenraum $\\operatorname{Eig}(J, 0) = \\operatorname{span}\\{(0, 1)^T\\}$ hat die geometrische Vielfachheit $m_g(0) = 1$.\n- Da $m_g(0) = 1 < 2 = m_a(0)$, existiert keine Basis aus Eigenvektoren. $J$ ist ein nilpotenter Jordan-Block der Länge 2 und daher nicht diagonalisierbar.\n\n**2. Orthogonale Diagonalisierbarkeit symmetrischer Matrizen:**\nNach dem reellen Spektralsatz besitzt jede reelle symmetrische Matrix $A = A^T$ ausschließlich reelle Eigenwerte und für jeden Eigenwert gilt $m_g(\\lambda) = m_a(\\lambda)$. Zudem stehen Eigenvektoren zu verschiedenen Eigenwerten automatisch orthogonal zueinander, sodass stets eine Orthonormalbasis aus Eigenvektoren existiert ($A = Q D Q^T$ mit $Q \\in O(n)$).",
+    "tips_and_pitfalls": "Ein Jordan-Block der Größe $\\ge 2$ zum Eigenwert $\\lambda$ hat stets nur einen einzigen linear unabhängigen Eigenvektor ($m_g(\\lambda) = 1$). Sobald $m_g(\\lambda) < m_a(\\lambda)$, ist die Matrix nicht diagonalisierbar.",
+    "source": {
+      "protocol_index": 62,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Christian Kühn"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p62_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Gegeben sei die Matrix $P = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix} \\in \\mathbb{R}^{3 \\times 3}$. Bestimmen Sie ihr charakteristisches Polynom $\\chi_P$, ihr Minimalpolynom $\\mu_P$ und erläutern Sie die geometrische Wirkung der linearen Abbildung $x \\mapsto Px$.",
+    "answer": "**1. Charakteristisches Polynom:**\n$$\\chi_P(\\lambda) = \\det(\\lambda I_3 - P) = (\\lambda - 1)^2 (\\lambda - 0) = \\lambda (\\lambda - 1)^2$$\n\n**2. Minimalpolynom:**\nDas Minimalpolynom $\\mu_P$ teilt $\\chi_P$ und besitzt dieselben Nullstellen $\\{0, 1\\}$. Wir testen $\\mu(\\lambda) = \\lambda(\\lambda - 1) = \\lambda^2 - \\lambda$:\n$$P^2 - P = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix} - \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix} = 0$$\nDa $P \\neq 0$ und $P \\neq I_3$, ist das Minimalpolynom vom kleinstmöglichen Grad 2:\n$$\\mu_P(\\lambda) = \\lambda(\\lambda - 1) = \\lambda^2 - \\lambda$$\n(Da $\\mu_P$ in einfache Linearfaktoren zerfällt, ist $P$ diagonalisierbar).\n\n**3. Geometrische Wirkung:**\nFür $x = (x_1, x_2, x_3)^T$ gilt $P x = (x_1, x_2, 0)^T$. Die lineare Abbildung ist die **orthogonale Projektion** des dreidimensionalen Raums $\\mathbb{R}^3$ auf die $x_1$-$x_2$-Ebene (den Unterraum $x_3 = 0$). Wegen $P^2 = P$ handelt es sich um eine Projektion (Idempotenz).",
+    "tips_and_pitfalls": "Merke: Eine Matrix $P$ stellt genau dann eine Projektion dar, wenn sie idempotent ist ($P^2 = P$). Für jede Projektion $\\neq 0, I$ lautet das Minimalpolynom stets $\\mu_P(X) = X(X-1)$.",
+    "source": {
+      "protocol_index": 62,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Christian Kühn"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p62_q05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Wie ist Stetigkeit in normierten Räumen über das $\\varepsilon$-$\\delta$-Kriterium definiert? Was besagt der Zwischenwertsatz für stetige Funktionen $f \\colon [a, b] \\to \\mathbb{R}$ und wie lautet die Beweisidee via Intervallschachtelung?",
+    "answer": "**1. Stetigkeit in normierten Räumen:**\nSeien $(V, \\|\\cdot\\|_V)$ und $(W, \\|\\cdot\\|_W)$ normierte Räume. Eine Funktion $f \\colon D \\to W$ ($D \\subset V$) heißt stetig in $x_0 \\in D$, falls:\n$$\\forall \\varepsilon > 0 \\; \\exists \\delta > 0 \\; \\forall x \\in D \\colon \\|x - x_0\\|_V < \\delta \\implies \\|f(x) - f(x_0)\\|_W < \\varepsilon$$\n(Im Eindimensionalen entspricht dies $|x - x_0| < \\delta \\implies |f(x) - f(x_0)| < \\varepsilon$).\n\n**2. Zwischenwertsatz:**\nIst $f \\colon [a, b] \\to \\mathbb{R}$ stetig und liegt $c \\in \\mathbb{R}$ zwischen $f(a)$ und $f(b)$ (z. B. $f(a) < c < f(b)$), so existiert mindestens ein $\\xi \\in (a, b)$ mit $f(\\xi) = c$.\n\n**3. Beweisidee (Bisektionsverfahren / Intervallschachtelung):**\nO.B.d.A. $f(a) < 0 < f(b)$ (Nullstellensatz von Bolzano). Setze $I_0 = [a_0, b_0] = [a, b]$.\n1. Halbiere das Intervall im Mittelpunkt $m = \\frac{a_0 + b_0}{2}$.\n2. Ist $f(m) = 0$, ist $\\xi = m$ gefunden.\n3. Ist $f(m) < 0$, wähle $I_1 = [m, b_0]$; ist $f(m) > 0$, wähle $I_1 = [a_0, m]$.\n4. Wiederholung liefert eine Folge geschachtelter Intervalle $I_k = [a_k, b_k]$ mit $f(a_k) \\le 0 \\le f(b_k)$ und Länge $|b_k - a_k| = \\frac{b-a}{2^k} \\to 0$.\n5. Nach dem Intervallschachtelungsprinzip existiert ein eindeutiger Schnittpunkt $\\xi = \\lim a_k = \\lim b_k$.\n6. Aufgrund der Stetigkeit von $f$ gilt $f(\\xi) = \\lim f(a_k) \\le 0$ und $f(\\xi) = \\lim f(b_k) \\ge 0$, also zwingend $f(\\xi) = 0$.",
+    "tips_and_pitfalls": "Topologische Sicht: Der Zwischenwertsatz ist eine direkte Folge des Zusammenhangs (das stetige Bild des zusammenhängenden Intervalls $[a, b]$ ist zusammenhängend, also wieder ein Intervall).",
+    "source": {
+      "protocol_index": 62,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Christian Kühn"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p62_q06",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie sind die Frobenius-Norm $\\|A\\|_F$ und die Spektralnorm $\\|A\\|_2$ für Matrizen $A \\in \\mathbb{C}^{n \\times n}$ definiert und warum sind sie submultiplikativ? Wie beweist man damit die Konvergenz von $e^A = \\sum_{k=0}^\\infty \\frac{A^k}{k!}$?",
+    "answer": "**1. Definitionen der Matrixnormen:**\n- **Frobenius-Norm (Hilbert-Schmidt-Norm):**\n$$\\|A\\|_F = \\sqrt{\\sum_{i=1}^n \\sum_{j=1}^n |a_{ij}|^2} = \\sqrt{\\operatorname{spur}(A^H A)}$$\n- **Spektralnorm (induzierte 2-Norm):**\n$$\\|A\\|_2 = \\sup_{x \\neq 0} \\frac{\\|Ax\\|_2}{\\|x\\|_2} = \\sqrt{\\lambda_{\\max}(A^H A)} = \\sigma_{\\max}(A)$$\n(größter Singulärwert von $A$).\n\n**2. Submultiplikativität:**\nEine Matrixnorm heißt submultiplikativ, wenn $\\|AB\\| \\le \\|A\\| \\cdot \\|B\\|$ gilt.\n- Für die Spektralnorm folgt dies direkt aus der Definition als Operatornorm: $\\|ABx\\|_2 \\le \\|A\\|_2 \\|Bx\\|_2 \\le \\|A\\|_2 \\|B\\|_2 \\|x\\|_2$.\n- Für die Frobenius-Norm folgt es aus der Cauchy-Schwarz-Ungleichung für die Zeilen- und Spaltenvektoren.\n\n**3. Konvergenz der Matrixexponentialreihe:**\nAus der Submultiplikativität folgt per Induktion $\\|A^k\\| \\le \\|A\\|^k$. Für die Reihe gilt:\n$$\\sum_{k=0}^\\infty \\left\\| \\frac{A^k}{k!} \\right\\| \\le \\sum_{k=0}^\\infty \\frac{\\|A\\|^k}{k!} = e^{\\|A\\|} < \\infty$$\nDa die Partialsummenfolge bezüglich der Matrixnorm eine Cauchy-Folge im vollständigen Banachraum $(\\mathbb{C}^{n \\times n}, \\|\\cdot\\|)$ ist, konvergiert die Reihe $e^A$ absolut.",
+    "tips_and_pitfalls": "Wichtige Unterscheidung: Die Spektralnorm ist die durch die euklidische Vektornorm induzierte Operatornorm (größter Singulärwert). Die Frobeniusnorm ist die euklidische Norm der $n^2$ Matrixeinträge.",
+    "source": {
+      "protocol_index": 62,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Christian Kühn"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p62_q07",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Gegeben sei die Kreisgleichung $F(x, y) = x^2 + y^2 - 1 = 0$. An welchen Punkten lässt sich diese Gleichung nach dem Satz über implizite Funktionen lokal nach $y = g(x)$ bzw. $x = h(y)$ auflösen und wo versagt das Kriterium?",
+    "answer": "**1. Satz über implizite Funktionen:**\nSei $F \\in C^1(\\mathbb{R}^2, \\mathbb{R})$ mit $F(x_0, y_0) = 0$.\n- Falls $\\frac{\\partial F}{\\partial y}(x_0, y_0) \\neq 0$, existiert lokal eine stetig differenzierbare Funktion $y = g(x)$ mit $F(x, g(x)) = 0$ und $g'(x_0) = -\\frac{\\partial F / \\partial x}{\\partial F / \\partial y}(x_0, y_0)$.\n- Falls $\\frac{\\partial F}{\\partial x}(x_0, y_0) \\neq 0$, existiert lokal eine Funktion $x = h(y)$.\n\n**2. Partielle Ableitungen für $F(x, y) = x^2 + y^2 - 1$:**\n$$\\frac{\\partial F}{\\partial x} = 2x, \\quad \\frac{\\partial F}{\\partial y} = 2y$$\n\n**3. Analyse der Punkte auf dem Einheitskreis $S^1$:**\n- **Auflösbarkeit nach $y = g(x)$:** Möglich für alle Punkte mit $\\frac{\\partial F}{\\partial y} = 2y \\neq 0$, also auf dem gesamten Kreis außer den zwei Punkten $(\\pm 1, 0)$ (wo die Tangente vertikal ist: $g(x) = \\pm \\sqrt{1-x^2}$).\n- **Auflösbarkeit nach $x = h(y)$:** Möglich für alle Punkte mit $\\frac{\\partial F}{\\partial x} = 2x \\neq 0$, also außer den zwei Punkten $(0, \\pm 1)$ (wo die Tangente horizontal ist: $h(y) = \\pm \\sqrt{1-y^2}$).\n- An den 4 Punkten $(\\pm 1, 0)$ und $(0, \\pm 1)$ versagt jeweils eine der beiden Auflösungen, da die Tangente parallel zu einer der Koordinatenachsen verläuft.",
+    "tips_and_pitfalls": "Geometrische Anschauung: $\\frac{\\partial F}{\\partial y} = 0$ bedeutet vertikale Tangente (Graph $y = g(x)$ hätte unendliche Steigung). Beachten Sie, dass in $(1, 0)$ zwar keine Auflösung nach $y(x)$ existiert, sehr wohl aber nach $x(y)$.",
+    "source": {
+      "protocol_index": 62,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Christian Kühn"
+      ],
+      "year": 2025
+    }
+  }
+]

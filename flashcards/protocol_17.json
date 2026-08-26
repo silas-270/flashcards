@@ -1,0 +1,128 @@
+[
+  {
+    "id": "p17_q01",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Wie sind Richtungsableitung, partielle Ableitung und totale Differenzierbarkeit für mehrdimensionale Abbildungen definiert und wie hängen diese Begriffe zusammen?",
+    "answer": "**1. Richtungsableitung:**\nFür ein Skalarfeld $f \\colon U \\to \\mathbb{R}$ ($U \\subseteq \\mathbb{R}^n$ offen) und einen Richtungsvektor $v \\in \\mathbb{R}^n \\setminus \\{0\\}$ ist die Richtungsableitung im Punkt $x \\in U$ definiert durch:\n$$D_v f(x) = \\lim_{t \\to 0} \\frac{f(x + tv) - f(x)}{t}$$\n(sofern dieser Grenzwert in $\\mathbb{R}$ existiert).\n\n**2. Partielle Ableitung:**\nDie $i$-te partielle Ableitung ist der Spezialfall der Richtungsableitung entlang des $i$-ten Standard-Einheitsvektors $e_i$:\n$$\\frac{\\partial f}{\\partial x_i}(x) = D_{e_i} f(x) = \\lim_{t \\to 0} \\frac{f(x + t e_i) - f(x)}{t}$$\n\n**3. Totale Differenzierbarkeit (Fréchet-Differenzierbarkeit):**\nEine Funktion $f \\colon U \\to \\mathbb{R}^m$ ($U \\subseteq \\mathbb{R}^n$ offen) heißt total differenzierbar in $x \\in U$, falls eine lineare Abbildung $T \\in \\mathcal{L}(\\mathbb{R}^n, \\mathbb{R}^m)$ existiert, sodass:\n$$\\lim_{h \\to 0} \\frac{\\|f(x + h) - f(x) - T(h)\\|}{\\|h\\|} = 0$$\nDie lineare Abbildung $T$ ist eindeutig bestimmt, heißt totale Ableitung $Df(x)$ und wird bezüglich der Standardbasen durch die Jacobi-Matrix $J_f(x) \\in \\mathbb{R}^{m \\times n}$ dargestellt ($T(h) = J_f(x) h$).\n\n**Zusammenhang:**\n- **Totale Differenzierbarkeit $\\implies$ Richtungsdifferenzierbarkeit in alle Richtungen $v$** (mit $D_v f(x) = Df(x) v = J_f(x) v$) $\\implies$ **partielle Differenzierbarkeit** $\\implies$ **Stetigkeit** (letzteres folgt aus totaler Differenzierbarkeit, aber NICHT aus partieller Differenzierbarkeit allein!).\n- Die Umkehrungen gelten im Allgemeinen nicht. Gilt jedoch, dass alle partiellen Ableitungen in einer Umgebung von $x$ existieren und dort **stetig** sind ($C^1$-Funktion), so ist $f$ in $x$ auch total differenzierbar.",
+    "tips_and_pitfalls": "Wichtig in mündlichen Prüfungen: $T$ in der Definition der totalen Differenzierbarkeit MUSS eine lineare Abbildung sein! Partielle Differenzierbarkeit allein impliziert weder totale Differenzierbarkeit noch Stetigkeit. Skalierungsverhalten: Für Richtungsableitungen gilt $D_{\\lambda v} f(x) = \\lambda D_v f(x)$ bei totaler Differenzierbarkeit für alle $\\lambda \\in \\mathbb{R}$; bei nicht total differenzierbaren Funktionen gilt diese Linearität i. d. R. nicht einmal für $\\lambda = -1$.",
+    "source": {
+      "protocol_index": 17,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p17_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Beweisen Sie, dass auf einem endlichdimensionalen Vektorraum $\\mathbb{K}^n$ alle Normen zueinander äquivalent sind. Wo geht die Endlichdimensionalität entscheidend in den Beweis ein?",
+    "answer": "**Definition:** Zwei Normen $\\|\\cdot\\|_a, \\|\\cdot\\|_b$ auf einem Vektorraum $V$ heißen äquivalent, falls Konstanten $c_1, c_2 > 0$ existieren mit:\n$$c_1 \\|x\\|_b \\le \\|x\\|_a \\le c_2 \\|x\\|_b \\quad \\forall x \\in V$$\n\n**Beweis (bzgl. der Maximumnorm $\\|\\cdot\\|_\\infty$ auf $\\mathbb{K}^n$):**\nAufgrund der Transitivität der Äquivalenzrelation genügt es zu zeigen, dass jede beliebige Norm $\\|\\cdot\\|$ auf $\\mathbb{K}^n$ zur Maximumnorm $\\|\\cdot\\|_\\infty$ äquivalent ist.\n\n1. **Obere Schranke:**\n   Sei $x = \\sum_{j=1}^n x_j e_j \\in \\mathbb{K}^n$. Nach Dreiecksungleichung und Homogenität gilt:\n   $$\\|x\\| = \\left\\| \\sum_{j=1}^n x_j e_j \\right\\| \\le \\sum_{j=1}^n |x_j| \\|e_j\\| \\le \\left( \\max_{1 \\le j \\le n} |x_j| \\right) \\sum_{j=1}^n \\|e_j\\| = c_2 \\|x\\|_\\infty$$\n   wobei $c_2 := \\sum_{j=1}^n \\|e_j\\| < \\infty$.\n\n2. **Stetigkeit von $\\|\\cdot\\|$ bezüglich $\\|\\cdot\\|_\\infty$:**\n   Mit der umgekehrten Dreiecksungleichung folgt für alle $x, y \\in \\mathbb{K}^n$:\n   $$|\\|x\\| - \\|y\\|| \\le \\|x - y\\| \\le c_2 \\|x - y\\|_\\infty$$\n   Damit ist die Abbildung $f \\colon (\\mathbb{K}^n, \\|\\cdot\\|_\\infty) \\to (\\mathbb{R}, |\\cdot|), x \\mapsto \\|x\\|$ (Lipschitz-)stetig.\n\n3. **Untere Schranke via Kompaktheit der Einheitssphäre:**\n   Betrachte die Einheitssphäre bezüglich der Maximumnorm:\n   $$S := \\{ x \\in \\mathbb{K}^n \\mid \\|x\\|_\\infty = 1 \\}$$\n   $S$ ist abgeschlossen und beschränkt im $\\mathbb{K}^n$, nach dem Satz von Heine-Borel also **kompakt**.\n   Da $f(x) = \\|x\\|$ stetig auf dem Kompaktum $S$ ist, nimmt $f$ nach dem Satz vom Minimum ihr Infimum an:\n   $$c_1 := \\min_{x \\in S} \\|x\\| = \\|x_*\\| \\quad \\text{für ein } x_* \\in S$$\n   Da $0 \\notin S$ (da $\\|x_*\\|_\\infty = 1$) und $\\|\\cdot\\|$ positiv definit ist, gilt $c_1 > 0$.\n\n4. **Abschluss:**\n   Für jedes $x \\in \\mathbb{K}^n \\setminus \\{0\\}$ ist $\\frac{x}{\\|x\\|_\\infty} \\in S$. Daher gilt:\n   $$c_1 \\le \\left\\| \\frac{x}{\\|x\\|_\\infty} \\right\\| = \\frac{\\|x\\|}{\\|x\\|_\\infty} \\implies c_1 \\|x\\|_\\infty \\le \\|x\\|$$\n   Damit gilt $c_1 \\|x\\|_\\infty \\le \\|x\\| \\le c_2 \\|x\\|_\\infty$ für alle $x \\in \\mathbb{K}^n$.\n\n**Eingehen der Endlichdimensionalität:**\n- Bei der oberen Schranke: Endliche Summe über die Basisvektoren $e_1, \\dots, e_n$.\n- Bei der unteren Schranke: Satz von Heine-Borel (die Einheitssphäre $S$ ist nach dem Riesz'schen Lemma in unendlichdimensionalen normierten Räumen niemals kompakt!).",
+    "tips_and_pitfalls": "Prüfungsfalle: Der Satz von Heine-Borel gilt NUR in endlichdimensionalen Räumen. In unendlichdimensionalen Räumen (z. B. $C([0,1])$ oder $\\ell^2$) sind Normen im Allgemeinen NICHT äquivalent (z. B. ist die Supremumsnorm nicht äquivalent zur $L^2$-Norm).",
+    "source": {
+      "protocol_index": 17,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p17_q03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Seien $\\|\\cdot\\|_a$ und $\\|\\cdot\\|_b$ zwei äquivalente Normen auf einem Vektorraum $V$. Zeigen Sie: Eine Folge $(x_k)_{k\\in\\mathbb{N}} \\subset V$ konvergiert genau dann bezüglich $\\|\\cdot\\|_a$ gegen $x \\in V$, wenn sie bezüglich $\\|\\cdot\\|_b$ gegen $x$ konvergiert.",
+    "answer": "**Beweis:**\nDa die beiden Normen äquivalent sind, existieren Konstanten $c_1, c_2 > 0$, sodass für alle $v \\in V$ gilt:\n$$c_1 \\|v\\|_b \\le \\|v\\|_a \\le c_2 \\|v\\|_b$$\n\n**Richtung $(\\implies)$:**\nSei $(x_k)$ konvergent gegen $x$ bezüglich $\\|\\cdot\\|_a$, d. h. $\\lim_{k\\to\\infty} \\|x_k - x\\|_a = 0$.\nAus der Normäquivalenz folgt für jedes $k$:\n$$\\|x_k - x\\|_b \\le \\frac{1}{c_1} \\|x_k - x\\|_a$$\nDa $\\frac{1}{c_1}$ eine feste positive Konstante ist und $\\|x_k - x\\|_a \\to 0$, folgt nach dem Sandwich-/Einschnürungssatz:\n$$\\lim_{k\\to\\infty} \\|x_k - x\\|_b = 0$$\nAlso konvergiert $(x_k)$ bezüglich $\\|\\cdot\\|_b$ gegen $x$.\n\n**Richtung $(\\impliedby)$:**\nSei $(x_k)$ konvergent gegen $x$ bezüglich $\\|\\cdot\\|_b$, d. h. $\\lim_{k\\to\\infty} \\|x_k - x\\|_b = 0$.\nMit $\\|x_k - x\\|_a \\le c_2 \\|x_k - x\\|_b$ folgt analog $\\lim_{k\\to\\infty} \\|x_k - x\\|_a = 0$.\n\n**Folgerung:** Äquivalente Normen induzieren dieselbe Topologie (dieselben offenen, abgeschlossenen und kompakten Mengen sowie dieselben konvergenten Folgen und Cauchy-Folgen).",
+    "tips_and_pitfalls": "Im $\\mathbb{R}^n$ sind alle Normen äquivalent. Das bedeutet: Für die Konvergenz einer Vektorfolge im $\\mathbb{R}^n$ ist es unerheblich, welche Norm gewählt wird (z. B. euklidische 2-Norm, 1-Norm oder Maximumnorm) – Konvergenz in einer Norm ist äquivalent zur komponentenweisen Konvergenz.",
+    "source": {
+      "protocol_index": 17,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p17_q04",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Formulieren Sie den Satz über implizite Funktionen. Erläutern Sie die Regularitätsbedingung geometrisch am Beispiel der Kreisgleichung $x^2 + y^2 - 1 = 0$: An welchen Punkten lässt sich die Gleichung lokal nicht nach $y = g(x)$ auflösen und warum?",
+    "answer": "**Satz über implizite Funktionen:**\nSeien $U \\subseteq \\mathbb{R}^n, V \\subseteq \\mathbb{R}^m$ offen und $f \\colon U \\times V \\to \\mathbb{R}^m, (x, y) \\mapsto f(x, y)$ eine stetig differenzierbare Funktion ($C^1$).\nSei $(x_0, y_0) \\in U \\times V$ ein Punkt mit:\n1. $f(x_0, y_0) = 0$\n2. Die partielle Jacobi-Matrix $D_y f(x_0, y_0) = \\left( \\frac{\\partial f_i}{\\partial y_j}(x_0, y_0) \\right)_{i,j=1}^m \\in \\mathbb{R}^{m \\times m}$ ist **invertierbar** (d. h. $\\det D_y f(x_0, y_0) \\neq 0$).\n\n**Aussage:**\nDann existieren offene Umgebungen $U_0 \\subseteq U$ von $x_0$ und $V_0 \\subseteq V$ von $y_0$ sowie eine eindeutig bestimmte $C^1$-Funktion $g \\colon U_0 \\to V_0$ mit:\n$$g(x_0) = y_0 \\quad \\text{und} \\quad f(x, g(x)) = 0 \\quad \\forall x \\in U_0$$\nDie Ableitung von $g$ ist gegeben durch $Dg(x) = -\\left( D_y f(x, g(x)) \\right)^{-1} D_x f(x, g(x))$.\n\n**Geometrische Interpretation am Einheitskreis $f(x, y) = x^2 + y^2 - 1 = 0$ ($n=1, m=1$):**\n- Die partielle Ableitung nach $y$ lautet: $D_y f(x, y) = \\frac{\\partial f}{\\partial y} = 2y$.\n- Die Invertierbarkeitsbedingung lautet $2y \\neq 0 \\iff y \\neq 0$.\n- An den Punkten $(1, 0)$ und $(-1, 0)$ ist $y = 0$, also $D_y f = 0$ (nicht invertierbar). An diesen beiden Punkten besitzt der Kreis eine **vertikale Tangente**. In jeder noch so kleinen Umgebung von $x = 1$ bzw. $x = -1$ gibt es für ein $x$ zwei Werte für $y = \\pm\\sqrt{1-x^2}$, sodass der Kreisbogen lokal nicht als Graph einer Funktion $y = g(x)$ dargestellt werden kann.\n- *Umgekehrt:* Auflösen nach $x = h(y)$ scheitert dort, wo $D_x f = 2x = 0$ ist, also an den Punkten $(0, 1)$ und $(0, -1)$ (horizontale Tangenten).",
+    "tips_and_pitfalls": "Klassische Prüfungsfalle (im Prüfungsprotokoll aufgetreten): Das Auflösen nach $y = g(x)$ scheitert an den Punkten mit vertikaler Tangente ($y=0$, d. h. $(1,0)$ und $(-1,0)$), NICHT an den Punkten $(0,1)$ und $(0,-1)$. An $(0,1)$ und $(0,-1)$ ist $D_y f = \\pm 2 \\neq 0$, dort lässt sich problemlos nach $y = \\sqrt{1-x^2}$ auflösen.",
+    "source": {
+      "protocol_index": 17,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p17_q05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Gibt es Funktionen $f \\colon \\mathbb{R} \\to \\mathbb{R}$, die auf ganz $\\mathbb{R}$ differenzierbar sind, deren Ableitungsfunktion $f'$ jedoch unstetig ist? Können die Unstetigkeitsstellen einer Ableitung Sprungstellen sein?",
+    "answer": "**1. Existenz einer differenzierbaren Funktion mit unstetiger Ableitung:**\nJa. Das Standardbeispiel ist die Funktion:\n$$f(x) = \\begin{cases} x^2 \\sin\\left(\\frac{1}{x}\\right) & \\text{für } x \\neq 0 \\\\ 0 & \\text{für } x = 0 \\end{cases}$$\n- **Für $x \\neq 0$** liefert die Produkt- und Kettenregel:\n  $$f'(x) = 2x \\sin\\left(\\frac{1}{x}\\right) - \\cos\\left(\\frac{1}{x}\\right)$$\n- **An der Stelle $x = 0$** berechnen wir die Ableitung über den Differenzenquotienten:\n  $$f'(0) = \\lim_{h \\to 0} \\frac{f(h) - f(0)}{h} = \\lim_{h \\to 0} \\frac{h^2 \\sin(1/h)}{h} = \\lim_{h \\to 0} h \\sin\\left(\\frac{1}{h}\\right) = 0$$\n  (da $|h \\sin(1/h)| \\le |h| \\to 0$).\n- **Unstetigkeit in 0:** Betrachtet man den Grenzwert $\\lim_{x \\to 0} f'(x) = \\lim_{x \\to 0} \\left( 2x \\sin(1/x) - \\cos(1/x) \\right)$, so existiert dieser nicht, da $\\cos(1/x)$ für $x \\to 0$ unendlich oft zwischen $-1$ und $+1$ oszilliert. Folglich ist $f$ überall differenzierbar, aber $f'$ ist in $x = 0$ unstetig ($f \\in C^0 \\setminus C^1$).\n\n**2. Unmöglichkeit von Sprungstellen (Satz von Darboux):**\nNein, eine Ableitungsfunktion kann **keine Sprungstellen** (Unstetigkeiten mit existierenden, aber ungleichen einseitigen Grenzwerten) besitzen.\n- **Satz von Darboux (Zwischenwertsatz für Ableitungen):** Ist $f \\colon [a, b] \\to \\mathbb{R}$ differenzierbar, so nimmt die Ableitungsfunktion $f'$ jeden Wert zwischen $f'(a)$ und $f'(b)$ an (auch wenn $f'$ nicht stetig ist!).\n- Da jede Funktion mit der Zwischenwerteigenschaft (Darboux-Eigenschaft) keine isolierten Sprungstellen haben kann, können Unstetigkeiten von Ableitungen ausschließlich Oszillationsunstetigkeiten (wesentliche Unstetigkeiten) sein.",
+    "tips_and_pitfalls": "Wesentliche Unterscheidung: Differenzierbarkeit impliziert die Stetigkeit der Funktion $f$, aber NICHT die Stetigkeit der Ableitung $f'$. Dennoch 'erbt' jede Ableitung nach dem Satz von Darboux die Zwischenwerteigenschaft, weshalb Sprungstellen bei Ableitungen unmöglich sind.",
+    "source": {
+      "protocol_index": 17,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p17_q06",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 2,
+    "question": "Konstruieren Sie einen Vektorraumisomorphismus zwischen dem Raum $c_{00}$ aller reellen Folgen mit fast allen Gliedern gleich null und dem Vektorraum der reellen Polynome $\\mathbb{R}[X]$. Warum genügt im unendlichdimensionalen Fall die Injektivität einer linearen Abbildung nicht, um Bijektivität zu folgern?",
+    "answer": "**Definition der Räume:**\n- $c_{00} := \\{ (a_n)_{n\\in\\mathbb{N}_0} \\subset \\mathbb{R} \\mid \\exists N \\in \\mathbb{N}_0 \\; \\forall n > N \\colon a_n = 0 \\}$ (Folgen mit endlichem Träger).\n- $\\mathbb{R}[X] := \\{ \\sum_{k=0}^d c_k X^k \\mid d \\in \\mathbb{N}_0, c_k \\in \\mathbb{R} \\}$ (reeller Polynomring).\n\n**Konstruktion des Isomorphismus:**\nDefiniere die Abbildung $\\Phi \\colon c_{00} \\to \\mathbb{R}[X]$ durch:\n$$\\Phi\\big((a_0, a_1, a_2, \\dots)\\big) := \\sum_{k=0}^\\infty a_k X^k = \\sum_{k=0}^N a_k X^k$$\n\n**Nachweis der Isomorphismus-Eigenschaften:**\n1. **Linearität:** Für $(a_n), (b_n) \\in c_{00}$ und $\\lambda, \\mu \\in \\mathbb{R}$ gilt:\n   $$\\Phi(\\lambda (a_n) + \\mu (b_n)) = \\sum_{k=0}^\\infty (\\lambda a_k + \\mu b_k) X^k = \\lambda \\sum_{k=0}^\\infty a_k X^k + \\mu \\sum_{k=0}^\\infty b_k X^k = \\lambda \\Phi((a_n)) + \\mu \\Phi((b_n))$$\n2. **Injektivität:** Sei $\\Phi((a_n)) = 0$ (das Nullpolynom). Nach der Definition der Gleichheit von Polynomen müssen alle Koeffizienten $a_k = 0$ sein. Somit ist $\\ker(\\Phi) = \\{0\\}$, was die Injektivität beweist.\n3. **Surjektivität:** Zu jedem Polynom $p(X) = \\sum_{k=0}^d c_k X^k \\in \\mathbb{R}[X]$ ist die Folge $(c_0, c_1, \\dots, c_d, 0, 0, \\dots) \\in c_{00}$ ein explizites Urbild unter $\\Phi$.\nDa $\\Phi$ linear und bijektiv ist, ist $\\Phi$ ein Vektorraumisomorphismus.\n\n**Unendlichdimensionaler Fall (Injektivität vs. Surjektivität):**\nIn endlichdimensionalen Räumen mit $\\dim V = \\dim W < \\infty$ gilt nach der Dimensionsformel (Rangsatz):\n$$\\dim V = \\dim \\ker(\\Phi) + \\dim \\operatorname{im}(\\Phi)$$\nDaraus folgt: $\\Phi$ injektiv $\\iff \\ker(\\Phi) = \\{0\\} \\iff \\dim \\operatorname{im}(\\Phi) = \\dim W \\iff \\Phi$ surjektiv.\n\nIn **unendlichdimensionalen Räumen** gilt diese Äquivalenz **nicht**! Eine lineare Abbildung kann injektiv, aber nicht surjektiv sein (z. B. der Rechtsshift $R \\colon c_{00} \\to c_{00}, (a_0, a_1, \\dots) \\mapsto (0, a_0, a_1, \\dots)$ ist injektiv, aber nicht surjektiv, da $(1, 0, 0, \\dots) \\notin \\operatorname{im}(R)$).",
+    "tips_and_pitfalls": "Häufige Prüfungsfalle: In unendlichdimensionalen Räumen darf man niemals aus $\\ker(f) = \\{0\\}$ auf Surjektivität schließen. Die Surjektivität muss separat (z. B. durch Angabe der expliziten Umkehrabbildung) nachgewiesen werden.",
+    "source": {
+      "protocol_index": 17,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p17_q07",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Was besagt die Singulärwertzerlegung (SVD) für eine beliebige Matrix $A \\in \\mathbb{K}^{m \\times n}$ und wie hängen die Singulärwerte von $A$ mit den Eigenwerten von $A^* A$ bzw. $A^T A$ zusammen?",
+    "answer": "**Satz über die Singulärwertzerlegung (SVD):**\nZu jeder beliebigen (nicht notwendig quadratischen) Matrix $A \\in \\mathbb{K}^{m \\times n}$ vom Rang $r = \\operatorname{rang}(A)$ existieren unitäre (bzw. orthogonale) Matrizen $U \\in \\mathrm{U}(m)$ und $V \\in \\mathrm{U}(n)$ sowie eine reelle Pseudodiagonalmatrix $\\Sigma \\in \\mathbb{R}^{m \\times n}$ der Form:\n$$\\Sigma = \\begin{pmatrix} \\operatorname{diag}(\\sigma_1, \\dots, \\sigma_r) & 0 \\\\ 0 & 0 \\end{pmatrix}$$\nmit $\\sigma_1 \\ge \\sigma_2 \\ge \\dots \\ge \\sigma_r > 0$, sodass gilt:\n$$A = U \\Sigma V^* \\quad (\\text{bzw. } A = U \\Sigma V^T \\text{ im Reellen})$$\nDie positiven Zahlen $\\sigma_1, \\dots, \\sigma_r$ heißen die **Singulärwerte** von $A$.\n\n**Zusammenhang mit den Eigenwerten von $A^* A$:**\n1. Da $A$ nicht quadratisch sein muss, besitzt $A$ selbst im Allgemeinen keine Eigenwerte.\n2. Betrachtet man jedoch das Produkt $M := A^* A \\in \\mathbb{K}^{n \\times n}$, so ist $M$ quadratisch, selbstadjungiert ($M^* = (A^* A)^* = A^* A = M$) und positiv semidefinit, da für alle $x \\in \\mathbb{K}^n$ gilt:\n   $$\\langle x, M x \\rangle = \\langle x, A^* A x \\rangle = \\langle A x, A x \\rangle = \\|A x\\|^2 \\ge 0$$\n3. Nach dem Spektralsatz besitzt $A^* A$ genau $n$ reelle, nichtnegative Eigenwerte:\n   $$\\lambda_1 \\ge \\lambda_2 \\ge \\dots \\ge \\lambda_r > \\lambda_{r+1} = \\dots = \\lambda_n = 0$$\n4. Die Singulärwerte $\\sigma_i$ von $A$ sind genau die positiven Quadratwurzeln dieser Eigenwerte:\n   $$\\sigma_i = \\sqrt{\\lambda_i(A^* A)} \\quad \\text{für } i = 1, \\dots, r$$\n5. Die Spalten von $V$ sind orthonormale Eigenvektoren von $A^* A$ (Rechtssingulärvektoren), und die Spalten von $U$ sind orthonormale Eigenvektoren von $A A^*$ (Linkssingulärvektoren).",
+    "tips_and_pitfalls": "Prüfungsfalle im Protokoll: Auf die Frage 'Welche Matrizen haben Eigenwerte?' muss man sofort antworten: Nur quadratische Matrizen! Um Singulärwerte für rechteckige $m \\times n$ Matrizen zu berechnen, multipliziert man daher mit der Adjungierten/Transponierten zur quadratischen, positiv semidefiniten Matrix $A^* A \\in \\mathbb{K}^{n \\times n}$.",
+    "source": {
+      "protocol_index": 17,
+      "examiners": [
+        "Prof. Dr. Johannes Zimmer",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2022
+    }
+  }
+]

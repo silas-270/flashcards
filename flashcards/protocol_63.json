@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p63_q01",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Gegeben sei die Menge $M = \\{(x, y) \\in \\mathbb{R}^2 \\mid x^2 = y^2\\}$. Ist $M$ eine Untermannigfaltigkeit des $\\mathbb{R}^2$? An welchen Stellen lässt sich die Gleichung $F(x, y) = x^2 - y^2 = 0$ lokal nach $y$ bzw. $x$ auflösen?",
+    "answer": "**1. Geometrische Gestalt:**\nDie Gleichung $x^2 - y^2 = (x - y)(x + y) = 0$ beschreibt die Vereinigung der beiden Winkelhalbierenden $y = x$ und $y = -x$, die sich im Ursprung $(0, 0)$ kreuzförmig schneiden.\n\n**2. Untermannigfaltigkeitseigenschaft:**\n$M$ ist **keine** Untermannigfaltigkeit des $\\mathbb{R}^2$.\n- *Begründung über Rang:* Die Funktion $F(x, y) = x^2 - y^2$ hat den Gradienten $\\nabla F(x, y) = (2x, -2y)^T$. Im Ursprung $(0, 0) \\in M$ gilt $\\nabla F(0, 0) = (0, 0)^T$, der Rang der Jacobi-Matrix ist $0 < 1$ (kein regulärer Wert).\n- *Topologische Begründung:* Eine 1-dimensionale Untermannigfaltigkeit ist lokal homöomorph zu einem offenen Intervall in $\\mathbb{R}$. Entfernt man den Schnittpunkt $(0, 0)$ aus einer Umgebung $U \\cap M$, zerfällt die Menge in 4 Zusammenhangskomponenten (statt 2 Komponenten wie bei einem Intervall).\n\n**3. Lokale Auflösbarkeit (Satz über implizite Funktionen):**\n- Für jeden Punkt $(x_0, y_0) \\in M \\setminus \\{(0, 0)\\}$ ist $\\nabla F(x_0, y_0) \\neq 0$. Da $y_0 \\neq 0$, ist $\\frac{\\partial F}{\\partial y} = -2y_0 \\neq 0$ und man kann lokal eindeutig nach $y = \\pm x$ auflösen.\n- Im Ursprung $(0, 0)$ ist die Auflösung nach keiner Variablen eindeutig, da in jeder Umgebung zwei sich schneidende Zweige liegen.",
+    "tips_and_pitfalls": "Topologische Argumente (Anzahl der Zusammenhangskomponenten bei Punktentfernung) sind extrem überzeugend in der mündlichen Prüfung, um zu zeigen, dass Selbstüberschneidungen keine Untermannigfaltigkeiten sind.",
+    "source": {
+      "protocol_index": 63,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Christian Kühn"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p63_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie lautet die Lösung des Anfangswertproblems $y'(t) = A y(t)$ mit $y(t_0) = y_0$ ($A \\in \\mathbb{C}^{n \\times n}$)? Wie berechnet man das Matrixexponential $e^{At}$ mithilfe der Jordan-Chevalley-Zerlegung $A = D + N$ aus der Jordanschen Normalform?",
+    "answer": "**1. Lösung des Anfangswertproblems:**\nDie eindeutige Lösung zum Anfangszeitpunkt $t_0 \\in \\mathbb{R}$ lautet:\n$$y(t) = e^{A(t - t_0)} y_0$$\n(Für $t = t_0$ gilt $e^{A \\cdot 0} y_0 = I_n y_0 = y_0$).\n\n**2. Berechnung von $e^{At}$ via Jordan-Chevalley-Zerlegung:**\nJede komplexe Matrix $A$ lässt sich über ihre Jordannormalform $A = S J S^{-1}$ darstellen als $A = D + N$, wobei:\n- $D$ diagonalisierbar ist ($D = S D_J S^{-1}$ mit der Diagonalen von $J$),\n- $N$ nilpotent ist ($N = S N_J S^{-1}$ mit der strikten oberen Nebendiagonalen von $J$, $N^m = 0$ für ein $m \\le n$),\n- $D$ und $N$ miteinander **kommutieren**: $D N = N D$.\n\nDa $D$ und $N$ kommutieren, gilt das Exponentialgesetz für Matrizen:\n$$e^{At} = e^{(D+N)t} = e^{Dt} \\cdot e^{Nt}$$\n- $e^{Dt} = S \\operatorname{diag}(e^{\\lambda_1 t}, \\dots, e^{\\lambda_n t}) S^{-1}$ ist eine reine Exponential-Diagonalmatrix.\n- $e^{Nt} = I_n + tN + \\frac{t^2}{2} N^2 + \\dots + \\frac{t^{m-1}}{(m-1)!} N^{m-1}$ ist ein **endliches Polynom** in $t$.\nDas Produkt liefert die geschlossene analytische Lösung aus Linearkombinationen von Polynomen und Exponentialfunktionen ($t^k e^{\\lambda t}$).",
+    "tips_and_pitfalls": "Wichtige Falle: Das Exponentialgesetz $e^{A+B} = e^A e^B$ gilt NUR, wenn $A$ und $B$ kommutieren ($AB = BA$). Bei der Jordan-Chevalley-Zerlegung ist $DN = ND$ garantiert.",
+    "source": {
+      "protocol_index": 63,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Christian Kühn"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p63_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 2,
+    "question": "Bestimmen Sie die Darstellungsmatrix $S$ der Spiegelung an der 2. Winkelhalbierenden ($y = -x$) im $\\mathbb{R}^2$ bezüglich der Standardbasis und begründen Sie, warum allgemein jede Spiegelung an einer Hyperebene orthogonal diagonalisierbar ist.",
+    "answer": "**1. Aufstellen der Darstellungsmatrix:**\nWir betrachten die Bilder der Standardbasisvektoren unter der Spiegelung an der Geraden $g: y = -x$:\n- $e_1 = \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix} \\mapsto \\begin{pmatrix} 0 \\\\ -1 \\end{pmatrix} = -e_2$\n- $e_2 = \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix} \\mapsto \\begin{pmatrix} -1 \\\\ 0 \\end{pmatrix} = -e_1$\nDie Darstellungsmatrix bezüglich der Standardbasis lautet somit:\n$$S = \\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}$$\n\n**2. Diagonalisierbarkeit von $S$:**\n$S$ ist reell und symmetrisch ($S = S^T$). Nach dem Spektralsatz ist $S$ orthogonal diagonalisierbar mit Eigenwerten $\\lambda_1 = 1$ (Eigenvektor $(-1, 1)^T$ auf der Spiegelachse) und $\\lambda_2 = -1$ (Eigenvektor $(1, 1)^T$ orthogonal zur Spiegelachse).\n\n**3. Allgemeine Begründung für jede Spiegelung:**\nEine Spiegelung an einer Hyperebene $H = v^\\perp$ (mit $\\|v\\| = 1$) im $\\mathbb{R}^n$ wird beschrieben durch die Householder-Matrix $S = I_n - 2 v v^T$.\n- $S$ ist symmetrisch: $S^T = (I_n - 2 v v^T)^T = I_n - 2 v v^T = S$.\n- $S$ ist orthogonal und involutorisch: $S^2 = I_n$.\n- Da $S = S^T$ reell symmetrisch ist, ist jede Spiegelungsmatrix nach dem Spektralsatz orthogonal diagonalisierbar. Die Eigenwerte sind $+1$ mit Vielfachheit $n-1$ (auf der Hyperebene $H$) und $-1$ mit Vielfachheit $1$ (in Richtung des Normalenvektors $v$).",
+    "tips_and_pitfalls": "Merke: Jede Spiegelung an einer Hyperebene erfüllt $S = S^T = S^{-1}$ (symmetrisch und orthogonal). Ihre Eigenwerte sind stets $+1$ und $-1$.",
+    "source": {
+      "protocol_index": 63,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Christian Kühn"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p63_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Sei $A \\in \\mathbb{R}^{m \\times n}$ mit $\\operatorname{rang}(A) = n$ (voller Spaltenrang, $m \\ge n$). Beweisen Sie, dass die Matrix $A^T A \\in \\mathbb{R}^{n \\times n}$ positiv definit und somit invertierbar ist.",
+    "answer": "**1. Symmetrie von $A^T A$:**\n$$(A^T A)^T = A^T (A^T)^T = A^T A$$\nSomit ist $A^T A$ symmetrisch.\n\n**2. Positive Definitheit:**\nSei $v \\in \\mathbb{R}^n \\setminus \\{0\\}$. Wir betrachten die quadratische Form:\n$$v^T (A^T A) v = (A v)^T (A v) = \\|A v\\|_2^2$$\nDa die euklidische Norm positiv definit ist, gilt $\\|A v\\|_2^2 \\ge 0$.\n\n**3. Strikte Positivität für $v \\neq 0$ (Injektivität / voller Rang):**\nAngenommen, $v^T (A^T A) v = 0$. Dann gilt $\\|A v\\|_2^2 = 0 \\implies A v = 0$.\nDa $\\operatorname{rang}(A) = n$ (voller Spaltenrang) ist, hat die lineare Abbildung $x \\mapsto Ax$ einen trivialen Kern: $\\ker(A) = \\{0\\}$.\nAus $A v = 0$ folgt daher zwingend $v = 0$.\nFolglich gilt für alle $v \\neq 0$:\n$$v^T (A^T A) v > 0$$\n\n**4. Invertierbarkeit:**\nDa $A^T A$ positiv definit ist, sind alle Eigenwerte von $A^T A$ strikt positiv ($\\lambda_i > 0$). Daher ist $\\det(A^T A) = \\prod \\lambda_i > 0 \\neq 0$, und $A^T A$ ist invertierbar (entscheidend für die Normalengleichung der linearen Ausgleichsrechnung).",
+    "tips_and_pitfalls": "Standardfrage der Numerik und Linearen Algebra (Gaußsche Normalengleichung). Der Kernschritt $v^T A^T A v = \\|Av\\|^2 = 0 \\implies Av = 0 \\implies v = 0$ nutzt die Injektivität von $A$ wegen vollem Spaltenrang.",
+    "source": {
+      "protocol_index": 63,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Christian Kühn"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p63_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Gilt der Spektralsatz (unitäre Diagonalisierbarkeit) für jede komplexe symmetrische Matrix $A \\in \\mathbb{C}^{n \\times n}$ ($A = A^T$)? Welche Klasse komplexer Matrizen ist stattdessen unitär diagonalisierbar?",
+    "answer": "**1. Gegenbeispiel für komplexe symmetrische Matrizen:**\nNein! Komplexe symmetrische Matrizen ($A = A^T$) sind im Allgemeinen **nicht** unitär diagonalisierbar und müssen noch nicht einmal diagonalisierbar sein.\n*Gegenbeispiel:* Betrachte $A = \\begin{pmatrix} 1 & i \\\\ i & -1 \\end{pmatrix} \\in \\mathbb{C}^{2 \\times 2}$.\n- $A = A^T$ ist symmetrisch.\n- Das charakteristische Polynom ist $\\chi_A(\\lambda) = \\det \\begin{pmatrix} \\lambda-1 & -i \\\\ -i & \\lambda+1 \\end{pmatrix} = (\\lambda-1)(\\lambda+1) - (-i)^2 = \\lambda^2 - 1 - (-1) = \\lambda^2$.\n- Der einzige Eigenwert ist $\\lambda = 0$ ($m_a(0) = 2$).\n- Der Eigenraum ist $\\operatorname{span}\\{(-i, 1)^T\\}$ ($m_g(0) = 1$). $A$ ist ein nilpotenter Jordan-Block und gar nicht diagonalisierbar!\n\n**2. Korrekte Bedingung im Komplexen:**\nIm Komplexen ist eine Matrix genau dann unitär diagonalisierbar ($A = U D U^H$ mit $U^H = U^{-1}$), wenn $A$ **normal** ist ($A^H A = A A^H$).\n- Bei reellen Matrizen fällt $A^H = \\overline{A}^T$ mit $A^T$ zusammen, weshalb reelle Symmetrie ($A = A^T$) Normalität impliziert.\n- Bei komplexen Matrizen garantiert erst die **hermitesche Eigenschaft** ($A = A^H = \\overline{A}^T$), dass die Matrix normal ist und reelle Eigenwerte besitzt.",
+    "tips_and_pitfalls": "Sehr beliebte Prüfungsfalle: Symmetrisch im Reellen ($A = A^T$) bedeutet Hermitesch im Komplexen ($A = A^H$). Eine rein komplex-symmetrische Matrix ohne Konjugation ($A = A^T$) ist im Allgemeinen nicht normal!",
+    "source": {
+      "protocol_index": 63,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Christian Kühn"
+      ],
+      "year": 2025
+    }
+  }
+]

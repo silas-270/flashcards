@@ -1,0 +1,110 @@
+[
+  {
+    "id": "proto28_01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Welche Kriterien entscheiden über die Diagonalisierbarkeit einer Matrix $A \\in K^{n \\times n}$, und warum ist $A = \\begin{pmatrix} 0 & 2 \\\\ 0 & 0 \\end{pmatrix}$ nicht diagonalisierbar, obwohl sie einen eindimensionalen Kern hat?",
+    "answer": "**Hauptsatz über Diagonalisierbarkeit:**\nEine Matrix $A \\in K^{n \\times n}$ ist über $K$ genau dann diagonalisierbar, wenn:\n1. das charakteristische Polynom $\\chi_A(\\lambda)$ über $K$ vollständig in Linearfaktoren zerfällt, und\n2. für jeden Eigenwert $\\lambda_i$ die **geometrische Vielfachheit** gleich der **algebraischen Vielfachheit** ist:\n   $$\\operatorname{geomMult}(\\lambda_i) = \\dim(\\ker(A - \\lambda_i I_n)) = \\operatorname{algMult}(\\lambda_i)$$\n\n**Analyse von $A = \\begin{pmatrix} 0 & 2 \\\\ 0 & 0 \\end{pmatrix}$:**\n- $\\chi_A(\\lambda) = \\det \\begin{pmatrix} -\\lambda & 2 \\\\ 0 & -\\lambda \\end{pmatrix} = \\lambda^2$. Der einzige Eigenwert ist $\\lambda = 0$ mit algebraischer Vielfachheit $\\operatorname{algMult}(0) = 2$.\n- Der Eigenraum ist $\\operatorname{Eig}(A, 0) = \\ker(A) = \\operatorname{span}\\left( \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix} \\right)$, also $\\operatorname{geomMult}(0) = \\dim(\\ker A) = 1$.\n- Da $\\operatorname{geomMult}(0) = 1 < 2 = \\operatorname{algMult}(0)$, ist $A$ **nicht diagonalisierbar** (sie ist ein nilpotenter Jordanblock).\n\n**Warum der Verweis „Kern ist 1-dimensional“ allein nicht genügt:**\nDie Matrix $B = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$ hat ebenfalls einen 1-dimensionalen Kern ($\\operatorname{geomMult}(0) = 1$), ist aber bereits in Diagonalgestalt (Eigenwerte $1$ und $0$ jeweils mit $\\operatorname{algMult} = \\operatorname{geomMult} = 1$). Entscheidend ist stets der *Vergleich* von geometrischer und algebraischer Vielfachheit.",
+    "tips_and_pitfalls": "Im Protokoll korrigierte Prof. Kemper den Prüfling direkt: Ein nicht-trivialer Kern sagt nur aus, dass 0 ein Eigenwert ist. Über Diagonalisierbarkeit entscheidet erst der Vergleich von geometrischer und algebraischer Vielfachheit.",
+    "source": {
+      "protocol_index": 28,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Noam Berger-Steiger"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "proto28_02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 1,
+    "question": "Warum ist die Matrix $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 5 & 6 \\\\ 3 & 6 & 7 \\end{pmatrix}$ ohne nähere Rechnung sofort als diagonalisierbar zu erkennen?",
+    "answer": "Die Matrix $A$ ist reell und symmetrisch, denn es gilt:\n$$A^T = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 5 & 6 \\\\ 3 & 6 & 7 \\end{pmatrix}^T = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 5 & 6 \\\\ 3 & 6 & 7 \\end{pmatrix} = A$$\nNach dem **Spektralsatz für reelle symmetrische Matrizen** (Hauptachsentransformation) gilt:\n1. Jede reelle symmetrische Matrix ist über $\\mathbb{R}$ orthogonal diagonalisierbar.\n2. Alle Eigenwerte von $A$ sind reell.\n3. Es existiert eine Orthonormalbasis von $\\mathbb{R}^3$ aus Eigenvektoren von $A$, sodass mit einer orthogonalen Matrix $S \\in O(3)$ gilt: $S^T A S = \\operatorname{diag}(\\lambda_1, \\lambda_2, \\lambda_3)$.",
+    "tips_and_pitfalls": "Prof. Kemper stellt solche $3 \\times 3$-Matrizen gerne als Konzeptfrage, um zu prüfen, ob der Prüfling sofort die Symmetrie $A = A^T$ erkennt oder unnötig Zeit mit der Berechnung des charakteristischen Polynoms verliert.",
+    "source": {
+      "protocol_index": 28,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Noam Berger-Steiger"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "proto28_03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Sind geometrische Spiegelungen an einer Hyperebene im $\\mathbb{R}^n$ stets diagonalisierbar? Begründen Sie dies über Eigenwerte und Eigenräume.",
+    "answer": "**Ja, jede Spiegelung an einer Hyperebene im $\\mathbb{R}^n$ ist stets diagonalisierbar.**\n\n**Begründung:**\nSei $H \\subset \\mathbb{R}^n$ eine $(n-1)$-dimensionale Hyperebene (durch den Ursprung) mit Normalenvektor $v \\neq 0$ ($H = v^\\perp$).\nDie Spiegelung $S \\colon \\mathbb{R}^n \\to \\mathbb{R}^n$ an $H$ ist definiert durch $S(x) = x - 2 \\frac{\\langle x, v \\rangle}{\\|v\\|^2} v$.\n\n**Eigenwertanalyse:**\n1. **Eigenraum zum Eigenwert $+1$:**\n   Für alle $x \\in H = v^\\perp$ gilt $\\langle x, v \\rangle = 0$, also $S(x) = x$.\n   Damit ist der gesamte $(n-1)$-dimensionale Unterraum $H$ Eigenraum zum Eigenwert $+1$:\n   $$\\operatorname{Eig}(S, +1) = H, \\quad \\dim \\operatorname{Eig}(S, +1) = n - 1$$\n2. **Eigenraum zum Eigenwert $-1$:**\n   Für den Normalenvektor $v$ gilt $S(v) = v - 2v = -v$.\n   Damit ist die Normale Eigenvektor zum Eigenwert $-1$:\n   $$\\operatorname{Eig}(S, -1) = \\operatorname{span}(v), \\quad \\dim \\operatorname{Eig}(S, -1) = 1$$\n3. **Diagonalisierbarkeit:**\n   Da $\\mathbb{R}^n = H \\oplus \\operatorname{span}(v) = \\operatorname{Eig}(S, 1) \\oplus \\operatorname{Eig}(S, -1)$, ist die Summe der geometrischen Vielfachheiten $(n-1) + 1 = n$. Es existiert somit eine Basis aus Eigenvektoren, und $S$ ist diagonalisierbar mit Darstellungsmatrix $\\operatorname{diag}(1, \\dots, 1, -1)$.",
+    "tips_and_pitfalls": "Alternativ lässt sich argumentieren, dass die Darstellungsmatrix einer Spiegelung symmetrisch und orthogonal ist ($S = S^T = S^{-1}$), womit die Diagonalisierbarkeit auch direkt aus dem Spektralsatz folgt.",
+    "source": {
+      "protocol_index": 28,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Noam Berger-Steiger"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "proto28_04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Wie lautet der Zwischenwertsatz (bzw. Nullstellensatz von Bolzano) und wie beweist man damit die Existenz einer reellen Lösung der Gleichung $\\cos(x) = \\sin\\left(\\frac{x}{5}\\right)$?",
+    "answer": "**Nullstellensatz von Bolzano (Zwischenwertsatz):**\nSei $f \\colon [a, b] \\to \\mathbb{R}$ eine stetige Funktion auf dem kompakten Intervall $[a, b]$. Gilt $f(a) \\cdot f(b) < 0$ (d.h. $f$ wechselt auf $[a, b]$ das Vorzeichen), so existiert mindestens ein $\\xi \\in (a, b)$ mit:\n$$f(\\xi) = 0$$\n\n**Anwendung auf $\\cos(x) = \\sin(x/5)$:**\n1. Wir definieren die Hilfsfunktion $g(x) := \\cos(x) - \\sin\\left(\\frac{x}{5}\\right)$.\n2. $g$ ist als Differenz trigonometrischer Funktionen stetig auf ganz $\\mathbb{R}$.\n3. Wir wählen zwei geeignete Auswertungsstellen:\n   - Bei $x_1 = 0$: $g(0) = \\cos(0) - \\sin(0) = 1 - 0 = 1 > 0$.\n   - Bei $x_2 = \\pi$: $g(\\pi) = \\cos(\\pi) - \\sin\\left(\\frac{\\pi}{5}\\right) = -1 - \\sin\\left(\\frac{\\pi}{5}\\right) < 0$ (da $\\sin(\\pi/5) > 0$).\n4. Da $g(0) > 0$ und $g(\\pi) < 0$, existiert nach dem Nullstellensatz von Bolzano mindestens ein $\\xi \\in (0, \\pi)$ mit $g(\\xi) = 0$, d.h. $\\cos(\\xi) = \\sin(\\xi/5)$.",
+    "tips_and_pitfalls": "Um die Existenz von Lösungen transzendenter Gleichungen $f(x) = g(x)$ zu beweisen, immer die Differenzfunktion $h(x) = f(x) - g(x)$ bilden, Stetigkeit feststellen und zwei Stellen mit Vorzeichenwechsel finden.",
+    "source": {
+      "protocol_index": 28,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Noam Berger-Steiger"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "proto28_05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Wie sind die Konvergenz einer reellen Folge $(a_n)_{n \\in \\mathbb{N}}$ und die Konvergenz einer unendlichen Reihe $\\sum_{n=0}^\\infty a_n$ formal definiert?",
+    "answer": "**1. Konvergenz einer reellen Folge $(a_n)_{n \\in \\mathbb{N}}$:**\nEine Folge $(a_n)$ konvergiert gegen einen Grenzwert $a \\in \\mathbb{R}$ (geschrieben $\\lim_{n \\to \\infty} a_n = a$), wenn gilt:\n$$\\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall n \\ge N \\colon |a_n - a| < \\varepsilon$$\n\n**2. Konvergenz einer unendlichen Reihe $\\sum_{n=0}^\\infty a_n$:**\nEine unendliche Reihe ist formal definiert als die Folge ihrer **Partialsummen** $(S_N)_{N \\in \\mathbb{N}_0}$ mit:\n$$S_N := \\sum_{n=0}^N a_n$$\nDie Reihe heißt **konvergent** mit Grenzwert $S \\in \\mathbb{R}$ (geschrieben $\\sum_{n=0}^\\infty a_n = S$), wenn die Folge der Partialsummen $(S_N)$ gegen $S$ konvergiert:\n$$\\lim_{N \\to \\infty} S_N = S \\iff \\forall \\varepsilon > 0 \\; \\exists N_0 \\in \\mathbb{N} \\; \\forall N \\ge N_0 \\colon \\left| \\sum_{n=0}^N a_n - S \\right| < \\varepsilon$$",
+    "tips_and_pitfalls": "Eine Reihe ist kein neues mathematisches Grenzkonzept, sondern schlicht die Folge ihrer Partialsummen. Notwendige (aber keinesfalls hinreichende!) Bedingung für die Konvergenz von $\\sum a_n$ ist, dass $(a_n)$ eine Nullfolge ist.",
+    "source": {
+      "protocol_index": 28,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Noam Berger-Steiger"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "proto28_06",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Für welche Parameter $a \\in \\mathbb{R}$ konvergiert die Reihe $\\sum_{n=1}^\\infty \\frac{\\sin\\left(\\frac{\\pi}{2} n\\right)}{n^a}$ und für welche $a$ konvergiert sie absolut?",
+    "answer": "Wir untersuchen die Folgenglieder $c_n = \\frac{\\sin(\\frac{\\pi}{2} n)}{n^a}$:\n- Für gerade $n = 2k$ gilt $\\sin(\\frac{\\pi}{2} \\cdot 2k) = \\sin(k\\pi) = 0$.\n- Für ungerade $n = 2k+1$ ($k \\ge 0$) gilt $\\sin(\\frac{\\pi}{2}(2k+1)) = (-1)^k$.\nDamit vereinfacht sich die Reihe (durch Weglassen der Nullglieder) zu einer alternierenden Reihe:\n$$\\sum_{n=1}^\\infty \\frac{\\sin\\left(\\frac{\\pi}{2} n\\right)}{n^a} = \\sum_{k=0}^\\infty \\frac{(-1)^k}{(2k+1)^a} = 1 - \\frac{1}{3^a} + \\frac{1}{5^a} - \\frac{1}{7^a} + \\dots$$\n\n**1. Konvergenz:**\n- Für **$a > 0$** ist die Folge $b_k = \\frac{1}{(2k+1)^a}$ eine monoton fallende positive Nullfolge. Nach dem **Leibniz-Kriterium** konvergiert die alternierende Reihe.\n- Für **$a \\le 0$** bilden die Summanden keine Nullfolge ($|c_{2k+1}| \\ge 1$), die Reihe divergiert.\n- **Ergebnis:** Die Reihe konvergiert genau dann, wenn **$a > 0$**.\n\n**2. Absolute Konvergenz:**\nWir betrachten die Reihe der Absolutbeträge: $\\sum_{k=0}^\\infty \\frac{1}{(2k+1)^a}$.\n- Wegen $\\frac{1}{2^a (k+1)^a} \\le \\frac{1}{(2k+1)^a} \\le \\frac{1}{k^a}$ verhält sich die Reihe asymptotisch wie die Dirichlet-Reihe $\\sum_{m=1}^\\infty \\frac{1}{m^a}$ (bzw. Integralvergleichskriterium $\\int_1^\\infty x^{-a} dx$).\n- Diese konvergiert genau dann, wenn $a > 1$.\n- **Ergebnis:** Die Reihe konvergiert absolut genau dann, wenn **$a > 1$**.\n*(Für $0 < a \\le 1$ liegt bedingte Konvergenz vor)*.",
+    "tips_and_pitfalls": "Im Protokoll hilft der Tipp von Prof. Berger-Steiger, zunächst die ersten Glieder $1, 0, -1/3^a, 0, 1/5^a, \\dots$ aufzuschreiben. So sieht man sofort, dass alle geraden Glieder 0 sind und die ungeraden Glieder alternieren.",
+    "source": {
+      "protocol_index": 28,
+      "examiners": [
+        "Prof. Dr. Gregor Kemper",
+        "Prof. Dr. Noam Berger-Steiger"
+      ],
+      "year": 2023
+    }
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "p44_q01",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Wie sind $\\varepsilon$-$\\delta$-Stetigkeit und Folgenstetigkeit für eine Funktion $f \\colon D \\to \\mathbb{R}$ ($D \\subseteq \\mathbb{R}$) im Punkt $x_0 \\in D$ definiert? Was besagt der Zwischenwertsatz, und welches Gegenbeispiel zeigt, dass er für unstetige Funktionen verletzt sein kann?",
+    "answer": "**1. Stetigkeitsdefinitionen im Punkt $x_0$:**\n- **$\\varepsilon$-$\\delta$-Stetigkeit:** $\\forall \\varepsilon > 0 \\; \\exists \\delta > 0 \\; \\forall x \\in D \\colon |x - x_0| < \\delta \\implies |f(x) - f(x_0)| < \\varepsilon$.\n- **Folgenstetigkeit:** Für jede Folge $(x_n)_{n \\in \\mathbb{N}}$ in $D$ mit $\\lim_{n \\to \\infty} x_n = x_0$ gilt $\\lim_{n \\to \\infty} f(x_n) = f(x_0)$.\n(In metrischen Räumen sind beide Formulierungen äquivalent).\n\n**2. Zwischenwertsatz:**\nSei $f \\colon [a,b] \\to \\mathbb{R}$ eine **stetige** Funktion. Liegt $y_0 \\in \\mathbb{R}$ zwischen $f(a)$ und $f(b)$, so existiert mindestens ein $\\xi \\in [a,b]$ mit $f(\\xi) = y_0$.\n\n**3. Gegenbeispiel für unstetige Funktionen:**\nBetrachte die Sprungfunktion auf $[-1, 1]$:\n$$f(x) = \\begin{cases} -1, & \\text{für } x < 0 \\\\ 1, & \\text{für } x \\ge 0 \\end{cases}$$\nEs ist $f(-1) = -1$ und $f(1) = 1$. Der Zwischenwert $y_0 = 0$ liegt zwischen $-1$ und $1$, wird aber nirgends angenommen, da $f$ bei $x=0$ eine Unstetigkeitsstelle besitzt.",
+    "tips_and_pitfalls": "Der Zwischenwertsatz erfordert zwei Voraussetzungen: 1. Die Funktion $f$ muss stetig sein. 2. Der Definitionsbereich muss ein zusammenhängendes Intervall sein.",
+    "source": {
+      "protocol_index": 44,
+      "examiners": [
+        "Prof. Dr. Christian Kühn",
+        "Prof. Dr. Jürgen Richter-Gebert"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p44_q02",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 1,
+    "question": "Formulieren Sie den Mittelwertsatz der Differentialrechnung für eine reelle Funktion $f \\colon [a,b] \\to \\mathbb{R}$ und erläutern Sie dessen geometrische Bedeutung.",
+    "answer": "**1. Formulierung des Mittelwertsatzes:**\nSei $f \\colon [a,b] \\to \\mathbb{R}$ eine auf dem abgeschlossenen Intervall $[a,b]$ stetige und auf dem offenen Intervall $(a,b)$ differenzierbare Funktion.\nDann existiert mindestens eine Zwischenstelle $\\xi \\in (a,b)$, sodass gilt:\n$$\\frac{f(b) - f(a)}{b - a} = f'(\\xi)$$\n\n**2. Geometrische Interpretation:**\n- Der Bruch $\\frac{f(b) - f(a)}{b - a}$ beschreibt die Steigung der Sekante durch die Randpunkte $(a, f(a))$ und $(b, f(b))$ des Funktionsgraphen.\n- $f'(\\xi)$ ist die Steigung der Tangente an den Graphen an der Stelle $\\xi$.\nDer Mittelwertsatz besagt geometrisch, dass es mindestens einen Punkt im Inneren des Intervalls gibt, an dem die Tangente parallel zur Sekante verläuft.",
+    "tips_and_pitfalls": "Wichtig: Stetigkeit auf dem *abgeschlossenen* Intervall $[a,b]$ und Differenzierbarkeit auf dem *offenen* Intervall $(a,b)$. Ein wichtiger Spezialfall ist der Satz von Rolle ($f(a)=f(b) \\implies f'(\\xi)=0$).",
+    "source": {
+      "protocol_index": 44,
+      "examiners": [
+        "Prof. Dr. Christian Kühn",
+        "Prof. Dr. Jürgen Richter-Gebert"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p44_q03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Gegeben sei das lineare Differentialgleichungssystem $\\dot{y} = Ay$ mit $A = \\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$. Bestimmen Sie die Eigenwerte, das Lösungsverhalten und beschreiben Sie das Phasenportrait inklusive der Umlaufrichtung.",
+    "answer": "**1. Eigenwerte und Lösungsformel:**\nDas charakteristische Polynom lautet $\\chi_A(\\lambda) = \\det \\begin{pmatrix} -\\lambda & 1 \\\\ -1 & -\\lambda \\end{pmatrix} = \\lambda^2 + 1 = 0 \\implies \\lambda_{1,2} = \\pm i$.\nDa der Realteil der Eigenwerte verschwindet ($\\operatorname{Re}(\\lambda) = 0$), liegt weder Dämpfung noch exponentielles Anfachen vor. Das System beschreibt einen ungedämpften harmonischen Oszillator.\nDas Matrixexponential lautet:\n$$e^{tA} = \\cos(t) I_2 + \\sin(t) A = \\begin{pmatrix} \\cos(t) & \\sin(t) \\\\ -\\sin(t) & \\cos(t) \\end{pmatrix}$$\n\n**2. Phasenportrait und Trajektorien:**\nFür jede Lösung $y(t) = e^{tA} y_0$ gilt $\\|y(t)\\|_2^2 = y_0^T (e^{tA})^T e^{tA} y_0 = y_0^T I_2 y_0 = \\|y_0\\|_2^2 = \\text{const}$.\nAlle Trajektorien bewegen sich auf konzentrischen Kreisen um den Ursprung (Zentrum / elliptischer Fixpunkt).\n\n**3. Bestimmung der Umlaufrichtung:**\nWir werten das Richtungsfeld $\\dot{y} = Ay$ an einem Testpunkt auf der positiven $y_1$-Achse aus ($e_1 = (1, 0)^T$):\n$$\\dot{y}(e_1) = A \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\end{pmatrix} = -e_2$$\nDer Geschwindigkeitsvektor zeigt nach unten in Richtung der negativen $y_2$-Achse. Die Trajektorien durchlaufen die Kreise folglich im **Uhrzeigersinn**.",
+    "tips_and_pitfalls": "Prüfungsfalle bei Drehrichtung: Niemals raten! Einsetzen des Standardbasisvektors $e_1$ in $A e_1$ liefert direkt die Tangentenrichtung auf der x-Achse. Zeigt diese nach unten, ist die Drehung im Uhrzeigersinn.",
+    "source": {
+      "protocol_index": 44,
+      "examiners": [
+        "Prof. Dr. Christian Kühn",
+        "Prof. Dr. Jürgen Richter-Gebert"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p44_q04",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Welche geometrischen Eigenschaften besitzt der Gradient $\\nabla f(x)$ einer differenzierbaren Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$, und wie lauten die Kriterien 1. und 2. Ordnung für lokale Extrema mittels der Hesse-Matrix?",
+    "answer": "**1. Geometrische Eigenschaften des Gradienten:**\n- **Richtung des steilsten Anstiegs:** Die Richtungsableitung $\\partial_v f(x) = \\langle \\nabla f(x), v \\rangle$ für $\\|v\\| = 1$ wird genau dann maximal, wenn $v = \\frac{\\nabla f(x)}{\\|\\nabla f(x)\\|}$. Der maximale Anstieg beträgt $\\|\\nabla f(x)\\|$.\n- **Orthogonalität auf Niveaumengen:** Der Gradient $\\nabla f(x_0)$ steht senkrecht auf der Tangentialebene an die Niveaufläche $\\{x \\in \\mathbb{R}^n \\mid f(x) = f(x_0)\\}$ im Punkt $x_0$.\n\n**2. Notwendige Bedingung 1. Ordnung:**\nIst $x_0$ ein lokales Extremum einer differenzierbaren Funktion $f$, so gilt:\n$$\\nabla f(x_0) = 0 \\quad (x_0 \\text{ ist stationärer / kritischer Punkt})$$\n\n**3. Hinreichende Bedingungen 2. Ordnung:**\nSei $f$ zweimal stetig differenzierbar, $\\nabla f(x_0) = 0$ und $H_f(x_0)$ die symmetrische Hesse-Matrix:\n- **Positiv definit ($H_f(x_0) \\succ 0$, alle Eigenwerte $> 0$):** $x_0$ ist ein **isoliertes lokales Minimum**.\n- **Negativ definit ($H_f(x_0) \\prec 0$, alle Eigenwerte $< 0$):** $x_0$ ist ein **isoliertes lokales Maximum**.\n- **Indefinit (positive und negative Eigenwerte):** $x_0$ ist ein **Sattelpunkt** (kein Extremum).\n- **Semidefinit mit Eigenwert $0$:** Keine Entscheidung zweiter Ordnung möglich.",
+    "tips_and_pitfalls": "Nach dem Satz von Schwarz ist die Hesse-Matrix $H_f(x_0)$ für $C^2$-Funktionen stets symmetrisch. Die Definitheit kann entweder über die Vorzeichen der Eigenwerte oder über das Hurwitz-/Sylvester-Kriterium (Hauptminoren) bestimmt werden.",
+    "source": {
+      "protocol_index": 44,
+      "examiners": [
+        "Prof. Dr. Christian Kühn",
+        "Prof. Dr. Jürgen Richter-Gebert"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p44_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 1,
+    "question": "Wie ist eine positiv definite Matrix $A \\in \\mathbb{R}^{n \\times n}$ definiert, und welche äquivalenten Charakterisierungen (Eigenwerte, Hauptminoren) gibt es?",
+    "answer": "**1. Definition:**\nEine reelle symmetrische Matrix $A = A^T \\in \\mathbb{R}^{n \\times n}$ heißt **positiv definit** ($A \\succ 0$), wenn für alle Vektoren $v \\in \\mathbb{R}^n \\setminus \\{0\\}$ gilt:\n$$v^T A v > 0$$\n\n**2. Äquivalente Kriterien:**\nFür eine symmetrische Matrix $A \\in \\mathbb{R}^{n \\times n}$ sind folgende Aussagen äquivalent:\n1. $A$ ist positiv definit ($v^T A v > 0$ für alle $v \\neq 0$).\n2. **Eigenwertkriterium:** Alle Eigenwerte von $A$ sind strikt positiv ($\\lambda_i > 0$ für alle $i = 1, \\dots, n$).\n3. **Sylvester-Kriterium (führende Hauptminoren):** Alle führenden Hauptminoren sind strikt positiv:\n   $$\\det(A_k) > 0 \\quad \\forall k = 1, \\dots, n, \\quad \\text{wobei } A_k = (a_{ij})_{1 \\le i,j \\le k}$$\n4. **Cholesky-Zerlegung:** Es existiert eine eindeutige obere Dreiecksmatrix $R$ mit strikt positiven Diagonaleinträgen mit $A = R^T R$.\n5. Die Bilinearform $\\langle x, y \\rangle_A = x^T A y$ definiert ein Skalarprodukt auf $\\mathbb{R}^n$.",
+    "tips_and_pitfalls": "Prüfungsfalle: Für strikte positive Definitheit genügen die *führenden* Hauptminoren $\\det(A_k) > 0$. Für positive *Semidefinitheit* ($A \\succeq 0$) reicht es *nicht*, nur führende Hauptminoren auf $\\ge 0$ zu prüfen; man müsste *alle* Hauptminoren prüfen.",
+    "source": {
+      "protocol_index": 44,
+      "examiners": [
+        "Prof. Dr. Christian Kühn",
+        "Prof. Dr. Jürgen Richter-Gebert"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p44_q06",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Wie werden Quadriken im $\\mathbb{R}^3$ durch Hauptachsentransformation klassifiziert, welche Gleichung beschreibt ein einschaliges Hyperboloid, und welche geometrische Bedeutung haben die Eigenvektoren?",
+    "answer": "**1. Hauptachsentransformation:**\nJede quadratische Form $q(x) = x^T A x$ mit symmetrischer Matrix $A = A^T$ lässt sich nach dem Spektralsatz durch eine orthogonale Matrix $Q \\in \\mathrm{O}(3)$ diagonalisieren ($Q^T A Q = D = \\operatorname{diag}(\\lambda_1, \\lambda_2, \\lambda_3)$). Im neuen Koordinatensystem $y = Q^T x$ lautet die Quadrik:\n$$\\lambda_1 y_1^2 + \\lambda_2 y_2^2 + \\lambda_3 y_3^2 = 1$$\n\n**2. Einschaliges Hyperboloid:**\nEin einschaliges Hyperboloid liegt vor, wenn genau zwei Eigenwerte positiv und ein Eigenwert negativ sind (Signatur $(+, +, -)$):\n$$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} - \\frac{z^2}{c^2} = 1 \\quad (a, b, c > 0)$$\n- Schnitt mit Ebenen $z = z_0$ liefert Ellipsen $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1 + \\frac{z_0^2}{c^2}$.\n- Schnitt mit vertikalen Ebenen (z.B. $y = 0$) liefert Hyperbeln $\\frac{x^2}{a^2} - \\frac{z^2}{c^2} = 1$.\n\n**3. Geometrische Bedeutung der Eigenvektoren:**\nDie Spalten von $Q$ sind die normierten Eigenvektoren von $A$. Sie geben die Richtungen der Hauptachsen der Quadrik im Raum an.",
+    "tips_and_pitfalls": "Das einschalige Hyperboloid ist eine Regelfläche (kann aus geraden Stäben erzeugt werden, wie bei Kühltürmen oder Modellen aus Metallstäben). Vorzeichen der Eigenwerte bestimmen den Typ: $(+,+,+) \\implies$ Ellipsoid, $(+,+,-) \\implies$ einschaliges Hyperboloid, $(+,-,-) \\implies$ zweischaliges Hyperboloid.",
+    "source": {
+      "protocol_index": 44,
+      "examiners": [
+        "Prof. Dr. Christian Kühn",
+        "Prof. Dr. Jürgen Richter-Gebert"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p44_q07",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Warum besitzt jede Drehung $A \\in \\mathrm{SO}(3)$ im $\\mathbb{R}^3$ stets eine feste Drehachse (Eigenwert $\\lambda = 1$), während im $\\mathbb{R}^4$ für $A \\in \\mathrm{SO}(4)$ im Allgemeinen keine Fixachse existiert?",
+    "answer": "**1. Drehung im $\\mathbb{R}^3$ ($A \\in \\mathrm{SO}(3)$):**\n- Das charakteristische Polynom $\\chi_A(t)$ hat ungeraden Grad 3. Da nicht-reelle Nullstellen stets als Paare $(e^{i\\varphi}, e^{-i\\varphi})$ auftreten, muss mindestens ein Eigenwert reell sein.\n- Wegen $\\det(A) = 1 = |e^{i\\varphi}|^2 \\cdot \\lambda_3 = 1 \\cdot \\lambda_3$ ist dieser reelle Eigenwert zwingend $\\lambda_3 = 1$.\n- Der zugehörige Eigenvektor $v \\neq 0$ erfüllt $Av = v$ und bildet die feste Drehachse (Fixachse).\n\n**2. Drehung im $\\mathbb{R}^4$ ($A \\in \\mathrm{SO}(4)$):**\n- Das charakteristische Polynom hat Grad 4. Es kann vollständig in zwei Paare komplex konjugierter Eigenwerte zerfallen:\n  $$\\{\\lambda_1, \\lambda_2, \\lambda_3, \\lambda_4\\} = \\{e^{i\\alpha}, e^{-i\\alpha}, e^{i\\beta}, e^{-i\\beta}\\}$$\n- Für $\\alpha, \\beta \\notin \\pi\\mathbb{Z}$ ist kein Eigenwert gleich $+1$ oder $-1$.\n- *Beispiel (Doppelrotation):*\n  $$A = \\begin{pmatrix} \\cos\\alpha & -\\sin\\alpha & 0 & 0 \\\\ \\sin\\alpha & \\cos\\alpha & 0 & 0 \\\\ 0 & 0 & \\cos\\beta & -\\sin\\beta \\\\ 0 & 0 & \\sin\\beta & \\cos\\beta \\end{pmatrix} \\in \\mathrm{SO}(4)$$\n  Hier rotiert der 4D-Raum simultan in zwei zueinander orthogonalen 2D-Ebenen. Außer dem Ursprung gibt es keine Fixpunkte und somit keine Fixachse.",
+    "tips_and_pitfalls": "Allgemeine Regel: In jedem ungerad-dimensionalen Raum $\\mathbb{R}^{2k+1}$ besitzt jede Drehung $A \\in \\mathrm{SO}(2k+1)$ stets den Eigenwert $+1$. In gerad-dimensionalen Räumen $\\mathbb{R}^{2k}$ können Drehungen vollständig fixpunktfrei sein.",
+    "source": {
+      "protocol_index": 44,
+      "examiners": [
+        "Prof. Dr. Christian Kühn",
+        "Prof. Dr. Jürgen Richter-Gebert"
+      ],
+      "year": 2024
+    }
+  }
+]

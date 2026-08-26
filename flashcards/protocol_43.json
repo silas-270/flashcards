@@ -1,0 +1,110 @@
+[
+  {
+    "id": "p43_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 1,
+    "question": "Wie ist die Determinantenfunktion $\\det \\colon K^{n \\times n} \\to K$ axiomatisch nach Weierstraß charakterisiert, und wie berechnet man damit rein aus den Axiomen die Determinante einer $2 \\times 2$-Matrix $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$?",
+    "answer": "**1. Axiomatische Definition nach Weierstraß:**\nDie Determinante ist die eindeutige Abbildung $\\det \\colon (K^n)^n \\to K$ der Spaltenvektoren $(v_1, \\dots, v_n)$, die erfüllt:\n1. **Multilinearität:** Linear in jeder einzelnen Spalte $v_j$.\n2. **Alternierend:** Sind zwei Spalten identisch ($v_i = v_j$ für $i \\neq j$), so ist $\\det(v_1, \\dots, v_n) = 0$. (Daraus folgt Vorzeichenwechsel bei Spaltenvertauschung).\n3. **Normiert:** $\\det(e_1, \\dots, e_n) = \\det(I_n) = 1$.\n\n**2. Berechnung der $2 \\times 2$-Matrix:**\nSei $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = (a e_1 + c e_2 \\mid b e_1 + d e_2)$.\n$$\\det(A) = \\det(a e_1 + c e_2 \\mid b e_1 + d e_2)$$\nLinearität in der 1. Spalte:\n$$= a \\det(e_1 \\mid b e_1 + d e_2) + c \\det(e_2 \\mid b e_1 + d e_2)$$\nLinearität in der 2. Spalte:\n$$= ab \\det(e_1 \\mid e_1) + ad \\det(e_1 \\mid e_2) + cb \\det(e_2 \\mid e_1) + cd \\det(e_2 \\mid e_2)$$\nDa $\\det$ alternierend ist, gilt $\\det(e_1 \\mid e_1) = 0$, $\\det(e_2 \\mid e_2) = 0$ und $\\det(e_2 \\mid e_1) = -\\det(e_1 \\mid e_2)$.\nMit der Normierung $\\det(e_1 \\mid e_2) = 1$ folgt:\n$$\\det(A) = 0 + ad(1) + cb(-1) + 0 = ad - bc$$",
+    "tips_and_pitfalls": "Richter-Gebert prüft gerne axiomatische Herleitungen: Man muss zeigen können, wie sich Rechenformeln (wie die Leibniz-Formel oder $2 \\times 2$-Determinante) Schritt für Schritt allein aus Multilinearität, Alterniertheit und Normierung ergeben.",
+    "source": {
+      "protocol_index": 43,
+      "examiners": [
+        "Prof. Dr. Christian Kühn",
+        "Prof. Dr. Jürgen Richter-Gebert"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p43_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Zeigen Sie, dass jede Matrix $A \\in \\mathbb{R}^{3 \\times 3}$ mit $\\det(A) = 1$ mindestens einen reellen Eigenwert $\\lambda > 0$ besitzt. Wie folgt daraus der Eulersche Drehsatz (Satz vom Fußball / Existenz einer Fixachse) für Drehungen im $\\mathbb{R}^3$?",
+    "answer": "**1. Beweis für reellen Eigenwert $\\lambda > 0$:**\nDas charakteristische Polynom $\\chi_A(t)$ hat Grad 3 und reelle Koeffizienten. Da nicht-reelle Nullstellen reeller Polynome stets in Paaren komplex Konjugierter auftreten, besitzt $\\chi_A$ mindestens eine reelle Nullstelle.\nDas Produkt aller drei komplexen Eigenwerte $\\lambda_1, \\lambda_2, \\lambda_3$ ist gleich der Determinante:\n$$\\lambda_1 \\cdot \\lambda_2 \\cdot \\lambda_3 = \\det(A) = 1$$\n- *Fall 1 (ein reeller, zwei echt komplexe Eigenwerte):* Sei $\\lambda_1 = a+bi$ und $\\lambda_2 = a-bi = \\bar{\\lambda}_1$ mit $b \\neq 0$. Dann gilt $\\lambda_1 \\lambda_2 = |a+bi|^2 = a^2 + b^2 > 0$. Folglich ist $\\lambda_3 = \\frac{1}{\\lambda_1 \\lambda_2} > 0$ reell und strikt positiv.\n- *Fall 2 (drei reelle Eigenwerte):* Da ihr Produkt $1 > 0$ ist, können nicht alle negativ sein. Mindestens ein Eigenwert muss strikt positiv sein.\n\n**2. Eulerscher Drehsatz (Fixachse in $\\mathrm{SO}(3)$):**\nJede eigentliche räumliche Drehung entspricht einer Matrix $A \\in \\mathrm{SO}(3)$ ($A^T A = I_3, \\det(A) = 1$).\nFür jede orthogonale Matrix gilt für alle Eigenwerte $|\\lambda| = 1$.\nDa ein reeller Eigenwert $\\lambda > 0$ existiert, folgt zwingend $\\lambda = 1$.\nDer zugehörige reelle Eigenvektor $v \\neq 0$ erfüllt $Av = 1 \\cdot v = v$. Die Gerade $\\operatorname{span}\\{v\\}$ bildet die raumfeste **Drehachse (Fixachse)**. Die beiden anderen Eigenwerte lauten $e^{i\\varphi}, e^{-i\\varphi}$.",
+    "tips_and_pitfalls": "Der 'Satz vom Fußball' besagt anschaulich: Wird ein Fußball beliebig bewegt, solange sein Mittelpunkt an derselben Stelle bleibt, gibt es stets mindestens zwei antipodische Oberflächenpunkte, die vor und nach der Drehung exakt dieselbe Position im Raum einnehmen.",
+    "source": {
+      "protocol_index": 43,
+      "examiners": [
+        "Prof. Dr. Christian Kühn",
+        "Prof. Dr. Jürgen Richter-Gebert"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p43_q03",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 2,
+    "question": "Wie wird das Regelintegral auf einem kompakten Intervall $[a,b]$ über Treppenfunktionen konstruiert, und wie ist der Begriff der Regelfunktion definiert?",
+    "answer": "**1. Treppenfunktionen und ihr Integral:**\nEine Funktion $\\varphi \\colon [a,b] \\to \\mathbb{R}$ heißt **Treppenfunktion** ($\\varphi \\in T[a,b]$), wenn eine Zerlegung $a = x_0 < x_1 < \\dots < x_n = b$ existiert, sodass $\\varphi$ auf jedem offenen Teilintervall $(x_{i-1}, x_i)$ konstant den Wert $c_i$ annimmt. Das Integral ist definiert als:\n$$\\int_a^b \\varphi(x)\\,dx := \\sum_{i=1}^n c_i (x_i - x_{i-1})$$\n\n**2. Regelfunktionen:**\nEine Funktion $f \\colon [a,b] \\to \\mathbb{R}$ heißt **Regelfunktion** ($f \\in R[a,b]$), wenn sie der gleichmäßige Grenzwert einer Folge von Treppenfunktionen ist:\n$$\\exists (\\varphi_n)_{n \\in \\mathbb{N}} \\subset T[a,b] \\colon \\lim_{n \\to \\infty} \\|\\varphi_n - f\\|_\\infty = 0$$\n*Äquivalente Charakterisierung:* In jedem Punkt $x \\in [a,b]$ existieren der linksseitige und rechtsseitige Grenzwert $f(x-)$ und $f(x+)$ (d.h. $f$ hat nur Sprungstellen, keine Oszillationsunbestimmtheiten). Insbesondere ist jede stetige und jede monotone Funktion eine Regelfunktion.\n\n**3. Das Regelintegral:**\nDas Integral einer Regelfunktion $f$ ist definiert als:\n$$\\int_a^b f(x)\\,dx := \\lim_{n \\to \\infty} \\int_a^b \\varphi_n(x)\\,dx$$\nDa $\\left| \\int \\varphi_n - \\int \\varphi_m \\right| \\le (b-a)\\|\\varphi_n - \\varphi_m\\|_\\infty$, ist die Folge der Integrale eine Cauchy-Folge in $\\mathbb{R}$ und der Grenzwert existiert und ist wohldefiniert.",
+    "tips_and_pitfalls": "Das Regelintegral ist ein besonders eleganter Integralbegriff im Banachraum $(B[a,b], \\|\\cdot\\|_\\infty)$: Der Raum der Regelfunktionen $R[a,b]$ ist genau der topologische Abschluss $\\overline{T[a,b]}$ der Treppenfunktionen unter der Supremumsnorm.",
+    "source": {
+      "protocol_index": 43,
+      "examiners": [
+        "Prof. Dr. Christian Kühn",
+        "Prof. Dr. Jürgen Richter-Gebert"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p43_q04",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie ist die Fréchet-Differenzierbarkeit einer Matrixfunktion $f \\colon \\mathbb{R}^{n \\times n} \\to \\mathbb{R}^{n \\times n}$ in einem Punkt $X$ definiert, und wie ist allgemein die einer Vektornorm zugeordnete Operatornorm definiert?",
+    "answer": "**1. Differenzierbarkeit von Matrixfunktionen:**\nDa $\\mathbb{R}^{n \\times n} \\cong \\mathbb{R}^{n^2}$ ein normierter reeller Vektorraum der Dimension $n^2$ ist, heißt $f$ in $X \\in \\mathbb{R}^{n \\times n}$ **differenzierbar**, wenn eine lineare Abbildung $T = Df(X) \\in \\mathcal{L}(\\mathbb{R}^{n \\times n}, \\mathbb{R}^{n \\times n})$ existiert, sodass:\n$$\\lim_{H \\to 0} \\frac{\\|f(X+H) - f(X) - Df(X)[H]\\|}{\\|H\\|} = 0$$\nwobei $\\|\\cdot\\|$ eine beliebige Matrixnorm auf $\\mathbb{R}^{n \\times n}$ ist.\n\n**2. Definition der Operatornorm:**\nSei $(V, \\|\\cdot\\|_V)$ ein normierter Vektorraum über $\\mathbb{K}$. Die einer Vektornorm zugeordnete Operatornorm einer linearen Abbildung (bzw. Matrix) $A \\colon V \\to V$ ist definiert als:\n$$\\|A\\| := \\sup_{v \\neq 0} \\frac{\\|Av\\|_V}{\\|v\\|_V} = \\sup_{\\|v\\|_V = 1} \\|Av\\|_V$$",
+    "tips_and_pitfalls": "Wichtig: Das Differential $Df(X)$ ist eine lineare Abbildung von Matrizen auf Matrizen ($H \\mapsto Df(X)[H]$). Zum Beispiel ist für $f(X) = X^2$ das Differential $Df(X)[H] = XH + HX$ (nicht $2XH$, da Matrizen im Allgemeinen nicht kommutieren).",
+    "source": {
+      "protocol_index": 43,
+      "examiners": [
+        "Prof. Dr. Christian Kühn",
+        "Prof. Dr. Jürgen Richter-Gebert"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p43_q05",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie lautet die Lösung des linearen Anfangswertproblems $\\dot{y}(t) = A y(t)$ mit $y(t_0) = y_0$ für $A \\in \\mathbb{R}^{n \\times n}$, und wie ist das Matrixexponential definiert?",
+    "answer": "**1. Eindeutige Lösung des AWP:**\nDas homogene lineare Differentialgleichungssystem mit konstanten Koeffizienten\n$$\\dot{y}(t) = A y(t), \\qquad y(t_0) = y_0$$\nbesitzt für alle $t \\in \\mathbb{R}$ die eindeutige globale Lösung:\n$$y(t) = \\exp((t - t_0)A) y_0 = e^{(t-t_0)A} y_0$$\n\n**2. Definition des Matrixexponentials:**\nFür jede Matrix $A \\in \\mathbb{R}^{n \\times n}$ ist das Matrixexponential definiert durch die absolut konvergente Potenzreihe:\n$$e^{tA} = \\exp(tA) := \\sum_{k=0}^\\infty \\frac{t^k A^k}{k!} = I_n + tA + \\frac{t^2 A^2}{2!} + \\dots$$\n\n**3. Verifikation:**\nTermweises Ableiten der Potenzreihe liefert $\\frac{d}{dt} e^{tA} = A e^{tA} = e^{tA} A$, woraus $\\dot{y}(t) = A e^{(t-t_0)A} y_0 = A y(t)$ und $y(t_0) = e^0 y_0 = I_n y_0 = y_0$ folgt.",
+    "tips_and_pitfalls": "Beachten Sie die Verschiebung um den Anfangszeitpunkt $t_0$: Die Lösung lautet $e^{(t-t_0)A} y_0$. Nur bei $t_0 = 0$ vereinfacht sich dies zu $e^{tA} y_0$.",
+    "source": {
+      "protocol_index": 43,
+      "examiners": [
+        "Prof. Dr. Christian Kühn",
+        "Prof. Dr. Jürgen Richter-Gebert"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p43_q06",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Gegeben sei die algebraische Kurve (Neilsche Parabel) $M = \\{(x,y) \\in \\mathbb{R}^2 \\mid y^2 = x^3\\}$. Untersuchen Sie mithilfe des Satzes über implizite Funktionen, in welchen Punkten $M$ lokal als Graph einer differenzierbaren Funktion $y = g(x)$ bzw. $x = h(y)$ dargestellt werden kann, und erläutern Sie das Phänomen im Ursprung $(0,0)$.",
+    "answer": "**1. Ansatz mit impliziter Funktion:**\nDefiniere $f(x,y) = y^2 - x^3 = 0$. Der Gradient lautet:\n$$\\nabla f(x,y) = \\left( -3x^2, 2y \\right)$$\n\n**2. Lokale Auflösbarkeit nach dem Satz über implizite Funktionen:**\n- **Auflösbarkeit nach $y$ ($y = g(x)$):** Voraussetzung ist $\\frac{\\partial f}{\\partial y}(x_0, y_0) = 2y_0 \\neq 0$.\n  Dies gilt für alle Punkte $(x_0, y_0) \\in M$ mit $y_0 \\neq 0$. Lokal gilt $y = \\pm x^{3/2}$.\n- **Auflösbarkeit nach $x$ ($x = h(y)$):** Voraussetzung ist $\\frac{\\partial f}{\\partial x}(x_0, y_0) = -3x_0^2 \\neq 0$.\n  Dies gilt für alle Punkte $(x_0, y_0) \\in M$ mit $x_0 \\neq 0$.\n\n**3. Situation im Ursprung $(0,0)$:**\nIm Ursprung verschwindet der Gradient vollständig: $\\nabla f(0,0) = (0, 0)$. Der Satz über implizite Funktionen ist hier nicht anwendbar.\n- Nach $y$ lässt sich die Kurve bei $x=0$ nicht als eindeutige Funktion auflösen (für $x < 0$ keine Lösung, für $x > 0$ zwei Lösungen $\\pm x^{3/2}$).\n- Nach $x$ lässt sich die Gleichung zwar global eindeutig durch $x = h(y) = y^{2/3} = \\sqrt[3]{y^2}$ auflösen, diese Funktion ist jedoch im Ursprung **nicht differenzierbar** ($h'(y) = \\frac{2}{3\\sqrt[3]{y}} \\to \\infty$ für $y \\to 0$).\nGeometrisch besitzt die Neilsche Parabel bei $(0,0)$ eine Spitze (Cusp / singulärer Punkt).",
+    "tips_and_pitfalls": "Der Satz über implizite Funktionen liefert eine *hinreichende*, aber keine notwendige Bedingung für die Auflösbarkeit als Funktion. Er garantiert stets eine *stetig differenzierbare* Auflösung. Im Ursprung existiert zwar die stetige Umkehrfunktion $x = y^{2/3}$, diese ist aber nicht differenzierbar.",
+    "source": {
+      "protocol_index": 43,
+      "examiners": [
+        "Prof. Dr. Christian Kühn",
+        "Prof. Dr. Jürgen Richter-Gebert"
+      ],
+      "year": 2024
+    }
+  }
+]

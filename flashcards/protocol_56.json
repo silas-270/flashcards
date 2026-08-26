@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p56_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 2,
+    "question": "Warum ist die Menge der Potenzen $\\{1, \\pi, \\pi^2, \\pi^3, \\dots\\}$ über dem Körper $\\mathbb{Q}$ linear unabhängig, und was folgt daraus für $\\dim_{\\mathbb{Q}}(\\mathbb{R})$?",
+    "answer": "**1. Lineare Unabhängigkeit der Potenzen:**\nAngenommen, die Menge $\\{\\pi^0, \\pi^1, \\pi^2, \\dots\\}$ wäre über $\\mathbb{Q}$ linear abhängig. Dann gäbe es $n \\in \\mathbb{N}$ und Skalare $q_0, q_1, \\dots, q_n \\in \\mathbb{Q}$, nicht alle gleich null, sodass:\n$$\\sum_{k=0}^n q_k \\pi^k = q_0 + q_1 \\pi + q_2 \\pi^2 + \\dots + q_n \\pi^n = 0$$\nMultipliziert man mit dem Hauptnenner der $q_k$, erhält man ganzzahlige Koeffizienten $c_k \\in \\mathbb{Z}$ (nicht alle null) mit:\n$$P(\\pi) = \\sum_{k=0}^n c_k \\pi^k = 0$$\nDies würde bedeuten, dass $\\pi$ eine Nullstelle eines nicht-trivialen Polynoms mit rationalen/ganzzahligen Koeffizienten ist, $\\pi$ also **algebraisch** über $\\mathbb{Q}$ wäre.\n\nNach dem Satz von Lindemann (1882) ist die Kreiszahl $\\pi$ jedoch **transzendent** über $\\mathbb{Q}$. Daher existiert kein solches Polynom $P \\neq 0$, und alle Koeffizienten $q_k$ müssen zwingend $0$ sein.\n\n**2. Folgerung für die Dimension:**\nDa die unendliche Menge $\\{\\pi^k \\mid k \\in \\mathbb{N}_0\\} \\subset \\mathbb{R}$ linear unabhängig über $\\mathbb{Q}$ ist, enthält der $\\mathbb{Q}$-Vektorraum $\\mathbb{R}$ linear unabhängige Mengen beliebiger Kardinalität. Folglich gilt:\n$$\\dim_{\\mathbb{Q}}(\\mathbb{R}) = \\infty$$",
+    "tips_and_pitfalls": "Prüfungsfalle bei Prof. Liedtke: Auf die Frage nach dem Grund für die lineare Unabhängigkeit reicht *Irrationalität* nicht aus! (z.B. ist $\\sqrt{2}$ irrational, aber $\\{1, \\sqrt{2}, 2\\}$ ist linear abhängig, da $(\\sqrt{2})^2 - 2 = 0$). Entscheidend ist die **Transzendenz** von $\\pi$.",
+    "source": {
+      "protocol_index": 56,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Christian Liedtke"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p56_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 1,
+    "question": "Bestimmen Sie für die Funktionen $f_n(x) = e^{inx}$ ($n \\in \\mathbb{Z}$) im Raum $C([0, 2\\pi], \\mathbb{C})$ mit dem Skalarprodukt $\\langle f, g \\rangle = \\int_0^{2\\pi} f(x) \\overline{g(x)} \\, \\mathrm{d}x$ den Normierungsfaktor, um ein Orthonormalsystem zu erhalten.",
+    "answer": "**1. Orthogonalität:**\nFür $n \\neq m$ gilt:\n$$\\langle f_n, f_m \\rangle = \\int_0^{2\\pi} e^{inx} \\overline{e^{imx}} \\, \\mathrm{d}x = \\int_0^{2\\pi} e^{i(n-m)x} \\, \\mathrm{d}x = \\left[ \\frac{1}{i(n-m)} e^{i(n-m)x} \\right]_0^{2\\pi} = 0$$\n\n**2. Berechnung der Norm ($n = m$):**\nFür $n = m$ gilt:\n$$\\langle f_n, f_n \\rangle = \\int_0^{2\\pi} e^{inx} \\overline{e^{inx}} \\, \\mathrm{d}x = \\int_0^{2\\pi} |e^{inx}|^2 \\, \\mathrm{d}x = \\int_0^{2\\pi} 1 \\, \\mathrm{d}x = 2\\pi$$\nDie $L^2$-Norm der Funktionen $f_n$ ist folglich:\n$$\\|f_n\\| = \\sqrt{\\langle f_n, f_n \\rangle} = \\sqrt{2\\pi}$$\n\n**3. Normierter Vektor:**\nUm ein Orthonormalsystem $\\{u_n \\mid n \\in \\mathbb{Z}\\}$ mit $\\langle u_n, u_m \\rangle = \\delta_{nm}$ zu erhalten, multipliziert man mit dem Kehrwert der Norm:\n$$u_n(x) = \\frac{1}{\\sqrt{2\\pi}} e^{inx}$$",
+    "tips_and_pitfalls": "Prüfungsfalle: Normieren heißt Teilen durch die Norm $\\|f\\| = \\sqrt{\\langle f, f\\rangle} = \\sqrt{2\\pi}$, nicht durch das Skalarprodukt $\\langle f, f\\rangle = 2\\pi$. Der Normierungsfaktor ist also $\\frac{1}{\\sqrt{2\\pi}}$.",
+    "source": {
+      "protocol_index": 56,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Christian Liedtke"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p56_q03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie wird die Ableitung $Dg(x)$ einer durch $F(x, g(x)) = 0$ implizit definierten Funktion $g$ mittels der mehrdimensionalen Kettenregel berechnet, und wie lässt sich der Satz über implizite Funktionen beweisen?",
+    "answer": "**1. Ableitung von $g(x)$ über die Kettenregel:**\nSei $F \\colon \\mathbb{R}^n \\times \\mathbb{R}^m \\to \\mathbb{R}^m$ mit $F(x, g(x)) = 0$ für alle $x$ in einer Umgebung. Wir betrachten die Verkettung $h(x) := F(x, g(x)) = (F \\circ \\Phi)(x)$ mit $\\Phi(x) = (x, g(x))^T$.\nNach der mehrdimensionalen Kettenregel gilt:\n$$Dh(x) = D_x F(x, g(x)) \\cdot I_n + D_y F(x, g(x)) \\cdot Dg(x) = 0$$\nDa nach Voraussetzung $D_y F(x, g(x)) \\in \\mathbb{R}^{m \\times m}$ invertierbar ist, können wir nach $Dg(x)$ auflösen:\n$$Dg(x) = -\\left( D_y F(x, g(x)) \\right)^{-1} D_x F(x, g(x))$$\n\n**2. Beweisansätze für den Satz über implizite Funktionen:**\n- **Methode 1 (Satz über die lokale Umkehrfunktion):**\n  Man definiert die Hilfsabbildung $H \\colon U \\to \\mathbb{R}^n \\times \\mathbb{R}^m, \\; H(x, y) := (x, F(x, y))$.\n  Ihre Jacobi-Matrix lautet $DH(x_0, y_0) = \\begin{pmatrix} I_n & 0 \\\\ D_x F & D_y F \\end{pmatrix}$.\n  Da $\\det DH(x_0, y_0) = \\det(I_n) \\cdot \\det(D_y F(x_0, y_0)) \\neq 0$, ist $DH$ invertierbar.\n  Nach dem Umkehrsatz existiert eine lokale $C^1$-Inverse $H^{-1}(u, v) = (u, \\psi(u, v))$. Für $v = 0$ liefert $g(x) := \\psi(x, 0)$ die gesuchte Funktion.\n- **Methode 2 (Banach'scher Fixpunktsatz):**\n  Man betrachtet die Fixpunktiteration $y_{k+1} = y_k - (D_y F(x_0, y_0))^{-1} F(x, y_k)$ und zeigt, dass diese auf einer geeigneten Kugel eine strikte Kontraktion ist.",
+    "tips_and_pitfalls": "Prof. Bornemann schätzt es sehr, wenn man die Konstruktion der Hilfsfunktion $H(x, y) = (x, F(x, y))$ parat hat, mit der der Satz über implizite Funktionen direkt auf den Satz über die lokale Umkehrfunktion zurückgeführt wird.",
+    "source": {
+      "protocol_index": 56,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Christian Liedtke"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p56_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 1,
+    "question": "Wie kann aus einem endlichen Erzeugendensystem $E = \\{v_1, \\dots, v_m\\}$ eines Vektorraums $V$ konstruktiv eine Basis ausgewählt werden (Basisauswahlsatz)?",
+    "answer": "**Basisauswahlsatz (Ausdünnungsverfahren):**\nAus jedem endlichen Erzeugendensystem $E = \\{v_1, \\dots, v_m\\}$ eines Vektorraums $V = \\operatorname{span}(E)$ lässt sich eine Basis von $V$ auswählen.\n\n**Konstruktiver Algorithmus (Induktives Ausdünnen):**\n1. Initialisiere die Basisliste $B := \\emptyset$.\n2. Durchlaufe die Vektoren $v_k$ für $k = 1, \\dots, m$ schrittweise:\n   - Ist $v_k \\in \\operatorname{span}(B)$, so ist $v_k$ linear abhängig von den bereits gewählten Vektoren und wird **verworfen**.\n   - Ist $v_k \\notin \\operatorname{span}(B)$, so füge $v_k$ zur Menge hinzu: $B \\leftarrow B \\cup \\{v_k\\}$.\n3. Nach $m$ Schritten ist $B$ per Konstruktion linear unabhängig und spannt denselben Raum auf wie $E$, also $\\operatorname{span}(B) = \\operatorname{span}(E) = V$.\n4. Folglich ist $B \\subseteq E$ eine Basis von $V$.\n\n*Praktische Umsetzung in $K^n$:* Man schreibt die Vektoren $v_1, \\dots, v_m$ als Spalten in eine Matrix $A$ und überführt diese in Zeilenstufenform. Die Vektoren, die den Spalten mit Pivots entsprechen, bilden die gesuchte Basis.",
+    "tips_and_pitfalls": "Unterscheiden Sie genau zwischen:\n- **Basisergänzungssatz:** Ergänzt eine gegebene *linear unabhängige* Menge zu einer Basis.\n- **Basisauswahlsatz:** Dünnt ein *Erzeugendensystem* zu einer Basis aus.",
+    "source": {
+      "protocol_index": 56,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Christian Liedtke"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p56_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie sind Eigenwerte, Eigenvektoren und Eigenräume einer quadratischen Matrix $A \\in K^{n \\times n}$ definiert? Gehört der Nullvektor zum Eigenraum, und ist er ein Eigenvektor?",
+    "answer": "**1. Definitionen:**\n- Ein Skalar $\\lambda \\in K$ heißt **Eigenwert** von $A$, falls ein Vektor $v \\in K^n \\setminus \\{0\\}$ existiert mit:\n$$Av = \\lambda v$$\n- Ein solcher Vektor $v \\in K^n \\setminus \\{0\\}$ heißt **Eigenvektor** von $A$ zum Eigenwert $\\lambda$.\n- Der **Eigenraum** von $A$ zum Eigenwert $\\lambda$ ist definiert als:\n$$\\operatorname{Eig}(A, \\lambda) := \\ker(A - \\lambda I_n) = \\{v \\in K^n \\mid Av = \\lambda v\\}$$\n\n**2. Rolle des Nullvektors:**\n- Der Nullvektor $0$ ist **niemals ein Eigenvektor** (da nach Definition $v \\neq 0$ gefordert wird; andernfalls wäre jede Zahl $\\lambda$ trivialerweise Eigenwert wegen $A 0 = \\lambda 0 = 0$).\n- Der Nullvektor $0$ ist jedoch **stets im Eigenraum enthalten** ($0 \\in \\operatorname{Eig}(A, \\lambda)$), da $\\operatorname{Eig}(A, \\lambda) = \\ker(A - \\lambda I_n)$ ein Untervektorraum von $K^n$ ist und jeder Untervektorraum den Nullvektor enthalten muss.\n\nZusammenfassend gilt: Die Menge aller Eigenvektoren zum Eigenwert $\\lambda$ ist genau $\\operatorname{Eig}(A, \\lambda) \\setminus \\{0\\}$.",
+    "tips_and_pitfalls": "Klassische Prüfungsfangfrage: 'Sind alle Vektoren des Eigenraums Eigenvektoren?' Antwort: 'Nein, alle außer dem Nullvektor.'",
+    "source": {
+      "protocol_index": 56,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Christian Liedtke"
+      ],
+      "year": 2025
+    }
+  }
+]

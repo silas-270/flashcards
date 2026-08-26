@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p51_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Algebraische Strukturen & Grundlagen",
+    "difficulty": 1,
+    "question": "Wie ist die allgemeine lineare Gruppe $\\mathrm{GL}(n, \\mathbb{R})$ definiert? Bezüglich welcher Verknüpfung bildet sie eine Gruppe, warum nicht bezüglich der Matrixaddition, und warum ist die Teilmenge $\\mathrm{GL}(n, \\mathbb{R}) \\cap \\mathbb{R}_{> 0}^{n \\times n}$ keine Untergruppe?",
+    "answer": "**1. Definition von $\\mathrm{GL}(n, \\mathbb{R})$:**\nDie allgemeine lineare Gruppe (engl. *general linear group*) ist die Menge aller invertierbaren reellen $n \\times n$-Matrizen:\n$$\\mathrm{GL}(n, \\mathbb{R}) = \\{A \\in \\mathbb{R}^{n \\times n} \\mid \\det(A) \\neq 0\\}$$\n\n**2. Gruppenstruktur bezüglich Matrixmultiplikation:**\n$(\\mathrm{GL}(n, \\mathbb{R}), \\cdot)$ ist eine Gruppe:\n- **Abgeschlossenheit:** Für $A, B \\in \\mathrm{GL}(n, \\mathbb{R})$ gilt $\\det(AB) = \\det(A)\\det(B) \\neq 0$, also $AB \\in \\mathrm{GL}(n, \\mathbb{R})$.\n- **Assoziativität:** Die Matrixmultiplikation ist assoziativ.\n- **Neutrales Element:** Die Einheitsmatrix $I_n$ liegt in $\\mathrm{GL}(n, \\mathbb{R})$ (da $\\det(I_n) = 1 \\neq 0$).\n- **Inverses Element:** Zu jedem $A$ existiert $A^{-1}$ mit $\\det(A^{-1}) = \\frac{1}{\\det(A)} \\neq 0$, also $A^{-1} \\in \\mathrm{GL}(n, \\mathbb{R})$.\n\n**3. Warum keine Gruppe bezüglich Matrixaddition?**\n- Die Summe zweier invertierbarer Matrizen muss nicht invertierbar sein (z.B. $I_n + (-I_n) = 0_{n \\times n} \\notin \\mathrm{GL}(n, \\mathbb{R})$).\n- Das neutrale Element der Addition, die Nullmatrix $0$, ist nicht invertierbar und liegt somit gar nicht in $\\mathrm{GL}(n, \\mathbb{R})$.\n\n**4. Warum ist $\\mathrm{GL}(n, \\mathbb{R}) \\cap \\mathbb{R}_{> 0}^{n \\times n}$ keine Untergruppe?**\nDie Teilmenge der invertierbaren Matrizen mit strikt positiven Einträgen ($a_{ij} > 0$) ist nicht abgeschlossen bezüglich Inversenbildung. Beispielsweise ist für $n \\ge 2$ die Inverse einer Matrix mit rein positiven Einträgen niemals rein positiv:\n$$\\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}^{-1} = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix} \\notin \\mathbb{R}_{> 0}^{2 \\times 2}$$",
+    "tips_and_pitfalls": "Merken: Nur weil eine Teilmenge multiplikativ abgeschlossen ist, ist sie noch lange keine Gruppe – die Existenz von Inversen *innerhalb der Teilmenge* muss stets gesondert geprüft werden.",
+    "source": {
+      "protocol_index": 51,
+      "examiners": [
+        "Prof. Dr. Michael Marc Wolf",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p51_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Unter welchen Kriterien ist eine Matrix $A \\in K^{n \\times n}$ diagonalisierbar? Welche Gestalt hat die Jordan-Normalform, falls $A$ nicht diagonalisierbar ist, ihr charakteristisches Polynom aber in Linearfaktoren zerfällt?",
+    "answer": "**1. Kriterien für Diagonalisierbarkeit:**\nEine Matrix $A \\in K^{n \\times n}$ ist genau dann über $K$ diagonalisierbar, wenn:\n1. Das charakteristische Polynom $\\chi_A(t)$ vollständig in Linearfaktoren über $K$ zerfällt:\n   $$\\chi_A(t) = \\pm \\prod_{i=1}^k (t - \\lambda_i)^{a_i}$$\n2. Für jeden Eigenwert $\\lambda_i$ stimmt die **geometrische Vielfachheit** mit der **algebraischen Vielfachheit** überein:\n   $$g_i = \\dim(\\operatorname{Kern}(A - \\lambda_i I_n)) = a_i$$\n(Äquivalent: Der Raum $K^n$ besitzt eine Basis aus Eigenvektoren von $A$).\n\n**2. Gestalt der Jordan-Normalform:**\nZerfällt $\\chi_A(t)$, aber für mindestens einen Eigenwert ist $g_i < a_i$, so ist $A$ nicht diagonalisierbar. $A$ ist jedoch ähnlich zu einer Matrix $J$ in **Jordan-Normalform** (JNF):\n$$J = \\operatorname{diag}(J_{k_1}(\\lambda_{j_1}), \\dots, J_{k_m}(\\lambda_{j_m})) = \\begin{pmatrix} J_{k_1} & & 0 \\\\ & \\ddots & \\\\ 0 & & J_{k_m} \\end{pmatrix}$$\nwobei jedes **Jordankästchen** (Jordanblock) $J_k(\\lambda) \\in K^{k \\times k}$ die Gestalt hat:\n$$J_k(\\lambda) = \\lambda I_k + N_k = \\begin{pmatrix} \\lambda & 1 & 0 & \\dots & 0 \\\\ 0 & \\lambda & 1 & \\dots & 0 \\\\ \\vdots & \\ddots & \\ddots & \\ddots & \\vdots \\\\ 0 & \\dots & 0 & \\lambda & 1 \\\\ 0 & \\dots & \\dots & 0 & \\lambda \\end{pmatrix}$$\n- Die Summe der Blockgrößen zum Eigenwert $\\lambda$ entspricht der algebraischen Vielfachheit $a(\\lambda)$.\n- Die Anzahl der Jordanblöcke zum Eigenwert $\\lambda$ entspricht der geometrischen Vielfachheit $g(\\lambda)$.",
+    "tips_and_pitfalls": "Wichtige Kennzahlen zur JNF: Die Anzahl der Blöcke zum Eigenwert $\\lambda$ ist $\\dim \\operatorname{Kern}(A - \\lambda I)$; die Größe des größten Blocks zu $\\lambda$ ist der Exponent von $(t - \\lambda)$ im Minimalpolynom $\\mu_A(t)$.",
+    "source": {
+      "protocol_index": 51,
+      "examiners": [
+        "Prof. Dr. Michael Marc Wolf",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p51_q03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Beweisen Sie, dass jede lineare Abbildung $f \\colon \\mathbb{R}^n \\to \\mathbb{R}^m$ überall total differenzierbar ist und bestimmen Sie ihr totales Differential $\\mathrm{D}f(x)$.",
+    "answer": "**Behauptung:** $f$ ist in jedem Punkt $x \\in \\mathbb{R}^n$ total differenzierbar mit $\\mathrm{D}f(x) = f$.\n\n**Beweis:**\nNach Definition der totalen Differenzierbarkeit müssen wir eine lineare Abbildung $L \\in \\mathcal{L}(\\mathbb{R}^n, \\mathbb{R}^m)$ finden, sodass gilt:\n$$\\lim_{h \\to 0} \\frac{\\|f(x + h) - f(x) - L(h)\\|}{\\|h\\|} = 0$$\n\nWähle als linearen Kandidaten $L = f$ (da $f$ selbst linear ist):\n1. Wegen der Linearität von $f$ gilt:\n   $$f(x + h) = f(x) + f(h)$$\n2. Setzen wir dies in den Zähler ein:\n   $$f(x + h) - f(x) - L(h) = f(x) + f(h) - f(x) - f(h) = 0$$\n3. Damit ist der Zähler für alle $h \\neq 0$ identisch der Nullvektor:\n   $$\\lim_{h \\to 0} \\frac{\\|0\\|}{\\|h\\|} = \\lim_{h \\to 0} 0 = 0$$\nFolglich ist $f$ überall total differenzierbar und das Differential ist konstant gleich der linearen Abbildung selbst: $\\mathrm{D}f(x) = f$ für alle $x \\in \\mathbb{R}^n$.\n(In Matrixschreibweise: Ist $f(x) = A x$, so ist die Jacobi-Matrix $J_f(x) = A$).",
+    "tips_and_pitfalls": "Immer daran denken: Die Ableitung einer linearen Abbildung ist die lineare Abbildung selbst. Weil im endlichdimensionalen $\\mathbb{R}^n$ jede lineare Abbildung automatisch stetig ist, gibt es hier keine Unstetigkeitsprobleme.",
+    "source": {
+      "protocol_index": 51,
+      "examiners": [
+        "Prof. Dr. Michael Marc Wolf",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p51_q04",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Wie ist die Konvergenz von Matrixreihen definiert und wie beweist man, dass die Reihe des Matrixexponentials $\\exp(A) = \\sum_{k=0}^\\infty \\frac{A^k}{k!}$ für jede quadratische Matrix $A \\in \\mathbb{K}^{m \\times m}$ absolut konvergiert?",
+    "answer": "**1. Konvergenz von Matrixreihen:**\nSei $\\|\\cdot\\|$ eine submultiplikative Matrixnorm auf $\\mathbb{K}^{m \\times m}$ (z.B. die von einer Vektornorm induzierte Operatornorm mit $\\|AB\\| \\le \\|A\\| \\cdot \\|B\\|$). Eine Matrixreihe $\\sum_{k=0}^\\infty C_k$ konvergiert gegen eine Matrix $S \\in \\mathbb{K}^{m \\times m}$, wenn die Folge der Partialsummen $S_n = \\sum_{k=0}^n C_k$ bezüglich der Norm gegen $S$ konvergiert:\n$$\\lim_{n\\to\\infty} \\|S_n - S\\| = 0$$\nDa $\\mathbb{K}^{m \\times m} \\cong \\mathbb{K}^{m^2}$ ein endlichdimensionaler Banachraum (vollständig) ist, impliziert absolute Konvergenz ($\\sum_{k=0}^\\infty \\|C_k\\| < \\infty$) stets die Konvergenz der Matrixreihe.\n\n**2. Beweis der absoluten Konvergenz von $\\exp(A)$:**\nBetrachte die Terme $C_k = \\frac{A^k}{k!}$.\n- Da die Operatornorm submultiplikativ ist, gilt durch Induktion $\\|A^k\\| \\le \\|A\\|^k$.\n- Damit schätzen wir die Reihe der Normen ab:\n  $$\\sum_{k=0}^\\infty \\left\\| \\frac{A^k}{k!} \\right\\| = \\sum_{k=0}^\\infty \\frac{\\|A^k\\|}{k!} \\le \\sum_{k=0}^\\infty \\frac{\\|A\\|^k}{k!} = e^{\\|A\\|} < \\infty$$\n- Die reelle Exponentialreihe $e^{\\|A\\|}$ dient als konvergente Majorante.\n- Nach dem Majorantenkriterium konvergiert $\\sum_{k=0}^\\infty \\frac{A^k}{k!}$ absolut für jede Matrix $A \\in \\mathbb{K}^{m \\times m}$.",
+    "tips_and_pitfalls": "Prüfer fragen gerne nach der Eigenschaft der Norm, die im Beweis gebraucht wird: Es ist die **Submultiplikativität** $\\|A^k\\| \\le \\|A\\|^k$, die bei jeder induzierten Matrixnorm (Operatornorm) automatisch gilt.",
+    "source": {
+      "protocol_index": 51,
+      "examiners": [
+        "Prof. Dr. Michael Marc Wolf",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p51_q05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Was unterscheidet punktweise und gleichmäßige Konvergenz einer Funktionenfolge $f_n \\colon D \\to \\mathbb{R}$? Geben Sie ein Standardbeispiel für eine Folge stetiger Funktionen an, die punktweise, aber nicht gleichmäßig konvergiert und deren Grenzfunktion unstetig ist.",
+    "answer": "**1. Definitionen:**\n- **Punktweise Konvergenz ($f_n \\to f$ punktweise):**\n  $$\\forall x \\in D \\; \\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall n \\ge N \\colon |f_n(x) - f(x)| < \\varepsilon$$\n  Der Schwellenwert $N = N(\\varepsilon, x)$ darf von der Auswertungsstelle $x$ abhängen.\n- **Gleichmäßige Konvergenz ($f_n \\to f$ gleichmäßig):**\n  $$\\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall n \\ge N \\; \\forall x \\in D \\colon |f_n(x) - f(x)| < \\varepsilon \\iff \\lim_{n\\to\\infty} \\|f_n - f\\|_\\infty = 0$$\n  Ein einziges $N = N(\\varepsilon)$ muss für alle $x \\in D$ gleichzeitig gelten.\n\n**2. Standard-Gegenbeispiel:**\nSei $D = [0, 1]$ und $f_n(x) = x^n$ für $n \\in \\mathbb{N}$.\n- Jedes $f_n$ ist als Polynomfunktion stetig auf $[0, 1]$.\n- **Punktweiser Grenzwert:**\n  - Für $x \\in [0, 1)$ gilt $\\lim_{n\\to\\infty} x^n = 0$.\n  - Für $x = 1$ gilt $\\lim_{n\\to\\infty} 1^n = 1$.\n  - Die Grenzfunktion lautet:\n    $$f(x) = \\begin{cases} 0, & 0 \\le x < 1 \\\\ 1, & x = 1 \\end{cases}$$\n- $f$ ist im Punkt $x = 1$ **unstetig**.\n- Da gleichmäßige Konvergenz stetiger Funktionen stets eine stetige Grenzfunktion erzwingt, kann die Konvergenz auf $[0, 1]$ *nicht* gleichmäßig sein. (Tatsächlich gilt $\\|f_n - f\\|_\\infty = \\sup_{x \\in [0, 1)} x^n = 1 \\not\\to 0$).",
+    "tips_and_pitfalls": "Klassische Transferfrage: Auf dem offenen Intervall $[0, 1)$ ist die Grenzfunktion $f \\equiv 0$ zwar stetig, aber die Konvergenz von $x^n$ ist auch auf $[0, 1)$ *nicht* gleichmäßig, da $\\sup_{x \\in [0,1)} |x^n - 0| = 1 \\neq 0$. Erst auf kompakten Teilintervallen $[0, q]$ mit $q < 1$ ist die Konvergenz gleichmäßig.",
+    "source": {
+      "protocol_index": 51,
+      "examiners": [
+        "Prof. Dr. Michael Marc Wolf",
+        "Prof. Dr. Simone Warzel"
+      ],
+      "year": 2024
+    }
+  }
+]

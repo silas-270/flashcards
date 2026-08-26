@@ -1,0 +1,146 @@
+[
+  {
+    "id": "p68_q01",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Wie ist ein topologischer Raum $(X, \\mathcal{T})$ axiomatisch definiert, und wann heißt eine Teilmenge $A \\subseteq X$ abgeschlossen?",
+    "answer": "**1. Definition eines topologischen Raums:**\nEin topologischer Raum ist ein Paar $(X, \\mathcal{T})$, bestehend aus einer Menge $X$ und einem Mengensystem $\\mathcal{T} \\subseteq \\mathcal{P}(X)$ (den **offenen Mengen**), das folgende drei Axiome erfüllt:\n1. $\\emptyset \\in \\mathcal{T}$ und $X \\in \\mathcal{T}$.\n2. Beliebige Vereinigungen offener Mengen sind offen: Sind $U_i \\in \\mathcal{T}$ für alle $i \\in I$, so ist $\\bigcup_{i \\in I} U_i \\in \\mathcal{T}$.\n3. Endliche Durchschnitte offener Mengen sind offen: Sind $U_1, \\dots, U_k \\in \\mathcal{T}$, so ist $\\bigcap_{i=1}^k U_i \\in \\mathcal{T}$.\n\n**2. Abgeschlossene Mengen:**\nEine Teilmenge $A \\subseteq X$ heißt **abgeschlossen**, wenn ihr Komplement $X \\setminus A$ offen ist ($X \\setminus A \\in \\mathcal{T}$).\n*Konsequenz:* $\\emptyset$ und $X$ sind in jedem topologischen Raum sowohl offen als auch abgeschlossen (clopen).",
+    "tips_and_pitfalls": "Häufige Verwechslung: Beliebige (auch überabzählbare) Vereinigungen offener Mengen sind offen, aber bei Durchschnitten ist dies nur für *endliche* Schnitte gefordert (z.B. $\\bigcap_{n=1}^\\infty \\left(-\\frac{1}{n}, \\frac{1}{n}\\right) = \\{0\\}$, was nicht offen in $\\mathbb{R}$ ist).",
+    "source": {
+      "protocol_index": 68,
+      "examiners": [
+        "Prof. Dr. Andreas Wiese",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p68_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Wie sind die Begriffe Umgebung eines Punktes und Konvergenz einer Folge in einem allgemeinen topologischen Raum $(X, \\mathcal{T})$ definiert?",
+    "answer": "**1. Umgebung eines Punktes:**\nSei $(X, \\mathcal{T})$ ein topologischer Raum und $x \\in X$. Eine Teilmenge $U \\subseteq X$ heißt **Umgebung** von $x$, wenn eine offene Menge $O \\in \\mathcal{T}$ existiert mit\n$$x \\in O \\subseteq U$$\n(Insbesondere ist jede offene Menge $O$ mit $x \\in O$ eine offene Umgebung von $x$.)\n\n**2. Konvergenz einer Folge:**\nEine Folge $(x_n)_{n \\in \\mathbb{N}}$ in $X$ **konvergiert** gegen einen Grenzwert $x \\in X$ ($x_n \\to x$), wenn in jeder Umgebung $U$ von $x$ fast alle Folgenglieder liegen, d.h.:\n$$\\forall U \\in \\mathcal{U}(x) \\; \\exists N \\in \\mathbb{N} \\; \\forall n \\ge N \\colon x_n \\in U$$",
+    "tips_and_pitfalls": "Beachte: In allgemeinen topologischen Räumen muss der Grenzwert einer Folge nicht eindeutig sein. Eindeutigkeit von Grenzwerten ist genau dann für alle Folgen garantiert, wenn der Raum die Hausdorff-Eigenschaft ($T_2$) erfüllt.",
+    "source": {
+      "protocol_index": 68,
+      "examiners": [
+        "Prof. Dr. Andreas Wiese",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p68_q03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Wie ist Kompaktheit in einem topologischen Raum mittels der Heine-Borel-Überdeckungseigenschaft definiert, und welche äquivalenten Charakterisierungen gelten im euklidischen Raum $\\mathbb{R}^n$?",
+    "answer": "**1. Allgemeine Definition (Überdeckungskompaktheit):**\nEine Teilmenge $K \\subseteq X$ eines topologischen Raums $(X, \\mathcal{T})$ heißt **kompakt**, wenn jede offene Überdeckung von $K$ eine endliche Teilüberdeckung besitzt, d.h.:\n$$K \\subseteq \\bigcup_{i \\in I} U_i \\quad (U_i \\in \\mathcal{T}) \\implies \\exists i_1, \\dots, i_m \\in I \\colon K \\subseteq \\bigcup_{j=1}^m U_{i_j}$$\n\n**2. Äquivalente Charakterisierungen im $\\mathbb{R}^n$ (bzw. endlichdimensionalen normierten Räumen):**\nFür eine Teilmenge $K \\subseteq \\mathbb{R}^n$ sind folgende Aussagen äquivalent:\n1. **Überdeckungskompaktheit:** $K$ ist kompakt nach obiger Definition.\n2. **Satz von Heine-Borel:** $K$ ist **abgeschlossen und beschränkt**.\n3. **Folgenkompaktheit (Bolzano-Weierstraß):** Jede Folge $(x_k)_{k \\in \\mathbb{N}}$ in $K$ besitzt eine Teilfolge, die gegen einen Grenzwert in $K$ konvergiert.",
+    "tips_and_pitfalls": "Prüfungsfalle: 'Abgeschlossen und beschränkt $\\iff$ kompakt' gilt im Allgemeinen NUR in endlichdimensionalen Räumen $\\mathbb{R}^n$. In unendlichdimensionalen metrischen Räumen ist die Einheitskugel zwar abgeschlossen und beschränkt, aber niemals kompakt.",
+    "source": {
+      "protocol_index": 68,
+      "examiners": [
+        "Prof. Dr. Andreas Wiese",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p68_q04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Wie sind Folgenstetigkeit und $\\varepsilon$-$\\delta$-Stetigkeit für eine Funktion $f \\colon D \\to \\mathbb{R}$ definiert, und wie zeigt man, dass das Produkt $f \\cdot g$ zweier in $x_0$ stetiger Funktionen wieder in $x_0$ stetig ist?",
+    "answer": "**1. Definitionen der Stetigkeit in $x_0 \\in D$:**\n- **$\\varepsilon$-$\\delta$-Kriterium:** $\\forall \\varepsilon > 0 \\; \\exists \\delta > 0 \\; \\forall x \\in D \\colon |x - x_0| < \\delta \\implies |f(x) - f(x_0)| < \\varepsilon$\n- **Folgenkriterium (Heine):** Für jede Folge $(x_n)_{n \\in \\mathbb{N}}$ in $D$ mit $\\lim_{n \\to \\infty} x_n = x_0$ gilt $\\lim_{n \\to \\infty} f(x_n) = f(x_0)$.\n(In metrischen Räumen sind beide Definitionen äquivalent.)\n\n**2. Beweis der Stetigkeit des Produkts $f \\cdot g$:**\n*Beweis via Folgenkriterium:* Sei $(x_n)$ eine Folge mit $x_n \\to x_0$. Da $f$ und $g$ stetig in $x_0$ sind, gilt $f(x_n) \\to f(x_0)$ und $g(x_n) \\to g(x_0)$. Nach den Grenzwertsätzen für reelle Zahlenfolgen folgt sofort:\n$$(f \\cdot g)(x_n) = f(x_n) \\cdot g(x_n) \\xrightarrow{n \\to \\infty} f(x_0) \\cdot g(x_0) = (f \\cdot g)(x_0)$$\n*Beweis via $\\varepsilon$-$\\delta$:* Man nutzt die Identität $|f(x)g(x) - f(x_0)g(x_0)| = |(f(x)-f(x_0))g(x) + f(x_0)(g(x)-g(x_0))| \\le |f(x)-f(x_0)||g(x)| + |f(x_0)||g(x)-g(x_0)|$ und beschränkt $g(x)$ in einer kleinen Umgebung von $x_0$.",
+    "tips_and_pitfalls": "Über das Folgenkriterium ist der Beweis der algebraischen Rechenregeln für stetige Funktionen (Summe, Produkt, Quotient) extrem elegant und fehlerresistent, da man sich direkt auf die Grenzwertsätze für Folgen berufen kann.",
+    "source": {
+      "protocol_index": 68,
+      "examiners": [
+        "Prof. Dr. Andreas Wiese",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p68_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 2,
+    "question": "Wie ist das charakteristische Polynom $\\chi_A(x) = \\det(A - x I_n)$ definiert, und warum ist $\\chi_A(x)$ nach der Leibniz-Formel für die Determinante tatsächlich ein Polynom vom Grad $n$?",
+    "answer": "**1. Definition:**\nFür eine quadratische Matrix $A = (a_{ij}) \\in K^{n \\times n}$ ist das **charakteristische Polynom** $\\chi_A(x) = \\det(A - x I_n) \\in K[x]$ die Determinante der charakteristischen Matrix $(A - x I_n)$.\n\n**2. Begründung über die Leibniz-Formel:**\nNach der Leibniz-Formel ist die Determinante einer $n \\times n$-Matrix gegeben durch:\n$$\\det(A - x I_n) = \\sum_{\\sigma \\in S_n} \\operatorname{sgn}(\\sigma) \\prod_{i=1}^n (A - x I_n)_{i, \\sigma(i)}$$\nDie Einträge der Matrix $(A - x I_n)$ sind:\n$$(A - x I_n)_{ij} = \\begin{cases} a_{ii} - x & \\text{für } i = j \\\\ a_{ij} & \\text{für } i \\neq j \\end{cases}$$\nJeder Summand in der Leibniz-Formel ist das Produkt von $n$ Einträgen aus dem Polynomring $K[x]$, also selbst ein Polynom in $x$ vom Grad $\\le n$. \n- Für die identische Permutation $\\sigma = \\mathrm{id}$ lautet das Produkt $\\prod_{i=1}^n (a_{ii} - x) = (-1)^n x^n + \\dots$, was ein Polynom vom exakten Grad $n$ liefert.\n- Für alle anderen Permutationen $\\sigma \\neq \\mathrm{id}$ hat $\\sigma$ mindestens zwei Nicht-Fixpunkte, sodass höchstens $(n-2)$ Diagonalelemente $(a_{ii} - x)$ im Produkt vorkommen; diese Summanden haben also Grad $\\le n-2$.\nDamit ist $\\chi_A(x) \\in K[x]$ ein normiertes Polynom vom Grad $n$ (mit Leitkoeffizient $(-1)^n$).",
+    "tips_and_pitfalls": "Prüfer fragen gerne, warum die Determinante einer Matrix mit Polynomeinträgen wieder ein Polynom ist. Die Antwort lautet: $K[x]$ ist ein kommutativer Ring, und die Determinante ist eine Summe von Produkten solcher Ringelemente.",
+    "source": {
+      "protocol_index": 68,
+      "examiners": [
+        "Prof. Dr. Andreas Wiese",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p68_q06",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Was besagt der Satz von Cayley-Hamilton, und warum darf man in der Identität $\\chi_A(x) = \\det(A - x I_n)$ nicht einfach den Skalar $x$ formal durch die Matrix $A$ ersetzen?",
+    "answer": "**1. Satz von Cayley-Hamilton:**\nJede Matrix $A \\in K^{n \\times n}$ annulliert ihr eigenes charakteristisches Polynom $\\chi_A(x) = \\det(A - x I_n)$:\n$$\\chi_A(A) = 0 \\in K^{n \\times n}$$\n\n**2. Warum $x \\leftarrow A$ in $\\det(A - x I_n)$ ungültig ist:**\n1. **Kategorienfehler / Typenkonflikt:** Das Einsetzen von $A$ in das Polynom $\\chi_A(x) = \\sum_{k=0}^n c_k x^k$ ergibt die Matrix $\\chi_A(A) = \\sum_{k=0}^n c_k A^k \\in K^{n \\times n}$. Der Ausdruck $\\det(A - A \\cdot I_n) = \\det(0) = 0$ liefert hingegen den Skalar $0 \\in K$.\n2. **Unzulässige Operation:** Die Determinante ist eine Funktion $\\det \\colon K^{n \\times n} \\to K$. Bei $(A - x I_n)$ ist $x$ ein Skalar. Ersetzt man $x$ durch eine Matrix $A$, so wäre $A \\cdot I_n$ eine Matrix, aber man kann in die skalaren Matrixeinträge nicht sinnvoll eine Matrix einsetzen, ohne die Definition der Determinante auf Blockmatrizen oder Tensoren zu erweitern.",
+    "tips_and_pitfalls": "Klassische Fangfrage: Niemals behaupten, Cayley-Hamilton folge 'trivial aus $\\det(A - A) = 0$'. Der Beweis erfordert echte algebraische Hilfsmittel, z.B. die Adjunktenformel $(A - x I_n) \\operatorname{adj}(A - x I_n) = \\chi_A(x) I_n$.",
+    "source": {
+      "protocol_index": 68,
+      "examiners": [
+        "Prof. Dr. Andreas Wiese",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p68_q07",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 1,
+    "question": "Wie ist eine Linearkombination definiert, und wie beweist man, dass die Darstellung eines Vektors $v \\in \\operatorname{span}(v_1, \\dots, v_n)$ als Linearkombination linear unabhängiger Vektoren $v_1, \\dots, v_n$ eindeutig ist?",
+    "answer": "**1. Definition:**\nEine **Linearkombination** von Vektoren $v_1, \\dots, v_n \\in V$ über einem Körper $K$ ist eine Summe der Form $\\sum_{i=1}^n a_i v_i$ mit Skalaren $a_1, \\dots, a_n \\in K$.\n\n**2. Beweis der Eindeutigkeit:**\nSeien $v_1, \\dots, v_n$ linear unabhängig. Nehmen wir an, ein Vektor $v \\in V$ besitzt zwei Darstellungen als Linearkombination:\n$$v = \\sum_{i=1}^n a_i v_i \\quad \\text{und} \\quad v = \\sum_{i=1}^n a_i' v_i$$\nSubtraktion beider Gleichungen ergibt:\n$$0 = v - v = \\sum_{i=1}^n a_i v_i - \\sum_{i=1}^n a_i' v_i = \\sum_{i=1}^n (a_i - a_i') v_i$$\nDa die Vektoren $v_1, \\dots, v_n$ nach Voraussetzung linear unabhängig sind, hat diese Linearkombination der Null nur triviale Koeffizienten:\n$$a_i - a_i' = 0 \\implies a_i = a_i' \\quad \\text{für alle } i = 1, \\dots, n$$\nDamit sind die Koeffizienten eindeutig bestimmt.",
+    "tips_and_pitfalls": "Dieser Beweis zeigt das fundamentale Prinzip, dass lineare Unabhängigkeit äquivalent zur Eindeutigkeit der Koordinatendarstellung bezüglich einer Basis ist.",
+    "source": {
+      "protocol_index": 68,
+      "examiners": [
+        "Prof. Dr. Andreas Wiese",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p68_q08",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie zeigt man anhand der Spaltenmultiplikation $AS = SD$, dass eine Matrix $A$ genau dann diagonalisierbar ist ($S^{-1}AS = D$), wenn die Spalten von $S$ eine Basis aus Eigenvektoren von $A$ bilden?",
+    "answer": "Sei $S = (b_1 \\mid b_2 \\mid \\dots \\mid b_n) \\in K^{n \\times n}$ eine Matrix mit Spalten $b_i \\in K^n$ und $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$ eine Diagonalmatrix.\n\n**1. Spaltenweise Berechnung beider Produkte:**\n- Multiplikation von $A$ mit $S$ wendet $A$ auf jede Spalte an:\n$$A S = A (b_1 \\mid \\dots \\mid b_n) = (A b_1 \\mid A b_2 \\mid \\dots \\mid A b_n)$$\n- Multiplikation von $S$ mit der Diagonalmatrix $D$ von rechts skaliert die $i$-te Spalte von $S$ mit $\\lambda_i$:\n$$S D = (b_1 \\mid \\dots \\mid b_n) \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n) = (\\lambda_1 b_1 \\mid \\lambda_2 b_2 \\mid \\dots \\mid \\lambda_n b_n)$$\n\n**2. Schlussfolgerung:**\nDie Matrizengleichung $A S = S D$ gilt genau dann, wenn Spalte für Spalte gilt:\n$$A b_i = \\lambda_i b_i \\quad \\forall i = 1, \\dots, n$$\nIst $S$ invertierbar, so sind die Spalten $b_1, \\dots, b_n$ linear unabhängig und bilden folglich eine Basis des $K^n$ aus Eigenvektoren von $A$. Dann (und nur dann) kann man von links mit $S^{-1}$ multiplizieren und erhält $S^{-1} A S = D$.",
+    "tips_and_pitfalls": "Prüfer testen gerne das Verständnis der Spaltenmultiplikation: $S \\cdot e_i = b_i$ und $D \\cdot e_i = \\lambda_i e_i \\implies (S D) e_i = S(D e_i) = \\lambda_i b_i$.",
+    "source": {
+      "protocol_index": 68,
+      "examiners": [
+        "Prof. Dr. Andreas Wiese",
+        "Prof. Dr. Aleksey Min"
+      ],
+      "year": 2025
+    }
+  }
+]

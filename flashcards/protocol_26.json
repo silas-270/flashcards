@@ -1,0 +1,110 @@
+[
+  {
+    "id": "proto26_01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 1,
+    "question": "Wie ist der Rang einer Matrix $A \\in K^{m \\times n}$ formal über Spalten- und Bildvektoren definiert, und wie lautet die Dimensionsformel (Rangsatz)?",
+    "answer": "**Definition des Rangs:**\nFür eine Matrix $A \\in K^{m \\times n}$ und die zugehörige lineare Abbildung $f_A \\colon K^n \\to K^m, x \\mapsto Ax$ ist der **Rang** von $A$ definiert als:\n$$\\operatorname{rang}(A) := \\dim(\\operatorname{Bild}(A)) = \\dim(\\operatorname{Bild}(f_A))$$\nDies entspricht genau der maximalen Anzahl linear unabhängiger Spaltenvektoren von $A$ (Spaltenrang).\n*(Hauptsatz: Spaltenrang = Zeilenrang = $\\operatorname{rang}(A^T)$)*.\n\n**Dimensionsformel (Rangsatz):**\nFür jede lineare Abbildung $f \\colon V \\to W$ auf einem endlichdimensionalen Vektorraum $V$ (bzw. für $A \\in K^{m \\times n}$) gilt:\n$$\\dim V = \\dim(\\ker f) + \\dim(\\operatorname{Bild} f) \\iff n = \\dim(\\ker A) + \\operatorname{rang}(A)$$",
+    "tips_and_pitfalls": "Im Prüfungsprotokoll wies Prof. Vexler die Definition über Gauß-Elimination ab („Ich habe keine Lust auf den Gauß-Algorithmus“) und forderte die begriffliche Definition über die maximale Anzahl linear unabhängiger Spaltenvektoren bzw. die Dimension des Bildes.",
+    "source": {
+      "protocol_index": 26,
+      "examiners": [
+        "Prof. Dr. Boris Vexler",
+        "Prof. Dr. Rudi Zagst"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto26_02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 1,
+    "question": "Wie ist die lineare Unabhängigkeit in einem Funktionenraum wie $C([0,1])$ definiert, und wie weist man sie für $f(x) = x+1$, $g(x) = 2x+3$ und $h(x) = x^2$ nach?",
+    "answer": "**Definition der linearen Unabhängigkeit im Funktionenraum:**\nFunktionen $f_1, \\dots, f_k \\in C([a, b])$ sind linear unabhängig, wenn der Nullvektor des Funktionenraums (die **Nullfunktion** $\\mathbf{0}(x) \\equiv 0$) sich nur trivial linear kombinieren lässt:\n$$\\left( \\forall x \\in [a, b] \\colon \\sum_{i=1}^k \\lambda_i f_i(x) = 0 \\right) \\implies \\lambda_1 = \\dots = \\lambda_k = 0$$\nWichtig: Die Gleichung muss identisch für **alle** $x \\in [a, b]$ gelten!\n\n**Nachweis für $f(x) = x+1, g(x) = 2x+3, h(x) = x^2$:**\nSei $\\lambda_1 (x+1) + \\lambda_2 (2x+3) + \\lambda_3 x^2 = 0$ für alle $x \\in [0, 1]$.\nUmsortieren nach Potenzen von $x$ liefert:\n$$\\lambda_3 x^2 + (\\lambda_1 + 2\\lambda_2)x + (\\lambda_1 + 3\\lambda_2) = 0 \\quad \\forall x \\in [0, 1]$$\nEin Polynom verschwindet auf einem Intervall genau dann identisch, wenn alle seine Koeffizienten null sind (Koeffizientenvergleich):\n1. $x^2$-Koeffizient: $\\lambda_3 = 0$\n2. $x^1$-Koeffizient: $\\lambda_1 + 2\\lambda_2 = 0 \\implies \\lambda_1 = -2\\lambda_2$\n3. $x^0$-Koeffizient: $\\lambda_1 + 3\\lambda_2 = 0 \\implies -2\\lambda_2 + 3\\lambda_2 = \\lambda_2 = 0 \\implies \\lambda_1 = 0$\nFolglich gilt $\\lambda_1 = \\lambda_2 = \\lambda_3 = 0$. Die Funktionen sind linear unabhängig.",
+    "tips_and_pitfalls": "Häufiger Denkfehler (auch im Protokoll aufgetreten): Die Gleichung $\\sum \\lambda_i f_i(x) = 0$ als Nullstellengleichung für ein einzelnes $x$ aufzufassen. Es muss für *alle* $x$ gelten (Gleichheit mit der Nullfunktion).",
+    "source": {
+      "protocol_index": 26,
+      "examiners": [
+        "Prof. Dr. Boris Vexler",
+        "Prof. Dr. Rudi Zagst"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto26_03",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Wie ist eine konvexe Funktion $f \\colon I \\to \\mathbb{R}$ formal über Konvexkombinationen definiert, und wie lautet die Charakterisierung für $C^2$-Funktionen?",
+    "answer": "**Definition:**\nEine Funktion $f \\colon I \\to \\mathbb{R}$ auf einem Intervall $I \\subseteq \\mathbb{R}$ heißt **konvex**, wenn für alle $a, b \\in I$ und alle $\\lambda \\in [0, 1]$ gilt:\n$$f(\\lambda a + (1 - \\lambda)b) \\le \\lambda f(a) + (1 - \\lambda)f(b)$$\n*(Geometrisch: Für jedes Teilintervall $[a, b]$ verläuft die Sekante stets oberhalb oder auf dem Graphen von $f$).*\n\n**Charakterisierungen für differenzierbare Funktionen:**\n- **$C^1$-Charakterisierung:** $f \\in C^1(I)$ ist konvex genau dann, wenn $f'$ monoton wachsend ist (bzw. der Graph stets oberhalb jeder Tangente liegt: $f(x) \\ge f(x_0) + f'(x_0)(x - x_0)$).\n- **$C^2$-Charakterisierung:** $f \\in C^2(I)$ ist konvex genau dann, wenn für alle $x \\in I$ gilt:\n  $$f''(x) \\ge 0$$",
+    "tips_and_pitfalls": "Prüfer Zagst unterscheidet streng zwischen der eigentlichen *Definition* über Konvexkombinationen/Sekanten und der *Charakterisierung* über $f''(x) \\ge 0$.",
+    "source": {
+      "protocol_index": 26,
+      "examiners": [
+        "Prof. Dr. Boris Vexler",
+        "Prof. Dr. Rudi Zagst"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto26_04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 1,
+    "question": "Wie ist das Riemann-Integral einer beschränkten Funktion $f \\colon [a, b] \\to \\mathbb{R}$ über Unter- und Obersummen definiert?",
+    "answer": "Sei $f \\colon [a, b] \\to \\mathbb{R}$ beschränkt.\n\n1. **Zerlegung:** Eine Zerlegung $Z = \\{x_0, x_1, \\dots, x_n\\}$ erfüllt $a = x_0 < x_1 < \\dots < x_n = b$.\n2. **Unter- und Obersummen:**\n   $$s(f, Z) = \\sum_{i=1}^n \\inf_{x \\in [x_{i-1}, x_i]} f(x) \\cdot (x_i - x_{i-1}), \\quad S(f, Z) = \\sum_{i=1}^n \\sup_{x \\in [x_{i-1}, x_i]} f(x) \\cdot (x_i - x_{i-1})$$\n3. **Unter- und Oberintegral:**\n   $$\\underline{\\int_a^b} f(x) \\, dx := \\sup_Z s(f, Z), \\quad \\overline{\\int_a^b} f(x) \\, dx := \\inf_Z S(f, Z)$$\n4. **Riemann-Integrierbarkeit:** $f$ heißt **Riemann-integrierbar** auf $[a, b]$, wenn Unter- und Oberintegral übereinstimmen:\n   $$\\underline{\\int_a^b} f(x) \\, dx = \\overline{\\int_a^b} f(x) \\, dx =: \\int_a^b f(x) \\, dx$$\n   *(Riemannsches Kriterium: $\\forall \\varepsilon > 0 \\; \\exists Z \\colon S(f, Z) - s(f, Z) < \\varepsilon$)*.",
+    "tips_and_pitfalls": "Jede stetige Funktion und jede monotone Funktion auf $[a, b]$ ist Riemann-integrierbar.",
+    "source": {
+      "protocol_index": 26,
+      "examiners": [
+        "Prof. Dr. Boris Vexler",
+        "Prof. Dr. Rudi Zagst"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto26_05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 2,
+    "question": "Wie berechnet man die Stammfunktion von $\\ln x$ mittels partieller Integration und wie bestimmt man den Wert des uneigentlichen Integrals $\\int_0^1 \\ln x \\, dx$?",
+    "answer": "**1. Stammfunktion von $\\ln x$ via partielle Integration:**\nWir setzen $u(x) = \\ln x \\implies u'(x) = \\frac{1}{x}$ und $v'(x) = 1 \\implies v(x) = x$:\n$$\\int \\ln x \\, dx = \\int 1 \\cdot \\ln x \\, dx = x \\ln x - \\int x \\cdot \\frac{1}{x} \\, dx = x \\ln x - \\int 1 \\, dx = x \\ln x - x + C$$\n\n**2. Uneigentliches Integral $\\int_0^1 \\ln x \\, dx$:**\nDa $\\ln x$ für $x \\to 0^+$ eine Polstelle hat, ist das Integral uneigentlich bei 0:\n$$\\int_0^1 \\ln x \\, dx = \\lim_{a \\to 0^+} \\int_a^1 \\ln x \\, dx = \\lim_{a \\to 0^+} \\Big[ x \\ln x - x \\Big]_a^1 = (0 - 1) - \\lim_{a \\to 0^+} (a \\ln a - a) = -1 - \\lim_{a \\to 0^+} a \\ln a$$\n\n**3. Grenzwert $\\lim_{a \\to 0^+} a \\ln a$ mit der Regel von de l'Hôpital:**\nWir formen das Produkt in einen Quotienten $\\left[\\frac{-\\infty}{\\infty}\\right]$ um (z.B. mit $a = 1/h$ für $h \\to \\infty$):\n$$\\lim_{a \\to 0^+} a \\ln a = \\lim_{h \\to \\infty} \\frac{\\ln(1/h)}{h} = \\lim_{h \\to \\infty} \\frac{-\\ln h}{h} \\overset{\\text{L'Hôpital}}{=} \\lim_{h \\to \\infty} \\frac{-1/h}{1} = 0$$\nSomit folgt:\n$$\\int_0^1 \\ln x \\, dx = -1 - 0 = -1$$",
+    "tips_and_pitfalls": "Typischer Vorzeichenfehler: $x - x\\ln x$ statt $x\\ln x - x$. Vor Anwendung von de l'Hôpital muss das Produkt $a \\ln a$ zwingend als Quotient $\\frac{\\ln a}{1/a}$ bzw. $\\frac{-\\ln h}{h}$ formuliert werden, damit der unbestimmte Ausdruck $\\frac{\\infty}{\\infty}$ vorliegt.",
+    "source": {
+      "protocol_index": 26,
+      "examiners": [
+        "Prof. Dr. Boris Vexler",
+        "Prof. Dr. Rudi Zagst"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto26_06",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Algebraische Strukturen & Grundlagen",
+    "difficulty": 1,
+    "question": "Was ist der Zweck des Euklidischen Algorithmus und wie funktioniert das Verfahren bei zwei natürlichen Zahlen $a, b \\in \\mathbb{N}$?",
+    "answer": "**Zweck:**\nDer Euklidische Algorithmus berechnet effizient den **größten gemeinsamen Teiler** $\\operatorname{ggT}(a, b)$ zweier ganzer Zahlen $a, b \\in \\mathbb{N}$ (oder zweier Polynome in einem Polynomring $K[X]$).\n\n**Funktionsweise (sukzessive Division mit Rest):**\nFür $a \\ge b > 0$ führt man Divisionen mit Rest durch:\n$$a = q_1 b + r_1 \\quad \\text{mit } 0 \\le r_1 < b$$\n$$b = q_2 r_1 + r_2 \\quad \\text{mit } 0 \\le r_2 < r_1$$\n$$r_1 = q_3 r_2 + r_3 \\quad \\text{mit } 0 \\le r_3 < r_2$$\n$$\\dots$$\n$$r_{k-1} = q_{k+1} r_k + 0$$\nDer letzte von Null verschiedene Rest $r_k$ ist der gesuchte $\\operatorname{ggT}(a, b)$.\n\n**Mathematisches Prinzip:**\nEs gilt $\\operatorname{ggT}(a, b) = \\operatorname{ggT}(b, a \\bmod b)$, da jeder Teiler, der $a$ und $b$ teilt, auch den Rest $r = a - qb$ teilt und umgekehrt. Da die Reste $b > r_1 > r_2 > \\dots \\ge 0$ streng monoton fallen, terminiert der Algorithmus garantiert nach endlich vielen Schritten.",
+    "tips_and_pitfalls": "Der erweiterte Euklidische Algorithmus liefert zusätzlich die Bézout-Koeffizienten $x, y \\in \\mathbb{Z}$ mit $a x + b y = \\operatorname{ggT}(a, b)$, was für multiplikative Inverse in Restklassenringen $\\mathbb{Z}/n\\mathbb{Z}$ fundamental ist.",
+    "source": {
+      "protocol_index": 26,
+      "examiners": [
+        "Prof. Dr. Boris Vexler",
+        "Prof. Dr. Rudi Zagst"
+      ],
+      "year": 2022
+    }
+  }
+]

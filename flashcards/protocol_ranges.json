@@ -1,0 +1,422 @@
+[
+  {
+    "protocol": 1,
+    "start_line": 14,
+    "end_line": 135,
+    "header": "\\section*{Prof. Dr. Nina Gantert -- 2017}"
+  },
+  {
+    "protocol": 2,
+    "start_line": 136,
+    "end_line": 294,
+    "header": "\\section*{Prof. Dr. Ulrich Bauer -- 2019}"
+  },
+  {
+    "protocol": 3,
+    "start_line": 295,
+    "end_line": 475,
+    "header": "\\section*{Prof. Dr. Nina Gantert -- 2019}"
+  },
+  {
+    "protocol": 4,
+    "start_line": 476,
+    "end_line": 614,
+    "header": "\\section*{Prof. Dr. Christina Kuttler (P1) und Prof. Dr. Stefan Weltge (P2) -- 2020}"
+  },
+  {
+    "protocol": 5,
+    "start_line": 615,
+    "end_line": 828,
+    "header": "\\section*{Prof. Dr. Rainer Callies, Prof. Dr. Simone Warzel -- 2021}"
+  },
+  {
+    "protocol": 6,
+    "start_line": 829,
+    "end_line": 974,
+    "header": "\\section*{Prof. Dr. Christina Kuttler, Prof. Dr. Mathias Drton -- 2021}"
+  },
+  {
+    "protocol": 7,
+    "start_line": 975,
+    "end_line": 1160,
+    "header": "\\section*{Prof. Dr. Caroline Lasser, Prof. Dr. Johannes Müller -- 2021}"
+  },
+  {
+    "protocol": 8,
+    "start_line": 1161,
+    "end_line": 1305,
+    "header": "\\section*{Prof. Dr. Stefan Weltge (P1) und Prof. Dr. Johannes Zimmer (P2) -- 2021}"
+  },
+  {
+    "protocol": 9,
+    "start_line": 1306,
+    "end_line": 1489,
+    "header": "\\section*{Prof. Dr. Ulrich Bauer (P1) und Prof. Dr. Robert König (P2) -- 2022}"
+  },
+  {
+    "protocol": 10,
+    "start_line": 1490,
+    "end_line": 1767,
+    "header": "\\section*{Prof. Dr. Noam Berger-Steiger (P1) und Prof. Dr. Christian Karpfinger (P2) -- 2022}"
+  },
+  {
+    "protocol": 11,
+    "start_line": 1768,
+    "end_line": 1904,
+    "header": "\\section*{Mathias Drton (P1) und Stefan Weltge (P2) -- 2022}"
+  },
+  {
+    "protocol": 12,
+    "start_line": 1905,
+    "end_line": 2100,
+    "header": "\\section*{Prof. Dr. Massimo Fornasier (P1) und Prof. Dr. Michael Wolf (P2) -- 2022}"
+  },
+  {
+    "protocol": 13,
+    "start_line": 2101,
+    "end_line": 2255,
+    "header": "\\section*{Prof. Dr. Massimo Fornasier (P1) und Prof. Dr. Michael Wolf (P2) -- 2022}"
+  },
+  {
+    "protocol": 14,
+    "start_line": 2256,
+    "end_line": 2361,
+    "header": "\\section*{Prof. Dr. Gero Friesecke (P1) und Prof. Dr. Gregor Kemper (P2) -- 2022}"
+  },
+  {
+    "protocol": 15,
+    "start_line": 2362,
+    "end_line": 2482,
+    "header": "\\section*{Prof. Dr. Gregor Kemper (P1) und Prof. Dr. Gero Friesecke (P2) -- 2022}"
+  },
+  {
+    "protocol": 16,
+    "start_line": 2483,
+    "end_line": 2641,
+    "header": "\\section*{Prof. Dr. Tim Hoffmann (P1) und Prof. Dr. Johannes Zimmer (P2) -- 2022}"
+  },
+  {
+    "protocol": 17,
+    "start_line": 2642,
+    "end_line": 2849,
+    "header": "\\section*{Prof. Dr. Johannes Zimmer (P1) und Prof. Dr. Tim Hoffmann (P2) -- 2022}"
+  },
+  {
+    "protocol": 18,
+    "start_line": 2850,
+    "end_line": 2976,
+    "header": "\\section*{Oliver Junge und Christian Kühn -- 2022}"
+  },
+  {
+    "protocol": 19,
+    "start_line": 2977,
+    "end_line": 3265,
+    "header": "\\section*{Prof. Dr. Felix Krahmer (P1) und Prof. Dr. Caroline Lasser (P2) -- 2022}"
+  },
+  {
+    "protocol": 20,
+    "start_line": 3266,
+    "end_line": 3409,
+    "header": "\\section*{Prof. Christina Kuttler (P1) und Dr. Aleksey Min (P2) -- 2022}"
+  },
+  {
+    "protocol": 21,
+    "start_line": 3410,
+    "end_line": 3602,
+    "header": "\\section*{Prof. Dr. Jürgen Richter-Gebert (P1) und Prof. Dr. Christina Kuttler (P2) -- 2022}"
+  },
+  {
+    "protocol": 22,
+    "start_line": 3603,
+    "end_line": 3827,
+    "header": "\\section*{Prof. Dr. Silke Rolles (P1) und Prof. Dr. Johannes Müller (P2) -- 2022}"
+  },
+  {
+    "protocol": 23,
+    "start_line": 3828,
+    "end_line": 4119,
+    "header": "\\section*{Prof. Dr. Matthias Scherer (P1) und Prof. Dr. Elisabeth Ullmann (P2) -- 2022}"
+  },
+  {
+    "protocol": 24,
+    "start_line": 4120,
+    "end_line": 4315,
+    "header": "\\section*{Prof. Dr. Matthias Scherer (P1), Prof. Dr. Elisabeth Ullmann (P2) -- 2022}"
+  },
+  {
+    "protocol": 25,
+    "start_line": 4316,
+    "end_line": 4473,
+    "header": "\\section*{Prof. Michael Ulbrich (P1) und Prof. Barbara Wohlmuth (P2) -- 2022}"
+  },
+  {
+    "protocol": 26,
+    "start_line": 4474,
+    "end_line": 4699,
+    "header": "\\section*{Prof. Dr. Boris Vexler (P1) und Prof. Dr. Rudi Zagst (P2) -- 2022}"
+  },
+  {
+    "protocol": 27,
+    "start_line": 4700,
+    "end_line": 4899,
+    "header": "\\section*{Prof. Dr. Boris Vexler (P1) und Prof. Dr. Rudi Zagst (P2) -- 2022}"
+  },
+  {
+    "protocol": 28,
+    "start_line": 4900,
+    "end_line": 4983,
+    "header": "\\section*{Prof. Dr. Gregor Kemper (P1) und Prof. Dr. Noam Berger-Steiger (P2) -- 2023}"
+  },
+  {
+    "protocol": 29,
+    "start_line": 4984,
+    "end_line": 5167,
+    "header": "\\section*{Prof. Dr. Rainer Callies (P1) und Prof. Dr. Matthias Scherer (P2) -- 2023}"
+  },
+  {
+    "protocol": 30,
+    "start_line": 5168,
+    "end_line": 5299,
+    "header": "\\section*{Prof. Dr. Massimo Fornasier und Prof. Dr. Boris Vexler -- 2023}"
+  },
+  {
+    "protocol": 31,
+    "start_line": 5300,
+    "end_line": 5414,
+    "header": "\\section*{Prof. Dr. Massimo Fornasier (P1) und Prof. Dr. Boris Vexler (P2) -- 2023}"
+  },
+  {
+    "protocol": 32,
+    "start_line": 5415,
+    "end_line": 5536,
+    "header": "\\section*{Prof. Dr. Gero Friesecke (P1) und Prof. Dr. Stefan Weltge (P2) -- 2023}"
+  },
+  {
+    "protocol": 33,
+    "start_line": 5537,
+    "end_line": 5687,
+    "header": "\\section*{Prof. Dr. Daniel Matthes (P1) / Prof. Dr. Tim Hoffmann (P2) -- 2023}"
+  },
+  {
+    "protocol": 34,
+    "start_line": 5688,
+    "end_line": 5889,
+    "header": "\\section*{Prof. Dr. Daniel Matthes (P1) und Prof. Dr. Tim Hoffmann (P2) -- 2023}"
+  },
+  {
+    "protocol": 35,
+    "start_line": 5890,
+    "end_line": 5975,
+    "header": "\\section*{Prof. Dr. Caroline Lasser (P1) und Prof. Dr. Michael Wolf -- 2023}"
+  },
+  {
+    "protocol": 36,
+    "start_line": 5976,
+    "end_line": 6107,
+    "header": "\\section*{Prof. Dr. Christian Liedtke (P1) und Prof. Dr. Silke Rolles (P2) -- 2023}"
+  },
+  {
+    "protocol": 37,
+    "start_line": 6108,
+    "end_line": 6373,
+    "header": "\\section*{Prof. Dr. Christian Liedtke (P1), Prof. Dr. Silke Rolles (P2) -- 2023}"
+  },
+  {
+    "protocol": 38,
+    "start_line": 6374,
+    "end_line": 6543,
+    "header": "\\section*{Prof. Dr. Johannes Müller (P1) und Prof. Dr. Aleksey Min (P2) -- 2023}"
+  },
+  {
+    "protocol": 39,
+    "start_line": 6544,
+    "end_line": 6761,
+    "header": "\\section*{Prof. Dr. Johannes Müller (P1) und Prof. Dr. Stefan Weltge -- 2023}"
+  },
+  {
+    "protocol": 40,
+    "start_line": 6762,
+    "end_line": 6935,
+    "header": "\\section*{Prof. Dr. Gregor Kemper (P1) und Prof. Dr. Noam Berger Steiger (P2) -- 2023}"
+  },
+  {
+    "protocol": 41,
+    "start_line": 6936,
+    "end_line": 7079,
+    "header": "\\section*{Prof. Dr. Folkmar Bornemann (P1) und Prof. Dr. Marco Cicalese (P2) -- 2024}"
+  },
+  {
+    "protocol": 42,
+    "start_line": 7080,
+    "end_line": 7270,
+    "header": "\\section*{Prof. Dr. Rainer Callies (P1) und Prof. Dr. Silke Rolles (P2) -- 2024}"
+  },
+  {
+    "protocol": 43,
+    "start_line": 7271,
+    "end_line": 7422,
+    "header": "\\section*{Prof. Dr. Christian Kühn (P1) und Prof. Dr. Jürgen Richter Gebert (P2) -- 2024}"
+  },
+  {
+    "protocol": 44,
+    "start_line": 7423,
+    "end_line": 7584,
+    "header": "\\section*{Prof. Dr. Christian Kühn (P1) und Prof. Dr. Jürgen Richter-Gebert -- 2024}"
+  },
+  {
+    "protocol": 45,
+    "start_line": 7585,
+    "end_line": 7801,
+    "header": "\\section*{Prof. Dr. Caroline Lasser (P1) und Prof. Dr. Christoph Knochenhauer (P2) -- 2024}"
+  },
+  {
+    "protocol": 46,
+    "start_line": 7802,
+    "end_line": 7903,
+    "header": "\\section*{Prof. Dr. Christian Liedtke (P1), Prof. Dr. Christina Kuttler (P2) -- 2024}"
+  },
+  {
+    "protocol": 47,
+    "start_line": 7904,
+    "end_line": 8043,
+    "header": "\\section*{Prof. Dr. Johannes Zimmer (P1) und Prof. Dr. Aleksey Min (P2) -- 2024}"
+  },
+  {
+    "protocol": 48,
+    "start_line": 8044,
+    "end_line": 8107,
+    "header": "\\section*{Prof. Dr. Johannes Müller und Prof. Dr. Suvrit Sra -- 2024}"
+  },
+  {
+    "protocol": 49,
+    "start_line": 8108,
+    "end_line": 8200,
+    "header": "\\section*{Prof. Dr. Johannes Müller (P1), Prof. Dr. Suvrit Sra (P2) -- 2024}"
+  },
+  {
+    "protocol": 50,
+    "start_line": 8201,
+    "end_line": 8410,
+    "header": "\\section*{L. Panny und M. Scherer -- 2024}"
+  },
+  {
+    "protocol": 51,
+    "start_line": 8411,
+    "end_line": 8526,
+    "header": "\\section*{Prof. Dr. Michael Marc Wolf (P1) und Prof. Dr. Simone Warzel (P2) -- 2024}"
+  },
+  {
+    "protocol": 52,
+    "start_line": 8527,
+    "end_line": 8633,
+    "header": "\\section*{Prof. Ulrich Bauer, Prof. Daniel Matthes -- 2025}"
+  },
+  {
+    "protocol": 53,
+    "start_line": 8634,
+    "end_line": 8826,
+    "header": "\\section*{Prof. Dr. Noam Berger-Steiger (P1) und Prof. Dr. Johannes Zimmer (P2) -- 2025}"
+  },
+  {
+    "protocol": 54,
+    "start_line": 8827,
+    "end_line": 9087,
+    "header": "\\section*{Prof. Dr. Folkmar Bornemann (P1) und Prof. Dr. Christian Liedtke (P2) -- 2025}"
+  },
+  {
+    "protocol": 55,
+    "start_line": 9088,
+    "end_line": 9277,
+    "header": "\\section*{Prof. Dr. Bornemann (P1), Prof. Dr. Liedtke (P2) -- 2025}"
+  },
+  {
+    "protocol": 56,
+    "start_line": 9278,
+    "end_line": 9410,
+    "header": "\\section*{Prof. Dr. Folkmar Bornemann (P1) und Prof. Dr. Christian Liedtke (P2) -- 2025}"
+  },
+  {
+    "protocol": 57,
+    "start_line": 9411,
+    "end_line": 9651,
+    "header": "\\section*{Prof. Dr. Claudia Czado (P1) und Prof. Dr. Tim Hoffmann (P2) -- 2025}"
+  },
+  {
+    "protocol": 58,
+    "start_line": 9652,
+    "end_line": 9998,
+    "header": "\\section*{Prof. Dr. Claudia Czado (P1) und Prof. Dr. Tim Hoffmann (P2) -- 2025}"
+  },
+  {
+    "protocol": 59,
+    "start_line": 9999,
+    "end_line": 10085,
+    "header": "\\section*{Prof. Dr. Gero Friesecke, Prof. Dr. Ullmann -- 2025}"
+  },
+  {
+    "protocol": 60,
+    "start_line": 10086,
+    "end_line": 10260,
+    "header": "\\section*{Prof. Dr. Felix Krahmer, Prof. Dr. Nina Gantert -- 2025}"
+  },
+  {
+    "protocol": 61,
+    "start_line": 10261,
+    "end_line": 10413,
+    "header": "\\section*{Prof. Dr. Johannes M\\\"uller, Prof. Dr. Oliver Junge -- 2025}"
+  },
+  {
+    "protocol": 62,
+    "start_line": 10414,
+    "end_line": 10651,
+    "header": "\\section*{Prof. Dr. Gregor Kemper (P1) und Prof. Dr. Christian Kühn (P2) -- 2025}"
+  },
+  {
+    "protocol": 63,
+    "start_line": 10652,
+    "end_line": 10758,
+    "header": "\\section*{Prof. Dr. Kemper (P1) und Prof. Dr. Kühn (P2) -- 2025}"
+  },
+  {
+    "protocol": 64,
+    "start_line": 10759,
+    "end_line": 10901,
+    "header": "\\section*{Prof. Christina Kuttler (P1) und Prof. Matthias Scherer (P2) -- 2025}"
+  },
+  {
+    "protocol": 65,
+    "start_line": 10902,
+    "end_line": 11148,
+    "header": "\\section*{Prof. Dr. Caroline Lasser (P1), Prof. Dr. Suvrit Sra (P2) -- 2025}"
+  },
+  {
+    "protocol": 66,
+    "start_line": 11149,
+    "end_line": 11393,
+    "header": "\\section*{Prof. Dr. Suvrit Sra (P1) und Prof. Dr. Caroline Lasser (P2) -- 2025}"
+  },
+  {
+    "protocol": 67,
+    "start_line": 11394,
+    "end_line": 11542,
+    "header": "\\section*{Prof. Dr. Andreas Wiese (P1) und Prof. Dr. Aleksey Min (P2) -- 2025}"
+  },
+  {
+    "protocol": 68,
+    "start_line": 11543,
+    "end_line": 11682,
+    "header": "\\section*{Prof. Dr. Andreas Wiese (P1) und Prof. Dr. Aleksey Min (P2) -- 2025}"
+  },
+  {
+    "protocol": 69,
+    "start_line": 11683,
+    "end_line": 11818,
+    "header": "\\section*{Prof. Dr. Lorenz Panny (P1), Prof. Dr. Michael Wolf (P2) -- 2025}"
+  },
+  {
+    "protocol": 70,
+    "start_line": 11819,
+    "end_line": 12008,
+    "header": "\\section*{Prof. Dr. Fabian J. Theis (P1) und Prof. Dr. Barbara Wohlmuth (P2) -- 2025}"
+  }
+]

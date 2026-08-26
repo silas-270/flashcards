@@ -1,0 +1,110 @@
+[
+  {
+    "id": "p33_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 1,
+    "question": "Wie ist die Determinantenfunktion charakterisiert (Axiomatik nach Weierstraß) und welche geometrische Bedeutung hat $\\det(A)$ im $\\mathbb{R}^n$?",
+    "answer": "1. **Axiomatische Charakterisierung (Weierstraß):**\nDie Determinante $\\det \\colon K^{n \\times n} \\to K$ ist die eindeutige Abbildung, die bezüglich der $n$ Zeilen (oder Spalten) folgende drei Eigenschaften erfüllt:\n- **Multilinearität:** $\\det$ ist linear in jeder einzelnen Zeile.\n- **Alternierend:** Hat eine Matrix zwei gleiche Zeilen, ist $\\det(A) = 0$ (äquivalent: Zeilenvertauschung wechselt das Vorzeichen).\n- **Normiert:** $\\det(I_n) = 1$.\n\n2. **Geometrische Bedeutung im $\\mathbb{R}^n$:**\n- Für $A = (v_1, \\dots, v_n) \\in \\mathbb{R}^{n \\times n}$ entspricht $|\\det(A)|$ dem **$n$-dimensionalen Volumen** des von den Spaltenvektoren aufgespannten Parallelotops (Spats) $P = \\{ \\sum_{i=1}^n t_i v_i \\mid t_i \\in [0, 1] \\}$.\n- Das Vorzeichen $\\operatorname{sgn}(\\det(A))$ gibt die **Orientierung** des von den Vektoren gebildeten Koordinatensystems an ($+1$ rechtshändig, $-1$ linkshändig).\n- $\\det(A) = 0$ bedeutet, dass das Spatvolumen 0 ist, was äquivalent dazu ist, dass die Vektoren linear abhängig sind und $A$ nicht invertierbar ist.",
+    "tips_and_pitfalls": "Determinanten sind multiplikativ: $\\det(AB) = \\det(A)\\det(B)$, aber **nicht additiv** (i.A. $\\det(A+B) \\neq \\det(A) + \\det(B)$). Zudem gilt $\\det(\\alpha A) = \\alpha^n \\det(A)$ für $A \\in K^{n \\times n}$.",
+    "source": {
+      "protocol_index": 33,
+      "examiners": [
+        "Prof. Dr. Daniel Matthes",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p33_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 2,
+    "question": "Berechnen Sie die Richtungsableitung der Determinantenfunktion an der Einheitsmatrix $I_n$ in Richtung einer Matrix $A \\in \\mathbb{R}^{n \\times n}$, also $\\left.\\frac{\\mathrm{d}}{\\mathrm{d}t}\\right|_{t=0} \\det(I_n + tA)$.",
+    "answer": "**Berechnung:**\n1. **Ansatz über die Leibniz-Formel:**\n$$\\det(I_n + tA) = \\sum_{\\sigma \\in S_n} \\operatorname{sgn}(\\sigma) \\prod_{i=1}^n (\\delta_{i, \\sigma(i)} + t a_{i, \\sigma(i)})$$\n\n2. **Terme für verschiedene Permutationen:**\n- Für die Identität $\\sigma = \\operatorname{id}$ lautet das Produkt:\n$$\\prod_{i=1}^n (1 + t a_{ii}) = 1 + t \\sum_{i=1}^n a_{ii} + \\mathcal{O}(t^2) = 1 + t \\operatorname{Spur}(A) + \\mathcal{O}(t^2)$$\n- Für jede andere Permutation $\\sigma \\neq \\operatorname{id}$ existieren mindestens zwei Indizes $i \\neq j$ mit $\\sigma(i) \\neq i$ und $\\sigma(j) \\neq j$. Die zugehörigen Faktoren sind $t a_{i, \\sigma(i)}$ und $t a_{j, \\sigma(j)}$, sodass ihr Beitrag in der Ordnung $\\mathcal{O}(t^2)$ verschwindet.\n\n3. **Zusammenfassung:**\n$$\\det(I_n + tA) = 1 + t \\operatorname{Spur}(A) + \\mathcal{O}(t^2)$$\n\n4. **Ableitung an $t = 0$:**\n$$\\left.\\frac{\\mathrm{d}}{\\mathrm{d}t}\\right|_{t=0} \\det(I_n + tA) = \\operatorname{Spur}(A)$$",
+    "tips_and_pitfalls": "Dies ist die berühmte Jacobi-Formel: Das Differential der Determinante im Punkt $I_n$ ist die Spur $\\mathrm{D}\\det(I_n)(A) = \\operatorname{Spur}(A)$. Für beliebige invertierbare Matrizen $B$ gilt $\\mathrm{D}\\det(B)(A) = \\det(B) \\operatorname{Spur}(B^{-1} A)$.",
+    "source": {
+      "protocol_index": 33,
+      "examiners": [
+        "Prof. Dr. Daniel Matthes",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p33_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie hängen die Eigenwertgleichung $Av = \\lambda v$ ($v \\neq 0$) und die Nullstellen des charakteristischen Polynoms $\\chi_A(\\lambda) = \\det(A - \\lambda I)$ formal zusammen?",
+    "answer": "Die Äquivalenzkette zur Herleitung lautet:\n1. Ein Skalar $\\lambda \\in K$ ist Eigenwert von $A \\in K^{n \\times n}$ mit Eigenvektor $v \\in K^n \\setminus \\{0\\}$\n2. $\\iff Av = \\lambda v = \\lambda I_n v$\n3. $\\iff (A - \\lambda I_n) v = 0$ besitzt eine nichttriviale Lösung $v \\neq 0$\n4. $\\iff \\ker(A - \\lambda I_n) \\neq \\{0\\}$ (der Kern ist nicht-trivial)\n5. $\\iff$ Die Matrix $(A - \\lambda I_n)$ ist nicht injektiv und somit nicht invertierbar (singulär)\n6. $\\iff \\det(A - \\lambda I_n) = 0$.\n\nDa das charakteristische Polynom definiert ist als $\\chi_A(X) = \\det(A - X I_n)$ (bzw. $\\det(X I_n - A)$), sind die Eigenwerte von $A$ exakt die Nullstellen von $\\chi_A$.",
+    "tips_and_pitfalls": "Vergessen Sie bei mündlichen Erklärungen nicht zu erwähnen, dass $v \\neq 0$ vorausgesetzt ist. Für $v = 0$ wäre $(A - \\lambda I)v = 0$ für jedes $\\lambda$ trivial erfüllt.",
+    "source": {
+      "protocol_index": 33,
+      "examiners": [
+        "Prof. Dr. Daniel Matthes",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p33_q04",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Beweisen Sie die Eindeutigkeit des Fixpunkts im Banachschen Fixpunktsatz. Warum ist die Bedingung $\\lambda < 1$ für die Kontraktionskonstante strikt notwendig?",
+    "answer": "1. **Beweis der Eindeutigkeit:**\n- Seien $x, y \\in A$ zwei Fixpunkte einer strikten Kontraktion $f \\colon A \\to A$ mit Kontraktionskonstante $\\lambda \\in [0, 1)$, also $f(x) = x$ und $f(y) = y$.\n- Nach der Kontraktionsbedingung gilt:\n$$\\|x - y\\| = \\|f(x) - f(y)\\| \\le \\lambda \\|x - y\\|$$\n- Subtrahiert man $\\lambda \\|x - y\\|$ auf beiden Seiten:\n$$(1 - \\lambda) \\|x - y\\| \\le 0$$\n- Da $\\lambda < 1$ vorausgesetzt ist, gilt $(1 - \\lambda) > 0$. Da eine Norm nichtnegativ ist ($\\ge 0$), erzwingt dies $\\|x - y\\| = 0$, also $x = y$.\n\n2. **Notwendigkeit von $\\lambda < 1$:**\n- Gilt lediglich $\\|f(x) - f(y)\\| \\le \\|x - y\\|$ (schwache Nicht-Expansion / $\\lambda = 1$), existiert im Allgemeinen kein Fixpunkt.\n- *Gegenbeispiel 1:* Die Translation $f(x) = x + 1$ auf $\\mathbb{R}$ erfüllt $|f(x) - f(y)| = |x - y|$, besitzt aber keinen Fixpunkt ($x + 1 = x$ ist unlösbar).\n- *Gegenbeispiel 2:* $f(x) = x + \\frac{1}{x}$ auf $[1, \\infty)$ erfüllt sogar $|f(x) - f(y)| < |x - y|$ für $x \\neq y$, hat aber auf dem abgeschlossenen Intervall keinen Fixpunkt, da $\\frac{1}{x} = 0$ nicht in $[1, \\infty)$ lösbar ist.",
+    "tips_and_pitfalls": "Achtung: Die schwächere Bedingung $\\|f(x) - f(y)\\| < \\|x - y\\|$ garantiert auf unbeschränkten Mengen keinen Fixpunkt. Erst auf kompakten metrischen Räumen sichert sie die Existenz eines eindeutigen Fixpunkts (Satz von Edelstein).",
+    "source": {
+      "protocol_index": 33,
+      "examiners": [
+        "Prof. Dr. Daniel Matthes",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p33_q05",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Formulieren Sie den Satz über die Umkehrabbildung (Inverser Funktionensatz) und erklären Sie, wie daraus der Satz über implizite Funktionen folgt.",
+    "answer": "1. **Satz über die Umkehrabbildung:**\nSei $U \\subseteq \\mathbb{R}^n$ offen, $f \\in C^1(U, \\mathbb{R}^n)$ und $x_0 \\in U$. Ist das totale Differential $\\mathrm{D}f(x_0) \\in \\mathbb{R}^{n \\times n}$ **invertierbar** (d.h. $\\det \\mathrm{D}f(x_0) \\neq 0$), dann existieren eine offene Umgebung $V \\subseteq U$ von $x_0$ und eine offene Umgebung $W$ von $y_0 = f(x_0)$, sodass:\n- $f|_V \\colon V \\to W$ ein $C^1$-Diffeomorphismus (bijektiv, stetig diffbar mit stetig diffbarer Umkehrung) ist.\n- Die Ableitung der Umkehrfunktion gegeben ist durch:\n$$\\mathrm{D}(f^{-1})(y) = (\\mathrm{D}f(f^{-1}(y)))^{-1} \\quad \\forall y \\in W$$\n\n2. **Folgerung für den Satz über implizite Funktionen:**\nGegeben sei $F(x, y) = 0$ mit $F \\colon \\mathbb{R}^n \\times \\mathbb{R}^m \\to \\mathbb{R}^m$ und $\\det \\mathrm{D}_y F(x_0, y_0) \\neq 0$. Man definiert die Hilfsabbildung $\\Phi(x, y) := (x, F(x, y))$. Ihre Jacobi-Matrix $\\mathrm{D}\\Phi(x_0, y_0) = \\begin{pmatrix} I_n & 0 \\\\ \\mathrm{D}_x F & \\mathrm{D}_y F \\end{pmatrix}$ hat Determinante $\\det(\\mathrm{D}_y F) \\neq 0$ und ist invertierbar. Nach dem Inversen Funktionensatz ist $\\Phi$ lokal invertierbar, was die Existenz einer Auflösung $y = g(x)$ mit $F(x, g(x)) = 0$ sichert.",
+    "tips_and_pitfalls": "Der Satz garantiert nur *lokale* Invertierbarkeit. Global kann eine Abbildung mit überall invertierbarer Jacobi-Matrix nicht-injektiv sein (Gegenbeispiel: Polarkoordinatentransformation oder $f(z) = e^z$ auf $\\mathbb{C}$).",
+    "source": {
+      "protocol_index": 33,
+      "examiners": [
+        "Prof. Dr. Daniel Matthes",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p33_q06",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Was besagt die Methode der Lagrange-Multiplikatoren für Extrema unter Gleichungsnebenbedingungen und welche geometrische Bedeutung hat die Bedingung $\\nabla f(x_0) = \\lambda \\nabla g(x_0)$?",
+    "answer": "1. **Satz über Lagrange-Multiplikatoren:**\nSeien $U \\subseteq \\mathbb{R}^n$ offen und $f, g \\in C^1(U, \\mathbb{R})$. Betrachte das Problem, $f(x)$ unter der Nebenbedingung $g(x) = 0$ zu optimieren. Besitzt $f$ an der Stelle $x_0 \\in U$ mit $g(x_0) = 0$ ein lokales Extremum und ist $\\nabla g(x_0) \\neq 0$ (Regularitätsbedingung), so existiert ein Skalar $\\lambda_0 \\in \\mathbb{R}$ (der **Lagrange-Multiplikator**), sodass:\n$$\\nabla f(x_0) = \\lambda_0 \\nabla g(x_0)$$\nÄquivalent: Der Gradient der Lagrange-Funktion $L(x, \\lambda) = f(x) - \\lambda g(x)$ verschwindet bei $(x_0, \\lambda_0)$:\n$$\\nabla_{x, \\lambda} L(x_0, \\lambda_0) = 0$$\n\n2. **Geometrische Bedeutung:**\n- Der Gradient $\\nabla g(x_0)$ steht orthogonal auf dem Tangentialraum der Nebenbedingungsfläche $M = \\{x \\mid g(x) = 0\\}$.\n- Wäre $\\nabla f(x_0)$ nicht parallel zu $\\nabla g(x_0)$, so besäße $\\nabla f(x_0)$ eine nichttriviale Tangentialkomponente auf $M$. Entlang dieser Richtung könnte man $f$ weiter steigern, ohne die Nebenbedingung $g(x) = 0$ zu verletzen.\n- Im Extremum müssen die Niveaufllächen von $f$ und $g$ einander tangential berühren.",
+    "tips_and_pitfalls": "Voraussetzung $\\nabla g(x_0) \\neq 0$ nicht vergessen! Hat $g$ bei $x_0$ einen kritischen Punkt ($\\|\\nabla g(x_0)\\| = 0$), kann die Lagrange-Bedingung versagen.",
+    "source": {
+      "protocol_index": 33,
+      "examiners": [
+        "Prof. Dr. Daniel Matthes",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2023
+    }
+  }
+]

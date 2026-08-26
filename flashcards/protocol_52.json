@@ -1,0 +1,74 @@
+[
+  {
+    "id": "p52_q01",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Nennen Sie drei äquivalente Charakterisierungen der Stetigkeit einer Funktion $f \\colon \\Omega \\subseteq \\mathbb{R}^n \\to \\mathbb{R}^m$ (Folgenstetigkeit, $\\varepsilon$-$\\delta$-Kriterium, topologische Definition) und beweisen Sie, dass das $\\varepsilon$-$\\delta$-Kriterium die Folgenstetigkeit impliziert.",
+    "answer": "**1. Drei Charakterisierungen der Stetigkeit:**\n1. **Folgenstetigkeit:** $f$ ist stetig in $x_0 \\in \\Omega$, wenn für jede Folge $(x_k)_{k\\in\\mathbb{N}} \\subset \\Omega$ mit $x_k \\to x_0$ gilt:\n   $$f(x_k) \\to f(x_0) \\quad (k \\to \\infty)$$\n2. **$\\varepsilon$-$\\delta$-Kriterium:** $f$ ist stetig in $x_0 \\in \\Omega$, wenn gilt:\n   $$\\forall \\varepsilon > 0 \\; \\exists \\delta > 0 \\; \\forall x \\in \\Omega \\colon \\|x - x_0\\| < \\delta \\implies \\|f(x) - f(x_0)\\| < \\varepsilon$$\n3. **Topologische Definition (globale Stetigkeit):** $f \\colon \\Omega \\to \\mathbb{R}^m$ ist stetig auf $\\Omega$ genau dann, wenn für jede offene Menge $V \\subseteq \\mathbb{R}^m$ das Urbild $f^{-1}(V)$ offen in der Relativtopologie von $\\Omega$ ist (bzw. $f^{-1}(V) = U \\cap \\Omega$ für ein offenes $U \\subseteq \\mathbb{R}^n$).\n\n**2. Beweis: ($\\varepsilon$-$\\delta$) $\\implies$ (Folgenstetigkeit):**\n*Voraussetzung:* Es gelte das $\\varepsilon$-$\\delta$-Kriterium in $x_0$.\nSei $(x_k)_{k\\in\\mathbb{N}} \\subset \\Omega$ eine beliebige Folge mit $x_k \\to x_0$. Zu zeigen ist $f(x_k) \\to f(x_0)$.\n1. Sei $\\varepsilon > 0$ beliebig vorgegeben.\n2. Nach dem $\\varepsilon$-$\\delta$-Kriterium existiert ein $\\delta > 0$, sodass für alle $x \\in \\Omega$ mit $\\|x - x_0\\| < \\delta$ gilt: $\\|f(x) - f(x_0)\\| < \\varepsilon$.\n3. Da $x_k \\to x_0$ konvergiert, existiert zu diesem $\\delta > 0$ ein Index $N \\in \\mathbb{N}$, sodass für alle $k \\ge N$ gilt:\n   $$\\|x_k - x_0\\| < \\delta$$\n4. Nach Schritt 2 folgt daraus unmittelbar für alle $k \\ge N$:\n   $$\\|f(x_k) - f(x_0)\\| < \\varepsilon$$\nFolglich konvergiert die Bildfolge $f(x_k) \\to f(x_0)$ für $k \\to \\infty$.",
+    "tips_and_pitfalls": "Im metrischen Raum sind Folgenstetigkeit und $\\varepsilon$-$\\delta$-Stetigkeit vollkommen äquivalent. Der Beweis der Rückrichtung (Folgen $\\implies \\varepsilon$-$\\delta$) wird üblicherweise per Kontraposition/Widerspruch geführt.",
+    "source": {
+      "protocol_index": 52,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Daniel Matthes"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p52_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 2,
+    "question": "Formulieren und beweisen Sie den Dimensionssatz (Rangsatz) für lineare Abbildungen $\\varphi \\colon V \\to W$ zwischen endlichdimensionalen Vektorräumen.",
+    "answer": "**Dimensionssatz (Rangsatz):**\nSei $V$ ein endlichdimensionaler Vektorraum und $\\varphi \\colon V \\to W$ eine lineare Abbildung. Dann gilt:\n$$\\dim(V) = \\dim(\\operatorname{Kern}(\\varphi)) + \\dim(\\operatorname{Bild}(\\varphi))$$\n\n**Beweis:**\nSei $m = \\dim(\\operatorname{Kern}(\\varphi))$ und $n = \\dim(\\operatorname{Bild}(\\varphi))$.\n1. **Basen wählen:**\n   - Wähle eine Basis $\\{v_1, \\dots, v_m\\}$ des Unterraums $\\operatorname{Kern}(\\varphi) \\subseteq V$.\n   - Wähle eine Basis $\\{w_1, \\dots, w_n\\}$ des Unterraums $\\operatorname{Bild}(\\varphi) \\subseteq W$.\n2. **Urbilder konstruieren:**\n   Da $w_1, \\dots, w_n \\in \\operatorname{Bild}(\\varphi)$, existieren Urbildvektoren $u_1, \\dots, u_n \\in V$ mit $\\varphi(u_i) = w_i$ für alle $i=1,\\dots,n$.\n3. **Behauptung:** $B = \\{v_1, \\dots, v_m, u_1, \\dots, u_n\\}$ ist eine Basis von $V$.\n   - **Lineare Unabhängigkeit:** Sei $\\sum_{i=1}^m a_i v_i + \\sum_{j=1}^n b_j u_j = 0$.\n     Wende $\\varphi$ auf beide Seiten an:\n     $$0 = \\varphi(0) = \\sum_{i=1}^m a_i \\underbrace{\\varphi(v_i)}_{=0} + \\sum_{j=1}^n b_j \\varphi(u_j) = \\sum_{j=1}^n b_j w_j$$\n     Da $\\{w_1, \\dots, w_n\\}$ linear unabhängig ist, folgt $b_1 = \\dots = b_n = 0$.\n     Damit verbleibt $\\sum_{i=1}^m a_i v_i = 0$. Da $\\{v_1, \\dots, v_m\\}$ eine Basis des Kerns ist, folgt auch $a_1 = \\dots = a_m = 0$. Also ist $B$ linear unabhängig.\n   - **Erzeugendensystem:** Sei $v \\in V$ beliebig. Dann ist $\\varphi(v) \\in \\operatorname{Bild}(\\varphi)$, also existieren Koeffizienten $b_1, \\dots, b_n \\in K$ mit $\\varphi(v) = \\sum_{j=1}^n b_j w_j$.\n     Betrachte den Vektor $\\tilde{v} = v - \\sum_{j=1}^n b_j u_j$. Es gilt:\n     $$\\varphi(\\tilde{v}) = \\varphi(v) - \\sum_{j=1}^n b_j \\varphi(u_j) = \\varphi(v) - \\sum_{j=1}^n b_j w_j = 0$$\n     Folglich ist $\\tilde{v} \\in \\operatorname{Kern}(\\varphi)$, weshalb Skalare $a_1, \\dots, a_m$ existieren mit $\\tilde{v} = \\sum_{i=1}^m a_i v_i$.\n     Daraus folgt $v = \\sum_{i=1}^m a_i v_i + \\sum_{j=1}^n b_j u_j \\in \\operatorname{span}(B)$.\n4. Da $B$ eine Basis von $V$ aus $m + n$ Elementen ist, gilt $\\dim(V) = m + n = \\dim(\\operatorname{Kern}(\\varphi)) + \\dim(\\operatorname{Bild}(\\varphi))$.",
+    "tips_and_pitfalls": "Dieser Beweis ist ein absoluter Standard in mündlichen Prüfungen. Der Schlüsseltrick liegt darin, zuerst die Basis des Bildes ins Urbild zurückzuholen ($u_j$) und dann $v - \\sum b_j u_j \\in \\operatorname{Kern}(\\varphi)$ zu betrachten.",
+    "source": {
+      "protocol_index": 52,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Daniel Matthes"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p52_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 2,
+    "question": "Wie ist die Determinante eines Endomorphismus $\\varphi \\colon V \\to V$ eines endlichdimensionalen Vektorraums definiert? Beweisen Sie, dass diese Definition unabhängig von der Wahl der Basis ist.",
+    "answer": "**1. Definition der Determinante eines Endomorphismus:**\nSei $V$ ein endlichdimensionaler Vektorraum und $\\varphi \\in \\operatorname{End}(V)$. Sei $B$ eine beliebige geordnete Basis von $V$ und $D_B(\\varphi) = [\\varphi]_B^B \\in K^{n \\times n}$ die Darstellungsmatrix von $\\varphi$ bezüglich $B$.\nDie Determinante von $\\varphi$ wird definiert durch:\n$$\\det(\\varphi) = \\det(D_B(\\varphi))$$\n\n**2. Beweis der Basisunabhängigkeit:**\nSei $B'$ eine weitere Basis von $V$ und $S = [\\operatorname{id}_V]_B^{B'} \\in \\mathrm{GL}(n, K)$ die Basiswechselmatrix (Transformationsmatrix) von $B'$ nach $B$.\n1. Nach der Transformationsformel für Darstellungsmatrizen von Endomorphismen gilt:\n   $$D_{B'}(\\varphi) = S^{-1} \\cdot D_B(\\varphi) \\cdot S$$\n   (Die Matrizen $D_{B'}(\\varphi)$ und $D_B(\\varphi)$ sind ähnlich).\n2. Wenden wir die Determinante an und nutzen den **Determinantenmultiplikationssatz** ($\\det(XY) = \\det(X)\\det(Y)$):\n   $$\\begin{aligned} \\det(D_{B'}(\\varphi)) &= \\det(S^{-1} \\cdot D_B(\\varphi) \\cdot S) \\\\ &= \\det(S^{-1}) \\cdot \\det(D_B(\\varphi)) \\cdot \\det(S) \\\\ &= \\frac{1}{\\det(S)} \\cdot \\det(D_B(\\varphi)) \\cdot \\det(S) \\\\ &= \\det(D_B(\\varphi)) \\end{aligned}$$\nSomit ist der Wert $\\det(\\varphi)$ für jede beliebige Basis identisch und wohldefiniert.",
+    "tips_and_pitfalls": "Weil die Determinante invariant unter Ähnlichkeitstransformationen ($S^{-1} A S$) ist, ist sie eine echte geometrische Invariante des Endomorphismus und misst die orientierte Volumenverzerrung unabhängig vom Koordinatensystem.",
+    "source": {
+      "protocol_index": 52,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Daniel Matthes"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p52_q04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Worin besteht der genaue logische Unterschied in den Quantoren zwischen punktweiser und gleichmäßiger Konvergenz einer Funktionenfolge $f_n \\colon D \\to \\mathbb{R}$?",
+    "answer": "**1. Punktweise Konvergenz:**\n$$\\forall x \\in D \\; \\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall n \\ge N \\colon |f_n(x) - f(x)| < \\varepsilon$$\n- **Logische Struktur:** Der Existenzquantor $\\exists N$ steht *nach* dem Allquantor $\\forall x$.\n- **Bedeutung:** Das $N$ darf von $\\varepsilon$ **und** von der konkreten Stelle $x$ abhängen: $N = N(\\varepsilon, x)$. An manchen Punkten $x$ kann die Konvergenz beliebig langsam sein.\n\n**2. Gleichmäßige Konvergenz:**\n$$\\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall x \\in D \\; \\forall n \\ge N \\colon |f_n(x) - f(x)| < \\varepsilon$$\n- **Logische Struktur:** Der Existenzquantor $\\exists N$ steht *vor* dem Allquantor $\\forall x$.\n- **Bedeutung:** Es muss ein einziges, globales $N = N(\\varepsilon)$ existieren, das **simultan für alle** $x \\in D$ ausreicht. Dies ist äquivalent zu $\\lim_{n\\to\\infty} \\|f_n - f\\|_\\infty = \\lim_{n\\to\\infty} \\sup_{x \\in D} |f_n(x) - f(x)| = 0$.\n\n**Wichtige Konsequenzen:**\nAus gleichmäßiger Konvergenz folgt stets punktweise Konvergenz, aber nicht umgekehrt. Gleichmäßige Konvergenz überträgt zentrale analytische Eigenschaften wie Stetigkeit und Integrierbarkeit von den Folgengliedern auf die Grenzfunktion.",
+    "tips_and_pitfalls": "Prüfer prüfen die exakte Quantorenstellung sehr penibel. Wer bei der gleichmäßigen Konvergenz '$\\forall x$' vor '$\\exists N$' schreibt, hat die punktweise Konvergenz definiert.",
+    "source": {
+      "protocol_index": 52,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer",
+        "Prof. Dr. Daniel Matthes"
+      ],
+      "year": 2025
+    }
+  }
+]

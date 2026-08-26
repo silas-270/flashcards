@@ -1,0 +1,110 @@
+[
+  {
+    "id": "proto14_la1_diagonalisierbarkeit_2x2_beispiele",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Untersuchen Sie die Matrizen $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 2 \\end{pmatrix}$ und $B = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ auf Diagonalisierbarkeit über $\\mathbb{R}$.",
+    "answer": "1. **Matrix $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 2 \\end{pmatrix}$:**\n- Da $A$ eine obere Dreiecksmatrix ist, sind die Eigenwerte die Diagonalelemente $\\lambda_1 = 1$ und $\\lambda_2 = 2$.\n- Das charakteristische Polynom $\\chi_A(\\lambda) = (\\lambda - 1)(\\lambda - 2)$ besitzt $2$ paarweise verschiedene reelle Nullstellen.\n- Da eine $2 \\times 2$-Matrix mit $2$ verschiedenen Eigenwerten stets eine Basis aus Eigenvektoren besitzt, ist $A$ **diagonalisierbar**.\n\n2. **Matrix $B = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$:**\n- Das charakteristische Polynom ist $\\chi_B(\\lambda) = (\\lambda - 1)^2$. Es gibt nur einen Eigenwert $\\lambda = 1$ mit algebraischer Vielfachheit $m_a(1) = 2$.\n- Zur Bestimmung der geometrischen Vielfachheit $m_g(1) = \\dim \\ker(B - 1 \\cdot I_2)$ betrachten wir:\n$$B - I_2 = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$$\n- Der Rang ist $\\operatorname{Rang}(B - I_2) = 1$, folglich nach dem Rangsatz:\n$$m_g(1) = 2 - \\operatorname{Rang}(B - I_2) = 2 - 1 = 1$$\n- Da $m_g(1) = 1 < 2 = m_a(1)$, ist $B$ **nicht diagonalisierbar** (sie ist ein nichttrivialer Jordanblock $J_2(1)$).",
+    "tips_and_pitfalls": "Direkt erkennen: Eine echte Dreiecksmatrix mit identischen Diagonalelementen und mindestens einem Nicht-Diagonaleintrag ungleich 0 ist niemals diagonalisierbar, da sie bereits in Jordanform mit Kopplungseins vorliegt.",
+    "source": {
+      "protocol_index": 14,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Gregor Kemper"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto14_la2_spektralsatz_symmetrische_matrix",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Warum ist eine reelle symmetrische Matrix wie $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 5 \\\\ 3 & 5 & 6 \\end{pmatrix}$ garantiert diagonalisierbar, und welche besonderen Eigenschaften hat die Transformationsmatrix?",
+    "answer": "1. **Spektralsatz für reelle symmetrische Matrizen:**\nJede reelle symmetrische Matrix $A = A^T \\in \\mathbb{R}^{n \\times n}$ ist bezüglich des Standardskalarprodukts $\\langle v, w \\rangle = v^T w$ ein selbstadjungierter Endomorphismus, denn:\n$$\\langle v, Aw \\rangle = v^T A w = (A^T v)^T w = (Av)^T w = \\langle Av, w \\rangle$$\nNach dem **Spektralsatz** gilt:\n- Alle Eigenwerte von $A$ sind reell.\n- Das charakteristische Polynom zerfällt über $\\mathbb{R}$ vollständig in Linearfaktoren.\n- Eigenvektoren zu verschiedenen Eigenwerten stehen paarweise orthogonal aufeinander.\n- $\\mathbb{R}^n$ besitzt eine **Orthonormalbasis** aus Eigenvektoren von $A$.\n\n2. **Eigenschaften der Transformationsmatrix:**\n- Es existiert eine **orthogonale Transformationsmatrix** $Q \\in O(n)$ (d.h. $Q^T = Q^{-1}$), deren Spalten eine Orthonormalbasis aus Eigenvektoren bilden, sodass:\n$$Q^T A Q = D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$$\n- **Nichteindeutigkeit:** Die Matrix $Q$ ist nicht eindeutig. Eigenvektoren können mit $\\pm 1$ multipliziert werden, in mehrdimensionalen Eigenräumen kann jede beliebige Orthonormalbasis gewählt werden, und die Spaltenreihenfolge kann permutiert werden.",
+    "tips_and_pitfalls": "Wichtiger Punkt: Bei symmetrischen Matrizen ist die Transformationsmatrix $Q$ nicht nur invertierbar, sondern *orthogonal* ($Q^{-1} = Q^T$). Bei der Frage nach Eindeutigkeit nicht vorschnell 'ja' sagen – Vorzeichen und Spaltenreihenfolge sind frei wählbar.",
+    "source": {
+      "protocol_index": 14,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Gregor Kemper"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto14_la1_ableitungsoperator_eigenwerte",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Bestimmen Sie alle Eigenwerte und die zugehörigen Eigenräume des linearen Ableitungsoperators $\\varphi: C^\\infty(\\mathbb{R}) \\to C^\\infty(\\mathbb{R}), \\; f \\mapsto f'$.",
+    "answer": "1. **Eigenwertgleichung aufstellen:**\nEin Skalar $\\lambda \\in \\mathbb{R}$ (bzw. $\\mathbb{C}$) ist ein Eigenwert von $\\varphi$, wenn eine Funktion $f \\in C^\\infty(\\mathbb{R})$ mit $f \\not\\equiv 0$ existiert, sodass:\n$$\\varphi(f) = \\lambda f \\iff f'(x) = \\lambda f(x) \\quad \\text{für alle } x \\in \\mathbb{R}$$\n\n2. **Lösung der Differentialgleichung:**\nDies ist eine lineare homogene gewöhnliche Differentialgleichung 1. Ordnung mit konstanten Koeffizienten.\nIhre allgemeine Lösung lautet:\n$$f(x) = c \\cdot e^{\\lambda x} \\quad \\text{mit } c \\in \\mathbb{R}$$\n\n3. **Schlussfolgerung für Eigenwerte und Eigenräume:**\n- Da für **jedes** beliebige $\\lambda \\in \\mathbb{R}$ die Funktion $f_\\lambda(x) = e^{\\lambda x}$ unendlich oft differenzierbar ($C^\\infty$) und nicht die Nullfunktion ist ($c \\neq 0$), ist **jedes $\\lambda \\in \\mathbb{R}$ ein Eigenwert** von $\\varphi$.\n- Das Spektrum von $\\varphi$ ist somit ganz $\\mathbb{R}$ (bzw. $\\mathbb{C}$).\n- Der zugehörige Eigenraum ist 1-dimensional:\n$$E_\\varphi(\\lambda) = \\operatorname{span}\\{x \\mapsto e^{\\lambda x}\\}$$",
+    "tips_and_pitfalls": "Klassisches Beispiel für unendlichdimensionale Vektorräume: Hier gibt es überabzählbar viele Eigenwerte. Die Eigenfunktionen des Ableitungsoperators sind genau die Exponentialfunktionen.",
+    "source": {
+      "protocol_index": 14,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Gregor Kemper"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto14_la2_skalarprodukt_stetige_funktionen_definitheit",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 2,
+    "question": "Wie ist das Standard-Skalarprodukt auf dem Raum $C([a, b])$ definiert, und wie beweist man dessen positive Definitheit?",
+    "answer": "1. **Definition des $L^2$-Skalarprodukts:**\nFür Funktionen $f, g \\in C([a, b])$ ist das Skalarprodukt definiert durch:\n$$\\langle f, g \\rangle = \\int_a^b f(x) g(x) \\, dx$$\n\n2. **Beweis der positiven Definitheit:**\nZu zeigen sind zwei Aussagen für alle $f \\in C([a, b])$:\n- **Positivität:** $\\langle f, f \\rangle = \\int_a^b f(x)^2 \\, dx \\ge 0$, da $f(x)^2 \\ge 0$ für alle $x \\in [a, b]$.\n- **Definitheit:** $\\langle f, f \\rangle = 0 \\implies f \\equiv 0$.\n  *Beweis per Widerspruch:* Angenommen, $\\langle f, f \\rangle = 0$, aber $f \\not\\equiv 0$.\n  Dann existiert ein Punkt $x_0 \\in [a, b]$ mit $f(x_0) \\neq 0$, also $f(x_0)^2 = c > 0$.\n  Da $f$ stetig ist, ist auch $x \\mapsto f(x)^2$ stetig.\n  Nach der Definition der Stetigkeit existiert ein $\\delta > 0$, sodass für alle $x \\in I_\\delta := [a, b] \\cap [x_0 - \\delta, x_0 + \\delta]$ gilt:\n  $$f(x)^2 \\ge \\frac{c}{2} > 0$$\n  Sei $\\ell := \\operatorname{Länge}(I_\\delta) > 0$. Dann lässt sich das Integral nach unten abschätzen:\n  $$\\langle f, f \\rangle = \\int_a^b f(x)^2 \\, dx \\ge \\int_{I_\\delta} f(x)^2 \\, dx \\ge \\int_{I_\\delta} \\frac{c}{2} \\, dx = \\frac{c}{2} \\cdot \\ell > 0$$\n  Dies steht im Widerspruch zur Voraussetzung $\\langle f, f \\rangle = 0$.\n  Folglich muss $f(x) = 0$ für alle $x \\in [a, b]$ gelten.",
+    "tips_and_pitfalls": "Kritischer Punkt: Die Stetigkeit von $f$ ist zwingend erforderlich für die Definitheit! Auf dem Raum der Regelfunktionen ist dieses Integral keine Norm/Skalarprodukt, da eine Funktion, die nur in einem Punkt $\\neq 0$ ist, Integral 0 hat.",
+    "source": {
+      "protocol_index": 14,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Gregor Kemper"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto14_ana1_zwischenwertsatz_fixpunkt_exp",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Zeigen Sie mithilfe des Zwischenwertsatzes, dass die Gleichung $e^{-x} = x$ mindestens eine reelle Lösung im Intervall $[0, 1]$ besitzt. Warum gilt diese Aussage über $\\mathbb{Q}$ im Allgemeinen nicht?",
+    "answer": "1. **Definition der Hilfsfunktion:**\nDefiniere $f: [0, 1] \\to \\mathbb{R}$ durch $f(x) = e^{-x} - x$.\n\n2. **Stetigkeit:**\nDie Exponentialfunktion $x \\mapsto e^{-x}$ ist als Potenzreihe mit Konvergenzradius $\\infty$ auf ganz $\\mathbb{R}$ stetig. Die Identität $x \\mapsto x$ ist stetig. Als Differenz stetiger Funktionen ist $f$ auf $[0, 1]$ stetig.\n\n3. **Vorzeichenwechsel an den Intervallgrenzen:**\n- $f(0) = e^0 - 0 = 1 > 0$\n- $f(1) = e^{-1} - 1 = \\frac{1}{e} - 1 < 0$ (da $e > 1 \\implies \\frac{1}{e} < 1$)\n\n4. **Anwendung des Zwischenwertsatzes:**\nDa $f$ stetig auf dem zusammenhängenden Intervall $[0, 1]$ ist und $f(1) < 0 < f(0)$, existiert nach dem Zwischenwertsatz ein $\\xi \\in (0, 1)$ mit:\n$$f(\\xi) = 0 \\iff e^{-\\xi} = \\xi$$\n\n5. **Warum das über $\\mathbb{Q}$ scheitert:**\nDer Zwischenwertsatz erfordert die topologische Zusammenhängigkeit und Vollständigkeit von $\\mathbb{R}$. Der Körper $\\mathbb{Q}$ ist nicht vollständig und besitzt „Lücken“ (ist total unzusammenhängend). Eine stetige Funktion kann das Vorzeichen auf $\\mathbb{Q}$ wechseln, ohne eine rationale Nullstelle zu besitzen (z.B. $g(x) = x^2 - 2$ auf $\\mathbb{Q}$ zwischen $1$ und $2$).",
+    "tips_and_pitfalls": "Klassische Prüfungsfrage von Prof. Friesecke. Immer die Voraussetzungen des ZWS explizit nennen: (1) abgeschlossenes Intervall, (2) Stetigkeit, (3) Vorzeichenwechsel.",
+    "source": {
+      "protocol_index": 14,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Gregor Kemper"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto14_ana2_dgl_system_matrixexponential",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 1,
+    "question": "Wie lautet die Lösung des linearen Anfangswertproblems $y'(t) = A y(t)$ mit $y(0) = y_0$ für eine konstante Matrix $A \\in \\mathbb{R}^{n \\times n}$, und wie ist das Matrixexponential $e^{tA}$ definiert?",
+    "answer": "1. **Definition des Matrixexponentials:**\nFür eine Matrix $M \\in \\mathbb{R}^{n \\times n}$ ist $e^M$ definiert durch die Matrix-Potenzreihe:\n$$e^M = \\sum_{k=0}^\\infty \\frac{1}{k!} M^k = I_n + M + \\frac{1}{2!} M^2 + \\frac{1}{3!} M^3 + \\dots$$\nDiese Reihe konvergiert für jede Matrix $M$ absolut und gleichmäßig auf kompakten Teilmengen.\n\n2. **Lösung des Anfangswertproblems:**\nDas lineare homogene System $y'(t) = A y(t)$ mit $y(0) = y_0 \\in \\mathbb{R}^n$ besitzt die eindeutige Lösung:\n$$y(t) = e^{tA} y_0$$\n\n3. **Begründung:**\nDurch gliedweises Differenzieren der Potenzreihe bzgl. $t$ erhält man:\n$$\\frac{d}{dt} e^{tA} = \\frac{d}{dt} \\left( \\sum_{k=0}^\\infty \\frac{t^k}{k!} A^k \\right) = \\sum_{k=1}^\\infty \\frac{k t^{k-1}}{k!} A^k = A \\sum_{k=1}^\\infty \\frac{t^{k-1}}{(k-1)!} A^{k-1} = A e^{tA}$$\nDamit ist $y'(t) = \\frac{d}{dt}(e^{tA} y_0) = A e^{tA} y_0 = A y(t)$.\nFür $t = 0$ gilt $y(0) = e^0 y_0 = I_n y_0 = y_0$.\n\n4. **Fundamentalsystem:**\nDie Spalten der Matrix $e^{tA} \\in \\mathbb{R}^{n \\times n}$ bilden eine Basis des $n$-dimensionalen Lösungsraums der Differentialgleichung.",
+    "tips_and_pitfalls": "Reihenfolge bei der Multiplikation beachten: Es heißt $e^{tA} y_0$ (Matrix mal Vektor), nicht $y_0 e^{tA}$.",
+    "source": {
+      "protocol_index": 14,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Gregor Kemper"
+      ],
+      "year": 2022
+    }
+  }
+]

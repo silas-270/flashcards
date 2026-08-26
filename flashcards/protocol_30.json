@@ -1,0 +1,110 @@
+[
+  {
+    "id": "p30_q01",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 2,
+    "question": "Sei $f \\colon \\mathbb{R} \\to \\mathbb{R}$ stetig und beschränkt. Berechnen Sie die Ableitung $F'(x)$ der Funktion $F(x) = \\int_{-\\sin^2(x)}^{2-\\sin^2(x)} f(y - \\cos^2(x)) \\, \\mathrm{d}y$.",
+    "answer": "**Berechnung:**\n1. **Substitution:** Wir führen im Integral die Substitution $u = y - \\cos^2(x)$ durch. Da bezüglich $y$ integriert wird, gilt $\\mathrm{d}u = \\mathrm{d}y$.\n2. **Transformierte Integrationsgrenzen:**\n- Untere Grenze: $u_{\\text{unten}} = -\\sin^2(x) - \\cos^2(x) = -(\\sin^2(x) + \\cos^2(x)) = -1$.\n- Obere Grenze: $u_{\\text{oben}} = (2 - \\sin^2(x)) - \\cos^2(x) = 2 - (\\sin^2(x) + \\cos^2(x)) = 2 - 1 = 1$.\n3. **Umschreiben des Integrals:**\nDamit ergibt sich für jedes $x \\in \\mathbb{R}$:\n$$F(x) = \\int_{-1}^1 f(u) \\, \\mathrm{d}u$$\n4. **Ableitung:**\nDer Wert des Integrals $\\int_{-1}^1 f(u) \\, \\mathrm{d}u$ ist eine von $x$ völlig unabhängige reelle Konstante $C$. Die Ableitung einer Konstanten ist null:\n$$F'(x) = 0 \\quad \\forall x \\in \\mathbb{R}$$",
+    "tips_and_pitfalls": "Häufige Prüfungsfalle: Prüflinge versuchen oft voreilig, die Leibniz-Regel für Parameterintegrale und die Kettenregel auf die variablen Grenzen und den Integranden anzuwenden. Das führt zu langen Rechnungen mit Additionstheoremen. Ein kurzer Blick auf die Substitution $u = y - \\cos^2(x)$ zeigt sofort, dass das Integral konstant ist.",
+    "source": {
+      "protocol_index": 30,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Boris Vexler"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p30_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Sei $g \\in C_b^2(\\mathbb{R})$ mit $g'(0) = 1$ und $a \\in \\mathbb{R}^n \\setminus \\{0\\}$ ein fester Vektor. Definiere $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$ durch $f(x) = g(\\langle x, a \\rangle)$. Zeigen Sie, dass $f$ in allen Richtungen orthogonal zu $a$ konstant ist, und bestimmen Sie $a$ anhand der ersten Ableitung von $f$ im Nullpunkt.",
+    "answer": "1. **Konstanz in orthogonalen Richtungen:**\nSei $v \\in \\mathbb{R}^n$ orthogonal zu $a$, d.h. $\\langle v, a \\rangle = 0$. Für einen beliebigen Punkt $x \\in \\mathbb{R}^n$ und jeden Parameter $t \\in \\mathbb{R}$ gilt:\n$$f(x + tv) = g(\\langle x + tv, a \\rangle) = g(\\langle x, a \\rangle + t\\langle v, a \\rangle) = g(\\langle x, a \\rangle + 0) = g(\\langle x, a \\rangle) = f(x)$$\nFolglich ist $f$ entlang jeder Geraden parallel zu $v$ konstant (insbesondere ist die Richtungsableitung $\\partial_v f(x) = 0$).\n\n2. **Bestimmung von $a$ über den Gradienten im Ursprung:**\n- Nach der mehrdimensionalen Kettenregel ist das totale Differential bzw. der Gradient von $f(x) = g(\\langle x, a \\rangle)$ gegeben durch:\n$$\\nabla f(x) = g'(\\langle x, a \\rangle) \\cdot \\nabla (\\langle x, a \\rangle) = g'(\\langle x, a \\rangle) \\cdot a$$\n- An der Stelle $x = 0$ gilt $\\langle 0, a \\rangle = 0$. Wegen der Voraussetzung $g'(0) = 1$ folgt:\n$$\\nabla f(0) = g'(0) \\cdot a = 1 \\cdot a = a$$\n- Somit lässt sich der Vektor $a$ exakt als der Gradient von $f$ im Ursprung bestimmen: $a = \\nabla f(0) = \\left( \\frac{\\partial f}{\\partial x_1}(0), \\dots, \\frac{\\partial f}{\\partial x_n}(0) \\right)^T$.",
+    "tips_and_pitfalls": "Präzise Notation: Achten Sie darauf, $\\nabla f(x) \\in \\mathbb{R}^n$ als Gradientenvektor zu schreiben und die Kettenregel $\\nabla(g(h(x))) = g'(h(x)) \\nabla h(x)$ für die lineare Funktion $h(x) = \\langle x, a \\rangle$ mit $\\nabla h(x) = a$ korrekt anzuwenden.",
+    "source": {
+      "protocol_index": 30,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Boris Vexler"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p30_q03",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Wie hängen die Begriffe stetige Differenzierbarkeit ($C^1$) und Lipschitz-Stetigkeit zusammen? Gilt eine der Implikationen allgemein oder unter Zusatzvoraussetzungen (z.B. auf kompakten Intervallen)?",
+    "answer": "Allgemein impliziert weder $C^1$ die Lipschitz-Stetigkeit noch umgekehrt:\n\n1. **Lipschitz-Stetigkeit $\\not\\implies$ Differenzierbarkeit:**\nDie Betragsfunktion $f(x) = |x|$ auf $[-1, 1]$ ist Lipschitz-stetig mit Lipschitz-Konstante $L = 1$, da $||x| - |y|| \\le |x - y|$. Sie ist jedoch an der Stelle $x = 0$ nicht differenzierbar.\n\n2. **$C^1 \\not\\implies$ (globale) Lipschitz-Stetigkeit:**\nDie Funktion $f(x) = x^2$ ist auf $\\mathbb{R}$ stetig differenzierbar ($f'(x) = 2x$), aber nicht global Lipschitz-stetig, da $\\frac{|f(x) - f(0)|}{|x - 0|} = |x| \\to \\infty$ für $x \\to \\infty$ unbeschränkt ist.\n\n3. **Spezialfall auf kompakten Intervallen ($C^1([a, b]) \\implies$ Lipschitz):**\nIst $I = [a, b]$ ein kompaktes Intervall und $f \\in C^1([a, b])$, so ist die Ableitung $f'$ stetig auf einer kompakten Menge. Nach dem Satz von Weierstraß nimmt $|f'|$ ein Maximum an:\n$$L := \\max_{x \\in [a, b]} |f'(x)| < \\infty$$\nNach dem Mittelwertsatz der Differentialrechnung existiert für alle $x, y \\in [a, b]$ ein $\\xi$ zwischen $x$ und $y$ mit:\n$$|f(x) - f(y)| = |f'(\\xi)| \\cdot |x - y| \\le L \\cdot |x - y|$$\nFolglich ist jede $C^1$-Funktion auf einem kompakten Intervall Lipschitz-stetig.",
+    "tips_and_pitfalls": "Wichtig ist die Unterscheidung zwischen *lokaler* und *globaler* Lipschitz-Stetigkeit: Jede $C^1$-Funktion ist stets *lokal* Lipschitz-stetig, aber global nur dann, wenn ihre Ableitung auf dem gesamten Definitionsbereich beschränkt ist.",
+    "source": {
+      "protocol_index": 30,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Boris Vexler"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p30_q04",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Entscheiden Sie mit Begründung, ob die Menge $M = \\left\\{ x \\in \\mathbb{R}^n \\;\\middle|\\; -\\frac{1}{2} < \\sin\\left(\\sum_{i=1}^n x_i\\right) < \\frac{1}{2} \\right\\}$ in $\\mathbb{R}^n$ offen oder abgeschlossen ist.",
+    "answer": "Die Menge $M$ ist **offen** in $\\mathbb{R}^n$.\n\n**Beweis über das Urbild offener Mengen:**\n1. Die Koordinaten-Summenfunktion $s \\colon \\mathbb{R}^n \\to \\mathbb{R}, x \\mapsto \\sum_{i=1}^n x_i$ ist linear und somit stetig.\n2. Die Sinusfunktion $\\sin \\colon \\mathbb{R} \\to \\mathbb{R}$ ist stetig.\n3. Folglich ist die Komposition $h \\colon \\mathbb{R}^n \\to \\mathbb{R}$ mit $h(x) = \\sin\\left(\\sum_{i=1}^n x_i\\right)$ als Hintereinanderausführung stetiger Funktionen stetig auf $\\mathbb{R}^n$.\n4. Das offene Intervall $U = \\left(-\\frac{1}{2}, \\frac{1}{2}\\right) \\subset \\mathbb{R}$ ist eine offene Teilmenge von $\\mathbb{R}$.\n5. Die Menge $M$ ist genau das Urbild von $U$ unter der stetigen Funktion $h$:\n$$M = h^{-1}(U) = \\left\\{ x \\in \\mathbb{R}^n \\mid h(x) \\in \\left(-\\frac{1}{2}, \\frac{1}{2}\\right) \\right\\}$$\n6. Nach dem topologischen Stetigkeitskriterium ist das Urbild einer offenen Menge unter einer stetigen Abbildung stets **offen**. Somit ist $M$ offen in $\\mathbb{R}^n$.",
+    "tips_and_pitfalls": "Prüfungstipp: Argumentieren Sie bei Mengen, die durch strikte Ungleichungen stetiger Funktionen definiert sind ($f(x) < c$ oder $a < f(x) < b$), immer über Urbilder offener Intervalle $f^{-1}((a, b))$. Bei nicht-strikten Ungleichungen ($\\le$) sind die Mengen Urbilder abgeschlossener Intervalle und somit abgeschlossen.",
+    "source": {
+      "protocol_index": 30,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Boris Vexler"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p30_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Besitzt jede reelle quadratische Matrix $A \\in \\mathbb{R}^{n \\times n}$ reelle Eigenwerte? Wie verhält sich dies im Komplexen ($A \\in \\mathbb{C}^{n \\times n}$)?",
+    "answer": "**1. Reeller Fall ($\\mathbb{R}$):**\nNein, nicht jede reelle Matrix besitzt reelle Eigenwerte.\n- *Gegenbeispiel:* Die Drehmatrix um $90^\\circ$ im $\\mathbb{R}^2$:\n$$D_{\\pi/2} = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$$\nIhr charakteristisches Polynom lautet $\\chi(X) = \\det\\begin{pmatrix} X & 1 \\\\ -1 & X \\end{pmatrix} = X^2 + 1$. Da $X^2 + 1 = 0$ keine reelle Lösung besitzt ($X = \\pm i$), hat $D_{\\pi/2}$ keine reellen Eigenwerte.\n*(Hinweis: Für ungerades $n$ besitzt jede Matrix $A \\in \\mathbb{R}^{n \\times n}$ nach dem Zwischenwertsatz mindestens einen reellen Eigenwert, da reelle Polynome ungeraden Grades stets mindestens eine reelle Nullstelle haben.)*\n\n**2. Komplexer Fall ($\\mathbb{C}$):**\nJa, jede komplexe Matrix $A \\in \\mathbb{C}^{n \\times n}$ mit $n \\ge 1$ besitzt mindestens einen komplexen Eigenwert.\n- *Begründung:* Nach dem **Fundamentalsatz der Algebra** ist der Körper $\\mathbb{C}$ algebraisch abgeschlossen. Das charakteristische Polynom $\\chi_A(X) \\in \\mathbb{C}[X]$ vom Grad $n \\ge 1$ zerfällt stets vollständig in Linearfaktoren und besitzt somit genau $n$ Nullstellen (mit Vielfachheiten gezählt) in $\\mathbb{C}$.",
+    "tips_and_pitfalls": "Immer parat haben: Über $\\mathbb{R}$ treten komplexe Eigenwerte reeller Matrizen stets in konjugiert-komplexen Paaren $(\\lambda, \\overline{\\lambda})$ auf. Daher ist die Anzahl nicht-reeller Eigenwerte reeller Matrizen immer gerade.",
+    "source": {
+      "protocol_index": 30,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Boris Vexler"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p30_q06",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Sei $A \\in \\mathbb{R}^{n \\times n}$ eine reelle symmetrische, positiv definite Matrix. Beweisen Sie mithilfe des Spektralsatzes, dass eine Konstante $\\mu > 0$ existiert, sodass für alle $x \\in \\mathbb{R}^n$ gilt: $x^T A x \\ge \\mu \\|x\\|^2$.",
+    "answer": "**Beweis:**\n1. **Anwendung des Spektralsatzes:**\nDa $A = A^T$ reell symmetrisch ist, existiert nach dem Spektralsatz eine Orthonormalbasis $(v_1, \\dots, v_n)$ von $\\mathbb{R}^n$ aus Eigenvektoren von $A$ zu reellen Eigenwerten $\\lambda_1, \\dots, \\lambda_n$.\n\n2. **Positivität der Eigenwerte:**\nDa $A$ positiv definit ist ($v_i^T A v_i > 0$ für $v_i \\neq 0$), gilt $\\lambda_i > 0$ für alle $i = 1, \\dots, n$.\n\n3. **Wahl der Konstanten $\\mu$:**\nWähle $\\mu := \\min\\{\\lambda_1, \\dots, \\lambda_n\\} > 0$ als kleinsten Eigenwert von $A$.\n\n4. **Basiszerlegung:**\nJeder Vektor $x \\in \\mathbb{R}^n$ lässt sich darstellen als $x = \\sum_{i=1}^n c_i v_i$ mit $c_i = \\langle x, v_i \\rangle$. Da die Basis orthonormal ist, gilt $\\|x\\|^2 = \\sum_{i=1}^n c_i^2$.\n\n5. **Abschätzung der quadratischen Form:**\nWegen $A v_i = \\lambda_i v_i$ und $\\langle v_i, v_j \\rangle = \\delta_{ij}$ gilt:\n$$x^T A x = \\langle x, Ax \\rangle = \\left\\langle \\sum_{i=1}^n c_i v_i, \\sum_{j=1}^n c_j \\lambda_j v_j \\right\\rangle = \\sum_{i=1}^n \\lambda_i c_i^2$$\nDa $\\lambda_i \\ge \\mu > 0$ für alle $i$, folgt:\n$$x^T A x = \\sum_{i=1}^n \\lambda_i c_i^2 \\ge \\mu \\sum_{i=1}^n c_i^2 = \\mu \\|x\\|^2$$",
+    "tips_and_pitfalls": "Diese Abschätzung beschreibt die **Koerzivität** (Elliptizität) der symmetrischen Bilinearform. Das Verhältnis $\\frac{x^T A x}{\\|x\\|^2}$ ist der Rayleigh-Quotient, dessen Minimalwert exakt der kleinste Eigenwert $\\lambda_{\\min}(A) = \\mu$ ist.",
+    "source": {
+      "protocol_index": 30,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Boris Vexler"
+      ],
+      "year": 2023
+    }
+  }
+]

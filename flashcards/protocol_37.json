@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p37_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Warum sind die Eigenwerte einer reellen Matrix $A \\in \\mathbb{R}^{n \\times n}$ genau die Nullstellen ihres charakteristischen Polynoms $\\chi_A(x) = \\det(x I_n - A)$?",
+    "answer": "Ein Skalar $\\lambda \\in \\mathbb{R}$ (bzw. $\\mathbb{C}$) ist per Definition ein Eigenwert von $A$, falls ein Vektor $v \\neq 0$ existiert mit:\n$$Av = \\lambda v \\iff \\lambda v - Av = 0 \\iff (\\lambda I_n - A)v = 0$$\nDies bedeutet, dass das homogene lineare Gleichungssystem $(\\lambda I_n - A)v = 0$ eine nichttriviale Lösung $v \\neq 0$ besitzt, der Eigenraum $E_\\lambda = \\ker(\\lambda I_n - A)$ also nicht nur aus dem Nullvektor besteht ($E_\\lambda \\neq \\{0\\}$).\n\nEine quadratische Matrix $(\\lambda I_n - A)$ besitzt genau dann einen nichttrivialen Kern, wenn sie nicht invertierbar ist. Dies ist nach der Determinantentheorie äquivalent dazu, dass ihre Determinante verschwindet:\n$$\\det(\\lambda I_n - A) = 0$$\nDa das charakteristische Polynom definiert ist als $\\chi_A(x) = \\det(x I_n - A)$, ist dies genau dann erfüllt, wenn $\\chi_A(\\lambda) = 0$, $\\lambda$ also eine Nullstelle von $\\chi_A$ ist.",
+    "tips_and_pitfalls": "Klassische Äquivalenzkette in der mündlichen Prüfung parat haben: $Av = \\lambda v \\ (v \\neq 0) \\iff \\ker(\\lambda I_n - A) \\neq \\{0\\} \\iff \\lambda I_n - A \\text{ nicht invertierbar} \\iff \\det(\\lambda I_n - A) = 0$.",
+    "source": {
+      "protocol_index": 37,
+      "examiners": [
+        "Prof. Dr. Christian Liedtke",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p37_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Bestimmen Sie für die Matrix $A = \\begin{pmatrix} 5 & 3 \\\\ 0 & 5 \\end{pmatrix}$ das charakteristische Polynom, die Eigenwerte, den Eigenraum zum Eigenwert 5 sowie die algebraische und geometrische Vielfachheit.",
+    "answer": "**1. Charakteristisches Polynom und Eigenwerte:**\n$$\\chi_A(x) = \\det(x I_2 - A) = \\det\\begin{pmatrix} x-5 & -3 \\\\ 0 & x-5 \\end{pmatrix} = (x-5)^2$$\nDer einzige Eigenwert ist $\\lambda = 5$ mit algebraischer Vielfachheit $m_a(5) = 2$.\n\n**2. Eigenraum und geometrische Vielfachheit:**\nDer Eigenraum $E_5$ ist der Kern der charakteristischen Matrix:\n$$E_5 = \\ker(5 I_2 - A) = \\ker\\begin{pmatrix} 0 & -3 \\\\ 0 & 0 \\end{pmatrix}$$\nDas zugehörige LGS lautet $-3 v_2 = 0 \\implies v_2 = 0$, während $v_1 \\in \\mathbb{R}$ beliebig frei wählbar ist. Somit ist:\n$$E_5 = \\operatorname{span}\\left\\{ \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix} \\right\\}$$\nDie geometrische Vielfachheit ist $m_g(5) = \\dim(E_5) = 2 - \\operatorname{rang}\\begin{pmatrix} 0 & -3 \\\\ 0 & 0 \\end{pmatrix} = 2 - 1 = 1$.\nDa $m_g(5) = 1 < 2 = m_a(5)$, ist $A$ **nicht diagonalisierbar**.",
+    "tips_and_pitfalls": "Der Eigenraum $E_\\lambda$ enthält per Definition auch den Nullvektor (um ein Vektorunterraum zu sein). Ein Eigenvektor hingegen muss per Definition von Null verschieden sein ($v \\in E_\\lambda \\setminus \\{0\\}$).",
+    "source": {
+      "protocol_index": 37,
+      "examiners": [
+        "Prof. Dr. Christian Liedtke",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p37_q03",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Formulieren Sie das Quotientenkriterium für unendliche Reihen $\\sum_{n=0}^\\infty a_n$ ($a_n \\neq 0$). Warum reicht die Bedingung $|\\frac{a_{n+1}}{a_n}| < 1$ für alle $n \\in \\mathbb{N}$ nicht aus, um Konvergenz zu folgern?",
+    "answer": "**Quotientenkriterium:**\nSei $\\sum_{n=0}^\\infty a_n$ eine Reihe mit $a_n \\neq 0$ für fast alle $n$.\n1. **Konvergenz:** Existiert ein $q < 1$ und ein $N \\in \\mathbb{N}$, sodass für alle $n \\ge N$ gilt:\n$$\\left|\\frac{a_{n+1}}{a_n}\\right| \\le q < 1$$\nso konvergiert die Reihe $\\sum_{n=0}^\\infty a_n$ **absolut**.\n2. **Divergenz:** Gilt ab einem Index $N$ stets $\\left|\\frac{a_{n+1}}{a_n}\\right| \\ge 1$, so divergiert die Reihe.\n\n**Warum reicht $\\left|\\frac{a_{n+1}}{a_n}\\right| < 1$ nicht aus?**\nIm Konvergenzbeweis konstruiert man eine geometrische Reihe $\\sum q^n$ als konvergente Majorante. Dies erfordert ein festes, von $n$ unabhängiges $q < 1$.\nStrebt der Quotient $\\left|\\frac{a_{n+1}}{a_n}\\right|$ für $n \\to \\infty$ gegen 1, so lässt sich keine solche geometrische Majorante finden.\n*Standardgegenbeispiel:* Die **harmonische Reihe** $\\sum_{n=1}^\\infty \\frac{1}{n}$ erfüllt:\n$$\\left|\\frac{a_{n+1}}{a_n}\\right| = \\frac{n}{n+1} = 1 - \\frac{1}{n+1} < 1 \\quad \\forall n \\in \\mathbb{N}$$\nDennoch divergiert die harmonische Reihe bestimmt gegen $+\\infty$.",
+    "tips_and_pitfalls": "Häufige Prüfungsfalle: Die Bedingung $\\lim_{n \\to \\infty} |\\frac{a_{n+1}}{a_n}| = 1$ ist ein Zweifelsfall – hier liefert das Quotientenkriterium keinerlei Aussage (z.B. konvergiert $\\sum 1/n^2$, während $\\sum 1/n$ divergiert, obwohl beide Grenzwerte 1 sind).",
+    "source": {
+      "protocol_index": 37,
+      "examiners": [
+        "Prof. Dr. Christian Liedtke",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p37_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Wie berechnet man das Matrixexponential $\\exp(J)$ einer Jordan-Matrix $J = \\begin{pmatrix} 5 & 0 \\\\ 1 & 5 \\end{pmatrix}$ mittels Zerlegung in Diagonal- und Nilpotentanteil $J = D + N$?",
+    "answer": "Man zerlegt $J = D + N$ in eine Diagonalmatrix $D$ und eine nilpotente Matrix $N$:\n$$D = \\begin{pmatrix} 5 & 0 \\\\ 0 & 5 \\end{pmatrix} = 5 I_2, \\quad N = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$$\nDa $D = 5 I_2$ mit jeder Matrix kommutiert ($DN = ND$), gilt nach der Funktionalgleichung:\n$$\\exp(J) = \\exp(D + N) = \\exp(D) \\cdot \\exp(N)$$\n\n**1. Matrixexponential von $D$:**\n$$\\exp(D) = \\exp(5 I_2) = e^5 I_2 = \\begin{pmatrix} e^5 & 0 \\\\ 0 & e^5 \\end{pmatrix}$$\n\n**2. Matrixexponential von $N$:**\nWegen $N^2 = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix} \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix} = \\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix} = 0$ bricht die Potenzreihe nach $k=1$ ab:\n$$\\exp(N) = I_2 + N = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} + \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix}$$\n\n**3. Gesamtprodukt:**\n$$\\exp(J) = \\begin{pmatrix} e^5 & 0 \\\\ 0 & e^5 \\end{pmatrix} \\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix} = \\begin{pmatrix} e^5 & 0 \\\\ e^5 & e^5 \\end{pmatrix} = e^5 \\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix}$$",
+    "tips_and_pitfalls": "Für allgemeine ähnliche Matrizen $A = S J S^{-1}$ gilt $\\exp(A) = S \\exp(J) S^{-1}$. Das Zurückführen auf die Jordan-Normalform ist die analytische Standardmethode zur Berechnung von $\\exp(A)$.",
+    "source": {
+      "protocol_index": 37,
+      "examiners": [
+        "Prof. Dr. Christian Liedtke",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p37_q05",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Wie lautet die $\\varepsilon$-$\\delta$-Definition der Stetigkeit für eine Funktion $f \\colon \\mathbb{R}^2 \\to \\mathbb{R}$ in einem Punkt $(x_0, y_0)$, und wie lautet die äquivalente topologische Charakterisierung stetiger Funktionen?",
+    "answer": "**1. $\\varepsilon$-$\\delta$-Definition:**\nEine Funktion $f \\colon \\mathbb{R}^2 \\to \\mathbb{R}$ heißt stetig im Punkt $p_0 = (x_0, y_0) \\in \\mathbb{R}^2$, wenn gilt:\n$$\\forall \\varepsilon > 0 \\; \\exists \\delta > 0 \\; \\forall p = (x, y) \\in \\mathbb{R}^2 \\colon \\|p - p_0\\| < \\delta \\implies |f(p) - f(p_0)| < \\varepsilon$$\n(wobei $\\|\\cdot\\|$ eine beliebige Norm auf $\\mathbb{R}^2$ ist, z.B. die euklidische Norm $\\|(x, y) - (x_0, y_0)\\| = \\sqrt{(x - x_0)^2 + (y - y_0)^2}$).\n\n**2. Topologische Charakterisierung (Globale Stetigkeit):**\nEine Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}^m$ (bzw. zwischen allgemeinen topologischen Räumen $X \\to Y$) ist genau dann auf ganz $\\mathbb{R}^n$ stetig, wenn das **Urbild jeder offenen Menge wieder offen ist**:\n$$\\forall U \\subseteq \\mathbb{R}^m \\text{ offen } \\implies f^{-1}(U) \\subseteq \\mathbb{R}^n \\text{ offen}$$\n(Äquivalent: Das Urbild jeder abgeschlossenen Menge ist abgeschlossen).",
+    "tips_and_pitfalls": "Prüfungsfalle: Stetigkeit bedeutet 'Urbilder offener Mengen sind offen', NICHT 'Bilder offener Mengen sind offen'. Ein einfaches Gegenbeispiel ist $f(x) = x^2$: Das Bild des offenen Intervalls $(-1, 1)$ ist $[0, 1)$, was weder offen noch abgeschlossen in $\\mathbb{R}$ ist.",
+    "source": {
+      "protocol_index": 37,
+      "examiners": [
+        "Prof. Dr. Christian Liedtke",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2023
+    }
+  }
+]

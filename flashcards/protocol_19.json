@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p19_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Wie ist die durch eine Vektornorm induzierte Matrixnorm $\\|A\\|$ definiert, warum nimmt die Funktion $v \\mapsto \\|Av\\|$ ihr Maximum auf der Einheitssphäre an, und wie berechnet sich die durch die euklidische 2-Norm induzierte Spektralnorm $\\|A\\|_2$?",
+    "answer": "**1. Induzierte Matrixnorm (Operatornorm):**\nFür $A \\in \\mathbb{K}^{m \\times n}$ und gegebene Vektornormen auf $\\mathbb{K}^n$ und $\\mathbb{K}^m$ ist die induzierte Matrixnorm definiert durch:\n$$\\|A\\| := \\sup_{v \\neq 0} \\frac{\\|Av\\|}{\\|v\\|} = \\sup_{\\|v\\|=1} \\|Av\\|$$\n\n**2. Annahme des Maximums auf der Einheitssphäre:**\n- Die Einheitssphäre $S = \\{ v \\in \\mathbb{K}^n \\mid \\|v\\| = 1 \\}$ ist abgeschlossen und beschränkt im $\\mathbb{K}^n$, nach Heine-Borel also **kompakt**.\n- Die Abbildung $f \\colon S \\to \\mathbb{R}, v \\mapsto \\|Av\\|$ ist die Verknüpfung der stetigen linearen Abbildung $v \\mapsto Av$ mit der stetigen Vektornorm $\\|\\cdot\\|$, also selbst stetig.\n- Nach dem Satz von Weierstraß nimmt jede stetige Funktion auf einem Kompaktum ihr Maximum an:\n  $$\\|A\\| = \\max_{\\|v\\|=1} \\|Av\\|$$\n\n**3. Spektralnorm $\\|A\\|_2$ (induziert durch euklidische Norm):**\nUnter Verwendung des Standardskalarprodukts $\\langle x, y \\rangle = x^* y$ gilt:\n$$\\|A\\|_2^2 = \\max_{\\|v\\|_2=1} \\|Av\\|_2^2 = \\max_{\\|v\\|_2=1} \\langle Av, Av \\rangle = \\max_{\\|v\\|_2=1} \\langle v, A^* A v \\rangle$$\n- Die Matrix $M := A^* A \\in \\mathbb{K}^{n \\times n}$ ist selbstadjungiert ($M^* = M$) und positiv semidefinit.\n- Nach dem Spektralsatz existiert eine Orthonormalbasis aus Eigenvektoren $u_1, \\dots, u_n$ von $A^* A$ mit reellen Eigenwerten $\\lambda_1 \\ge \\lambda_2 \\ge \\dots \\ge \\lambda_n \\ge 0$.\n- Für $v = \\sum_{i=1}^n c_i u_i$ mit $\\|v\\|_2^2 = \\sum |c_i|^2 = 1$ gilt:\n  $$\\langle v, A^* A v \\rangle = \\sum_{i=1}^n \\lambda_i |c_i|^2 \\le \\lambda_{\\max}(A^* A) \\sum_{i=1}^n |c_i|^2 = \\lambda_{\\max}(A^* A)$$\n  Das Maximum wird für $v = u_1$ exakt angenommen.\n- Somit ist die Spektralnorm:\n  $$\\|A\\|_2 = \\sqrt{\\lambda_{\\max}(A^* A)} = \\sigma_{\\max}(A)$$\n  (der maximale Singulärwert von $A$).",
+    "tips_and_pitfalls": "Wichtige Unterscheidung: Für allgemeine Matrizen $A$ ist die Spektralnorm $\\|A\\|_2$ NICHT der betragsgrößte Eigenwert von $A$, sondern der maximale Singulärwert $\\sigma_{\\max}(A) = \\sqrt{\\lambda_{\\max}(A^* A)}$. Nur wenn $A$ normal ist ($A^* A = A A^*$, z. B. hermitesch/symmetrisch oder unitär), stimmt die Spektralnorm mit dem Spektralradius $\\rho(A) = \\max_i |\\lambda_i(A)|$ überein.",
+    "source": {
+      "protocol_index": 19,
+      "examiners": [
+        "Prof. Dr. Felix Krahmer",
+        "Prof. Dr. Caroline Lasser"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p19_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie lautet der Satz von Taylor für $(n+1)$-mal stetig differenzierbare Funktionen mit Lagrange-Restglied im Eindimensionalen und wie ist das Taylorpolynom 2. Ordnung für ein mehrdimensionales Skalarfeld $f \\colon \\mathbb{R}^d \\to \\mathbb{R}$ aufgebaut?",
+    "answer": "**1. Eindimensionaler Satz von Taylor mit Lagrange-Restglied:**\nSei $I \\subseteq \\mathbb{R}$ ein offenes Intervall, $f \\in C^{n+1}(I, \\mathbb{R})$ und $a \\in I$. Für jedes $x \\in I$ gilt:\n$$f(x) = T_n f(a; x) + R_n(a; x) = \\sum_{k=0}^n \\frac{f^{(k)}(a)}{k!} (x - a)^k + \\frac{f^{(n+1)}(\\xi)}{(n+1)!} (x - a)^{n+1}$$\nfür eine Zwischenstelle $\\xi$ strikt zwischen $a$ und $x$ ($\\xi \\in (a, x)$ bzw. $\\xi \\in (x, a)$).\n\n**2. Mehrdimensionales Taylorpolynom 2. Ordnung:**\nSei $U \\subseteq \\mathbb{R}^d$ offen und konvex, $f \\in C^3(U, \\mathbb{R})$ und $a \\in U$. Für $x \\in U$ lautet die Taylor-Formel 2. Ordnung:\n$$f(x) = f(a) + \\langle \\nabla f(a), x - a \\rangle + \\frac{1}{2} \\langle x - a, H_f(a) (x - a) \\rangle + R_2(a; x)$$\nwobei:\n- $\\nabla f(a) \\in \\mathbb{R}^d$ der Gradient (Vektor der partiellen Ableitungen 1. Ordnung) ist.\n- $H_f(a) = \\left( \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(a) \\right)_{i,j=1}^d \\in \\mathbb{R}^{d \\times d}$ die symmetrische Hesse-Matrix ist.\n- Das Lagrange-Restglied 2. Ordnung lautet $R_2(a; x) = \\frac{1}{6} \\sum_{i,j,k=1}^d \\frac{\\partial^3 f}{\\partial x_i \\partial x_j \\partial x_k}(\\xi) (x_i - a_i)(x_j - a_j)(x_k - a_k)$ für ein $\\xi = a + t(x - a)$ mit $t \\in (0, 1)$.\n\nIn Multiindex-Notation für Ordnung $n$:\n$$T_n f(a; x) = \\sum_{|\\alpha| \\le n} \\frac{\\partial^\\alpha f(a)}{\\alpha!} (x - a)^\\alpha$$",
+    "tips_and_pitfalls": "Auf die korrekten Nenner im Restglied achten: Beim Lagrange-Restglied $n$-ter Ordnung steht $(n+1)!$ im Nenner. Die Zwischenstelle $\\xi$ liegt auf der Verbindungsstrecke zwischen Entwicklungspunkt $a$ und Auswertungspunkt $x$.",
+    "source": {
+      "protocol_index": 19,
+      "examiners": [
+        "Prof. Dr. Felix Krahmer",
+        "Prof. Dr. Caroline Lasser"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p19_q03",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 1,
+    "question": "Wie wird das Integral für Regelfunktionen über Treppenfunktionen auf einem kompakten Intervall $[a, b]$ konstruiert?",
+    "answer": "**1. Treppenfunktionen $T[a, b]$:**\nEine Funktion $\\phi \\colon [a, b] \\to \\mathbb{R}$ heißt Treppenfunktion, falls eine Zerlegung $Z: a = x_0 < x_1 < \\dots < x_n = b$ existiert, sodass $\\phi$ auf jedem offenen Teilintervall $(x_{j-1}, x_j)$ konstant gleich $c_j \\in \\mathbb{R}$ ist.\nDas Integral einer Treppenfunktion ist definiert als:\n$$\\int_a^b \\phi(x) \\, dx := \\sum_{j=1}^n c_j (x_j - x_{j-1})$$\n(Dieser Wert ist unabhängig von der Wahl der konkreten Zerlegung).\n\n**2. Regelfunktionen $R[a, b]$:**\nEine Funktion $f \\colon [a, b] \\to \\mathbb{R}$ heißt Regelfunktion, falls sie der gleichmäßige Limes einer Folge von Treppenfunktionen $(\\phi_k)_{k\\in\\mathbb{N}} \\subset T[a, b]$ ist:\n$$\\lim_{k \\to \\infty} \\|\\phi_k - f\\|_\\infty = \\lim_{k \\to \\infty} \\sup_{x \\in [a, b]} |\\phi_k(x) - f(x)| = 0$$\n(Äquivalente Charakterisierung: $f$ besitzt in jedem Punkt links- und rechtsseitige Grenzwerte).\n\n**3. Integral der Regelfunktion:**\nFür eine Regelfunktion $f$ ist das Integral definiert als:\n$$\\int_a^b f(x) \\, dx := \\lim_{k \\to \\infty} \\int_a^b \\phi_k(x) \\, dx$$\n- **Wohldefiniertheit:** Die reelle Folge $I_k = \\int_a^b \\phi_k(x) \\, dx$ ist eine Cauchy-Folge in $\\mathbb{R}$, da $|I_k - I_m| \\le \\|\\phi_k - \\phi_m\\|_\\infty (b - a) \\to 0$. Der Grenzwert existiert in $\\mathbb{R}$ und ist unabhängig von der wählbaren approximierenden Treppenfunktionenfolge.\n- Jede stetige Funktion und jede monotone Funktion auf $[a, b]$ ist eine Regelfunktion.",
+    "tips_and_pitfalls": "Prüfungsfalle im Protokoll: Auf die Frage 'Was ist das Integral?' nannten viele Prüflinge den Hauptsatz $\\int_a^b f = F(b)-F(a)$. Der Hauptsatz ist jedoch ein Berechnungssatz, nicht die Definition des Integrals! Das Integral wird analytisch über den gleichmäßigen Grenzwert von Treppenfunktionen (bzw. Riemann-Summen / Ober- und Untersummen) definiert.",
+    "source": {
+      "protocol_index": 19,
+      "examiners": [
+        "Prof. Dr. Felix Krahmer",
+        "Prof. Dr. Caroline Lasser"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p19_q04",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie ist die Hesse-Matrix eines zweimal stetig differenzierbaren Skalarfeldes $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$ definiert und wie werden lokale Extrema anhand ihrer Definitheit klassifiziert? Beweisen Sie: Eine reelle symmetrische Matrix $A = A^T$ ist genau dann positiv definit, wenn alle ihre Eigenwerte positiv sind.",
+    "answer": "**1. Definition und Symmetrie der Hesse-Matrix:**\nFür $f \\in C^2(U, \\mathbb{R})$ ($U \\subseteq \\mathbb{R}^n$ offen) ist die Hesse-Matrix $H_f(x) \\in \\mathbb{R}^{n \\times n}$ gegeben durch:\n$$H_f(x) = \\left( \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(x) \\right)_{i,j=1}^n$$\nNach dem Satz von Schwarz gilt $\\frac{\\partial^2 f}{\\partial x_i \\partial x_j} = \\frac{\\partial^2 f}{\\partial x_j \\partial x_i}$, folglich ist $H_f(x)$ stets eine symmetrische Matrix ($H_f(x) = H_f(x)^T$).\n\n**2. Klassifikation lokaler Extrema im stationären Punkt ($\\nabla f(x_0) = 0$):**\n- $H_f(x_0)$ positiv definit ($H_f(x_0) > 0$) $\\implies x_0$ ist ein striktes lokales Minimum.\n- $H_f(x_0)$ negativ definit ($H_f(x_0) < 0$) $\\implies x_0$ ist ein striktes lokales Maximum.\n- $H_f(x_0)$ indefinit $\\implies x_0$ ist ein Sattelpunkt (kein lokales Extremum).\n- $H_f(x_0)$ positiv/negativ semidefinit (mit $\\det H_f = 0$) $\\implies$ keine Entscheidung möglich (Entartung).\n\n**3. Beweis: $A = A^T$ positiv definit $\\iff$ alle Eigenwerte $\\lambda_i(A) > 0$:**\n- **$(\\implies)$:** Sei $A$ positiv definit ($v^T A v > 0$ für alle $v \\neq 0$). Sei $\\lambda$ ein Eigenwert von $A$ mit zugehörigem Eigenvektor $v \\neq 0$ ($A v = \\lambda v$). Dann gilt:\n  $$0 < v^T A v = v^T (\\lambda v) = \\lambda v^T v = \\lambda \\|v\\|_2^2$$\n  Da $\\|v\\|_2^2 > 0$, folgt zwingend $\\lambda > 0$.\n- **$(\\impliedby)$:** Sei $A$ symmetrisch mit lauter positiven Eigenwerten $\\lambda_1, \\dots, \\lambda_n > 0$. Nach dem Spektralsatz existiert eine Orthonormalbasis $\\{u_1, \\dots, u_n\\}$ aus Eigenvektoren von $A$ mit $A u_i = \\lambda_i u_i$.\n  Jeder Vektor $v \\in \\mathbb{R}^n \\setminus \\{0\\}$ lässt sich eindeutig darstellen als $v = \\sum_{i=1}^n c_i u_i$ mit $\\|v\\|_2^2 = \\sum c_i^2 > 0$.\n  Dann gilt:\n  $$v^T A v = \\left(\\sum_{i=1}^n c_i u_i\\right)^T \\left(\\sum_{j=1}^n c_j \\lambda_j u_j\\right) = \\sum_{i=1}^n \\lambda_i c_i^2 \\ge \\min_{1 \\le i \\le n} \\lambda_i \\sum_{i=1}^n c_i^2 = \\lambda_{\\min} \\|v\\|_2^2 > 0$$\n  Also ist $A$ positiv definit.",
+    "tips_and_pitfalls": "Auf die Vollständigkeit des Beweises in beide Richtungen achten! Die Rückrichtung $(\\impliedby)$ benötigt die Diagonalisierbarkeit über eine Orthonormalbasis nach dem Spektralsatz für reelle symmetrische Matrizen.",
+    "source": {
+      "protocol_index": 19,
+      "examiners": [
+        "Prof. Dr. Felix Krahmer",
+        "Prof. Dr. Caroline Lasser"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p19_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 1,
+    "question": "Beweisen Sie, dass die Menge der Monome $M = \\{1, X, X^2, X^3, \\dots\\}$ eine Basis des Vektorraums der Polynome $\\mathbb{R}[X]$ bildet. Welche Dimension hat $\\mathbb{R}[X]$?",
+    "answer": "**1. Erzeugendensystem:**\nNach Definition ist jedes Polynom $p(X) \\in \\mathbb{R}[X]$ eine endliche Linearkombination von Potenzen von $X$:\n$$p(X) = \\sum_{k=0}^n a_k X^k \\quad \\text{mit } n \\in \\mathbb{N}_0, a_k \\in \\mathbb{R}$$\nDaher gilt $\\operatorname{span}(M) = \\left\\{ \\sum_{k=0}^n a_k X^k \\;\\middle|\\; n \\in \\mathbb{N}_0, a_k \\in \\mathbb{R} \\right\\} = \\mathbb{R}[X]$.\n\n**2. Lineare Unabhängigkeit:**\nEine unendliche Teilmenge $M$ ist linear unabhängig, wenn jede endliche Teilmenge von $M$ linear unabhängig ist.\nSei $\\sum_{k=0}^n a_k X^k = 0$ die Nullfunktion auf $\\mathbb{R}$.\n- *Beweis über Nullstellen:* Ein von null verschiedenes reelles Polynom $p(x) = \\sum_{k=0}^n a_k x^k$ vom Grad $d \\le n$ (d. h. mit Leitkoeffizient $a_d \\neq 0$) besitzt nach dem Fundamentalsatz der Algebra höchstens $d$ reelle Nullstellen. Wäre mindestens ein Koeffizient $a_k \\neq 0$, so könnte $p(x)$ nicht für alle unendlich vielen $x \\in \\mathbb{R}$ verschwinden. Folglich muss $a_0 = a_1 = \\dots = a_n = 0$ gelten.\n- *Alternativer Beweis über Ableitungen:* Durch $m$-faches Ableiten und Auswerten an der Stelle $x = 0$ erhält man:\n  $$p^{(m)}(0) = m! \\, a_m = 0 \\implies a_m = 0 \\quad \\forall m \\in \\{0, \\dots, n\\}$$\nSomit ist $M$ linear unabhängig.\n\n**3. Dimension:**\nDa die Basis $M$ aus abzählbar unendlich vielen Elementen besteht ($|M| = |\\mathbb{N}_0| = \\aleph_0$), ist $\\dim(\\mathbb{R}[X]) = \\infty$ (abzählbar unendlichdimensional).",
+    "tips_and_pitfalls": "Wichtiges Grundkonzept der Linearen Algebra: Linearkombinationen sind in der Vektorraumtheorie immer ENDLICHE Summen! Der Span einer unendlichen Menge ist die Menge aller endlichen Linearkombinationen.",
+    "source": {
+      "protocol_index": 19,
+      "examiners": [
+        "Prof. Dr. Felix Krahmer",
+        "Prof. Dr. Caroline Lasser"
+      ],
+      "year": 2022
+    }
+  }
+]

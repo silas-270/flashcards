@@ -1,0 +1,110 @@
+[
+  {
+    "id": "p53_q01",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Wie sind die Konvergenz einer reellen Folge $(x_n)_{n \\in \\mathbb{N}}$ gegen einen Grenzwert $a \\in \\mathbb{R}$ sowie die Konvergenz einer unendlichen Reihe $\\sum_{n=1}^\\infty a_n$ formal definiert?",
+    "answer": "**1. Konvergenz einer Folge:**\nEine reelle Folge $(x_n)_{n \\in \\mathbb{N}}$ konvergiert gegen einen Grenzwert $a \\in \\mathbb{R}$ ($(x_n) \\to a$), falls gilt:\n$$\\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall n \\ge N \\colon |x_n - a| < \\varepsilon$$\n*Anschaulich:* Für jeden noch so kleinen $\\varepsilon$-Schlauch um $a$ liegen ab dem Index $N$ alle weiteren Folgenglieder innerhalb dieses Schlauchs.\n\n**2. Konvergenz einer Reihe:**\nEine unendliche Reihe $\\sum_{n=1}^\\infty a_n$ ist definiert über die Folge ihrer Partialsummen $(s_N)_{N \\in \\mathbb{N}}$ mit $s_N := \\sum_{n=1}^N a_n$.\nDie Reihe heißt **konvergent** gegen den Wert $S \\in \\mathbb{R}$, wenn die Folge der Partialsummen $(s_N)$ im obigen Sinne gegen $S$ konvergiert:\n$$\\sum_{n=1}^\\infty a_n = S \\iff \\lim_{N \\to \\infty} s_N = S$$",
+    "tips_and_pitfalls": "Prüfer möchten hören, dass eine Reihe formal keine statische Summe ist, sondern als Grenzwert der Folge der Partialsummen $(s_N)$ definiert ist. Die präzise Quantorenreihenfolge $(\\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall n \\ge N)$ ist essenziell.",
+    "source": {
+      "protocol_index": 53,
+      "examiners": [
+        "Prof. Dr. Noam Berger-Steiger",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p53_q02",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Für welche $\\alpha \\in \\mathbb{R}$ konvergiert die Reihe $\\sum_{n=1}^\\infty n^\\alpha$? Formulieren Sie das Integralvergleichskriterium und beweisen Sie damit das Konvergenzverhalten.",
+    "answer": "**Integralvergleichskriterium:**\nSei $f \\colon [1, \\infty) \\to [0, \\infty)$ eine monoton fallende, nichtnegative Funktion und $a_n = f(n)$. Dann konvergiert die Reihe $\\sum_{n=1}^\\infty a_n$ genau dann, wenn das uneigentliche Integral $\\int_1^\\infty f(x) \\, \\mathrm{d}x$ existiert (konvergiert):\n$$\\sum_{n=1}^\\infty a_n < \\infty \\iff \\int_1^\\infty f(x) \\, \\mathrm{d}x < \\infty$$\n\n**Anwendung auf $\\sum_{n=1}^\\infty n^\\alpha$:**\n- Für $\\alpha \\ge 0$ ist $n^\\alpha \\ge 1$, also keine Nullfolge $\\implies$ Reihe divergiert trivialerweise.\n- Für $\\alpha < 0$ ist $f(x) = x^\\alpha$ monoton fallend und positiv auf $[1, \\infty)$.\n- Für $\\alpha = -1$ (harmonische Reihe): $\\int_1^N x^{-1}\\,\\mathrm{d}x = \\ln(N) \\xrightarrow{N \\to \\infty} \\infty \\implies$ divergent.\n- Für $\\alpha \\neq -1$ berechnen wir das uneigentliche Integral:\n$$\\int_1^\\infty x^\\alpha \\, \\mathrm{d}x = \\lim_{N \\to \\infty} \\left[ \\frac{x^{\\alpha+1}}{\\alpha+1} \\right]_1^N = \\lim_{N \\to \\infty} \\left( \\frac{N^{\\alpha+1}}{\\alpha+1} - \\frac{1}{\\alpha+1} \\right)$$\nDieser Grenzwert existiert genau dann, wenn der Exponent $\\alpha + 1 < 0$ ist, also wenn $\\alpha < -1$.\n\n**Ergebnis:** Die Reihe $\\sum_{n=1}^\\infty n^\\alpha$ konvergiert genau dann, wenn $\\alpha < -1$.",
+    "tips_and_pitfalls": "Vergessen Sie beim Integralvergleichskriterium nicht die Voraussetzungen: $f$ muss monoton fallend und nichtnegativ sein. Häufige Notation: Setzt man $s = -\\alpha$, konvergiert $\\sum \\frac{1}{n^s}$ genau für $s > 1$.",
+    "source": {
+      "protocol_index": 53,
+      "examiners": [
+        "Prof. Dr. Noam Berger-Steiger",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p53_q03",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Existiert eine konvergente Reihe $\\sum_{n=1}^\\infty a_n$ mit $a_n > 0$ für alle $n \\in \\mathbb{N}$, sodass für unendlich viele Indizes $n$ die Ungleichung $a_n \\ge \\frac{1}{n}$ gilt? Geben Sie ein konkretes Beispiel an und begründen Sie die Konvergenz.",
+    "answer": "**Ja, eine solche Reihe existiert.**\n\n**Konstruktion:**\nWir definieren die Folge $(a_n)_{n \\in \\mathbb{N}}$ mit $a_n > 0$ wie folgt:\n$$a_n = \\begin{cases} \\frac{1}{n}, & \\text{falls } n = k^2 \\text{ eine Quadratzahl ist } (k \\in \\mathbb{N}), \\\\ \\frac{1}{n^2}, & \\text{sonst.} \\end{cases}$$\n\n**Eigenschaften:**\n1. Es gilt $a_n > 0$ für alle $n \\in \\mathbb{N}$.\n2. Für alle Quadratzahlen $n = k^2$ ($k \\in \\mathbb{N}$) gilt $a_n = \\frac{1}{n} \\ge \\frac{1}{n}$. Da es unendlich viele Quadratzahlen gibt, ist dies für unendlich viele Indizes erfüllt.\n3. **Konvergenzbeweis:**\nWir spalten die Summe in die Terme auf den Quadratzahlen und die restlichen Terme auf:\n$$\\sum_{n=1}^\\infty a_n = \\sum_{k=1}^\\infty a_{k^2} + \\sum_{n \\notin \\{k^2\\}} a_n = \\sum_{k=1}^\\infty \\frac{1}{k^2} + \\sum_{n \\notin \\{k^2\\}} \\frac{1}{n^2} \\le \\sum_{k=1}^\\infty \\frac{1}{k^2} + \\sum_{n=1}^\\infty \\frac{1}{n^2} = 2 \\sum_{n=1}^\\infty \\frac{1}{n^2} < \\infty$$\nDa $\\sum_{n=1}^\\infty \\frac{1}{n^2} = \\frac{\\pi^2}{6}$ konvergiert, konvergiert $\\sum_{n=1}^\\infty a_n$ nach dem Majorantenkriterium.",
+    "tips_and_pitfalls": "Typische Prüfungsfalle: Man darf nicht $a_n = 0$ setzen, wenn die Aufgabenstellung $a_n > 0$ fordert. Das Quotientenkriterium ist hier unbrauchbar, weil die Quotienten aufeinanderfolgender Glieder oszillieren und an unendlich vielen Stellen beliebig groß werden. Die Zerlegung in Teilreihen / Majorantenkriterium ist der sauberste Weg.",
+    "source": {
+      "protocol_index": 53,
+      "examiners": [
+        "Prof. Dr. Noam Berger-Steiger",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p53_q04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 2,
+    "question": "Formulieren und beweisen Sie den Hauptsatz der Differential- und Integralrechnung für stetige Funktionen (1. Teil: Differenzierbarkeit der Integralfunktion).",
+    "answer": "**Satz (Hauptsatz der Differential- und Integralrechnung, Teil 1):**\nSei $f \\colon [a, b] \\to \\mathbb{R}$ eine stetige Funktion. Dann ist die Integralfunktion\n$$G \\colon [a, b] \\to \\mathbb{R}, \\quad G(x) := \\int_a^x f(s) \\, \\mathrm{d}s$$\nauf $(a, b)$ differenzierbar, und es gilt $G'(x) = f(x)$ für alle $x \\in (a, b)$.\n\n**Beweis:**\nSei $x \\in (a, b)$ und $h \\neq 0$ so klein, dass $x+h \\in [a, b]$. Wir betrachten den Differenzenquotienten:\n$$\\frac{G(x+h) - G(x)}{h} = \\frac{1}{h} \\left( \\int_a^{x+h} f(s)\\,\\mathrm{d}s - \\int_a^x f(s)\\,\\mathrm{d}s \\right) = \\frac{1}{h} \\int_x^{x+h} f(s) \\, \\mathrm{d}s$$\nDa $\\frac{1}{h} \\int_x^{x+h} f(x) \\, \\mathrm{d}s = \\frac{1}{h} \\cdot h \\cdot f(x) = f(x)$, können wir schreiben:\n$$\\frac{G(x+h) - G(x)}{h} - f(x) = \\frac{1}{h} \\int_x^{x+h} (f(s) - f(x)) \\, \\mathrm{d}s$$\nWir schätzen den Betrag mithilfe der Dreiecksungleichung für Integrale ab:\n$$\\left| \\frac{G(x+h) - G(x)}{h} - f(x) \\right| \\le \\frac{1}{|h|} \\left| \\int_x^{x+h} |f(s) - f(x)| \\, \\mathrm{d}s \\right| \\le \\sup_{s \\in [x, x+h]} |f(s) - f(x)|$$\nDa $f$ stetig in $x$ ist, gilt $\\lim_{h \\to 0} \\sup_{s \\in [x, x+h]} |f(s) - f(x)| = 0$.\nFolglich existiert der Grenzwert des Differenzenquotienten für $h \\to 0$, und es gilt $G'(x) = f(x)$.",
+    "tips_and_pitfalls": "Voraussetzung 'Stetigkeit von $f$' unbedingt nennen! Ohne Stetigkeit ist die Integralfunktion zwar Lipschitz-stetig, aber an Sprungstellen von $f$ nicht differenzierbar.",
+    "source": {
+      "protocol_index": 53,
+      "examiners": [
+        "Prof. Dr. Noam Berger-Steiger",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p53_q05",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie ist die totale Differenzierbarkeit einer Funktion $f \\colon V \\to W$ zwischen normierten Räumen definiert? Bestimmen Sie die totale Ableitung der Matrixquadrierungs-Funktion $f \\colon \\mathbb{R}^{n \\times n} \\to \\mathbb{R}^{n \\times n},\\; f(X) = X^2$ an einer Stelle $X \\in \\mathbb{R}^{n \\times n}$.",
+    "answer": "**1. Definition der totalen Differenzierbarkeit:**\nSeien $(V, \\|\\cdot\\|_V)$ und $(W, \\|\\cdot\\|_W)$ normierte Räume und $U \\subseteq V$ offen. Eine Funktion $f \\colon U \\to W$ heißt **total differenzierbar** in $X \\in U$, falls eine stetige lineare Abbildung $L \\in \\mathcal{L}(V, W)$ existiert, sodass gilt:\n$$\\lim_{\\|H\\|_V \\to 0} \\frac{\\|f(X+H) - f(X) - L(H)\\|_W}{\\|H\\|_V} = 0$$\nMan schreibt $\\mathrm{D}f(X) = L$, also $\\mathrm{D}f(X)(H) = L(H)$.\n\n**2. Ableitung von $f(X) = X^2$:**\nWir setzen $f(X+H)$ an:\n$$f(X+H) = (X+H)^2 = X^2 + XH + HX + H^2$$\nDamit gilt:\n$$f(X+H) - f(X) = XH + HX + H^2$$\nDer Term $L(H) := XH + HX$ ist offensichtlich linear in $H$.\nFür das Restglied $R(H) := H^2$ gilt unter Verwendung einer submultiplikativen Matrixnorm $\\|\\cdot\\|$:\n$$\\frac{\\|R(H)\\|}{\\|H\\|} = \\frac{\\|H^2\\|}{\\|H\\|} \\le \\frac{\\|H\\|^2}{\\|H\\|} = \\|H\\| \\xrightarrow{\\|H\\| \\to 0} 0$$\nFolglich ist $f$ total differenzierbar, und die totale Ableitung ist die lineare Abbildung:\n$$\\mathrm{D}f(X)(H) = XH + HX$$",
+    "tips_and_pitfalls": "Häufige Fehler:\n1. Im Nenner des Differenzenquotienten muss die Norm $\\|H\\|$ stehen, da man durch Matrizen/Vektoren nicht teilen kann.\n2. Wegen der Nicht-Kommutativität der Matrixmultiplikation darf $XH + HX$ **nicht** zu $2XH$ zusammengefasst werden!",
+    "source": {
+      "protocol_index": 53,
+      "examiners": [
+        "Prof. Dr. Noam Berger-Steiger",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p53_q06",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 2,
+    "question": "Wie lässt sich das Maximum des Ausdrucks $g(x) = 2\\sin(x) + 3\\cos(x)$ für $x \\in \\mathbb{R}$ rein linear-algebraisch (ohne Differentialrechnung) mithilfe der Cauchy-Schwarz-Ungleichung bestimmen?",
+    "answer": "**Linear-algebraischer Ansatz:**\nWir fassen $g(x)$ als euklidisches Standardskalarprodukt zweier Vektoren im $\\mathbb{R}^2$ auf:\n$$g(x) = \\left\\langle \\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}, \\begin{pmatrix} \\sin(x) \\\\ \\cos(x) \\end{pmatrix} \\right\\rangle = \\langle u, v(x) \\rangle$$\nmit $u = \\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$ und $v(x) = \\begin{pmatrix} \\sin(x) \\\\ \\cos(x) \\end{pmatrix}$.\n\n**Anwendung der Cauchy-Schwarz-Ungleichung:**\nFür beliebige Vektoren in einem euklidischen Raum gilt $|\\langle u, v \\rangle| \\le \\|u\\|_2 \\|v\\|_2$. Hier gilt:\n- $\\|u\\|_2 = \\sqrt{2^2 + 3^2} = \\sqrt{4 + 9} = \\sqrt{13}$\n- $\\|v(x)\\|_2 = \\sqrt{\\sin^2(x) + \\cos^2(x)} = \\sqrt{1} = 1$\n\nDamit gilt für alle $x \\in \\mathbb{R}$:\n$$2\\sin(x) + 3\\cos(x) = \\langle u, v(x) \\rangle \\le |\\langle u, v(x) \\rangle| \\le \\|u\\|_2 \\|v(x)\\|_2 = \\sqrt{13} \\cdot 1 = \\sqrt{13}$$\n\n**Gleichheit:**\nGleichheit im Maximum $\\langle u, v(x) \\rangle = \\sqrt{13}$ wird genau dann angenommen, wenn $v(x)$ ein positives skalares Vielfaches von $u$ ist, d.h. $v(x) = \\frac{u}{\\|u\\|_2} = \\frac{1}{\\sqrt{13}} \\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$. Da $\\left(\\frac{2}{\\sqrt{13}}\\right)^2 + \\left(\\frac{3}{\\sqrt{13}}\\right)^2 = 1$, existiert ein solches $x \\in [0, 2\\pi)$.\n\n**Ergebnis:** Das globale Maximum beträgt $\\sqrt{13}$.",
+    "tips_and_pitfalls": "Prüfer stellen gerne Aufgaben, die scheinbar aus der Analysis stammen (Extremwertaufgaben), um zu testen, ob Prüflinge geometrische Prinzipien der Linearen Algebra (Skalarprodukt, Winkel, Cauchy-Schwarz-Ungleichung) flexibel einsetzen können.",
+    "source": {
+      "protocol_index": 53,
+      "examiners": [
+        "Prof. Dr. Noam Berger-Steiger",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2025
+    }
+  }
+]

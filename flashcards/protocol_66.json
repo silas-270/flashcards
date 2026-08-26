@@ -1,0 +1,146 @@
+[
+  {
+    "id": "p66_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 1,
+    "question": "Wie sind lineare Unabhängigkeit und lineare Abhängigkeit einer Familie von Vektoren $(v_1, \\dots, v_k)$ in einem Vektorraum $V$ definiert, wie viele linear unabhängige Vektoren kann ein $n$-dimensionaler Vektorraum höchstens besitzen, und was besagt der Basisergänzungssatz?",
+    "answer": "**1. Definition der linearen (Un-)Abhängigkeit:**\nEine Familie von Vektoren $(v_1, \\dots, v_k)$ in einem $K$-Vektorraum $V$ heißt **linear unabhängig**, wenn die Gleichung\n$$\\sum_{i=1}^k a_i v_i = 0 \\quad (a_i \\in K)$$\nausschließlich die triviale Lösung $a_1 = a_2 = \\dots = a_k = 0$ besitzt. Gibt es Koeffizienten $a_i$, die nicht alle null sind, mit $\\sum_{i=1}^k a_i v_i = 0$, so heißen die Vektoren **linear abhängig**.\n\n**2. Maximale Anzahl im $n$-dimensionalen Raum:**\nIn einem $n$-dimensionalen Vektorraum ($n = \\dim V$) können höchstens $n$ Vektoren linear unabhängig sein. Jede Menge von $k > n$ Vektoren ist zwingend linear abhängig.\n\n**3. Basisergänzungssatz:**\nSei $V$ ein endlichdimensionaler Vektorraum ($n = \\dim V$) und $\\{v_1, \\dots, v_k\\} \\subset V$ eine linear unabhängige Teilmenge mit $k < n$. Dann existieren Vektoren $v_{k+1}, \\dots, v_n \\in V$, sodass $\\{v_1, \\dots, v_k, v_{k+1}, \\dots, v_n\\}$ eine Basis von $V$ bildet.",
+    "tips_and_pitfalls": "Immer präzise quantifizieren: 'nicht alle Koeffizienten sind null' $\\neq$ 'alle Koeffizienten sind ungleich null'. Im Basisergänzungssatz ist die Voraussetzung der linearen Unabhängigkeit der Ausgangsmenge wesentlich.",
+    "source": {
+      "protocol_index": 66,
+      "examiners": [
+        "Prof. Dr. Suvrit Sra",
+        "Prof. Dr. Caroline Lasser"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p66_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Wie ist die Jordan-Normalform einer Matrix $A \\in \\mathbb{C}^{n \\times n}$ aufgebaut, und wie bestimmen sich die Anzahl und die maximale Größe der Jordan-Kästchen zu einem Eigenwert $\\lambda$?",
+    "answer": "**1. Aufbau der Jordan-Normalform:**\nJede Matrix $A \\in \\mathbb{C}^{n \\times n}$ ist ähnlich zu einer Blockdiagonalmatrix $J = S^{-1} A S = \\operatorname{diag}(J_{k_1}(\\lambda_1), \\dots, J_{k_r}(\\lambda_r))$, wobei jedes Jordan-Kästchen $J_k(\\lambda) \\in \\mathbb{C}^{k \\times k}$ die folgende Gestalt hat:\n$$J_k(\\lambda) = \\begin{pmatrix} \\lambda & 0 & \\dots & 0 \\\\ 1 & \\lambda & \\dots & 0 \\\\ \\vdots & \\ddots & \\ddots & \\vdots \\\\ 0 & \\dots & 1 & \\lambda \\end{pmatrix} \\quad \\text{(bzw. mit Einsen auf der oberen Nebendiagonalen)}$$\n\n**2. Anzahl der Jordan-Kästchen zu $\\lambda$:**\nDie Anzahl der Jordan-Kästchen zum Eigenwert $\\lambda$ ist gleich der **geometrischen Vielfachheit** $m_g(\\lambda) = \\dim \\ker(A - \\lambda I_n)$.\n\n**3. Größe des größten Jordan-Kästchens:**\nDie Größe des größten Jordan-Kästchens zu $\\lambda$ ist gleich dem Nilpotenzindex $k$ im Hauptraum, d.h. der kleinsten Zahl $k \\in \\mathbb{N}$ mit $\\ker((A - \\lambda I_n)^k) = \\ker((A - \\lambda I_n)^{k+1})$, was gleich der Vielfachheit von $(t - \\lambda)$ im Minimalpolynom $\\mu_A(t)$ ist.",
+    "tips_and_pitfalls": "Merke: Die Summe der Blockgrößen zu $\\lambda$ ergibt die algebraische Vielfachheit $m_a(\\lambda)$, während die Anzahl der Blöcke die geometrische Vielfachheit $m_g(\\lambda)$ ist. Eine Matrix ist genau dann diagonalisierbar, wenn alle Jordan-Kästchen die Größe $1 \\times 1$ haben.",
+    "source": {
+      "protocol_index": 66,
+      "examiners": [
+        "Prof. Dr. Suvrit Sra",
+        "Prof. Dr. Caroline Lasser"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p66_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Was besagt der Spektralsatz für reelle symmetrische Matrizen $A \\in \\mathbb{R}^{n \\times n}$?",
+    "answer": "Sei $A \\in \\mathbb{R}^{n \\times n}$ eine reelle symmetrische Matrix ($A = A^T$). Der **Spektralsatz** besagt:\n1. Alle Eigenwerte $\\lambda_1, \\dots, \\lambda_n$ von $A$ sind reell.\n2. Es existiert eine Orthonormalbasis (ONB) des $\\mathbb{R}^n$ aus Eigenvektoren von $A$.\n3. Es existiert eine **orthogonale Matrix** $S \\in O(n)$ ($S^T S = I_n$), sodass $S^T A S = D$ eine reelle Diagonalmatrix ist:\n$$S^T A S = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$$\nÄquivalent lässt sich $A$ als Spektralzerlegung $A = \\sum_{i=1}^n \\lambda_i v_i v_i^T$ (mit einer ONB $v_1, \\dots, v_n$) schreiben.",
+    "tips_and_pitfalls": "Entscheidend ist, dass die Transformationsmatrix $S$ nicht nur invertierbar, sondern *orthogonal* ($S^{-1} = S^T$) gewählt werden kann. Im Komplexen gilt für hermitesche Matrizen $A = A^H$ die analoge Aussage mit einer unitären Matrix $U \\in U(n)$ ($U^H A U = D$).",
+    "source": {
+      "protocol_index": 66,
+      "examiners": [
+        "Prof. Dr. Suvrit Sra",
+        "Prof. Dr. Caroline Lasser"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p66_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Was besagt der Satz von Cayley-Hamilton, und warum ist die formale Argumentation $\\chi_A(A) = \\det(A \\cdot I_n - A) = \\det(0) = 0$ ein mathematischer Trugschluss?",
+    "answer": "**1. Aussage des Satzes von Cayley-Hamilton:**\nJede quadratische Matrix $A \\in K^{n \\times n}$ ist Nullstelle ihres eigenen charakteristischen Polynoms $\\chi_A(t) = \\det(t I_n - A)$:\n$$\\chi_A(A) = 0 \\in K^{n \\times n}$$\n\n**2. Warum das Scheinargument ein Trugschluss ist:**\nDas charakteristische Polynom $\\chi_A(t)$ ist ein skalares Polynom in der skalaren Unbestimmten $t \\in K$, das durch Auswertung der Determinante $\\det(t I_n - A) = t^n + c_{n-1} t^{n-1} + \\dots + c_0$ entsteht. Die Einsetzung $\\chi_A(A)$ bedeutet die Bildung des Matrixpolynoms\n$$\\chi_A(A) = A^n + c_{n-1} A^{n-1} + \\dots + c_0 I_n \\in K^{n \\times n}$$\nDas scheinbare Einsetzen $t \\leftarrow A$ in $\\det(t I_n - A)$ erzeugt einen fundamentalen Kategorienfehler: $\\det(A \\cdot I_n - A)$ ist die Determinante einer Nullmatrix, also die *Zahl* $0 \\in K$, während $\\chi_A(A)$ die *Nullmatrix* $0 \\in K^{n \\times n}$ sein muss. Man kann eine Matrix nicht als Skalar in die Determinantenabbildung hineinmultiplizieren.",
+    "tips_and_pitfalls": "Prüfer stellen diese Fangfrage extrem gerne, um zu sehen, ob Prüflinge den Unterschied zwischen Matrizenalgebra und skalarer Polynomauswertung verstanden haben. Ein korrekter Beweis nutzt z.B. die komplementäre Matrix (Adjunktenmatrix) $\\operatorname{adj}(t I_n - A)$ und die Identität $(t I_n - A) \\operatorname{adj}(t I_n - A) = \\chi_A(t) I_n$.",
+    "source": {
+      "protocol_index": 66,
+      "examiners": [
+        "Prof. Dr. Suvrit Sra",
+        "Prof. Dr. Caroline Lasser"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p66_q05",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Wie lautet das Taylor-Polynom 1. Ordnung $T_1(x_0, h)$ für eine differenzierbare Funktion im Ein- sowie im Mehrdimensionalen, und wie lässt es sich geometrisch interpretieren?",
+    "answer": "**1. Eindimensionaler Fall ($f \\colon \\mathbb{R} \\to \\mathbb{R}$):**\n$$T_1(x_0, h) = f(x_0) + f'(x_0) h$$\n*Geometrische Interpretation:* $x \\mapsto T_1(x_0, x - x_0)$ beschreibt die **Tangente** an den Graphen von $f$ im Punkt $(x_0, f(x_0))$. Die Ableitung $f'(x_0)$ ist die Steigung dieser Tangente (ein Skalar).\n\n**2. Mehrdimensionaler Fall ($f \\colon \\mathbb{R}^n \\to \\mathbb{R}$):**\n$$T_1(x_0, h) = f(x_0) + \\langle \\nabla f(x_0), h \\rangle = f(x_0) + \\sum_{i=1}^n \\frac{\\partial f}{\\partial x_i}(x_0) h_i$$\n*Geometrische Interpretation:* $x \\mapsto T_1(x_0, x - x_0)$ beschreibt die **Tangentialhyperebene** an den Graphen von $f$ im Punkt $(x_0, f(x_0))$. Der Gradient $\\nabla f(x_0)$ bestimmt die Richtung und Stärke des steilsten Anstiegs.",
+    "tips_and_pitfalls": "Präzision beachten: Das Taylorpolynom 1. Ordnung ist eine affine Funktion (die Tangente/Tangentialebene), während die Ableitung der Wert der Steigung bzw. der Gradientenvektor ist.",
+    "source": {
+      "protocol_index": 66,
+      "examiners": [
+        "Prof. Dr. Suvrit Sra",
+        "Prof. Dr. Caroline Lasser"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p66_q06",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Warum sind auf dem unendlichdimensionalen Raum $C([a, b], \\mathbb{R})$ die Supremumsnorm $\\|\\cdot\\|_\\infty$ und die $L^2$-Norm $\\|\\cdot\\|_2$ nicht äquivalent, und welche Konsequenzen hat dies für Grenzwerte von Funktionenfolgen?",
+    "answer": "**1. Nicht-Äquivalenz der Normen:**\nAuf $C([a, b], \\mathbb{R})$ sind die Normen definiert durch:\n$$\\|f\\|_\\infty = \\sup_{x \\in [a, b]} |f(x)|, \\quad \\|f\\|_2 = \\left( \\int_a^b |f(x)|^2 \\,\\mathrm{d}x \\right)^{1/2}$$\nZwar gilt $\\|f\\|_2 \\le \\sqrt{b-a} \\|f\\|_\\infty$, es existiert jedoch **keine** Konstante $c > 0$ mit $c \\|f\\|_\\infty \\le \\|f\\|_2$. \n*Gegenbeispiel:* Für $f_k(x) = \\max(0, 1 - kx)$ auf $[0, 1]$ gilt $\\|f_k\\|_\\infty = 1$ für alle $k$, aber $\\|f_k\\|_2 = \\sqrt{\\frac{1}{3k}} \\xrightarrow{k \\to \\infty} 0$.\n\n**2. Konsequenzen für Grenzwerte:**\n- Konvergenz bezüglich $\\|\\cdot\\|_\\infty$ ist **gleichmäßige Konvergenz**: Ist $(f_k)$ stetig und $\\|f_k - f\\|_\\infty \\to 0$, so ist die Grenzfunktion $f$ garantiert stetig.\n- Konvergenz bezüglich $\\|\\cdot\\|_2$ ($L^2$-Konvergenz) garantiert **keine** punktweise oder gleichmäßige Konvergenz. Der $L^2$-Grenzwert einer Folge stetiger Funktionen muss nicht stetig sein (z.B. Annäherung einer Stufenfunktion durch stetige Rampen). Zudem ist $(C([a, b]), \\|\\cdot\\|_2)$ nicht vollständig; seine Vervollständigung führt zum Hilbertraum $L^2([a, b])$.",
+    "tips_and_pitfalls": "Immer parat haben: Gleichmäßige Konvergenz $\\implies$ $L^2$-Konvergenz auf kompakten Intervallen, aber die Umkehrung ist falsch.",
+    "source": {
+      "protocol_index": 66,
+      "examiners": [
+        "Prof. Dr. Suvrit Sra",
+        "Prof. Dr. Caroline Lasser"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p66_q07",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Wie ist die Hesse-Matrix einer zweimal stetig differenzierbaren Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$ definiert, was besagt der Satz von Schwarz, und wie lässt sich anhand der Hesse-Matrix feststellen, ob ein kritischer Punkt ein lokales Minimum ist?",
+    "answer": "**1. Definition der Hesse-Matrix:**\nDie Hesse-Matrix $H_f(x) \\in \\mathbb{R}^{n \\times n}$ enthält die zweiten partiellen Ableitungen:\n$$H_f(x) = \\begin{pmatrix} \\frac{\\partial^2 f}{\\partial x_1^2}(x) & \\dots & \\frac{\\partial^2 f}{\\partial x_1 \\partial x_n}(x) \\\\ \\vdots & \\ddots & \\vdots \\\\ \\frac{\\partial^2 f}{\\partial x_n \\partial x_1}(x) & \\dots & \\frac{\\partial^2 f}{\\partial x_n^2}(x) \\end{pmatrix}$$\n\n**2. Satz von Schwarz:**\nIst $f \\colon U \\to \\mathbb{R}$ zweimal stetig differenzierbar ($C^2$), so vertauschen die gemischten partiellen Ableitungen:\n$$\\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(x) = \\frac{\\partial^2 f}{\\partial x_j \\partial x_i}(x) \\quad \\forall i, j$$\nFolglich ist $H_f(x)$ eine **reelle symmetrische Matrix** ($H_f(x) = H_f(x)^T$).\n\n**3. Kriterium für lokale Minima:**\nSei $x_0$ ein kritischer Punkt ($\\nabla f(x_0) = 0$).\n- Ist $H_f(x_0)$ **positiv definit** (d.h. alle Eigenwerte sind strikt positiv, $\\lambda_i > 0$), so besitzt $f$ in $x_0$ ein **striktes lokales Minimum**.\n- Ist $H_f(x_0)$ **negativ definit** (alle $\\lambda_i < 0$), so liegt ein **striktes lokales Maximum** vor.\n- Ist $H_f(x_0)$ **indefinit** (es gibt sowohl positive als auch negative Eigenwerte), so liegt ein **Sattelpunkt** vor.",
+    "tips_and_pitfalls": "Voraussetzung für den Satz von Schwarz ist die *Stetigkeit* der zweiten partiellen Ableitungen. Bei positiv semidefiniter Hesse-Matrix mit mindestens einem Eigenwert gleich 0 ist keine direkte Entscheidung möglich (höhere Ableitungen nötig).",
+    "source": {
+      "protocol_index": 66,
+      "examiners": [
+        "Prof. Dr. Suvrit Sra",
+        "Prof. Dr. Caroline Lasser"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p66_q08",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 1,
+    "question": "Welche Aussagen über das Monotonie- und Krümmungsverhalten einer Funktion $f \\colon I \\to \\mathbb{R}$ lassen sich aus den Vorzeichen der 1. und 2. Ableitung ableiten?",
+    "answer": "Sei $I \\subset \\mathbb{R}$ ein reelles Intervall und $f \\colon I \\to \\mathbb{R}$ hinreichend oft differenzierbar.\n\n**1. Erste Ableitung (Monotonie):**\n- Gilt $f'(x) > 0$ für alle $x \\in I$, so ist $f$ auf $I$ **streng monoton wachsend**.\n- Gilt $f'(x) < 0$ für alle $x \\in I$, so ist $f$ auf $I$ **streng monoton fallend**.\n- Gilt $f'(x) \\ge 0$ (bzw. $\\le 0$), so ist $f$ monoton wachsend (bzw. fallend).\n\n**2. Zweite Ableitung (Krümmung / Konvexität):**\n- Gilt $f''(x) > 0$ für alle $x \\in I$, so ist $f$ auf $I$ **streng konvex** (linksgekrümmt / Kurve liegt oberhalb ihrer Tangenten).\n- Gilt $f''(x) < 0$ für alle $x \\in I$, so ist $f$ auf $I$ **streng konkav** (rechtsgekrümmt / Kurve liegt unterhalb ihrer Tangenten).\n- Ein Vorzeichenwechsel von $f''$ an einer Stelle $x_0$ mit $f''(x_0) = 0$ kennzeichnet einen **Wendepunkt**.",
+    "tips_and_pitfalls": "Achtung: $f'(x) > 0$ impliziert strenge Monotonie, aber die Umkehrung gilt nicht strikt (z.B. ist $f(x) = x^3$ auf ganz $\\mathbb{R}$ streng monoton wachsend, obwohl $f'(0) = 0$).",
+    "source": {
+      "protocol_index": 66,
+      "examiners": [
+        "Prof. Dr. Suvrit Sra",
+        "Prof. Dr. Caroline Lasser"
+      ],
+      "year": 2025
+    }
+  }
+]

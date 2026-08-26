@@ -1,0 +1,128 @@
+[
+  {
+    "id": "p59_q01",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Wie ist die Konvergenz einer Folge $(x_n)_{n \\in \\mathbb{N}}$ in einem metrischen Raum $(X, d)$ definiert? Beweisen Sie, dass jede konvergente Folge beschränkt ist.",
+    "answer": "**1. Definition der Konvergenz im metrischen Raum:**\nEine Folge $(x_n)_{n \\in \\mathbb{N}}$ in einem metrischen Raum $(X, d)$ konvergiert gegen einen Grenzwert $x \\in X$ ($x_n \\to x$), falls gilt:\n$$\\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall n \\ge N \\colon d(x_n, x) < \\varepsilon$$\n\n**2. Beweis der Beschränktheit:**\nSei $x_n \\to x$. Wähle $\\varepsilon = 1$. Nach Definition existiert ein Index $N \\in \\mathbb{N}$, sodass für alle $n \\ge N$ gilt:\n$$d(x_n, x) < 1$$\nFür alle Folgenglieder $x_n$ gilt bezüglich des Grenzwerts $x$:\n$$d(x_n, x) \\le \\max\\{d(x_1, x), d(x_2, x), \\dots, d(x_{N-1}, x), 1\\} =: R < \\infty$$\nDa die Menge $\\{d(x_1, x), \\dots, d(x_{N-1}, x)\\}$ endlich ist, existiert das Maximum $R \\in \\mathbb{R}$. Somit liegen alle Folgenglieder in der abgeschlossenen Kugel $\\overline{B}_R(x) = \\{y \\in X \\mid d(y, x) \\le R\\}$, d.h. die Folge ist beschränkt.",
+    "tips_and_pitfalls": "Prüfer prüfen gerne das präzise Epsilon-N-Kriterium. Wichtig beim Beschränktheitsbeweis: Die ersten $N-1$ Glieder bilden eine endliche Menge, daher existiert das Maximum der Abstände stets reell.",
+    "source": {
+      "protocol_index": 59,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p59_q02",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Wie ist die Konvergenz einer unendlichen Reihe $\\sum_{n=0}^\\infty a_n$ definiert? Wie lautet das Quotientenkriterium und wie beweist man damit die Konvergenz der Exponentialreihe $\\sum_{n=0}^\\infty \\frac{x^n}{n!}$ für jedes $x \\in \\mathbb{R}$?",
+    "answer": "**1. Definition der Konvergenz:**\nEine Reihe $\\sum_{n=0}^\\infty a_n$ heißt konvergent mit Grenzwert $S \\in \\mathbb{R}$, wenn die Folge der Partialsummen $S_N = \\sum_{n=0}^N a_n$ gegen $S$ konvergiert:\n$$\\sum_{n=0}^\\infty a_n = \\lim_{N \\to \\infty} S_N = S$$\n\n**2. Quotientenkriterium:**\nSei $a_n \\neq 0$ für fast alle $n$. Existiert der Grenzwert $q = \\lim_{n \\to \\infty} \\left|\\frac{a_{n+1}}{a_n}\\right|$, so gilt:\n- Ist $q < 1$, so konvergiert die Reihe absolut.\n- Ist $q > 1$, so divergiert die Reihe (da $(a_n)$ keine Nullfolge ist).\n- Ist $q = 1$, liefert das Kriterium keine Entscheidung.\n\n**3. Anwendung auf die Exponentialreihe:**\nFür festes $x \\in \\mathbb{R} \\setminus \\{0\\}$ setzen wir $a_n = \\frac{x^n}{n!}$. Dann gilt:\n$$\\left|\\frac{a_{n+1}}{a_n}\\right| = \\left|\\frac{x^{n+1}}{(n+1)!} \\cdot \\frac{n!}{x^n}\\right| = \\frac{|x|}{n+1}$$\nFür $n \\to \\infty$ gilt:\n$$\\lim_{n \\to \\infty} \\frac{|x|}{n+1} = 0 < 1$$\nDa der Grenzwert $0 < 1$ für jedes feste $x \\in \\mathbb{R}$ ist, konvergiert die Exponentialreihe für alle $x \\in \\mathbb{R}$ absolut (Konvergenzradius $R = \\infty$).",
+    "tips_and_pitfalls": "Unterscheiden Sie zwingend zwischen Folge und Reihe: Eine Reihe IST die Folge ihrer Partialsummen. Das Verschwinden der Glieder ($a_n \\to 0$) ist nur eine notwendige, keine hinreichende Bedingung (Standard-Gegenbeispiel: harmonische Reihe).",
+    "source": {
+      "protocol_index": 59,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p59_q03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie lautet die mehrdimensionale Taylor-Formel 2. Ordnung für eine zweimal stetig differenzierbare Funktion $f \\colon U \\to \\mathbb{R}$ ($U \\subset \\mathbb{R}^n$ offen) um einen Punkt $a \\in U$? Worin besteht der Zusammenhang zwischen der Entwicklung 1. Ordnung und dem totalen Differential?",
+    "answer": "**1. Mehrdimensionale Taylor-Formel 2. Ordnung:**\nFür $f \\in C^2(U, \\mathbb{R})$ und $h \\in \\mathbb{R}^n$ mit $a + h \\in U$ lautet die Taylor-Approximation 2. Ordnung:\n$$f(a + h) = f(a) + \\nabla f(a)^T h + \\frac{1}{2} h^T H_f(a) h + o(\\|h\\|^2) \\quad (h \\to 0)$$\nwobei $\\nabla f(a) \\in \\mathbb{R}^n$ der Gradient und $H_f(a) \\in \\mathbb{R}^{n \\times n}$ die Hessematrix mit $(H_f(a))_{ij} = \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(a)$ ist.\n\n**2. Zusammenhang mit dem totalen Differential:**\nDas Taylor-Polynom 1. Ordnung $T_1(h) = f(a) + \\nabla f(a)^T h$ liefert die beste affine Approximation von $f$ in einer Umgebung von $a$. Die lineare Abbildung\n$$df(a) \\colon \\mathbb{R}^n \\to \\mathbb{R}, \\quad h \\mapsto \\nabla f(a)^T h = \\sum_{i=1}^n \\frac{\\partial f}{\\partial x_i}(a) h_i$$\nist genau das **totale Differential** (die Fréchet-Ableitung) von $f$ in $a$. Die totale Differenzierbarkeit von $f$ in $a$ bedeutet definitionsgemäß:\n$$f(a + h) - f(a) - df(a)(h) = o(\\|h\\|)$$",
+    "tips_and_pitfalls": "Im mündlichen Examen nicht das Restglied vergessen ($o(\\|h\\|^2)$ bzw. $o(\\|h\\|)$). Betonen Sie, dass für $C^2$-Funktionen nach dem Satz von Schwarz die Hessematrix $H_f(a)$ symmetrisch ist.",
+    "source": {
+      "protocol_index": 59,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p59_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Nennen Sie wichtige Matrix-Normalformen und Zerlegungen der Linearen Algebra (z. B. Smith-Normalform, Jordannormalform, Diagonalform, Schur-Zerlegung, Singulärwertzerlegung) und erläutern Sie deren Anwendungsbereich und Voraussetzungen.",
+    "answer": "**1. Diagonalform ($A = S D S^{-1}$):**\n- *Voraussetzung:* Das charakteristische Polynom zerfällt in Linearfaktoren und für jeden Eigenwert stimmt die geometrische mit der algebraischen Vielfachheit überein ($m_g(\\lambda) = m_a(\\lambda)$).\n\n**2. Jordannormalform ($A = S J S^{-1}$):**\n- *Voraussetzung:* Das Minimalpolynom bzw. charakteristische Polynom zerfällt in Linearfaktoren (stets über $\\mathbb{C}$ erfüllt).\n- *Struktur:* Blockdiagonale aus Jordan-Blöcken $J_k(\\lambda) = \\lambda I_k + N_k$.\n\n**3. Schur-Zerlegung ($A = U T U^H$):**\n- *Voraussetzung:* Jede quadratische Matrix $A \\in \\mathbb{C}^{n \\times n}$ ist unitär ähnlich zu einer oberen Dreiecksmatrix $T$ ($U$ unitär, $T$ Dreiecksmatrix mit den Eigenwerten auf der Diagonale).\n\n**4. Singulärwertzerlegung (SVD) ($A = U \\Sigma V^H$):**\n- *Voraussetzung:* Für *jede* Matrix $A \\in \\mathbb{C}^{m \\times n}$ existieren unitäre Matrizen $U \\in \\mathbb{C}^{m \\times m}$, $V \\in \\mathbb{C}^{n \\times n}$ und eine Diagonalmatrix $\\Sigma \\in \\mathbb{R}^{m \\times n}$ mit den Singulärwerten $\\sigma_1 \\ge \\sigma_2 \\ge \\dots \\ge 0$.\n\n**5. Smith-Normalform:**\n- *Bereich:* Matrizen über Hauptidealringen (z. B. $\\mathbb{Z}$ oder $K[X]$) via elementare Zeilen- und Spaltenoperationen. Dient zur Klassifikation endlich erzeugter Moduln und abelscher Gruppen.",
+    "tips_and_pitfalls": "Achten Sie genau auf den Grundkörper: Diagonalisierbarkeit und JNF hängen vom Zerfallen des Polynoms ab (über $\\mathbb{C}$ zerfällt jedes Polynom, über $\\mathbb{R}$ nicht zwingend). Die SVD existiert immer, auch für nicht-quadratische Matrizen.",
+    "source": {
+      "protocol_index": 59,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p59_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 1,
+    "question": "Bestimmen Sie den Kern und eine Basis des Kerns der Matrix $A = \\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix} \\in \\mathbb{R}^{3 \\times 3}$ und überprüfen Sie das Ergebnis mit dem Rangsatz (Dimensionssatz).",
+    "answer": "**1. Berechnung des Kerns:**\nDer Kern von $A$ ist die Lösungsmenge des homogenen LGS $A x = 0$ für $x = (x_1, x_2, x_3)^T \\in \\mathbb{R}^3$:\n$$A x = \\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix} \\begin{pmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{pmatrix} = \\begin{pmatrix} x_2 \\\\ 0 \\\\ 0 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}$$\nDies liefert die einzige Bedingung $x_2 = 0$, während $x_1$ und $x_3$ frei wählbar sind ($x_1, x_3 \\in \\mathbb{R}$).\n\n**2. Basis und Dimension des Kerns:**\nJeder Vektor $x \\in \\ker(A)$ lässt sich eindeutig schreiben als:\n$$x = x_1 \\begin{pmatrix} 1 \\\\ 0 \\\\ 0 \\end{pmatrix} + x_3 \\begin{pmatrix} 0 \\\\ 0 \\\\ 1 \\end{pmatrix}$$\nEine Basis des Kerns ist somit $\\mathcal{B} = \\left\\{ \\begin{pmatrix} 1 \\\\ 0 \\\\ 0 \\end{pmatrix}, \\begin{pmatrix} 0 \\\\ 0 \\\\ 1 \\end{pmatrix} \\right\\}$, also ist $\\dim(\\ker A) = 2$.\n\n**3. Überprüfung mit dem Rangsatz:**\nNach dem Dimensionssatz für lineare Abbildungen gilt für $A \\in \\mathbb{R}^{3 \\times 3}$:\n$$\\dim(\\ker A) + \\operatorname{rang}(A) = 3$$\nDa die Matrix $A$ genau eine linear unabhängige Zeile besitzt, ist $\\operatorname{rang}(A) = 1$. Somit folgt $2 + 1 = 3$, was das Ergebnis bestätigt.",
+    "tips_and_pitfalls": "Häufiger Leichtsinnsfehler: $x_1$ oder $x_3$ fälschlicherweise auf 0 setzen. Nur $x_2$ ist durch die Matrixmultiplikation an 0 gebunden; die anderen beiden Komponenten spannen eine zweidimensionale Ebene auf.",
+    "source": {
+      "protocol_index": 59,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p59_q06",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Für welche Matrizen existiert eine orthogonale bzw. unitäre Spektralzerlegung (Diagonalisierbarkeit) und was besagt der Spektralsatz für reelle symmetrische Matrizen?",
+    "answer": "**1. Spektralsatz für reelle symmetrische Matrizen:**\nFür jede reelle symmetrische Matrix $A \\in \\mathbb{R}^{n \\times n}$ ($A = A^T$) existiert eine orthogonale Matrix $Q \\in O(n)$ ($Q^{-1} = Q^T$) und eine reelle Diagonalmatrix $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$, sodass:\n$$A = Q D Q^T = \\sum_{i=1}^n \\lambda_i q_i q_i^T$$\nwobei $q_1, \\dots, q_n$ eine Orthonormalbasis aus Eigenvektoren von $A$ bilden und $\\lambda_1, \\dots, \\lambda_n \\in \\mathbb{R}$ die reellen Eigenwerte sind.\n\n**2. Allgemeine Klassen mit unitärer Spektralzerlegung:**\n- **Im Komplexen:** Eine Matrix $A \\in \\mathbb{C}^{n \\times n}$ ist genau dann unitär diagonalisierbar ($A = U D U^H$), wenn $A$ **normal** ist, d.h. $A^H A = A A^H$.\n- Wichtige normale Matrizen:\n  - *Hermitesche Matrizen* ($A^H = A$): alle Eigenwerte sind reell.\n  - *Schiefhermitesche Matrizen* ($A^H = -A$): alle Eigenwerte sind rein imaginär.\n  - *Unitäre Matrizen* ($A^H = A^{-1}$): alle Eigenwerte haben Betrag 1 ($|\\lambda_i| = 1$).\n- **Im Reellen:** Reelle normale Matrizen sind im Allgemeinen nicht über $\\mathbb{R}$ diagonalisierbar (z. B. Drehmatrizen), aber reelle *symmetrische* Matrizen sind stets orthogonal diagonalisierbar.",
+    "tips_and_pitfalls": "Vorsicht: Nicht jede normale reelle Matrix ist reell diagonalisierbar (Drehmatrizen haben komplexe Eigenwerte). Reelle Diagonalisierbarkeit mit orthogonaler Matrix erfordert zwingend Symmetrie ($A = A^T$).",
+    "source": {
+      "protocol_index": 59,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p59_q07",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 3,
+    "question": "Was besagt der Satz von Gershgorin über die Lokalisierung der Eigenwerte einer Matrix $A \\in \\mathbb{C}^{n \\times n}$ und wie lautet die Beweisidee?",
+    "answer": "**1. Satz von Gershgorin:**\nSei $A = (a_{ij}) \\in \\mathbb{C}^{n \\times n}$. Für jedes $i \\in \\{1, \\dots, n\\}$ sei die abgeschlossene Kreisscheibe in der komplexen Ebene definiert durch:\n$$K_i = \\left\\{ z \\in \\mathbb{C} \\;\\middle|\\; |z - a_{ii}| \\le R_i \\right\\}, \\quad \\text{mit } R_i = \\sum_{j \\neq i} |a_{ij}|$$\nDann liegen alle Eigenwerte von $A$ in der Vereinigung aller Gershgorin-Kreise:\n$$\\sigma(A) \\subset \\bigcup_{i=1}^n K_i$$\n\n**2. Beweisidee:**\nSei $\\lambda \\in \\mathbb{C}$ ein Eigenwert von $A$ mit zugehörigem Eigenvektor $v = (v_1, \\dots, v_n)^T \\in \\mathbb{C}^n \\setminus \\{0\\}$.\n1. Wähle den Index $k \\in \\{1, \\dots, n\\}$, für den die Komponente betragsmaximal ist: $|v_k| = \\max_{1 \\le j \\le n} |v_j| > 0$.\n2. Betrachte die $k$-te Zeile der Eigenwertgleichung $Av = \\lambda v$:\n$$\\sum_{j=1}^n a_{kj} v_j = \\lambda v_k \\iff (\\lambda - a_{kk}) v_k = \\sum_{j \\neq k} a_{kj} v_j$$\n3. Wende den Betrag und die Dreiecksungleichung an:\n$$|\\lambda - a_{kk}| \\cdot |v_k| \\le \\sum_{j \\neq k} |a_{kj}| \\cdot |v_j|$$\n4. Teile durch $|v_k| > 0$ und nutze $\\frac{|v_j|}{|v_k|} \\le 1$ für alle $j$:\n$$|\\lambda - a_{kk}| \\le \\sum_{j \\neq k} |a_{kj}| \\frac{|v_j|}{|v_k|} \\le \\sum_{j \\neq k} |a_{kj}| = R_k$$\nSomit liegt $\\lambda$ im $k$-ten Kreis $K_k$ und folglich in $\\bigcup_{i=1}^n K_i$.",
+    "tips_and_pitfalls": "Der Beweis über die betragsmaximale Komponente $v_k$ ist ein eleganter Einzeiler, den man in mündlichen Prüfungen parat haben sollte. Da $A$ und $A^T$ dieselben Eigenwerte besitzen, gilt die Aussage analog auch für Spaltensummen.",
+    "source": {
+      "protocol_index": 59,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2025
+    }
+  }
+]

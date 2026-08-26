@@ -1,0 +1,128 @@
+[
+  {
+    "id": "p58_q01",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 1,
+    "question": "Formulieren Sie den Satz von Taylor im Eindimensionalen mit dem Lagrange-Restglied für eine $(n+1)$-mal stetig differenzierbare Funktion $f \\colon I \\to \\mathbb{R}$. Wie lässt sich der Fall $n=0$ beweisen?",
+    "answer": "**1. Satz von Taylor mit Lagrange-Restglied:**\nSei $I \\subseteq \\mathbb{R}$ ein offenes Intervall, $f \\in C^{n+1}(I)$ und $x_0 \\in I$. Für jedes $x = x_0 + h \\in I$ existiert ein $\\xi$ zwischen $x_0$ und $x_0 + h$ (d.h. $\\xi \\in (x_0, x_0 + h)$ bzw. $\\xi \\in (x_0 + h, x_0)$), sodass gilt:\n$$f(x_0 + h) = T_n(x_0, h) + R_n(x_0, h)$$\nwobei\n- $T_n(x_0, h) = \\sum_{k=0}^n \\frac{f^{(k)}(x_0)}{k!} h^k$ das $n$-te Taylorpolynom ist,\n- $R_n(x_0, h) = \\frac{f^{(n+1)}(\\xi)}{(n+1)!} h^{n+1}$ das **Lagrange-Restglied** ist.\n\n**2. Beweis für $n=0$ (Mittelwertsatz):**\nFür $n = 0$ lautet die Taylorformel:\n$$f(x_0 + h) = f(x_0) + f'(\\xi) h \\iff \\frac{f(x_0 + h) - f(x_0)}{h} = f'(\\xi)$$\nDies ist exakt die Aussage des **Mittelwertsatzes der Differentialrechnung**, da $f$ auf $[x_0, x_0+h]$ stetig und auf $(x_0, x_0+h)$ differenzierbar ist.",
+    "tips_and_pitfalls": "Prüfer fragen gerne nach dem Spezialfall $n=0$, um zu sehen, ob der Zusammenhang zwischen dem Satz von Taylor und dem Mittelwertsatz der Differentialrechnung verstanden wurde.",
+    "source": {
+      "protocol_index": 58,
+      "examiners": [
+        "Prof. Dr. Claudia Czado",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p58_q02",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Konvergiert die Taylorreihe einer unendlich oft differenzierbaren Funktion $f \\in C^\\infty(\\mathbb{R})$ stets gegen die Funktion $f$? Geben Sie ein klassisches Gegenbeispiel an.",
+    "answer": "**Nein.** Selbst wenn $f \\in C^\\infty(\\mathbb{R})$ glatt ist und ihre Taylorreihe überall konvergiert, muss die Reihe nicht gegen $f(x)$ konvergieren.\n\n**Klassisches Gegenbeispiel (Cauchy-Funktion):**\n$$f(x) = \\begin{cases} e^{-1/x}, & x > 0, \\\\ 0, & x \\le 0. \\end{cases}$$\n\n**Eigenschaften:**\n1. Die Funktion $f$ ist unendlich oft differenzierbar ($f \\in C^\\infty(\\mathbb{R})$).\n2. An der Stelle $x_0 = 0$ gilt für alle Ableitungen $f^{(k)}(0) = 0$ für jedes $k \\in \\mathbb{N}_0$ (da $\\lim_{x \\searrow 0} \\frac{P(1/x)}{e^{1/x}} = 0$ für jedes Polynom $P$).\n3. Die Taylorreihe von $f$ um $x_0 = 0$ lautet somit:\n$$T(x) = \\sum_{k=0}^\\infty \\frac{f^{(k)}(0)}{k!} x^k = \\sum_{k=0}^\\infty 0 \\cdot x^k \\equiv 0$$\n4. Die Taylorreihe $T(x) = 0$ konvergiert zwar für alle $x \\in \\mathbb{R}$, stimmt aber für $x > 0$ nicht mit $f(x) = e^{-1/x} > 0$ überein.\n5. Das Restglied $R_n(0, x) = f(x) - 0 = e^{-1/x} \\neq 0$ konvergiert für $n \\to \\infty$ nicht gegen $0$.",
+    "tips_and_pitfalls": "Dies ist das Standard-Gegenbeispiel, um zu zeigen, dass $C^\\infty$ (glatte Funktionen) nicht mit $C^\\omega$ (reell-analytische Funktionen) übereinstimmt.",
+    "source": {
+      "protocol_index": 58,
+      "examiners": [
+        "Prof. Dr. Claudia Czado",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p58_q03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Gegeben sei $f \\colon (0, \\infty) \\times (0, \\infty) \\to \\mathbb{R},\\; f(x_1, x_2) = x_1 + \\frac{x_2}{x_1}$. Bestimmen Sie den Gradienten, die Hessematrix sowie das Taylorpolynom 2. Ordnung $T_2(x_1, x_2)$ im Entwicklungspunkt $(1, 1)$.",
+    "answer": "**1. Gradient und Auswertung bei $(1, 1)$:**\n$$\\nabla f(x_1, x_2) = \\begin{pmatrix} 1 - \\frac{x_2}{x_1^2} \\\\ \\frac{1}{x_1} \\end{pmatrix} \\implies \\nabla f(1, 1) = \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}, \\qquad f(1, 1) = 2$$\n\n**2. Hessematrix und Auswertung bei $(1, 1)$:**\n$$H_f(x_1, x_2) = \\begin{pmatrix} \\frac{2x_2}{x_1^3} & -\\frac{1}{x_1^2} \\\\ -\\frac{1}{x_1^2} & 0 \\end{pmatrix} \\implies H_f(1, 1) = \\begin{pmatrix} 2 & -1 \\\\ -1 & 0 \\end{pmatrix}$$\n\n**3. Taylorpolynom 2. Ordnung:**\nMit dem Verschiebungsvektor $h = \\begin{pmatrix} h_1 \\\\ h_2 \\end{pmatrix} = \\begin{pmatrix} x_1 - 1 \\\\ x_2 - 1 \\end{pmatrix}$ gilt:\n$$T_2((1, 1), h) = f(1, 1) + \\langle \\nabla f(1, 1), h \\rangle + \\frac{1}{2} \\langle h, H_f(1, 1) h \\rangle$$\n- Linearer Term: $\\langle \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}, \\begin{pmatrix} h_1 \\\\ h_2 \\end{pmatrix} \\rangle = h_2$\n- Quadratischer Term: $\\frac{1}{2} \\begin{pmatrix} h_1 & h_2 \\end{pmatrix} \\begin{pmatrix} 2 & -1 \\\\ -1 & 0 \\end{pmatrix} \\begin{pmatrix} h_1 \\\\ h_2 \\end{pmatrix} = \\frac{1}{2} (2h_1^2 - 2h_1 h_2) = h_1^2 - h_1 h_2$\n\nDamit lautet das Taylorpolynom 2. Ordnung:\n$$T_2(h_1, h_2) = 2 + h_2 + h_1^2 - h_1 h_2$$\nbzw. in den Originalkoordinaten $(x_1, x_2)$:\n$$T_2(x_1, x_2) = 2 + (x_2 - 1) + (x_1 - 1)^2 - (x_1 - 1)(x_2 - 1)$$",
+    "tips_and_pitfalls": "Seien Sie vorbereitet, das Taylorpolynom sowohl mit dem Verschiebungsvektor $h = x - x_0$ als auch explizit in $(x_1, x_2)$ anzugeben (im Prüfungsprotokoll bestand Prof. Czado auf der expliziten Form mit $x - x_0$).",
+    "source": {
+      "protocol_index": 58,
+      "examiners": [
+        "Prof. Dr. Claudia Czado",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p58_q04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 1,
+    "question": "Wie ist die Differenzierbarkeit einer Funktion $f \\colon \\mathbb{R} \\to \\mathbb{R}$ in einem Punkt $x_0$ über den Grenzwert des Differenzenquotienten definiert? Wie lautet die äquivalente Charakterisierung über Folgen (Heine-Kriterium)?",
+    "answer": "**1. Definition über Grenzwert des Differenzenquotienten:**\n$f$ heißt in $x_0 \\in \\mathbb{R}$ **differenzierbar**, falls der Grenzwert des Differenzenquotienten existiert:\n$$f'(x_0) := \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0} = \\lim_{h \\to 0} \\frac{f(x_0 + h) - f(x_0)}{h}$$\n\n**2. Folgenkriterium (Heine-Kriterium für Differenzierbarkeit):**\n$f$ ist genau dann in $x_0$ differenzierbar mit Ableitung $A = f'(x_0)$, wenn für **jede** Folge $(x_n)_{n \\in \\mathbb{N}}$ mit $x_n \\neq x_0$ und $\\lim_{n \\to \\infty} x_n = x_0$ die Bildfolge der Differenzenquotienten gegen $A$ konvergiert:\n$$\\lim_{n \\to \\infty} \\frac{f(x_n) - f(x_0)}{x_n - x_0} = A$$\n\n**Folgenkonvergenz:**\nEine Folge $(a_n)$ konvergiert gegen $a$, falls $\\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall n \\ge N \\colon |a_n - a| < \\varepsilon$.",
+    "tips_and_pitfalls": "Prüfungsfalle bei Hoffmann: Es reicht nicht aus, dass die Bedingung für *eine* spezielle Folge $x_n \\to x_0$ gilt. Das Heine-Kriterium verlangt die Konvergenz für *alle* Folgen $x_n \\to x_0$ mit $x_n \\neq x_0$.",
+    "source": {
+      "protocol_index": 58,
+      "examiners": [
+        "Prof. Dr. Claudia Czado",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p58_q05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Erläutern Sie den Unterschied zwischen punktweiser und gleichmäßiger Konvergenz einer Funktionenfolge $(f_n)_{n \\in \\mathbb{N}}$ auf einem Intervall $I$. Warum konvergiert $f_n(x) = x^n$ auf $[0, 1]$ nicht gleichmäßig?",
+    "answer": "**1. Definitionen:**\n- **Punktweise Konvergenz:** $(f_n)$ konvergiert punktweise gegen $f$ auf $I$, falls:\n$$\\forall x \\in I \\; \\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall n \\ge N \\colon |f_n(x) - f(x)| < \\varepsilon$$\n($N = N(\\varepsilon, x)$ darf vom gewählten Punkt $x$ abhängen).\n- **Gleichmäßige Konvergenz:** $(f_n)$ konvergiert gleichmäßig gegen $f$ auf $I$, falls:\n$$\\forall \\varepsilon > 0 \\; \\exists N \\in \\mathbb{N} \\; \\forall x \\in I \\; \\forall n \\ge N \\colon |f_n(x) - f(x)| < \\varepsilon$$\n(Ein einheitliches $N = N(\\varepsilon)$ gilt für das gesamte Intervall; äquivalent: $\\|f_n - f\\|_\\infty = \\sup_{x \\in I} |f_n(x) - f(x)| \\to 0$).\n\n**2. Analyse von $f_n(x) = x^n$ auf $[0, 1]$:**\n- Der punktweise Grenzwert ist:\n$$f(x) = \\begin{cases} 0, & x \\in [0, 1) \\\\ 1, & x = 1 \\end{cases}$$\n- **Warum keine gleichmäßige Konvergenz?**\n  1. *Über Stetigkeit:* Alle $f_n(x) = x^n$ sind stetig auf $[0, 1]$. Nach dem Satz über stetige Grenzwerte ist der gleichmäßige Limes stetiger Funktionen stets stetig. Da die Grenzfunktion $f(x)$ bei $x = 1$ eine Unstetigkeitsstelle (Sprung von 0 auf 1) besitzt, kann die Konvergenz nicht gleichmäßig sein.\n  2. *Über Supremumsnorm:* $\\|f_n - f\\|_\\infty = \\sup_{x \\in [0, 1)} |x^n - 0| = 1 \\not\\to 0$ für $n \\to \\infty$.",
+    "tips_and_pitfalls": "Klassisches Argument: Der Erhalt der Stetigkeit unter gleichmäßiger Konvergenz ist das schnellste Kriterium zum Nachweis der Nicht-Gleichmäßigkeit: stetige Funktionenfolge mit unstetigem Grenzwert $\\implies$ niemals gleichmäßig!",
+    "source": {
+      "protocol_index": 58,
+      "examiners": [
+        "Prof. Dr. Claudia Czado",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p58_q06",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 2,
+    "question": "Sei $c_{00}$ der Raum aller reellen Folgen mit endlichem Träger. Zeigen Sie, dass $\\langle x, y \\rangle = \\sum_{i=1}^\\infty x_i y_i$ ein Skalarprodukt auf $c_{00}$ definiert. Warum ist dieser Ausdruck auf dem Raum aller konvergenten Folgen $c$ oder aller Nullfolgen $c_0$ im Allgemeinen nicht wohldefiniert?",
+    "answer": "**1. Skalarprodukt auf $c_{00}$ (Folgen mit endlichem Träger):**\nFür $x, y \\in c_{00}$ sind fast alle Folgenglieder null, d.h. es existiert ein $N \\in \\mathbb{N}$ mit $x_i = y_i = 0$ für alle $i > N$. Die unendliche Summe ist somit in Wahrheit eine endliche Summe:\n$$\\langle x, y \\rangle = \\sum_{i=1}^\\infty x_i y_i = \\sum_{i=1}^N x_i y_i$$\n- **Wohldefiniertheit & Bilinearität:** Folgen sofort aus den Eigenschaften endlicher Summen.\n- **Symmetrie:** $\\langle x, y \\rangle = \\sum_{i=1}^N x_i y_i = \\sum_{i=1}^N y_i x_i = \\langle y, x \\rangle$.\n- **Positive Definitheit:** $\\langle x, x \\rangle = \\sum_{i=1}^N x_i^2 \\ge 0$, und $\\langle x, x \\rangle = 0 \\iff \\forall i \\colon x_i = 0 \\iff x = 0$.\n\n**2. Nicht-Wohldefiniertheit auf größeren Folgenräumen:**\n- **Auf $c$ (konvergente Folgen):** Sei $x = y = (1, 1, 1, \\dots) \\in c$ die konstante Folge (Grenzwert 1). Dann divergiert die Reihe:\n$$\\langle x, x \\rangle = \\sum_{i=1}^\\infty 1^2 = \\sum_{i=1}^\\infty 1 = \\infty$$\n- **Auf $c_0$ (Nullfolgen):** Sei $x = y = \\left(\\frac{1}{\\sqrt{n}}\\right)_{n \\in \\mathbb{N}} \\in c_0$. Dann divergiert die Reihe (harmonische Reihe):\n$$\\langle x, x \\rangle = \\sum_{n=1}^\\infty \\left(\\frac{1}{\\sqrt{n}}\\right)^2 = \\sum_{n=1}^\\infty \\frac{1}{n} = \\infty$$\n\n*(Der größte Standard-Folgenraum, auf dem $\\langle x, y \\rangle$ wohldefiniert ist, ist der Hilbertraum $\\ell^2 = \\{x \\in \\mathbb{R}^\\mathbb{N} \\mid \\sum x_i^2 < \\infty\\}$).*",
+    "tips_and_pitfalls": "Prüfer Hoffmann testet hier die Schnittstelle von Analysis (Reihenkonvergenz) und Linearer Algebra (Skalarprodukte in unendlichdimensionalen Vektorräumen). Halten Sie die Gegenbeispiele $(1)_n$ für $c$ und $(1/\\sqrt{n})_n$ für $c_0$ parat.",
+    "source": {
+      "protocol_index": 58,
+      "examiners": [
+        "Prof. Dr. Claudia Czado",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p58_q07",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Wie ist die Diagonalisierbarkeit einer Matrix $A \\in K^{n \\times n}$ definiert und charakterisiert? Wie kann man die Diagonalisierung nutzen, um eine Matrixwurzel $B$ mit $B^2 = A$ für diagonalisierbares $A$ mit nichtnegativen Eigenwerten zu bestimmen?",
+    "answer": "**1. Definition und Kriterium für Diagonalisierbarkeit:**\n- Eine Matrix $A \\in K^{n \\times n}$ heißt **diagonalisierbar**, wenn sie ähnlich zu einer Diagonalmatrix ist, d.h. wenn eine invertierbare Matrix $S \\in \\operatorname{GL}_n(K)$ und eine Diagonalmatrix $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$ existieren mit:\n$$A = S D S^{-1}$$\n- **Kriterium:** $A$ ist genau dann diagonalisierbar, wenn ihr charakteristisches Polynom $\\chi_A(X)$ über $K$ vollständig in Linearfaktoren zerfällt und für jeden Eigenwert $\\lambda$ die geometrische Vielfachheit gleich der algebraischen Vielfachheit ist ($m_g(\\lambda) = m_a(\\lambda)$).\n\n**2. Berechnung der Matrixwurzel $B^2 = A$:**\nSei $A = S D S^{-1}$ mit $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$ und $\\lambda_i \\ge 0$.\nWir definieren die Wurzel der Diagonalmatrix elementweise:\n$$D' := \\operatorname{diag}(\\sqrt{\\lambda_1}, \\dots, \\sqrt{\\lambda_n})$$\nSetzen wir $B := S D' S^{-1}$, so gilt:\n$$B^2 = (S D' S^{-1})(S D' S^{-1}) = S D' (S^{-1} S) D' S^{-1} = S (D')^2 S^{-1}$$\nDa $(D')^2 = \\operatorname{diag}((\\sqrt{\\lambda_1})^2, \\dots, (\\sqrt{\\lambda_n})^2) = D$, folgt:\n$$B^2 = S D S^{-1} = A$$\nSomit ist $B = S \\sqrt{D} S^{-1}$ eine Matrixwurzel von $A$.",
+    "tips_and_pitfalls": "Begründen Sie, warum $S$ beim Quadrieren 'herausgezogen' werden kann: Durch die Teleskopeigenschaft $(SDS^{-1})^2 = SDS^{-1}SDS^{-1} = SD^2S^{-1}$ heben sich die inneren $S^{-1}S = I$ auf.",
+    "source": {
+      "protocol_index": 58,
+      "examiners": [
+        "Prof. Dr. Claudia Czado",
+        "Prof. Dr. Tim Hoffmann"
+      ],
+      "year": 2025
+    }
+  }
+]

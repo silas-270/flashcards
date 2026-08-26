@@ -1,0 +1,110 @@
+[
+  {
+    "id": "p36_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie sind Eigenwerte und das charakteristische Polynom $\\chi_A(x) = \\det(x I_n - A)$ einer Matrix $A \\in K^{n \\times n}$ definiert, und wie lauten die Koeffizienten des höchsten, zweithöchsten und konstanten Terms?",
+    "answer": "Sei $A \\in K^{n \\times n}$.\nEin Skalar $\\lambda \\in K$ heißt **Eigenwert** von $A$, falls ein Vektor $v \\in K^n \\setminus \\{0\\}$ existiert mit $Av = \\lambda v$.\nDas **charakteristische Polynom** ist definiert als:\n$$\\chi_A(x) = \\det(x I_n - A) \\quad \\text{(bzw. } \\det(A - x I_n)\\text{)}$$\n\n**Koeffizienten und Grad:**\n- $\\chi_A(x)$ ist ein normiertes Polynom vom Grad $n$: $\\deg(\\chi_A) = n$.\n- Die explizite Darstellung lautet:\n$$\\chi_A(x) = x^n - \\operatorname{tr}(A) x^{n-1} + \\dots + (-1)^n \\det(A)$$\n- Der Leitkoeffizient ist $1$ (normiert).\n- Der Koeffizient von $x^{n-1}$ ist das Negative der Spur: $-\\operatorname{tr}(A)$.\n- Das absolute Glied $\\chi_A(0)$ ist $(-1)^n \\det(A)$.",
+    "tips_and_pitfalls": "Auf die Vorzeichenkonvention achten: Wählt man $\\chi_A(x) = \\det(x I_n - A)$, ist das Polynom stets normiert (höchster Koeffizient $+1$). Wählt man $\\det(A - x I_n)$, ist der höchste Koeffizient $(-1)^n$ und das absolute Glied $\\det(A)$. Die Nullstellen sind in beiden Konventionen identisch.",
+    "source": {
+      "protocol_index": 36,
+      "examiners": [
+        "Prof. Dr. Christian Liedtke",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p36_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie sind die algebraische und geometrische Vielfachheit eines Eigenwerts definiert, und welches Kriterium charakterisiert die Diagonalisierbarkeit einer Matrix?",
+    "answer": "Sei $A \\in K^{n \\times n}$ und $\\lambda \\in K$ ein Eigenwert von $A$.\n1. **Algebraische Vielfachheit $m_a(\\lambda)$:** Die Vielfachheit von $\\lambda$ als Nullstelle des charakteristischen Polynoms $\\chi_A(x)$, d.h. $\\chi_A(x) = (x - \\lambda)^{m_a(\\lambda)} \\cdot q(x)$ mit $q(\\lambda) \\neq 0$.\n2. **Geometrische Vielfachheit $m_g(\\lambda)$:** Die Dimension des zugehörigen Eigenraums $E_\\lambda = \\ker(A - \\lambda I_n)$:\n$$m_g(\\lambda) = \\dim(E_\\lambda) = n - \\operatorname{rang}(A - \\lambda I_n)$$\nEs gilt stets: $1 \\le m_g(\\lambda) \\le m_a(\\lambda)$.\n\n**Diagonalisierbarkeitskriterium:**\nEine Matrix $A \\in K^{n \\times n}$ ist genau dann über $K$ diagonalisierbar, wenn:\n1. Das charakteristische Polynom $\\chi_A(x)$ über $K$ vollständig in Linearfaktoren zerfällt.\n2. Für jeden Eigenwert $\\lambda$ gilt: $m_a(\\lambda) = m_g(\\lambda)$ (algebraische Vielfachheit stimmt mit der geometrischen Vielfachheit überein).",
+    "tips_and_pitfalls": "Beide Bedingungen müssen erfüllt sein. Zerfällt das charakteristische Polynom nicht (z.B. bei reellen Matrizen mit nicht-reellen Eigenwerten), ist die Matrix über $\\mathbb{R}$ nicht diagonalisierbar. Zerfällt es, muss zusätzlich die geometrische Vielfachheit jedes Eigenwerts maximal sein.",
+    "source": {
+      "protocol_index": 36,
+      "examiners": [
+        "Prof. Dr. Christian Liedtke",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p36_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Entscheiden Sie, ob die Matrix $A = \\begin{pmatrix} 3 & 2 \\\\ 0 & 3 \\end{pmatrix}$ diagonalisierbar ist, und bestimmen Sie ihre Jordansche Normalform (JNF).",
+    "answer": "**1. Charakteristisches Polynom und Eigenwerte:**\nDa $A$ eine obere Dreiecksmatrix ist, stehen die Eigenwerte auf der Hauptdiagonale:\n$$\\chi_A(x) = \\det(x I_2 - A) = (x - 3)^2$$\nEs gibt nur den Eigenwert $\\lambda = 3$ mit algebraischer Vielfachheit $m_a(3) = 2$.\n\n**2. Geometrische Vielfachheit:**\n$$A - 3 I_2 = \\begin{pmatrix} 0 & 2 \\\\ 0 & 0 \\end{pmatrix}$$\nDer Rang ist $\\operatorname{rang}(A - 3 I_2) = 1$. Nach der Rangsatzformel gilt:\n$$m_g(3) = \\dim(\\ker(A - 3 I_2)) = 2 - 1 = 1$$\nDa $m_g(3) = 1 < 2 = m_a(3)$, ist $A$ **nicht diagonalisierbar**.\n\n**3. Jordansche Normalform:**\nDa $m_g(3) = 1$, gibt es genau ein Jordan-Kästchen zum Eigenwert 3 der Größe $2 \\times 2$:\n$$J = \\begin{pmatrix} 3 & 1 \\\\ 0 & 3 \\end{pmatrix} \\quad \\left(\\text{bzw. je nach Konvention } \\begin{pmatrix} 3 & 0 \\\\ 1 & 3 \\end{pmatrix}\\right)$$",
+    "tips_and_pitfalls": "Die Anzahl der Jordan-Kästchen zu einem Eigenwert $\\lambda$ entspricht exakt der geometrischen Vielfachheit $m_g(\\lambda)$, während die Summe der Größen aller Kästchen zu $\\lambda$ der algebraischen Vielfachheit $m_a(\\lambda)$ entspricht.",
+    "source": {
+      "protocol_index": 36,
+      "examiners": [
+        "Prof. Dr. Christian Liedtke",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p36_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Wie ist das Matrixexponential $\\exp(A)$ für eine quadratische Matrix $A \\in \\mathbb{C}^{n \\times n}$ definiert und wie berechnet man $\\exp(J)$ für ein Jordan-Kästchen $J = \\begin{pmatrix} 3 & 0 \\\\ 1 & 3 \\end{pmatrix}$?",
+    "answer": "**Definition:**\n$$\\exp(A) = \\sum_{k=0}^\\infty \\frac{A^k}{k!}$$\nDie Reihe konvergiert für jede quadratische Matrix absolut bezüglich jeder submultiplikativen Matrixnorm.\n\n**Berechnung für das Jordan-Kästchen $J = \\begin{pmatrix} 3 & 0 \\\\ 1 & 3 \\end{pmatrix}$:**\n1. Man zerlegt $J = D + N$ mit:\n$$D = \\begin{pmatrix} 3 & 0 \\\\ 0 & 3 \\end{pmatrix} = 3 I_2, \\quad N = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$$\n2. Da $D = 3 I_2$ ein skalares Vielfaches der Einheitsmatrix ist, kommutieren $D$ und $N$ ($DN = ND$). Nach der Funktionalgleichung gilt:\n$$\\exp(J) = \\exp(D + N) = \\exp(D) \\cdot \\exp(N)$$\n3. Berechnung der Teilmatrizen:\n- $\\exp(D) = \\exp(3 I_2) = e^3 I_2 = \\begin{pmatrix} e^3 & 0 \\\\ 0 & e^3 \\end{pmatrix}$\n- Wegen $N^2 = \\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix}$ bricht die Reihe für $N$ nach Grad 1 ab:\n$$\\exp(N) = I_2 + N = \\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix}$$\n4. Multiplikation liefert:\n$$\\exp(J) = \\begin{pmatrix} e^3 & 0 \\\\ 0 & e^3 \\end{pmatrix} \\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix} = \\begin{pmatrix} e^3 & 0 \\\\ e^3 & e^3 \\end{pmatrix}$$",
+    "tips_and_pitfalls": "Die Funktionalgleichung $\\exp(A+B) = \\exp(A)\\exp(B)$ gilt NUR, wenn $A$ und $B$ kommutieren ($AB = BA$). Bei der Jordan-Zerlegung $J = D+N$ ist $D = \\lambda I$, weshalb $DN = ND$ stets erfüllt ist.",
+    "source": {
+      "protocol_index": 36,
+      "examiners": [
+        "Prof. Dr. Christian Liedtke",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p36_q05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Was besagt der Satz von Heine über stetige Funktionen auf kompakten Intervallen und wie lässt er sich mit Folgen (Satz von Bolzano-Weierstraß) beweisen?",
+    "answer": "**Satz von Heine:**\nJede auf einem kompakten Intervall $I = [a, b] \\subset \\mathbb{R}$ (bzw. auf einem kompakten metrischen Raum) stetige Funktion $f \\colon I \\to \\mathbb{R}$ ist **gleichmäßig stetig** auf $I$.\n\n**Beweis (Widerspruchsbeweis via Bolzano-Weierstraß):**\n1. *Annahme:* $f$ ist nicht gleichmäßig stetig. Dann existiert ein $\\varepsilon_0 > 0$ und zwei Folgen $(x_n)_{n \\in \\mathbb{N}}, (y_n)_{n \\in \\mathbb{N}} \\subset [a, b]$ mit:\n$$|x_n - y_n| < \\frac{1}{n}, \\quad \\text{aber} \\quad |f(x_n) - f(y_n)| \\ge \\varepsilon_0 \\quad \\forall n \\in \\mathbb{N}$$\n2. Da $[a, b]$ beschränkt ist, besitzt $(x_n)$ nach dem Satz von Bolzano-Weierstraß eine konvergente Teilfolge $(x_{n_k})_{k \\in \\mathbb{N}}$ mit Grenzwert $x^* \\in [a, b]$ (da $[a,b]$ abgeschlossen ist).\n3. Wegen $|y_{n_k} - x^*| \\le |y_{n_k} - x_{n_k}| + |x_{n_k} - x^*| < \\frac{1}{n_k} + |x_{n_k} - x^*| \\to 0$ konvergiert auch die Teilfolge $(y_{n_k})$ gegen $x^*$.\n4. Da $f$ im Punkt $x^*$ stetig ist, folgt nach dem Folgenkriterium:\n$$\\lim_{k \\to \\infty} f(x_{n_k}) = f(x^*) = \\lim_{k \\to \\infty} f(y_{n_k}) \\implies \\lim_{k \\to \\infty} |f(x_{n_k}) - f(y_{n_k})| = 0$$\n5. Dies widerspricht $|f(x_{n_k}) - f(y_{n_k})| \\ge \\varepsilon_0 > 0$ für alle $k$. Also ist $f$ gleichmäßig stetig.",
+    "tips_and_pitfalls": "Kompaktheit ist unabdingbar: Auf offenen oder unbeschränkten Intervallen gilt der Satz nicht (z.B. $f(x)=1/x$ auf $(0,1]$ oder $f(x)=x^2$ auf $\\mathbb{R}$ sind stetig, aber nicht gleichmäßig stetig).",
+    "source": {
+      "protocol_index": 36,
+      "examiners": [
+        "Prof. Dr. Christian Liedtke",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p36_q06",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 2,
+    "question": "Zeigen Sie mithilfe des $\\varepsilon$-$\\delta$-Kriteriums (bzw. Supremumsabschätzung), dass die parameterabhängige Funktion $f \\colon \\mathbb{R} \\to \\mathbb{R}$ mit $f(\\lambda) = \\int_0^1 e^{-\\lambda t^2} \\, \\mathrm{d}t$ an der Stelle $\\lambda = 0$ stetig ist.",
+    "answer": "**1. Wohldefiniertheit des Integrals:**\nFür jedes feste $\\lambda \\in \\mathbb{R}$ ist die Integrandenfunktion $t \\mapsto e^{-\\lambda t^2}$ auf dem kompakten Intervall $[0, 1]$ stetig und daher Riemann-integrierbar.\n\n**2. Stetigkeitsnachweis bei $\\lambda = 0$:**\nEs gilt $f(0) = \\int_0^1 e^0 \\, \\mathrm{d}t = \\int_0^1 1 \\, \\mathrm{d}t = 1$.\nWir betrachten die Differenz:\n$$|f(\\lambda) - f(0)| = \\left| \\int_0^1 \\left(e^{-\\lambda t^2} - 1\\right) \\mathrm{d}t \\right| \\le \\int_0^1 |e^{-\\lambda t^2} - 1| \\, \\mathrm{d}t \\le \\sup_{t \\in [0, 1]} |e^{-\\lambda t^2} - 1|$$\nDa die Exponentialfunktion bei $0$ stetig ist mit $e^0 = 1$, existiert zu jedem $\\varepsilon > 0$ ein $\\delta > 0$, sodass für alle $|u| < \\delta$ gilt $|e^u - 1| < \\varepsilon$.\nWählt man nun $|\\lambda| < \\delta$, so gilt für alle $t \\in [0, 1]$:\n$$|-\\lambda t^2| = |\\lambda| t^2 \\le |\\lambda| < \\delta \\implies |e^{-\\lambda t^2} - 1| < \\varepsilon$$\nEinsetzen in die Integralabschätzung liefert für alle $|\\lambda| < \\delta$:\n$$|f(\\lambda) - f(0)| \\le \\int_0^1 \\varepsilon \\, \\mathrm{d}t = \\varepsilon$$\nDamit ist $f$ an der Stelle $\\lambda = 0$ stetig.",
+    "tips_and_pitfalls": "Die Standardabschätzung $|\\int_a^b g(t) \\mathrm{d}t| \\le (b-a) \\cdot \\sup_{t \\in [a,b]} |g(t)|$ ist die wichtigste Technik für Stetigkeits- und Grenzwertbeweise von Parameterintegralen auf kompakten Intervallen.",
+    "source": {
+      "protocol_index": 36,
+      "examiners": [
+        "Prof. Dr. Christian Liedtke",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2023
+    }
+  }
+]

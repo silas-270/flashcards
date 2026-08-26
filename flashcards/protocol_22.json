@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p22_q01",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Warum ist der Vektorraum der stetigen Funktionen $C([0,1])$ bezüglich der Supremumsnorm $\\|f\\|_\\infty = \\sup_{x\\in[0,1]} |f(x)|$ vollständig (Banachraum), bezüglich der $L^2$-Norm $\\|f\\|_2 = \\sqrt{\\int_0^1 f(x)^2 \\, dx}$ jedoch nicht vollständig?",
+    "answer": "**1. Vollständigkeit bezüglich der Supremumsnorm $\\|\\cdot\\|_\\infty$:**\nKonvergenz bezüglich $\\|\\cdot\\|_\\infty$ ist gleichbedeutend mit **gleichmäßiger Konvergenz**.\n- Sei $(f_n)_{n\\in\\mathbb{N}} \\subset C([0,1])$ eine Cauchy-Folge bzgl. $\\|\\cdot\\|_\\infty$.\n- Für jedes feste $x \\in [0,1]$ ist $(f_n(x))_{n\\in\\mathbb{N}}$ eine Cauchy-Folge in $(\\mathbb{R}, |\\cdot|)$ und konvergiert wegen der Vollständigkeit von $\\mathbb{R}$ gegen ein $f(x) \\in \\mathbb{R}$ (punktweiser Limes).\n- Da $(f_n)$ eine Cauchy-Folge bzgl. $\\|\\cdot\\|_\\infty$ ist, konvergiert $f_n$ gleichmäßig gegen $f$.\n- **Satz über die Stetigkeit des Grenzwerts ($\\frac{\\varepsilon}{3}$-Beweis):**\n  $$|f(x) - f(x_0)| \\le |f(x) - f_N(x)| + |f_N(x) - f_N(x_0)| + |f_N(x_0) - f(x_0)| < \\frac{\\varepsilon}{3} + \\frac{\\varepsilon}{3} + \\frac{\\varepsilon}{3} = \\varepsilon$$\n  Somit ist die Grenzfunktion $f$ stetig ($f \\in C([0,1])$). Also ist $(C([0,1]), \\|\\cdot\\|_\\infty)$ vollständig (ein Banachraum).\n\n**2. Unvollständigkeit bezüglich der $L^2$-Norm $\\|\\cdot\\|_2$:**\nBetrachte die Folge stetiger Funktionen:\n$$f_n(x) = \\begin{cases} 0 & \\text{für } x \\in [0, 1/2] \\\\ n(x - 1/2) & \\text{für } x \\in (1/2, 1/2 + 1/n) \\\\ 1 & \\text{für } x \\in [1/2 + 1/n, 1] \\end{cases}$$\n- $(f_n)$ ist eine Cauchy-Folge bezüglich $\\|\\cdot\\|_2$, da für $m > n$:\n  $$\\|f_n - f_m\\|_2^2 = \\int_{1/2}^{1/2+1/n} (f_n(x) - f_m(x))^2 \\, dx \\le \\frac{1}{n} \\xrightarrow{n \\to \\infty} 0$$\n- Der punktweise Grenzwert ist die unstetige Sprungfunktion $g(x) = \\begin{cases} 0 & x \\le 1/2 \\\\ 1 & x > 1/2 \\end{cases}$.\n- Es existiert keine stetige Funktion $f \\in C([0,1])$ mit $\\|f_n - f\\|_2 \\to 0$. Wäre $f$ stetig, müsste $f(x) = 0$ auf $[0, 1/2)$ und $f(x) = 1$ auf $(1/2, 1]$ gelten, was der Stetigkeit in $x = 1/2$ widerspricht.\n- Somit ist $(C([0,1]), \\|\\cdot\\|_2)$ nicht vollständig. Seine Vervollständigung ist der Hilbertraum $L^2([0,1])$.",
+    "tips_and_pitfalls": "Wichtiger theoretischer Hintergrund: Unvollständige Prä-Hilberträume wie $(C([a,b]), \\|\\cdot\\|_2)$ motivieren die Einführung der Lebesgue-Integration und der echten $L^p$-Räume in der Maß- und Integrationstheorie / Funktionalanalysis.",
+    "source": {
+      "protocol_index": 22,
+      "examiners": [
+        "Prof. Dr. Silke Rolles",
+        "Prof. Dr. Johannes Müller"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p22_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Integration & Vektoranalysis",
+    "difficulty": 2,
+    "question": "Beweisen Sie: Ist $g \\colon [0,1]^2 \\to \\mathbb{R}$ stetig, dann ist die durch das Parameterintegral definierte Funktion $f \\colon [0,1] \\to \\mathbb{R}, f(x) = \\int_0^1 g(x, y) \\, dy$ stetig auf $[0,1]$.",
+    "answer": "**Beweis:**\n1. **Gleichmäßige Stetigkeit von $g$:**\n   Der Definitionsbereich $K = [0,1] \times [0,1] = [0,1]^2 \\subset \\mathbb{R}^2$ ist abgeschlossen und beschränkt, also nach dem Satz von Heine-Borel **kompakt**.\n   Da $g$ auf dem Kompaktum $K$ stetig ist, ist $g$ nach dem Satz von Heine **gleichmäßig stetig**:\n   $$\\forall \\varepsilon > 0 \\; \\exists \\delta > 0 \\; \\forall (x_1, y_1), (x_2, y_2) \\in K \\colon \\|(x_1, y_1) - (x_2, y_2)\\| < \\delta \\implies |g(x_1, y_1) - g(x_2, y_2)| < \\varepsilon$$\n\n2. **Abschätzung für $|f(x) - f(x')|$:**\n   Sei $\\varepsilon > 0$ beliebig gewählt und $\\delta > 0$ das zugehörige Delta aus der gleichmäßigen Stetigkeit von $g$.\n   Für alle $x, x' \\in [0,1]$ mit $|x - x'| < \\delta$ gilt für jedes beliebige $y \\in [0,1]$:\n   $$\\|(x, y) - (x', y)\\| = |x - x'| < \\delta \\implies |g(x, y) - g(x', y)| < \\varepsilon$$\n\n3. **Integration der Schranke:**\n   Unter Ausnutzung der Linearität und Monotonie des Integrals gilt:\n   $$|f(x) - f(x')| = \\left| \\int_0^1 g(x, y) \\, dy - \\int_0^1 g(x', y) \\, dy \\right| = \\left| \\int_0^1 (g(x, y) - g(x', y)) \\, dy \\right|$$\n   $$\\le \\int_0^1 |g(x, y) - g(x', y)| \\, dy \\le \\int_0^1 \\varepsilon \\, dy = \\varepsilon \\cdot (1 - 0) = \\varepsilon$$\n\n4. **Schlussfolgerung:**\n   Damit ist gezeigt, dass $f$ auf $[0,1]$ (sogar gleichmäßig) stetig ist.",
+    "tips_and_pitfalls": "Der entscheidende Schritt ist die Ausnutzung der Kompaktheit von $[0,1]^2$: Nur weil $g$ gleichmäßig stetig auf dem gesamten Quadrat ist, kann das $\\delta$ unabhängig von der Integrationsvariablen $y$ gewählt werden, sodass der Integrand gleichmäßig durch $\\varepsilon$ abgeschätzt werden kann.",
+    "source": {
+      "protocol_index": 22,
+      "examiners": [
+        "Prof. Dr. Silke Rolles",
+        "Prof. Dr. Johannes Müller"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p22_q03",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 2,
+    "question": "Sei $g \\colon \\mathbb{R} \\to \\mathbb{R}$ eine stetige Funktion. Zeigen Sie, dass $f \\colon \\mathbb{R} \\to \\mathbb{R}, f(x) = \\int_x^{x^2} g(t) \\, dt$ differenzierbar ist, und berechnen Sie $f'(x)$.",
+    "answer": "**1. Zerlegung mittels Stammfunktion (Hauptsatz der Differential- und Integralrechnung):**\nSei $G \\colon \\mathbb{R} \\to \\mathbb{R}$ eine Stammfunktion von $g$, definiert durch:\n$$G(u) := \\int_0^u g(t) \\, dt$$\nNach dem Hauptsatz der Differential- und Integralrechnung ist $G$ auf ganz $\\mathbb{R}$ differenzierbar mit $G'(u) = g(u)$.\n\nUnter Verwendung der Intervalladditivität des Integrals können wir $f(x)$ schreiben als:\n$$f(x) = \\int_x^{x^2} g(t) \\, dt = \\int_0^{x^2} g(t) \\, dt - \\int_0^x g(t) \\, dt = G(x^2) - G(x)$$\n\n**2. Differenzierbarkeit und Ableitung via Kettenregel:**\nDa $u(x) = x^2$ und $v(x) = x$ differenzierbare Funktionen sind und $G$ differenzierbar ist, ist $f = G \\circ u - G \\circ v$ als Komposition differenzierbarer Funktionen differenzierbar.\n\nNach der Ketten- und Summenregel lautet die Ableitung:\n$$f'(x) = \\frac{d}{dx} \\left( G(x^2) - G(x) \\right) = G'(x^2) \\cdot \\frac{d}{dx}(x^2) - G'(x) \\cdot \\frac{d}{dx}(x)$$\nDa $G' = g$, folgt:\n$$f'(x) = g(x^2) \\cdot 2x - g(x) \\cdot 1 = 2x \\, g(x^2) - g(x)$$\n\n*Allgemeine Leibniz-Regel für variable Integralgrenzen:*\n$$\\frac{d}{dx} \\int_{a(x)}^{b(x)} g(t) \\, dt = g(b(x)) \\cdot b'(x) - g(a(x)) \\cdot a'(x)$$",
+    "tips_and_pitfalls": "Flüchtigkeitsfalle (auch im Prüfungsprotokoll explizit korrigiert): Nicht vergessen, dass in der oberen Grenze die innere Ableitung $2x$ multipliziert werden muss UND das Argument von $g$ zu $x^2$ wird ($2x g(x^2)$, nicht $2x g(x)$!).",
+    "source": {
+      "protocol_index": 22,
+      "examiners": [
+        "Prof. Dr. Silke Rolles",
+        "Prof. Dr. Johannes Müller"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p22_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Beweisen Sie, dass alle Eigenwerte eines selbstadjungierten linearen Operators $A$ auf einem endlichdimensionalen unitären Vektorraum reell sind, und formulieren Sie die Aussage des Spektralsatzes.",
+    "answer": "**1. Beweis der Reellwertigkeit der Eigenwerte:**\nSei $(V, \\langle \\cdot, \\cdot \\rangle)$ ein unitärer Vektorraum und $A \\in \\operatorname{End}(V)$ ein selbstadjungierter Operator ($A^* = A$, d. h. $\\langle Av, w \\rangle = \\langle v, Aw \\rangle$ für alle $v, w \\in V$).\nSei $\\lambda \\in \\mathbb{C}$ ein Eigenwert von $A$ mit zugehörigem Eigenvektor $v \\in V \\setminus \\{0\\}$, also $A v = \\lambda v$.\n\nWir betrachten den Ausdruck $\\langle A v, v \\rangle$:\n- Einerseits gilt wegen $Av = \\lambda v$ und der Linearität im ersten Argument:\n  $$\\langle A v, v \\rangle = \\langle \\lambda v, v \\rangle = \\lambda \\langle v, v \\rangle$$\n- Andererseits gilt wegen der Selbstadjungiertheit von $A$ und der Semilinearität im zweiten Argument:\n  $$\\langle A v, v \\rangle = \\langle v, A v \\rangle = \\langle v, \\lambda v \\rangle = \\overline{\\lambda} \\langle v, v \\rangle$$\n\nGleichsetzen liefert:\n$$(\\lambda - \\overline{\\lambda}) \\langle v, v \\rangle = 0$$\nDa $v \\neq 0$, ist $\\langle v, v \\rangle = \\|v\\|^2 > 0$. Daraus folgt:\n$$\\lambda - \\overline{\\lambda} = 0 \\implies \\lambda = \\overline{\\lambda} \\implies \\lambda \\in \\mathbb{R}$$\n\n**2. Aussage des Spektralsatzes:**\nSei $V$ ein endlichdimensionaler euklidischer bzw. unitärer Raum und $A \\in \\operatorname{End}(V)$ selbstadjungiert ($A = A^*$).\nDann gilt:\n1. Alle Eigenwerte von $A$ sind reell.\n2. Eigenvektoren zu verschiedenen Eigenwerten stehen orthogonal aufeinander.\n3. Es existiert eine **Orthonormalbasis** von $V$ bestehend aus Eigenvektoren von $A$.\n4. $A$ ist orthogonal bzw. unitär diagonalisierbar: Es existiert eine orthogonale/unitäre Matrix $U$, sodass $U^* A U = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$ mit $\\lambda_i \\in \\mathbb{R}$.",
+    "tips_and_pitfalls": "Auf die Konjugation beim Herausziehen von Skalaren aus dem Skalarprodukt achten ($\\langle v, \\lambda v \\rangle = \\overline{\\lambda} \\langle v, v \\rangle$). Der Spektralsatz garantiert nicht nur Diagonalisierbarkeit, sondern die Existenz einer ORTHONORMALBASIS aus Eigenvektoren.",
+    "source": {
+      "protocol_index": 22,
+      "examiners": [
+        "Prof. Dr. Silke Rolles",
+        "Prof. Dr. Johannes Müller"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p22_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 2,
+    "question": "Bestimmen Sie die Darstellungsmatrix des Ableitungsoperators $T \\colon \\mathcal{P}_3 \\to \\mathcal{P}_2, p \\mapsto p'$ bezüglich der Monombasen $B_3 = (1, x, x^2, x^3)$ und $B_2 = (1, x, x^2)$. Wie wirkt die duale Abbildung $T^*$ auf dem Auswertungsfunktional $\\delta_{x_0} \\in \\mathcal{P}_2^*$?",
+    "answer": "**1. Darstellungsmatrix $M_{B_2}^{B_3}(T)$:**\nDie Spalten der Darstellungsmatrix sind die Koordinatenvektoren der Bilder der Basisvektoren von $B_3$ bezüglich der Basis $B_2$:\n- $T(1) = 0 = \\mathbf{0} \\cdot 1 + \\mathbf{0} \\cdot x + \\mathbf{0} \\cdot x^2 \\implies \\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}$\n- $T(x) = 1 = \\mathbf{1} \\cdot 1 + \\mathbf{0} \\cdot x + \\mathbf{0} \\cdot x^2 \\implies \\begin{pmatrix} 1 \\\\ 0 \\\\ 0 \\end{pmatrix}$\n- $T(x^2) = 2x = \\mathbf{0} \\cdot 1 + \\mathbf{2} \\cdot x + \\mathbf{0} \\cdot x^2 \\implies \\begin{pmatrix} 0 \\\\ 2 \\\\ 0 \\end{pmatrix}$\n- $T(x^3) = 3x^2 = \\mathbf{0} \\cdot 1 + \\mathbf{0} \\cdot x + \\mathbf{3} \\cdot x^2 \\implies \\begin{pmatrix} 0 \\\\ 0 \\\\ 3 \\end{pmatrix}$\n\nZusammengefügt ergibt sich die Matrix $M_{B_2}^{B_3}(T) \\in \\mathbb{R}^{3 \\times 4}$:\n$$M_{B_2}^{B_3}(T) = \\begin{pmatrix} 0 & 1 & 0 & 0 \\\\ 0 & 0 & 2 & 0 \\\\ 0 & 0 & 0 & 3 \\end{pmatrix}$$\n\n**2. Duale Abbildung $T^*$ und Auswertungsfunktional:**\nDas Auswertungsfunktional $\\delta_{x_0} \\in \\mathcal{P}_2^*$ wertet ein Polynom $q \\in \\mathcal{P}_2$ an der Stelle $x_0$ aus: $\\delta_{x_0}(q) = q(x_0)$.\n- Für $q(x) = c_0 + c_1 x + c_2 x^2$ ist $\\delta_{x_0}(q) = c_0 + c_1 x_0 + c_2 x_0^2 = \\begin{pmatrix} 1 & x_0 & x_0^2 \\end{pmatrix} \\begin{pmatrix} c_0 \\\\ c_1 \\\\ c_2 \\end{pmatrix}$.\n  Der Koordinatenzeilenvektor von $\\delta_{x_0}$ bezüglich der dualen Basis $B_2^*$ ist $p^* = \\begin{pmatrix} 1 & x_0 & x_0^2 \\end{pmatrix} \\in \\mathbb{R}^{1 \\times 3}$.\n- Die **duale Abbildung** $T^* \\colon \\mathcal{P}_2^* \\to \\mathcal{P}_3^*$ ist definiert durch $(T^* \\varphi)(p) = \\varphi(T(p))$.\n- Auf $\\delta_{x_0}$ angewendet: $(T^* \\delta_{x_0})(p) = \\delta_{x_0}(T p) = \\delta_{x_0}(p') = p'(x_0)$.\n- In Matrixkoordinaten entspricht $T^*$ der Multiplikation von links mit dem Zeilenvektor $p^*$:\n  $$p^* \\cdot M_{B_2}^{B_3}(T) = \\begin{pmatrix} 1 & x_0 & x_0^2 \\end{pmatrix} \\begin{pmatrix} 0 & 1 & 0 & 0 \\\\ 0 & 0 & 2 & 0 \\\\ 0 & 0 & 0 & 3 \\end{pmatrix} = \\begin{pmatrix} 0 & 1 & 2x_0 & 3x_0^2 \\end{pmatrix} \\in \\mathbb{R}^{1 \\times 4}$$\nDies entspricht genau dem Auswertungsfunktional der Ableitung auf $\\mathcal{P}_3$: $p'(x_0) = a_1 + 2 a_2 x_0 + 3 a_3 x_0^2$.",
+    "tips_and_pitfalls": "Spalten- und Zeilendimensionen beachten: $T \\colon \\mathcal{P}_3 \\to \\mathcal{P}_2$ bildet von einem 4-dimensionalen in einen 3-dimensionalen Raum ab, die Darstellungsmatrix ist daher $3 \\times 4$. Die duale Abbildung $T^* \\colon \\mathcal{P}_2^* \\to \\mathcal{P}_3^*$ geht in die umgekehrte Richtung und wird durch die transponierte Matrix dargestellt.",
+    "source": {
+      "protocol_index": 22,
+      "examiners": [
+        "Prof. Dr. Silke Rolles",
+        "Prof. Dr. Johannes Müller"
+      ],
+      "year": 2022
+    }
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "p64_q01",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie sind partielle Ableitung und totale Differenzierbarkeit einer Funktion $f \\colon U \\to \\mathbb{R}^m$ ($U \\subset \\mathbb{R}^n$ offen) definiert? Welche geometrische Bedeutung hat der Gradient $\\nabla f(x)$ für ein skalares Feld $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$?",
+    "answer": "**1. Partielle Ableitung:**\nDie $i$-te partielle Ableitung von $f$ in $x \\in U$ ist die Richtungsableitung entlang des $i$-ten Einheitsvektors $e_i$:\n$$\\frac{\\partial f}{\\partial x_i}(x) = \\lim_{h \\to 0} \\frac{f(x + h e_i) - f(x)}{h}$$\n\n**2. Totale Differenzierbarkeit (Fréchet-Differenzierbarkeit):**\n$f$ heißt in $x \\in U$ total differenzierbar, wenn eine lineare Abbildung $L \\in \\mathcal{L}(\\mathbb{R}^n, \\mathbb{R}^m)$ existiert, sodass:\n$$\\lim_{h \\to 0} \\frac{\\|f(x + h) - f(x) - L(h)\\|}{\\|h\\|} = 0$$\nDie Abbildung $L = Df(x)$ heißt totale Ableitung. Ihre darstellende Matrix bezüglich der Standardbasen ist die Jacobi-Matrix $J_f(x) = \\left( \\frac{\\partial f_i}{\\partial x_j}(x) \\right) \\in \\mathbb{R}^{m \\times n}$.\n\n**3. Geometrische Bedeutung des Gradienten:**\nFür ein skalares Feld $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$ ist der Gradient $\\nabla f(x) = (Df(x))^T \\in \\mathbb{R}^n$:\n- Er zeigt in die **Richtung des steilsten Anstiegs** von $f$ im Punkt $x$.\n- Sein Betrag $\\|\\nabla f(x)\\|$ ist die maximale Richtungsableitung in diesem Punkt.\n- Er steht **orthogonal auf den Niveaumengen** (Höhenlinien/Niveauflächen) $\\{y \\in \\mathbb{R}^n \\mid f(y) = c\\}$.",
+    "tips_and_pitfalls": "Wichtige Begriffsschärfung: Der Gradient zeigt nicht zwingend zum 'lokalen Maximum', sondern in die Richtung des momentan steilsten lokalen Anstiegs. Totale Differenzierbarkeit ist eine stärkere Eigenschaft als die bloße Existenz aller partiellen Ableitungen.",
+    "source": {
+      "protocol_index": 64,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p64_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 1,
+    "question": "Wie lautet die allgemeine Lösung des linearen homogenen DGL-Systems $y'(t) = A y(t)$ mit Anfangswert $y(0) = y_0$ ($A \\in \\mathbb{R}^{n \\times n}$)? Unter welchen Bedingungen an $y_0$ bzw. $A$ ist die Lösung konstant über die Zeit?",
+    "answer": "**1. Allgemeine Lösung:**\nDie eindeutige Lösung des Anfangswertproblems $y'(t) = A y(t), y(0) = y_0$ lautet:\n$$y(t) = e^{tA} y_0$$\nwobei $e^{tA} = \\sum_{k=0}^\\infty \\frac{t^k A^k}{k!}$ die Matrixexponentialfunktion ist.\n\n**2. Konstante Lösungen (Gleichgewichtspunkte):**\nEine Lösung $y(t)$ ist genau dann konstant über die Zeit ($y'(t) = 0$ für alle $t$), wenn:\n$$y'(t) = A y(t) = 0 \\quad \\forall t$$\nInsbesondere für $t = 0$ bedeutet dies $A y_0 = 0$, also:\n$$y_0 \\in \\ker(A)$$\n- Ist $\\ker(A) = \\{0\\}$ (d.h. $A$ invertierbar), so ist die triviale Nulllösung $y(t) \\equiv 0$ (mit $y_0 = 0$) die einzige konstante Lösung.\n- Ist $\\det(A) = 0$, so ist für jeden Anfangsvektor $y_0 \\in \\ker(A)$ die Lösung konstant $y(t) = e^{tA} y_0 = y_0$, da $A^k y_0 = 0$ für alle $k \\ge 1$.",
+    "tips_and_pitfalls": "Die Bedingung $y'(t) = 0$ führt direkt auf das lineare Gleichungssystem $Ay_0 = 0$. Die stationären Punkte (Gleichgewichte) eines linearen dynamischen Systems entsprechen genau dem Kern der Systemmatrix $A$.",
+    "source": {
+      "protocol_index": 64,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p64_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie berechnet man das Matrixexponential $e^A$ einer diagonalisierbaren Matrix $A = S D S^{-1}$? Unter welchen Bedingungen an das charakteristische Polynom und die Eigenräume ist eine Matrix $A \\in K^{n \\times n}$ diagonalisierbar?",
+    "answer": "**1. Berechnung von $e^A$:**\nIst $A = S D S^{-1}$ mit $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$, so gilt:\n$$e^A = S e^D S^{-1} = S \\begin{pmatrix} e^{\\lambda_1} & & 0 \\\\ & \\ddots & \\\\ 0 & & e^{\\lambda_n} \\end{pmatrix} S^{-1}$$\n\n**2. Kriterien für Diagonalisierbarkeit:**\nEine Matrix $A \\in K^{n \\times n}$ ist genau dann über dem Körper $K$ diagonalisierbar, wenn:\n1. Das charakteristische Polynom $\\chi_A(\\lambda) = \\det(\\lambda I_n - A)$ vollständig in Linearfaktoren über $K$ zerfällt:\n$$\\chi_A(\\lambda) = (\\lambda - \\lambda_1)^{m_a(\\lambda_1)} \\dots (\\lambda - \\lambda_k)^{m_a(\\lambda_k)}$$\n2. Für jeden paarweise verschiedenen Eigenwert $\\lambda_j$ die **geometrische Vielfachheit** gleich der **algebraischen Vielfachheit** ist:\n$$m_g(\\lambda_j) := \\dim(\\ker(A - \\lambda_j I_n)) = m_a(\\lambda_j)$$\n(Äquivalent: Das Minimalpolynom $\\mu_A$ zerfällt in paarweise verschiedene Linearfaktoren).",
+    "tips_and_pitfalls": "Die Bedingung $m_g(\\lambda) = m_a(\\lambda)$ für alle Eigenwerte ist das Standardkriterium. Es gilt stets $1 \\le m_g(\\lambda) \\le m_a(\\lambda)$.",
+    "source": {
+      "protocol_index": 64,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p64_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 1,
+    "question": "Warum sind die Eigenwerte einer Matrix $A \\in K^{n \\times n}$ genau die Nullstellen des charakteristischen Polynoms $\\chi_A(\\lambda) = \\det(\\lambda I_n - A)$ und warum hat $\\chi_A$ stets den Grad $n$ mit Leitkoeffizient 1?",
+    "answer": "**1. Eigenwerte als Nullstellen:**\nEin Skalar $\\lambda \\in K$ ist ein Eigenwert von $A$, falls ein Vektor $v \\neq 0$ existiert mit:\n$$A v = \\lambda v \\iff (\\lambda I_n - A) v = 0$$\nDieses homogene lineare Gleichungssystem besitzt genau dann eine nichttriviale Lösung $v \\neq 0$, wenn die Koeffizientenmatrix $(\\lambda I_n - A)$ nicht invertierbar ist, also wenn ihre Determinante verschwindet:\n$$\\chi_A(\\lambda) = \\det(\\lambda I_n - A) = 0$$\n\n**2. Grad und Leitkoeffizient (via Leibniz-Formel):**\nNach der Leibniz-Formel für die Determinante einer $n \\times n$-Matrix gilt:\n$$\\det(\\lambda I_n - A) = \\sum_{\\sigma \\in S_n} \\operatorname{sgn}(\\sigma) \\prod_{i=1}^n (\\lambda \\delta_{i,\\sigma(i)} - a_{i,\\sigma(i)})$$\n- Für die identische Permutation $\\sigma = \\mathrm{id}$ ist das Produkt das Hauptdiagonalprodukt:\n$$\\prod_{i=1}^n (\\lambda - a_{ii}) = \\lambda^n - \\left(\\sum_{i=1}^n a_{ii}\\right) \\lambda^{n-1} + \\dots$$\n- Für jede andere Permutation $\\sigma \\neq \\mathrm{id}$ enthält das Produkt höchstens $n-2$ Diagonaleinträge $(\\lambda - a_{ii})$, liefert also ein Polynom von Grad $\\le n-2$.\nSomit ist $\\chi_A(\\lambda) = \\lambda^n - \\operatorname{spur}(A) \\lambda^{n-1} + \\dots + (-1)^n \\det(A)$ ein normiertes Polynom vom Grad $n$.",
+    "tips_and_pitfalls": "Achten Sie auf das Vorzeichen des konstanten Terms: $\\chi_A(0) = \\det(-A) = (-1)^n \\det(A)$. Prüfer fragen gerne nach der Herleitung über die Leibniz-Formel.",
+    "source": {
+      "protocol_index": 64,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p64_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Warum kann man die Eigenwerte einer allgemeinen $n \\times n$-Matrix für $n \\ge 5$ nicht durch geschlossene algebraische Formeln (Wurzelradikale) bestimmen? Was besagt der Satz von Abel-Ruffini und wie löst man das Eigenwertproblem in der Praxis?",
+    "answer": "**1. Satz von Abel-Ruffini (Galoistheorie):**\nNach dem Satz von Abel-Ruffini existiert für allgemeine Polynome vom Grad $n \\ge 5$ keine geschlossene Lösungsformel durch Radikale (Grundrechenarten und $k$-te Wurzeln). Da das charakteristische Polynom einer $n \\times n$-Matrix den Grad $n$ hat und jedes normierte Polynom $P(\\lambda)$ als charakteristisches Polynom seiner Begleitmatrix (Frobenius-Matrix) auftritt, ist das Bestimmen von Eigenwerten äquivalent zum allgemeinen Nullstellenproblem von Polynomen.\n\n**2. Konsequenz für die Praxis:**\nFür $n \\ge 5$ existiert kein direkter algebraischer Algorithmus zur exakten Berechnung von Eigenwerten in endlich vielen Schritten.\n\n**3. Numerische Lösungsverfahren:**\nIn der Praxis verwendet man iterative numerische Verfahren:\n- **QR-Algorithmus:** Das Standardverfahren zur Berechnung aller Eigenwerte (konvergiert gegen die Schur-Form).\n- **Vektoriteration (Potenzmethode) & Inverse Iteration:** Zur Bestimmung des betragsgrößten bzw. kleinsten Eigenwerts.\n- **Krylow-Unterraum-Verfahren (Lanczos-/Arnoldi-Verfahren):** Für große, dünnbesetzte Matrizen (z. B. $100 \\times 100$ oder größer).",
+    "tips_and_pitfalls": "Sehr beliebte Schnittstellenfrage zwischen Algebra und Numerik. Die Begleitmatrix (Companion Matrix) zeigt, dass jedes Polynom das charakteristische Polynom einer Matrix ist.",
+    "source": {
+      "protocol_index": 64,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p64_q06",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 1,
+    "question": "Was besagt der Basisergänzungssatz? Wie folgert man daraus die Existenz einer Basis in jedem Vektorraum und wie lautet die Standardbasis des Polynomraums $\\mathbb{R}[X]$?",
+    "answer": "**1. Basisergänzungssatz:**\nSei $V$ ein Vektorraum über einem Körper $K$, $M \\subset V$ eine linear unabhängige Teilmenge und $E \\subset V$ ein Erzeugendensystem von $V$ ($V = \\operatorname{span}(E)$). Dann existiert eine Teilmenge $E' \\subset E$, sodass\n$$\\mathcal{B} = M \\cup E'$$\neine Basis von $V$ ist.\n\n**2. Existenz einer Basis für jeden Vektorraum:**\nWählt man $M = \\emptyset$ (die leere Menge ist stets linear unabhängig) und $E = V$ (der gesamte Raum ist trivialerweise ein Erzeugendensystem), so garantiert der Basisergänzungssatz (im unendlichdimensionalen Fall unter Verwendung des Zornschen Lemmas) die Existenz einer Teilmenge $\\mathcal{B} \\subset V$, die eine Basis ist.\n\n**3. Standardbasis des Polynomraums $\\mathbb{R}[X]$:**\nDer Vektorraum aller reellen Polynome $\\mathbb{R}[X]$ besitzt die abzählbar unendliche Monombasis:\n$$\\mathcal{B} = \\{1, X, X^2, X^3, \\dots\\} = \\{X^k \\mid k \\in \\mathbb{N}_0\\}$$\nJedes Polynom ist per Definition eine endliche Linearkombination dieser Monome.",
+    "tips_and_pitfalls": "Wichtige Präzisierung: Nach der Vektorraumbasis-Definition (Hamel-Basis) besteht jede Linearkombination aus stets nur ENDLICH vielen Vektoren, auch wenn die Basis $\\mathcal{B}$ unendlich viele Elemente enthält.",
+    "source": {
+      "protocol_index": 64,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p64_q07",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 2,
+    "question": "Wie konstruiert das Gram-Schmidt-Verfahren aus einer Basis $(v_1, \\dots, v_n)$ eine Orthonormalbasis $(u_1, \\dots, u_n)$? Wie ist das $L^2$-Skalarprodukt auf dem Polynomraum $\\mathbb{R}[X]$ bzw. $\\mathbb{C}[X]$ über $[a, b]$ definiert und warum benötigt man im Komplexen die Konjugation?",
+    "answer": "**1. Gram-Schmidt-Orthonormalisierungsverfahren:**\nAusgehend von einer linear unabhängigen Familie $(v_1, \\dots, v_n)$ konstruiert man rekursiv:\n1. Orthogonalisierung:\n$$w_1 = v_1, \\quad w_k = v_k - \\sum_{j=1}^{k-1} \\frac{\\langle v_k, w_j \\rangle}{\\langle w_j, w_j \\rangle} w_j \\quad (k = 2, \\dots, n)$$\n2. Normierung: $u_k = \\frac{w_k}{\\|w_k\\|}$ für $k = 1, \\dots, n$.\nDann ist $(u_1, \\dots, u_n)$ eine Orthonormalbasis des von $(v_1, \\dots, v_n)$ aufgespannten Raums.\n\n**2. $L^2$-Skalarprodukt auf Polynomräumen über $[a, b]$:**\n- **Im Reellen ($\\mathbb{R}[X]$):**\n$$\\langle f, g \\rangle = \\int_a^b f(x) g(x) \\, dx$$\n- **Im Komplexen ($\\mathbb{C}[X]$):**\n$$\\langle f, g \\rangle = \\int_a^b f(x) \\overline{g(x)} \\, dx$$\n\n**3. Notwendigkeit der komplexen Konjugation:**\nOhne Konjugation wäre $\\langle f, f \\rangle = \\int_a^b f(x)^2 \\, dx$. Für $f(x) = i$ ergäbe sich $\\int_a^b (i)^2 dx = -(b-a) < 0$. Erst durch die Konjugation gilt $\\langle f, f \\rangle = \\int_a^b |f(x)|^2 \\, dx \\ge 0$, womit die **positive Definitheit** und Sesquilinearität garantiert sind.",
+    "tips_and_pitfalls": "Immer begründen, warum im Komplexen die Konjugation nötig ist: Sie stellt sicher, dass $\\langle v, v \\rangle = \\|v\\|^2 \\in \\mathbb{R}_{\\ge 0}$ eine reelle, nicht-negative Norm induziert.",
+    "source": {
+      "protocol_index": 64,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p64_q08",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Formulieren Sie den Satz über implizite Funktionen für eine Gleichung $F(x, y, z) = 0$ mit $F \\in C^1(U, \\mathbb{R})$. Wann lässt sich die Gleichung lokal um $(x_0, y_0, z_0)$ eindeutig nach $z = g(x, y)$ auflösen und wie lauten die partiellen Ableitungen von $g$?",
+    "answer": "**1. Satz über implizite Funktionen für $F(x, y, z) = 0$:**\nSei $U \\subset \\mathbb{R}^3$ offen, $F \\in C^1(U, \\mathbb{R})$ und $(x_0, y_0, z_0) \\in U$ ein Punkt mit $F(x_0, y_0, z_0) = 0$.\nIst\n$$\\frac{\\partial F}{\\partial z}(x_0, y_0, z_0) \\neq 0$$\nso existiert eine offene Umgebung $V \\subset \\mathbb{R}^2$ von $(x_0, y_0)$ und eine offene Umgebung $W \\subset \\mathbb{R}$ von $z_0$ sowie eine eindeutige stetig differenzierbare Funktion $g \\colon V \\to W$ mit $g(x_0, y_0) = z_0$, sodass für alle $(x, y) \\in V$ gilt:\n$$F(x, y, g(x, y)) = 0$$\n\n**2. Partielle Ableitungen der impliziten Funktion $g$:**\nDurch implizites Differenzieren der Identität $F(x, y, g(x, y)) = 0$ nach $x$ und $y$ mittels mehrdimensionaler Kettenregel ergibt sich:\n$$\\frac{\\partial F}{\\partial x} + \\frac{\\partial F}{\\partial z} \\frac{\\partial g}{\\partial x} = 0 \\implies \\frac{\\partial g}{\\partial x}(x, y) = -\\frac{\\frac{\\partial F}{\\partial x}(x, y, g(x, y))}{\\frac{\\partial F}{\\partial z}(x, y, g(x, y))}$$\n$$\\frac{\\partial F}{\\partial y} + \\frac{\\partial F}{\\partial z} \\frac{\\partial g}{\\partial y} = 0 \\implies \\frac{\\partial g}{\\partial y}(x, y) = -\\frac{\\frac{\\partial F}{\\partial y}(x, y, g(x, y))}{\\frac{\\partial F}{\\partial z}(x, y, g(x, y))}$$",
+    "tips_and_pitfalls": "Achten Sie auf das Minuszeichen in der Ableitungsformel! Es entsteht durch das Umstellen von $\\frac{\\partial F}{\\partial x} + \\frac{\\partial F}{\\partial z} \\frac{\\partial g}{\\partial x} = 0$ nach $\\frac{\\partial g}{\\partial x}$.",
+    "source": {
+      "protocol_index": 64,
+      "examiners": [
+        "Prof. Dr. Christina Kuttler",
+        "Prof. Dr. Matthias Scherer"
+      ],
+      "year": 2025
+    }
+  }
+]

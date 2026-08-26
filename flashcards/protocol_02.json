@@ -1,0 +1,155 @@
+[
+  {
+    "id": "p02_c01",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie lautet das homogene lineare Differentialgleichungssystem erster Ordnung mit konstanten Koeffizienten, und wie wird dessen eindeutige Lösung zum Anfangswert $x(0) = x_0$ mithilfe des Matrixexponentials dargestellt?",
+    "answer": "Ein homogenes lineares Differentialgleichungssystem 1. Ordnung mit konstanten Koeffizienten hat die Form:\n$$x'(t) = A x(t)$$\nmit einer Koeffizientenmatrix $A \\in \\mathbb{R}^{n \\times n}$ (bzw. $\\mathbb{C}^{n \\times n}$) und der gesuchten differenzierbaren Vektorfunktion $x \\colon \\mathbb{R} \\to \\mathbb{R}^n$ (bzw. $\\mathbb{C}^n$).\n\nFür ein gegebenes Anfangswertproblem mit $x(0) = x_0 \\in \\mathbb{R}^n$ lautet die eindeutige globale Lösung:\n$$x(t) = \\exp(tA) x_0 = e^{tA} x_0$$\nwobei das Matrixexponential über die für alle Matrizen absolut konvergente Reihe\n$$e^{tA} = \\sum_{k=0}^{\\infty} \\frac{t^k A^k}{k!} = I_n + tA + \\frac{t^2 A^2}{2!} + \\dots$$\ndefiniert ist.",
+    "tips_and_pitfalls": "Achten Sie genau auf die Dimensionen: Für $A \\in \\mathbb{R}^{n \\times n}$ muss die Funktion $x \\colon \\mathbb{R} \\to \\mathbb{R}^n$ vektorwertig sein (nicht $x \\colon \\mathbb{R} \\to \\mathbb{R}$). Das Matrixexponential bildet die zentrale Brücke zwischen Linearer Algebra (Normalformen) und Analysis (DGLs).",
+    "source": {
+      "protocol_index": 2,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "p02_c02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie vereinfacht sich die Berechnung der Lösung $x(t) = e^{tA} x_0$ des linearen DGL-Systems $x'(t) = A x(t)$, wenn $A$ diagonalisierbar ist bzw. allgemeiner über die Jordannormalform?",
+    "answer": "1. **Diagonalmatrix** $A = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$:\nDas System ist vollständig entkoppelt ($x_i'(t) = \\lambda_i x_i(t)$), und es gilt $e^{tA} = \\operatorname{diag}(e^{\\lambda_1 t}, \\dots, e^{\\lambda_n t})$. Die Lösung lautet $x_i(t) = x_{0,i} e^{\\lambda_i t}$.\n\n2. **Diagonalisierbare Matrix** ($A = S D S^{-1}$ mit $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$):\nEs gilt $e^{tA} = S e^{tD} S^{-1} = S \\operatorname{diag}(e^{\\lambda_1 t}, \\dots, e^{\\lambda_n t}) S^{-1}$. Die Transformation $y(t) = S^{-1} x(t)$ entkoppelt das System zu $y'(t) = D y(t)$.\n\n3. **Allgemeiner Fall (Jordannormalform)** ($A = S J S^{-1}$ mit $J = D + N$, wobei $D$ diagonal, $N$ nilpotent ist und $DN = ND$ gilt):\nDa $D$ und $N$ kommutieren, gilt $e^{tJ} = e^{tD} e^{tN}$. Da $N$ nilpotent ist ($N^m = 0$ für ein $m \\le n$), bricht die Exponentialreihe $e^{tN} = \\sum_{k=0}^{m-1} \\frac{t^k N^k}{k!}$ nach endlich vielen Gliedern ab (Polynome in $t$). Die Gesamtlösung $x(t) = S e^{tD} e^{tN} S^{-1} x_0$ besteht aus Linearkombinationen von Quasipolynomen (Polynom $\\times$ Exponentialfunktion).",
+    "tips_and_pitfalls": "Wichtig: Die Funktionalgleichung $e^{A+B} = e^A e^B$ gilt nur für kommutierende Matrizen ($AB = BA$). Bei einem Jordanblock $J_k(\\lambda) = \\lambda I_k + N_k$ kommutiert $\\lambda I_k$ mit $N_k$, weshalb $e^{t J_k(\\lambda)} = e^{\\lambda t} e^{t N_k}$ exakt gilt.",
+    "source": {
+      "protocol_index": 2,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "p02_c03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Unter welchen notwendigen und hinreichenden Bedingungen ist eine Matrix $A \\in K^{n \\times n}$ über einem Körper $K$ diagonalisierbar?",
+    "answer": "Eine Matrix $A \\in K^{n \\times n}$ ist genau dann über $K$ diagonalisierbar, wenn die folgenden beiden Kriterien erfüllt sind:\n1. Das charakteristische Polynom $\\chi_A(t) = \\det(t I_n - A)$ zerfällt über $K$ vollständig in Linearfaktoren:\n$$\\chi_A(t) = \\prod_{i=1}^k (t - \\lambda_i)^{\\mu_a(\\lambda_i)}$$\n2. Für jeden Eigenwert $\\lambda_i$ stimmt die geometrische Vielfachheit mit der algebraischen Vielfachheit überein:\n$$\\mu_g(\\lambda_i) = \\dim(\\ker(A - \\lambda_i I_n)) = \\mu_a(\\lambda_i)$$\n\nÄquivalent dazu gibt es eine Basis des $K^n$, die aus Eigenvektoren von $A$ besteht.",
+    "tips_and_pitfalls": "Nicht vergessen: Der Zerfall des charakteristischen Polynoms in Linearfaktoren ist über $\\mathbb{R}$ eine echte Einschränkung (über $\\mathbb{C}$ nach dem Fundamentalsatz der Algebra stets erfüllt). Es gilt allgemein immer die Ungleichung $1 \\le \\mu_g(\\lambda) \\le \\mu_a(\\lambda)$.",
+    "source": {
+      "protocol_index": 2,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "p02_c04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Unter welcher Bedingung existiert für eine Matrix $A \\in K^{n \\times n}$ eine Jordannormalform, und welche Beziehung besteht zwischen den algebraischen und geometrischen Vielfachheiten der Eigenwerte?",
+    "answer": "1. **Existenzkriterium:**\nEine Matrix $A \\in K^{n \\times n}$ besitzt genau dann eine Jordannormalform (d.h. ist ähnlich zu einer Jordan-Matrix), wenn ihr charakteristisches Polynom $\\chi_A(t)$ über dem Grundkörper $K$ vollständig in Linearfaktoren zerfällt. (Über $K = \\mathbb{C}$ existiert folglich zu jeder Matrix eine Jordannormalform).\n\n2. **Beziehung der Vielfachheiten:**\nFür jeden Eigenwert $\\lambda$ gilt:\n$$1 \\le \\mu_g(\\lambda) \\le \\mu_a(\\lambda)$$\n- Die algebraische Vielfachheit $\\mu_a(\\lambda)$ entspricht der Summe der Dimensionen aller Jordanblöcke zum Eigenwert $\\lambda$ (Dimension des Hauptraums $\\operatorname{Hau}(A, \\lambda)$).\n- Die geometrische Vielfachheit $\\mu_g(\\lambda) = \\dim(\\ker(A - \\lambda I_n))$ entspricht der exakten Anzahl der Jordanblöcke zum Eigenwert $\\lambda$.\n- Stimmen für alle Eigenwerte algebraische und geometrische Vielfachheit überein, haben alle Jordanblöcke die Größe $1 \\times 1$ und $A$ ist diagonalisierbar.",
+    "tips_and_pitfalls": "Bei der Jordannormalform müssen geometrische und algebraische Vielfachheit nicht übereinstimmen. Jeder Jordanblock besitzt genau einen echten Eigenvektor; die weiteren Basisvektoren der Jordankette sind verallgemeinerte Eigenvektoren (Hauptvektoren).",
+    "source": {
+      "protocol_index": 2,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "p02_c05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 2,
+    "question": "Erläutern Sie die geometrische Idee und die Konstruktionsschritte des Gram-Schmidt-Orthogonalisierungsverfahrens für eine linear unabhängige Familie $(v_1, \\dots, v_m)$ in einem Prähilbertraum.",
+    "answer": "1. **Geometrische Idee:**\nMan konstruiert sukzessive ein Orthonormalsystem $(u_1, \\dots, u_m)$ mit $\\operatorname{span}(u_1, \\dots, u_k) = \\operatorname{span}(v_1, \\dots, v_k)$ für alle $k \\le m$. In jedem Schritt $k$ subtrahiert man vom Vektor $v_k$ seine orthogonale Projektion auf den bereits konstruierten Unterraum $\\operatorname{span}(u_1, \\dots, u_{k-1})$. Der resultierende Vektor $w_k$ steht senkrecht auf allen vorherigen Vektoren und wird normiert.\n\n2. **Algorithmus:**\n- **Schritt 1:**\n$$w_1 = v_1, \\quad u_1 = \\frac{w_1}{\\|w_1\\|}$$\n- **Schritt $k$ ($k = 2, \\dots, m$):**\n$$w_k = v_k - \\sum_{i=1}^{k-1} \\langle v_k, u_i \\rangle u_i$$\n$$u_k = \\frac{w_k}{\\|w_k\\|}$$\n(Verwendet man nicht-normierte orthogonale Vektoren $w_i$, lautet die Formel: $w_k = v_k - \\sum_{i=1}^{k-1} \\frac{\\langle v_k, w_i \\rangle}{\\|w_i\\|^2} w_i$).",
+    "tips_and_pitfalls": "Häufiger Fehler im Dialog: Den Summationsindex nicht bis $k-1$, sondern fälschlich bis $n$ oder $k$ laufen zu lassen. Prüfer Ulrich Bauer legt großen Wert auf das geometrische Verständnis ('Subtraktion der orthogonalen Projektion auf den bisherigen Teilraum') statt bloßem Formelmemorieren.",
+    "source": {
+      "protocol_index": 2,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "p02_c06",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Beweisen Sie mittels des $\\varepsilon$-$\\delta$-Kriteriums: Ist $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$ stetig in $x_0$ und gilt $f(x_0) > 0$, so existiert eine Umgebung $U$ von $x_0$, sodass $f(x) > 0$ für alle $x \\in U$ gilt.",
+    "answer": "**Beweis:**\n1. Nach der $\\varepsilon$-$\\delta$-Definition der Stetigkeit von $f$ im Punkt $x_0$ gilt:\n$$\\forall \\varepsilon > 0 \\; \\exists \\delta > 0 \\; \\forall x \\colon \\|x - x_0\\| < \\delta \\implies |f(x) - f(x_0)| < \\varepsilon$$\n2. Wegen $f(x_0) > 0$ wählen wir $\\varepsilon := \\frac{f(x_0)}{2} > 0$ (oder beliebiges $0 < \\varepsilon \\le f(x_0)$).\n3. Zu diesem $\\varepsilon$ gibt es ein $\\delta > 0$, sodass für alle $x \\in B_\\delta(x_0)$ gilt:\n$$|f(x) - f(x_0)| < \\varepsilon \\iff f(x_0) - \\varepsilon < f(x) < f(x_0) + \\varepsilon$$\n4. Einsetzen von $\\varepsilon = \\frac{f(x_0)}{2}$ ergibt:\n$$f(x) > f(x_0) - \\frac{f(x_0)}{2} = \\frac{f(x_0)}{2} > 0$$\nSomit ist $f(x) > 0$ auf der offenen Kugelumgebung $U = B_\\delta(x_0)$.",
+    "tips_and_pitfalls": "Der entscheidende Schritt in der Prüfung: Wie wählt man $\\varepsilon$? Man muss $\\varepsilon \\le f(x_0)$ wählen (z.B. $\\varepsilon = f(x_0)/2$), damit $f(x_0) - \\varepsilon > 0$ bleibt. Topologische Alternative: Da $(0, \\infty)$ offen ist und $f$ stetig ist, ist das Urbild $f^{-1}((0, \\infty))$ offen und enthält $x_0$, also existiert eine Kugelumgebung darin.",
+    "source": {
+      "protocol_index": 2,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "p02_c07",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 1,
+    "question": "Wie ist ein Skalarprodukt auf einem reellen bzw. komplexen Vektorraum $V$ axiomatisch definiert?",
+    "answer": "Ein Skalarprodukt auf einem $K$-Vektorraum $V$ ($K \\in \\{\\mathbb{R}, \\mathbb{C}\\}$) ist eine Abbildung $\\langle \\cdot, \\cdot \\rangle \\colon V \\times V \\to K$, die für alle $u, v, w \\in V$ und $\\alpha \\in K$ folgende Axiome erfüllt:\n\n1. **Linearität im ersten Argument** (bzw. zweiten Argument je nach Konvention):\n   - $\\langle u + v, w \\rangle = \\langle u, w \\rangle + \\langle v, w \\rangle$\n   - $\\langle \\alpha u, v \\rangle = \\alpha \\langle u, v \\rangle$\n2. **Hermitesche Symmetrie (bzw. Symmetrie im Reellen):**\n   - Für $K = \\mathbb{C}$: $\\langle u, v \\rangle = \\overline{\\langle v, u \\rangle}$ (daraus folgt $\\langle u, \\alpha v \\rangle = \\overline{\\alpha} \\langle u, v \\rangle$, d.h. Sesquilinearität)\n   - Für $K = \\mathbb{R}$: $\\langle u, v \\rangle = \\langle v, u \\rangle$ (Bilinearform)\n3. **Positive Definitheit:**\n   - $\\langle v, v \\rangle \\ge 0$ für alle $v \\in V$ (für $K = \\mathbb{C}$ folgt $\\langle v, v \\rangle \\in \\mathbb{R}$ aus der hermiteschen Symmetrie)\n   - $\\langle v, v \\rangle = 0 \\iff v = 0$.",
+    "tips_and_pitfalls": "Achten Sie genau auf den Unterschied zwischen reellen und komplexen Vektorräumen: Bei komplexen Skalarprodukten zieht das Skalarprodukt Skalare aus dem zweiten Argument mit komplexer Konjugation $\\overline{\\alpha}$ heraus (bzw. umgekehrt bei Physik-Konvention).",
+    "source": {
+      "protocol_index": 2,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "p02_c08",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 3,
+    "question": "Auf dem Raum stetiger Funktionen $C([a, b], \\mathbb{C})$ ist $\\langle f, g \\rangle := \\int_a^b f(x) \\overline{g(x)} \\, dx$ ein Skalarprodukt. Warum scheitert die positive Definitheit, wenn man den Raum aller (z.B. Riemann- oder Lebesgue-integrierbaren) Funktionen anstelle von stetigen Funktionen betrachtet?",
+    "answer": "1. **Verletzung der positiven Definitheit:**\nFür allgemeine nicht-stetige Funktionen impliziert $\\langle f, f \\rangle = \\int_a^b |f(x)|^2 \\, dx = 0$ **nicht**, dass $f = 0$ (die Nullfunktion) ist.\n\n2. **Gegenbeispiel:**\nSei $f \\colon [a, b] \\to \\mathbb{R}$ eine Funktion, die an nur einer Stelle $x_0 \\in [a, b]$ den Wert $1$ und überall sonst $0$ annimmt:\n$$f(x) = \\begin{cases} 1, & x = x_0 \\\\ 0, & x \\neq x_0 \\end{cases}$$\nDann ist $f \\neq 0$, aber $\\int_a^b |f(x)|^2 \\, dx = 0$. Somit ist $\\langle \\cdot, \\cdot \\rangle$ nur positiv semidefinit (eine Halbnorm).\n\n3. **Maßtheoretische Lösung:**\nIn der Maßtheorie gilt $\\int |f|^2 \\, d\\mu = 0 \\iff f = 0$ fast überall (f.ü.). Um ein echtes Skalarprodukt zu erhalten, bildet man den $L^2$-Raum als Quotientenraum nach dem Unterraum der Nullfunktionen $\\mathcal{N} = \\{f \\mid f = 0 \\text{ f.ü.}\\}$.",
+    "tips_and_pitfalls": "Prüfer Ulrich Bauer verweist im Dialog explizit auf die Maß- und Integrationstheorie: Auf $C([a, b])$ erzwingt die Stetigkeit, dass eine Funktion nicht 'nur an einem Punkt' ungleich Null sein kann, ohne in einer ganzen Umgebung positiv zu sein.",
+    "source": {
+      "protocol_index": 2,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "p02_c09",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 3,
+    "question": "Beweisen Sie die positive Definitheit des $L^2$-Skalarprodukts $\\langle f, g \\rangle = \\int_a^b f(x) \\overline{g(x)} \\, dx$ auf dem Raum stetiger Funktionen $C([a, b], \\mathbb{C})$ unter Verwendung der Stetigkeit und des $\\varepsilon$-$\\delta$-Kriteriums.",
+    "answer": "**Beweis:**\n1. Sei $f \\in C([a, b], \\mathbb{C})$ mit $f \\neq 0$. Dann existiert ein Punkt $x_0 \\in [a, b]$ mit $f(x_0) \\neq 0$, also $|f(x_0)|^2 = c > 0$.\n2. Die Funktion $h(x) := |f(x)|^2$ ist als Verkettung stetiger Funktionen stetig auf $[a, b]$.\n3. Nach dem Stetigkeitskriterium existiert zu $\\varepsilon := \\frac{c}{2} > 0$ ein $\\delta > 0$, sodass für alle $x \\in I := [a, b] \\cap [x_0 - \\delta, x_0 + \\delta]$ gilt:\n$$|f(x)|^2 \\ge c - \\varepsilon = \\frac{c}{2} > 0$$\n4. Das Intervall $I$ hat eine echt positive Länge $\\ell = |I| > 0$.\n5. Da $|f(x)|^2 \\ge 0$ auf ganz $[a, b]$ und $|f(x)|^2 \\ge \\frac{c}{2}$ auf $I$ gilt, folgt durch Monotonie des Integrals:\n$$\\langle f, f \\rangle = \\int_a^b |f(x)|^2 \\, dx \\ge \\int_I |f(x)|^2 \\, dx \\ge \\int_I \\frac{c}{2} \\, dx = \\frac{c}{2} \\cdot \\ell > 0$$\nDamit gilt $\\langle f, f \\rangle > 0$ für alle $f \\neq 0$, was die positive Definitheit beweist.",
+    "tips_and_pitfalls": "Dies ist die didaktische Kernüberlegung von Prüfer Ulrich Bauer in diesem Protokoll: Die Vorzeichenerhaltung stetiger Funktionen ($\\varepsilon$-$\\delta$) wird direkt verwendet, um das Integral $\\int |f|^2 \\ge \\varepsilon \\cdot \\delta > 0$ nach unten gegen eine positive Zahl abzuschätzen.",
+    "source": {
+      "protocol_index": 2,
+      "examiners": [
+        "Prof. Dr. Ulrich Bauer"
+      ],
+      "year": 2019
+    }
+  }
+]

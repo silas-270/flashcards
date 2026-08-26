@@ -1,0 +1,172 @@
+[
+  {
+    "id": "p01_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie sind Eigenwerte und Eigenvektoren einer reellen quadratischen Matrix $A \\in \\mathbb{R}^{n \\times n}$ definiert und wie hängen sie mit dem charakteristischen Polynom zusammen?",
+    "answer": "Sei $A \\in \\mathbb{R}^{n \\times n}$. Ein Skalar $\\lambda \\in \\mathbb{R}$ (bzw. $\\mathbb{C}$) heißt **Eigenwert** von $A$, wenn ein Vektor $x \\in \\mathbb{R}^n \\setminus \\{0\\}$ (bzw. $\\mathbb{C}^n \\setminus \\{0\\}$) existiert, sodass:\n$$Ax = \\lambda x$$\nDer Vektor $x$ heißt zugehöriger **Eigenvektor** zu $\\lambda$.\n\n**Zusammenhang mit dem charakteristischen Polynom:**\nDie Gleichung $Ax = \\lambda x$ ist äquivalent zu $(A - \\lambda I_n)x = 0$. Dies besitzt genau dann eine nichttriviale Lösung $x \\neq 0$, wenn die Matrix $(A - \\lambda I_n)$ nicht invertierbar ist, also wenn ihre Determinante verschwindet:\n$$\\chi_A(\\lambda) = \\det(A - \\lambda I_n) = 0$$\nDie Eigenwerte von $A$ sind folglich genau die Nullstellen des charakteristischen Polynoms $\\chi_A$.",
+    "tips_and_pitfalls": "Häufige Prüfungsfalle: Vergessen der Bedingung $x \\neq 0$. Wäre der Nullvektor als Eigenvektor zugelassen, so wäre jede Zahl $\\lambda$ ein Eigenwert, da $A \\cdot 0 = \\lambda \\cdot 0 = 0$ trivialerweise für alle $\\lambda$ gilt.",
+    "source": {
+      "protocol_index": 1,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2017
+    }
+  },
+  {
+    "id": "p01_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Sei $A \\in \\mathbb{R}^{n \\times n}$ eine reelle Matrix. Zeigen Sie: Wenn $\\lambda \\in \\mathbb{C}$ ein Eigenwert von $A$ mit zugehörigem Eigenvektor $x \\in \\mathbb{C}^n$ ist, dann ist auch das komplex Konjugierte $\\overline{\\lambda}$ ein Eigenwert von $A$ mit Eigenvektor $\\overline{x}$.",
+    "answer": "**Behauptung:** $A\\overline{x} = \\overline{\\lambda}\\overline{x}$ mit $\\overline{x} \\neq 0$.\n\n**Beweis:**\n1. Da $x \\in \\mathbb{C}^n$ ein Eigenvektor zu $\\lambda$ ist, gilt $x \\neq 0$ und $Ax = \\lambda x$.\n2. Wenden wir die komponentenweise komplexe Konjugation auf beide Seiten der Gleichung an:\n$$\\overline{Ax} = \\overline{\\lambda x} = \\overline{\\lambda} \\cdot \\overline{x}$$\n3. Da $A$ reell ist ($A \\in \\mathbb{R}^{n \\times n}$), gilt $\\overline{A} = A$. Für Matrix-Vektor-Produkte gilt allgemein $\\overline{Ax} = \\overline{A}\\overline{x} = A\\overline{x}$.\n4. Einsetzen liefert:\n$$A\\overline{x} = \\overline{\\lambda}\\overline{x}$$\n5. Da $x \\neq 0$ ist, ist auch $\\overline{x} \\neq 0$. Somit ist $\\overline{x}$ ein Eigenvektor zum Eigenwert $\\overline{\\lambda}$.\n\n*Alternativ über das charakteristische Polynom:* Da $A$ reell ist, hat $\\chi_A(t)$ rein reelle Koeffizienten. Folglich treten nicht-reelle Nullstellen stets in konjugiert-komplexen Paaren auf ($\\chi_A(\\overline{\\lambda}) = \\overline{\\chi_A(\\lambda)} = \\overline{0} = 0$).",
+    "tips_and_pitfalls": "Im mündlichen Examen nicht nur auf das charakteristische Polynom verweisen, sondern den elementaren Beweis über die Konjugation der Eigenwertgleichung parat haben. Entscheidend ist die Begründung $\\overline{A} = A$ wegen $A \\in \\mathbb{R}^{n \\times n}$. Eigenvektoren zu $\\lambda \\neq \\overline{\\lambda}$ sind linear unabhängig.",
+    "source": {
+      "protocol_index": 1,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2017
+    }
+  },
+  {
+    "id": "p01_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Beweisen Sie, dass alle Eigenwerte einer reellen symmetrischen Matrix $A \\in \\mathbb{R}^{n \\times n}$ ($A = A^T$) reell sind.",
+    "answer": "**Beweis:**\nSei $\\lambda \\in \\mathbb{C}$ ein Eigenwert von $A$ mit zugehörigem Eigenvektor $x \\in \\mathbb{C}^n \\setminus \\{0\\}$, also $Ax = \\lambda x$.\n\nWir betrachten das standardmäßige hermitesche Skalarprodukt auf $\\mathbb{C}^n$ mit $\\langle v, w \\rangle = \\overline{v}^T w = v^H w$.\n\nBetrachte den Skalar $\\overline{x}^T A x$:\n$$\\lambda \\langle x, x \\rangle = \\langle x, \\lambda x \\rangle = \\overline{x}^T (Ax) = \\overline{x}^T A x$$\nDa $A$ reell und symmetrisch ist, gilt $A = \\overline{A} = A^T$. Daher gilt:\n$$\\overline{x}^T A x = (A^T \\overline{x})^T x = (\\overline{A}\\overline{x})^T x = (\\overline{Ax})^T x = (\\overline{\\lambda x})^T x = \\overline{\\lambda} \\, \\overline{x}^T x = \\overline{\\lambda} \\langle x, x \\rangle$$\n\nZusammenfassend gilt:\n$$(\\lambda - \\overline{\\lambda}) \\langle x, x \\rangle = 0$$\nDa $x \\neq 0$ ist, gilt $\\langle x, x \\rangle = \\sum_{k=1}^n |x_k|^2 > 0$. Daraus folgt zwingend:\n$$\\lambda - \\overline{\\lambda} = 0 \\implies \\lambda = \\overline{\\lambda}$$\nEin Skalar ist genau dann gleich seinem komplex Konjugierten, wenn er reell ist. Also ist $\\lambda \\in \\mathbb{R}$.",
+    "tips_and_pitfalls": "Typische Prüfungsfalle (auch im Prüfungsprotokoll aufgetreten): Versuche, den Beweis über reelle Normen $\\|Ax\\| = \\sqrt{\\langle Ax, Ax\\rangle}$ zu führen, scheitern, da $x$ vorab als komplexer Vektor angesetzt werden muss. Der hermitesche Ansatz $\\overline{x}^T A x = x^H A x$ ist der direkte und saubere Weg.",
+    "source": {
+      "protocol_index": 1,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2017
+    }
+  },
+  {
+    "id": "p01_q04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Wie sind (punktweise) Stetigkeit und gleichmäßige Stetigkeit einer Funktion $f \\colon I \\to \\mathbb{R}$ auf einem Intervall $I \\subset \\mathbb{R}$ mittels des $\\varepsilon$-$\\delta$-Kriteriums definiert? Worin besteht der logische Unterschied?",
+    "answer": "**1. Punktweise Stetigkeit auf $I$:**\n$f$ ist stetig auf $I$, wenn $f$ in jedem Punkt $x \\in I$ stetig ist:\n$$\\forall x \\in I \\; \\forall \\varepsilon > 0 \\; \\exists \\delta > 0 \\; \\forall x' \\in I \\colon |x - x'| < \\delta \\implies |f(x) - f(x')| < \\varepsilon$$\n\n**2. Gleichmäßige Stetigkeit auf $I$:**\n$f$ ist gleichmäßig stetig auf $I$, wenn gilt:\n$$\\forall \\varepsilon > 0 \\; \\exists \\delta > 0 \\; \\forall x, x' \\in I \\colon |x - x'| < \\delta \\implies |f(x) - f(x')| < \\varepsilon$$\n\n**Logischer Unterschied:**\nDer entscheidende Unterschied liegt in der Stellung des Allquantors $\\forall x$:\n- Bei der **punktweisen Stetigkeit** darf $\\delta$ sowohl von $\\varepsilon$ als auch vom Bezugspunkt $x$ abhängen: $\\delta = \\delta(\\varepsilon, x)$.\n- Bei der **gleichmäßigen Stetigkeit** muss ein einziges $\\delta = \\delta(\\varepsilon)$ für das gesamte Intervall $I$ und alle Paare $x, x'$ simultan funktionieren.",
+    "tips_and_pitfalls": "Prüfer achten sehr streng auf die exakte Quantorenreihenfolge. Aus gleichmäßiger Stetigkeit folgt stets punktweise Stetigkeit, aber nicht umgekehrt.",
+    "source": {
+      "protocol_index": 1,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2017
+    }
+  },
+  {
+    "id": "p01_q05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Geben Sie ein Beispiel für eine Funktion $f \\colon I \\to \\mathbb{R}$ an, die auf $I$ stetig, aber nicht gleichmäßig stetig ist. Beweisen Sie die fehlende gleichmäßige Stetigkeit.",
+    "answer": "**Beispiel:** $f(x) = e^x$ auf $I = \\mathbb{R}$ (oder $I = [0, \\infty)$).\n\n**Beweis:**\nZu zeigen ist die Negation der gleichmäßigen Stetigkeit:\n$$\\exists \\varepsilon > 0 \\; \\forall \\delta > 0 \\; \\exists x, x' \\in I \\colon |x - x'| < \\delta \\land |f(x) - f(x')| \\ge \\varepsilon$$\n\nWähle $\\varepsilon = 1$. Sei $\\delta > 0$ beliebig (o.B.d.A. $\\delta \\le 1$).\nSetze $x_n = n$ und $x'_n = n + \\frac{\\delta}{2}$. Dann gilt stets $|x_n - x'_n| = \\frac{\\delta}{2} < \\delta$.\nFür die Funktionswertdifferenz gilt:\n$$|f(x'_n) - f(x_n)| = e^{n + \\delta/2} - e^n = e^n (e^{\\delta/2} - 1)$$\nDa $e^{\\delta/2} - 1 > 0$ konstant ist und $e^n \\to \\infty$ für $n \\to \\infty$, wird dieser Ausdruck für hinreichend großes $n$ beliebig groß und übersteigt $\\varepsilon = 1$.\nDaher existiert kein universelles $\\delta > 0$, und $f$ ist nicht gleichmäßig stetig auf $\\mathbb{R}$.\n\n*(Weitere Standardbeispiele: $f(x) = x^2$ auf $\\mathbb{R}$, oder $f(x) = \\frac{1}{x}$ auf $(0, 1)$).*",
+    "tips_and_pitfalls": "Immer das Definitionsintervall explizit angeben! Auf jedem kompakten Intervall $[a, b]$ ist $e^x$ nach dem Satz von Heine gleichmäßig stetig. Die Nicht-Gleichmäßigkeit tritt erst auf unbeschränkten Intervallen wie $\\mathbb{R}$ zutage.",
+    "source": {
+      "protocol_index": 1,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2017
+    }
+  },
+  {
+    "id": "p01_q06",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Was besagt der Satz von Heine über stetige Funktionen auf kompakten Mengen? Wie ist Kompaktheit für Teilmengen in $\\mathbb{R}$ charakterisiert?",
+    "answer": "**Satz von Heine:**\nIst $K \\subset \\mathbb{R}^n$ kompakt und $f \\colon K \\to \\mathbb{R}$ stetig, dann ist $f$ auf $K$ **gleichmäßig stetig**.\n\n**Charakterisierung der Kompaktheit in $\\mathbb{R}^n$ (Satz von Heine-Borel):**\nEine Teilmenge $K \\subset \\mathbb{R}^n$ ist genau dann kompakt, wenn sie **abgeschlossen und beschränkt** ist. Für ein reelles Intervall $I \\subset \\mathbb{R}$ bedeutet dies $I = [a, b]$ mit $-\\infty < a \\le b < \\infty$.\n\n**Beweisidee (mittels Überdeckungskompaktheit):**\nZu $\\varepsilon > 0$ existiert nach punktweiser Stetigkeit für jedes $x \\in K$ ein $\\delta_x > 0$ mit $|f(x) - f(y)| < \\frac{\\varepsilon}{2}$ für alle $y \\in B_{2\\delta_x}(x)$. Die Familie $\\{B_{\\delta_x}(x) \\mid x \\in K\\}$ ist eine offene Überdeckung des kompakten $K$, besitzt also eine endliche Teilüberdeckung $B_{\\delta_{x_1}}(x_1), \\dots, B_{\\delta_{x_m}}(x_m)$. Setzt man $\\delta := \\min(\\delta_{x_1}, \\dots, \\delta_{x_m}) > 0$, so gilt die Bedingung $|f(x) - f(x')| < \\varepsilon$ für alle $x, x' \\in K$ mit $|x - x'| < \\delta$.",
+    "tips_and_pitfalls": "Vermeiden Sie anschauliche, aber unpräzise Argumente wie \"die Funktion kann nicht unbegrenzt steigen\" oder \"sie lässt sich in einem Strich zeichnen\". Stetige Funktionen müssen nicht differenzierbar sein (z.B. Weierstraß-Funktion), weshalb Steigungsargumente unzulässig sind. Argumentieren Sie stattdessen formal über Kompaktheit.",
+    "source": {
+      "protocol_index": 1,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2017
+    }
+  },
+  {
+    "id": "p01_q07",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Was besagt der Satz vom Minimum und Maximum (Extremwertsatz von Weierstraß) für stetige Funktionen auf kompakten Mengen und wie wird er bewiesen?",
+    "answer": "**Satz von Weierstraß:**\nSei $K \\subset \\mathbb{R}^n$ kompakt ($K \\neq \\emptyset$) und $f \\colon K \\to \\mathbb{R}$ stetig. Dann ist $f$ beschränkt und nimmt ihr globales Maximum sowie ihr globales Minimum auf $K$ an, d.h. es gibt $x_{\\min}, x_{\\max} \\in K$ mit:\n$$f(x_{\\min}) \\le f(x) \\le f(x_{\\max}) \\quad \\forall x \\in K$$\n\n**Beweis:**\n1. Das Bild $f(K) \\subset \\mathbb{R}$ einer kompakten Menge unter einer stetigen Funktion ist kompakt (folgt unmittelbar aus der Folgenkompaktheit oder Überdeckungskompaktheit).\n2. Nach dem Satz von Heine-Borel ist $f(K)$ beschränkt und abgeschlossen in $\\mathbb{R}$.\n3. Da $f(K)$ nichtleer und beschränkt ist, existieren $S := \\sup f(K)$ und $I := \\inf f(K)$ als reelle Zahlen.\n4. Da $f(K)$ abgeschlossen ist, enthält $f(K)$ alle seine Häufungs- und Randpunkte, insbesondere gilt $S \\in f(K)$ und $I \\in f(K)$.\n5. Somit existieren Urbildpunkte $x_{\\max}, x_{\\min} \\in K$ mit $f(x_{\\max}) = S$ und $f(x_{\\min}) = I$.",
+    "tips_and_pitfalls": "Versuchen Sie diesen Satz in der Prüfung nicht ad-hoc mühsam über ein $\\varepsilon$-$\\delta$-Kriterium herzuleiten. Der standardmäßige topologische Beweisweg (\"stetiges Bild kompakter Mengen ist kompakt\") ist kurz, elegant und mathematisch wasserdicht.",
+    "source": {
+      "protocol_index": 1,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2017
+    }
+  },
+  {
+    "id": "p01_q08",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 3,
+    "question": "Gegeben sei die quadratische Form $f(x) = x^T A x$ für eine reelle symmetrische Matrix $A \\in \\mathbb{R}^{n \\times n}$. Gesucht ist das Maximum von $f(x)$ unter der Nebenbedingung $x^T x = 1$.\n1. Warum existiert ein globales Maximum?\n2. Wie leitet man die Extremalstellen mit dem Verfahren der Lagrange-Multiplikatoren her und wie hängen diese mit den Eigenwerten von $A$ zusammen?",
+    "answer": "**1. Existenz des Maximums:**\nDie Nebenbedingungsmenge $S^{n-1} = \\{x \\in \\mathbb{R}^n \\mid x^T x = \\|x\\|^2 = 1\\}$ ist die Einheitssphäre im $\\mathbb{R}^n$. Diese ist abgeschlossen und beschränkt, also kompakt. Da $f(x) = x^T A x$ als quadratisches Polynom stetig ist, nimmt $f$ nach dem Satz von Weierstraß auf $S^{n-1}$ sein globales Maximum und Minimum an.\n\n**2. Herleitung via Lagrange-Multiplikatoren:**\nDefiniere die Nebenbedingungsfunktion $g(x) = x^T x - 1 = 0$. Die Gradienten lauten:\n$$\\nabla f(x) = 2Ax, \\quad \\nabla g(x) = 2x$$\nFür alle $x \\in S^{n-1}$ ist $\\nabla g(x) = 2x \\neq 0$ (Regularitätsbedingung / CQ erfüllt).\n\nDie notwendige Bedingung von Lagrange fordert die Existenz eines Skalars $\\lambda \\in \\mathbb{R}$ mit:\n$$\\nabla f(x) = \\lambda \\nabla g(x) \\iff 2Ax = 2\\lambda x \\iff Ax = \\lambda x$$\n\n**3. Zusammenhang mit den Eigenwerten:**\n- Die kritischen Punkte von $f$ auf $S^{n-1}$ sind genau die auf 1 normierten Eigenvektoren von $A$, und die Multiplikatoren $\\lambda$ sind die zugehörigen Eigenwerte.\n- Für jeden normierten Eigenvektor $x_i$ gilt:\n$$f(x_i) = x_i^T A x_i = x_i^T (\\lambda_i x_i) = \\lambda_i \\|x_i\\|^2 = \\lambda_i$$\n- Das **globale Maximum** ist somit der größte Eigenwert $\\lambda_{\\max}(A)$, angenommen am zugehörigen normierten Eigenvektor $x_{\\max}$ (Rayleigh-Ritz-Prinzip).",
+    "tips_and_pitfalls": "Klassische Transferaufgabe an der Schnittstelle von Analysis 2 und Linearer Algebra. Die Lagrange-Bedingung liefert nur notwendige Bedingungen für lokale Extrema; dass die kritischen Punkte tatsächlich Maxima/Minima sind, folgt aus der Kompaktheit der Sphäre und dem direkten Funktionswertvergleich $f(x_i) = \\lambda_i$.",
+    "source": {
+      "protocol_index": 1,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2017
+    }
+  },
+  {
+    "id": "p01_q09",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Gegeben sei die lineare homogene gewöhnliche Differentialgleichung $n$-ter Ordnung mit konstanten Koeffizienten:\n$$a_n y^{(n)}(t) + a_{n-1} y^{(n-1)}(t) + \\dots + a_1 y'(t) + a_0 y(t) = 0 \\quad (a_n \\neq 0)$$\nWelche algebraische Struktur besitzt der Lösungsraum und wie bestimmt man Basislösungen mittels des Exponentialansatzes?",
+    "answer": "**1. Struktur des Lösungsraums:**\nDer Lösungsraum $V = \\{y \\in C^n(\\mathbb{R}) \\mid L(y) = 0\\}$ ist ein **$n$-dimensionaler Vektorraum** über $\\mathbb{C}$ (bzw. $\\mathbb{R}$).\n- Vektorraum: Der Differentialoperator $L = \\sum_{k=0}^n a_k \\frac{d^k}{dt^k}$ ist linear, d.h. $L(y_1 + y_2) = Ly_1 + Ly_2 = 0$ und $L(c y) = c Ly = 0$.\n- Dimension $n$: Nach dem Existenz- und Eindeutigkeitssatz ist eine Lösung eindeutig durch $n$ Anfangswerte $(y(t_0), y'(t_0), \\dots, y^{(n-1)}(t_0)) \\in \\mathbb{R}^n$ bestimmt.\n\n**2. Exponentialansatz:**\nAnsatz: $y(t) = e^{\\lambda t}$. Einsetzen in die DGL liefert:\n$$(a_n \\lambda^n + a_{n-1} \\lambda^{n-1} + \\dots + a_1 \\lambda + a_0) e^{\\lambda t} = 0$$\nDa $e^{\\lambda t} \\neq 0$ für alle $t \\in \\mathbb{R}$, ist $y(t) = e^{\\lambda t}$ genau dann eine Lösung, wenn $\\lambda$ eine Nullstelle des **charakteristischen Polynoms** $P(\\lambda) = \\sum_{k=0}^n a_k \\lambda^k$ ist.\n\n**3. Vielfachheit von Nullstellen:**\n- Ist $\\lambda$ eine einfache Nullstelle, ist $e^{\\lambda t}$ Basislösung.\n- Ist $\\lambda$ eine $k$-fache Nullstelle ($k > 1$), so bilden die $k$ Funktionen $e^{\\lambda t}, t e^{\\lambda t}, t^2 e^{\\lambda t}, \\dots, t^{k-1} e^{\\lambda t}$ linear unabhängige Lösungen.",
+    "tips_and_pitfalls": "Prüfer fragen gerne nach der Begründung für die Vektorraumeigenschaft (Linearität des Operators $L$) und die Dimension $n$ (Eindeutigkeit des AWP mit $n$ Anfangsbedingungen).",
+    "source": {
+      "protocol_index": 1,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2017
+    }
+  },
+  {
+    "id": "p01_q10",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Bestimmen Sie für die Differentialgleichung\n$$y^{(4)}(t) + 2y''(t) + y(t) = 0$$\nsowohl ein komplexes als auch ein reelles Fundamentalsystem (Basis des Lösungsraums) und geben Sie die allgemeine reelle Lösung an.",
+    "answer": "**1. Charakteristisches Polynom und Nullstellen:**\n$$P(\\lambda) = \\lambda^4 + 2\\lambda^2 + 1 = (\\lambda^2 + 1)^2 = 0$$\nDie Nullstellen sind $\\lambda_{1,2} = i$ (zweifache Nullstelle) und $\\lambda_{3,4} = -i$ (zweifache Nullstelle).\n\n**2. Komplexes Fundamentalsystem:**\nAufgrund der Vielfachheit 2 lautet die komplexe Basis:\n$$\\mathcal{B}_{\\mathbb{C}} = \\{e^{it}, \\, t e^{it}, \\, e^{-it}, \\, t e^{-it}\\}$$\n\n**3. Reelles Fundamentalsystem:**\nMit der Eulerschen Formel $e^{\\pm it} = \\cos(t) \\pm i \\sin(t)$ bilden wir reelle Linearkombinationen:\n- $\\frac{1}{2}(e^{it} + e^{-it}) = \\cos(t)$\n- $\\frac{1}{2i}(e^{it} - e^{-it}) = \\sin(t)$\n- $\\frac{1}{2}(t e^{it} + t e^{-it}) = t \\cos(t)$\n- $\\frac{1}{2i}(t e^{it} - t e^{-it}) = t \\sin(t)$\n\nDas reelle Fundamentalsystem lautet:\n$$\\mathcal{B}_{\\mathbb{R}} = \\{\\cos(t), \\, \\sin(t), \\, t \\cos(t), \\, t \\sin(t)\\}$$\n\n**4. Allgemeine reelle Lösung:**\n$$y(t) = c_1 \\cos(t) + c_2 \\sin(t) + c_3 t \\cos(t) + c_4 t \\sin(t) \\quad (c_1, c_2, c_3, c_4 \\in \\mathbb{R})$$",
+    "tips_and_pitfalls": "Häufige Fehlerquelle: Bei mehrfachen komplexen Nullstellen wird der Faktor $t$ vergessen oder nur bei einem der beiden trigonometrischen Terme gesetzt. Bei doppelter Nullstelle $i$ entstehen sowohl $t\\cos(t)$ als auch $t\\sin(t)$.",
+    "source": {
+      "protocol_index": 1,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2017
+    }
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "p31_q01",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 2,
+    "question": "Sei $f \\colon \\mathbb{R} \\to \\mathbb{R}$ stetig. Berechnen Sie die Ableitung $F'(x)$ der parameterabhängigen Integralfunktion $F(x) = \\int_0^1 f((1+x^2)y) \\, \\mathrm{d}y$ sowie den Wert $F'(0)$.",
+    "answer": "**Berechnung:**\n1. **Substitution im Integral:**\nFühre die Substitution $t = (1+x^2)y$ durch. Dann gilt $\\mathrm{d}t = (1+x^2) \\, \\mathrm{d}y \\implies \\mathrm{d}y = \\frac{1}{1+x^2} \\, \\mathrm{d}t$.\nDie Integrationsgrenzen transformieren sich zu $y = 0 \\implies t = 0$ und $y = 1 \\implies t = 1+x^2$.\nDamit gilt:\n$$F(x) = \\frac{1}{1+x^2} \\int_0^{1+x^2} f(t) \\, \\mathrm{d}t$$\n\n2. **Ableitung via Produktregel, Kettenregel und HDI:**\nSetze $u(x) = \\frac{1}{1+x^2}$ und $v(x) = \\int_0^{1+x^2} f(t) \\, \\mathrm{d}t$.\n- $u'(x) = -\\frac{2x}{(1+x^2)^2}$\n- Nach dem Hauptsatz der Differential- und Integralrechnung und der Kettenregel gilt $v'(x) = f(1+x^2) \\cdot \\frac{\\mathrm{d}}{\\mathrm{d}x}(1+x^2) = 2x f(1+x^2)$.\n\nZusammenfügen liefert:\n$$F'(x) = u'(x) v(x) + u(x) v'(x) = -\\frac{2x}{(1+x^2)^2} \\int_0^{1+x^2} f(t) \\, \\mathrm{d}t + \\frac{2x}{1+x^2} f(1+x^2)$$\n\n3. **Auswertung an der Stelle $x = 0$:**\n$$F'(0) = -\\frac{0}{1^2} \\int_0^1 f(t) \\, \\mathrm{d}t + \\frac{0}{1} f(1) = 0$$",
+    "tips_and_pitfalls": "Vorteil der Substitution: Die Leibniz-Regel für Parameterintegrale $\\frac{\\mathrm{d}}{\\mathrm{d}x} \\int_0^1 g(x, y) \\, \\mathrm{d}y = \\int_0^1 \\partial_x g(x, y) \\, \\mathrm{d}y$ verlangt die stetige Differenzierbarkeit von $f$. Durch die Substitution genügt nach dem HDI bereits die bloße Stetigkeit von $f$.",
+    "source": {
+      "protocol_index": 31,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Boris Vexler"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p31_q02",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Sei $(a_j)_{j \\in \\mathbb{N}}$ eine beliebige reelle Folge. Zeigen Sie, dass die Vektorfolge $x^{(j)} = \\begin{pmatrix} \\sin(5 a_j) \\\\ \\cos(7 a_j) \\end{pmatrix} \\in \\mathbb{R}^2$ stets eine konvergente Teilfolge besitzt.",
+    "answer": "**Beweis:**\n1. Für alle Folgenglieder $a_j \\in \\mathbb{R}$ gilt $|\\sin(5 a_j)| \\le 1$ und $|\\cos(7 a_j)| \\le 1$.\n2. Für die euklidische Norm der Folgenglieder gilt:\n$$\\|x^{(j)}\\|_2 = \\sqrt{\\sin^2(5 a_j) + \\cos^2(7 a_j)} \\le \\sqrt{1^2 + 1^2} = \\sqrt{2} < \\infty$$\n3. Die Vektorfolge $(x^{(j)})_{j \\in \\mathbb{N}}$ ist somit in $\\mathbb{R}^2$ beschränkt.\n4. Nach dem **Satz von Bolzano-Weierstraß** im $\\mathbb{R}^d$ besitzt jede beschränkte Folge in einem endlichdimensionalen normierten Raum mindestens eine konvergente Teilfolge.",
+    "tips_and_pitfalls": "Lassen Sie sich nicht von der Beliebigkeit der Folge $a_j$ verunsichern: Da die trigonometrischen Funktionen $\\sin$ und $\\cos$ global auf $[-1, 1]$ beschränkt sind, ist die Bildfolge automatisch beschränkt, was im Endlichdimensionalen stets die Existenz einer konvergenten Teilfolge sichert.",
+    "source": {
+      "protocol_index": 31,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Boris Vexler"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p31_q03",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Betrachten Sie die Funktionenfolge der Monome $f_n(x) = x^n$ auf dem Intervall $[0, 1]$. Zeigen Sie, dass $(f_n)$ im Banachraum $(C([0, 1]), \\|\\cdot\\|_\\infty)$ keine konvergente Teilfolge besitzt, und erklären Sie die Konsequenz für den Satz von Bolzano-Weierstraß im Unendlichdimensionalen.",
+    "answer": "1. **Punktweiser Limes:**\nFür jedes $x \\in [0, 1]$ gilt:\n$$f(x) = \\lim_{n \\to \\infty} x^n = \\begin{cases} 0, & x \\in [0, 1) \\\\ 1, & x = 1 \\end{cases}$$\nDie punktweise Grenzfunktion $f$ ist bei $x = 1$ unstetig.\n\n2. **Keine gleichmäßige Konvergenz (keine Konvergenz in $\\|\\cdot\\|_\\infty$):**\nDa alle Monome $f_n \\in C([0, 1])$ stetig sind, müsste ein bezüglich der Supremumsnorm $\\|\\cdot\\|_\\infty$ existierender Grenzwert nach dem Stetigkeitssatz stetig sein. Da $f$ unstetig ist, kann $(f_n)$ in $(C([0, 1]), \\|\\cdot\\|_\\infty)$ nicht konvergieren (tatsächlich gilt $\\|f_n - f\\|_\\infty = 1$ für alle $n$).\n\n3. **Keine konvergente Teilfolge:**\nJede Teilfolge $(f_{n_k})$ konvergiert punktweise ebenfalls gegen denselben unstetigen Limes $f$. Daher kann auch keine Teilfolge bezüglich $\\|\\cdot\\|_\\infty$ konvergieren.\n\n4. **Konsequenz für Bolzano-Weierstraß:**\nObwohl die Folge $(f_n)$ gleichmäßig beschränkt ist ($\\|f_n\\|_\\infty = 1$ für alle $n$), besitzt sie keine konvergente Teilfolge. Dies zeigt, dass der **Satz von Bolzano-Weierstraß in unendlichdimensionalen normierten Räumen im Allgemeinen nicht gilt** (die abgeschlossene Einheitskugel ist in unendlichdimensionalen Räumen nie kompakt - Satz von Riesz).",
+    "tips_and_pitfalls": "Im unendlichdimensionalen Raum $C([0, 1])$ reicht Beschränktheit nicht aus. Nach dem **Satz von Arzelà-Ascoli** ist zusätzlich **gleichgradige Stetigkeit** erforderlich. Bei $x^n$ ist die Steigung $n x^{n-1}$ bei $x=1$ unbeschränkt, weshalb keine gleichgradige Stetigkeit vorliegt.",
+    "source": {
+      "protocol_index": 31,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Boris Vexler"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p31_q04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Sei $(A_n)_{n \\in \\mathbb{N}}$ eine Folge reeller Matrizen in $\\mathbb{R}^{m \\times m}$, die $\\frac{1}{n} \\le \\|A_n\\| \\le \\frac{2}{n}$ erfüllt. Konvergiert die Folge $(A_n)$ und was lässt sich über die Konvergenz der Reihe $\\sum_{n=1}^\\infty A_n$ aussagen?",
+    "answer": "1. **Konvergenz der Matrizenfolge $(A_n)$:**\nDa alle Normen auf dem endlichdimensionalen Vektorraum $\\mathbb{R}^{m \\times m}$ äquivalent sind, gilt:\n$$0 < \\frac{1}{n} \\le \\|A_n - 0\\| \\le \\frac{2}{n} \\xrightarrow{n \\to \\infty} 0$$\nNach dem Sandwich-Satz konvergiert die Folge $(A_n)$ bezüglich der Matrixnorm (und somit auch komponentenweise) gegen die Nullmatrix: $\\lim_{n \\to \\infty} A_n = 0$.\n\n2. **Konvergenz der Reihe $\\sum_{n=1}^\\infty A_n$:**\n- **Keine absolute Konvergenz:** Die Reihe der Normen divergiert, da $\\sum_{n=1}^\\infty \\|A_n\\| \\ge \\sum_{n=1}^\\infty \\frac{1}{n} = \\infty$ (Divergenz der harmonischen Reihe).\n- **Bedingte Konvergenz:** Das Konvergenzverhalten der Reihe $\\sum A_n$ hängt von den Vorzeichen der Einträge ab:\n  - Wählen wir $A_n = \\frac{1}{n} I_m$, so divergiert die Reihe komponentenweise ($\\sum \\frac{1}{n} = \\infty$).\n  - Wählen wir $A_n = \\frac{(-1)^n}{n} I_m$, so konvergiert die Reihe komponentenweise nach dem **Leibniz-Kriterium** gegen $-\\ln(2) I_m$.",
+    "tips_and_pitfalls": "Vorsicht vor dem Fehlschluss: Aus $\\sum \\|A_n\\| = \\infty$ folgt *nicht*, dass die Reihe $\\sum A_n$ divergiert. Die Reihe konvergiert lediglich nicht *absolut*, kann aber bedingt konvergieren (wie bei alternierenden Reihen).",
+    "source": {
+      "protocol_index": 31,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Boris Vexler"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p31_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Bestimmen Sie alle Eigenwerte, die zugehörigen Eigenräume sowie die algebraische und geometrische Vielfachheit für die Einheitsmatrix $I_n \\in K^{n \\times n}$.",
+    "answer": "1. **Eigenwert und Eigenwertgleichung:**\nFür jeden Vektor $v \\in K^n$ gilt $I_n v = 1 \\cdot v$. Somit ist $\\lambda = 1$ der einzige Eigenwert von $I_n$.\n\n2. **Charakteristisches Polynom und algebraische Vielfachheit:**\n$$\\chi_{I_n}(X) = \\det(X I_n - I_n) = \\det((X - 1)I_n) = (X - 1)^n$$\nDie Nullstelle $\\lambda = 1$ hat die **algebraische Vielfachheit** $m_a(1) = n$.\n\n3. **Eigenraum und geometrische Vielfachheit:**\n$$\\operatorname{Eig}(I_n, 1) = \\ker(I_n - 1 \\cdot I_n) = \\ker(0) = K^n$$\nJeder Vektor $v \\in K^n \\setminus \\{0\\}$ ist ein Eigenvektor zum Eigenwert 1.\nDie **geometrische Vielfachheit** ist $m_g(1) = \\dim(K^n) = n$.\n\n4. Da $m_a(1) = m_g(1) = n$ ist, ist $I_n$ trivialerweise diagonalisierbar.",
+    "tips_and_pitfalls": "Klassische Anfängerfrage: Manche glauben fälschlicherweise, eine Matrix könne nur dann $n$ Eigenwerte haben, wenn diese paarweise verschieden sind. Bei $I_n$ ist $\\lambda = 1$ ein $n$-facher Eigenwert mit maximal dimensioniertem Eigenraum.",
+    "source": {
+      "protocol_index": 31,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Boris Vexler"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p31_q06",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Sei $U \\subsetneq \\mathbb{R}^n$ ein echter Untervektorraum mit $0 \\le \\dim(U) < n$. Untersuchen Sie $U$ auf Offenheit und Abgeschlossenheit in $\\mathbb{R}^n$.",
+    "answer": "1. **$U$ ist niemals offen in $\\mathbb{R}^n$:**\n- Damit $U$ offen wäre, müsste zu jedem $x_0 \\in U$ ein Radius $\\varepsilon > 0$ existieren, sodass die offene Kugel $B_\\varepsilon(x_0) \\subset U$ liegt.\n- Da $\\dim(U) < n$ ist, existiert ein Einheitsvektor $v \\in \\mathbb{R}^n \\setminus U$ mit $\\|v\\| = 1$.\n- Für jedes $\\delta \\in (0, \\varepsilon)$ liegt der Punkt $y = x_0 + \\frac{\\delta}{2} v$ in $B_\\varepsilon(x_0)$, aber wegen $v \\notin U$ gilt $y \\notin U$.\n- Folglich enthält $U$ keine offene Kugel des $\\mathbb{R}^n$ und ist **nicht offen**.\n\n2. **$U$ ist stets abgeschlossen in $\\mathbb{R}^n$:**\n- Jeder echte Unterraum $U$ mit $\\dim(U) = k < n$ lässt sich als Kern einer linearen Abbildung $T \\colon \\mathbb{R}^n \\to \\mathbb{R}^{n-k}$ darstellen ($U = \\ker(T)$).\n- Da lineare Abbildungen zwischen endlichdimensionalen normierten Räumen stets stetig sind und die Einpunktmenge $\\{0\\} \\subset \\mathbb{R}^{n-k}$ abgeschlossen ist, ist $U = T^{-1}(\\{0\\})$ als Urbild einer abgeschlossenen Menge unter einer stetigen Abbildung **abgeschlossen**.\n*(Alternativ: Jeder endlichdimensionale Unterraum eines normierten Raumes ist vollständig und daher stets abgeschlossen).*",
+    "tips_and_pitfalls": "Typische Prüfungsfalle (auch im Protokoll aufgetreten): Viele Prüflinge denken bei einer Geraden im $\\mathbb{R}^2$ fälschlicherweise, sie sei 'weder offen noch abgeschlossen'. Im $\\mathbb{R}^n$ sind echte Untervektorräume **immer abgeschlossen**, aber **nie offen** (nur der Gesamtraum $\\mathbb{R}^n$ ist offen und abgeschlossen).",
+    "source": {
+      "protocol_index": 31,
+      "examiners": [
+        "Prof. Dr. Massimo Fornasier",
+        "Prof. Dr. Boris Vexler"
+      ],
+      "year": 2023
+    }
+  }
+]

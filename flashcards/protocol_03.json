@@ -1,0 +1,206 @@
+[
+  {
+    "id": "proto03_diff_def",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 1,
+    "question": "Wann heißt eine Funktion $f \\colon I \\to \\mathbb{R}$ auf einem Intervall $I = [a, b]$ in einem Punkt $x \\in (a, b)$ differenzierbar? Muss bei der Grenzwertbildung $h \\to 0$ das Vorzeichen von $h$ positiv sein?",
+    "answer": "Eine Funktion $f \\colon I \\to \\mathbb{R}$ heißt im inneren Punkt $x \\in (a, b)$ **differenzierbar**, wenn der beidseitige Grenzwert des Differenzenquotienten\n\\[\n\\lim_{\\substack{h \\to 0 \\\\ h \\neq 0}} \\frac{f(x+h) - f(x)}{h} =: f'(x)\n\\]\nin $\\mathbb{R}$ existiert.\n\n**Vorzeichen von $h$:**\nNein, $h$ muss **nicht** positiv sein. Der Grenzwert muss für jede beliebige Annäherung $h \\to 0$ (sowohl von rechts $h > 0$ als auch von links $h < 0$) existieren und denselben Wert annehmen. Geometrisch bedeutet dies, dass die Tangentensteigung von links und rechts übereinstimmt.\n*(An den Randpunkten $a$ bzw. $b$ fordert man ggf. die Existenz des rechts- bzw. linksseitigen Grenzwerts.)*",
+    "tips_and_pitfalls": "Prüfungsfalle: Bei Differenzierbarkeit immer betonen, dass der Grenzwert beidseitig existieren muss ($h \\to 0$, $h \\neq 0$), nicht nur einseitig. An Randpunkten existieren nur einseitige Grenzwerte.",
+    "source": {
+      "protocol_index": 3,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "proto03_diff_impl_stetig",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Folgt aus der Differenzierbarkeit einer Funktion $f \\colon I \\to \\mathbb{R}$ in einem Punkt $x \\in I$ auch deren Stetigkeit in $x$? Wie lautet der mathematisch exakte Beweis?",
+    "answer": "**Aussage:**\nJa, jede in $x$ differenzierbare Funktion ist in $x$ auch stetig. Die Umkehrung gilt nicht (Standardgegenbeispiel: $f(x) = |x|$ in $x = 0$).\n\n**Beweis:**\nZu zeigen ist $\\lim_{h \\to 0} (f(x+h) - f(x)) = 0$, da dies äquivalent zu $\\lim_{h \\to 0} f(x+h) = f(x)$ (Stetigkeit in $x$) ist.\n\nFür $h \\neq 0$ erweitern wir mit $h$:\n\\[\nf(x+h) - f(x) = \\frac{f(x+h) - f(x)}{h} \\cdot h\n\\]\nUnter Ausnutzung der Grenzwertsätze für Produkte folgt wegen der Differenzierbarkeit von $f$ in $x$:\n\\[\n\\lim_{h \\to 0} (f(x+h) - f(x)) = \\lim_{h \\to 0} \\left( \\frac{f(x+h) - f(x)}{h} \\right) \\cdot \\lim_{h \\to 0} h = f'(x) \\cdot 0 = 0.\n\\]\nFolglich gilt $\\lim_{h \\to 0} f(x+h) = f(x)$, $f$ ist also stetig in $x$.",
+    "tips_and_pitfalls": "Häufiger Fehler: In Prüfungen versuchen Prüflinge oft, Stetigkeit über Folgen und Eindeutigkeit der Steigung unnötig kompliziert oder fehlerhaft zu begründen. Der Standardbeweis über $(f(x+h)-f(x)) = \\frac{f(x+h)-f(x)}{h} \\cdot h \\to f'(x) \\cdot 0 = 0$ ist kurz, elegant und unverzichtbar.",
+    "source": {
+      "protocol_index": 3,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "proto03_mittelwertsatz",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Wie lautet der Mittelwertsatz der Differentialrechnung (Voraussetzungen, Aussage und geometrische Interpretation)?",
+    "answer": "**Satz (Mittelwertsatz der Differentialrechnung):**\nSei $f \\colon [a, b] \\to \\mathbb{R}$ eine Funktion mit:\n1. $f$ ist **stetig** auf dem abgeschlossenen Intervall $[a, b]$,\n2. $f$ ist **differenzierbar** auf dem offenen Intervall $(a, b)$.\n\nDann existiert mindestens ein Zwischenpunkt $\\xi \\in (a, b)$, sodass gilt:\n\\[\nf'(\\xi) = \\frac{f(b) - f(a)}{b - a} \\quad \\Longleftrightarrow \\quad f(b) - f(a) = f'(\\xi)(b - a).\n\\]\n\n**Geometrische Interpretation:**\nEs gibt mindestens eine Stelle $\\xi \\in (a, b)$, an der die Tangentensteigung $f'(\\xi)$ gleich der Steigung der Sekante durch die Endpunkte $(a, f(a))$ und $(b, f(b))$ ist.",
+    "tips_and_pitfalls": "Klassische Verwechslung: Den Mittelwertsatz der Differentialrechnung nicht mit dem Zwischenwertsatz (ZWS) der Stetigkeit verwechseln! Der ZWS garantiert die Existenz eines $d$ mit $f(d)=c$ für $c$ zwischen $f(a)$ und $f(b)$. Der MWS betrifft die Ableitung $f'(\\xi) = \\frac{f(b)-f(a)}{b-a}$.",
+    "source": {
+      "protocol_index": 3,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "proto03_satz_von_rolle",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Was besagt der Satz von Rolle und wie wird er bewiesen?",
+    "answer": "**Satz von Rolle:**\nSei $f \\colon [a, b] \\to \\mathbb{R}$ stetig auf $[a, b]$, differenzierbar auf $(a, b)$ und es gelte $f(a) = f(b)$.\nDann existiert ein $\\xi \\in (a, b)$ mit\n\\[\nf'(\\xi) = 0.\n\\]\n\n**Beweis:**\nNach dem Satz vom Maximum und Minimum (Weierstraß) nimmt die stetige Funktion $f$ auf dem kompakten Intervall $[a, b]$ ihr Maximum $M$ und ihr Minimum $m$ an:\n- **Fall 1 ($M = m$):** Die Funktion ist konstant auf $[a, b]$. Dann ist $f'(x) = 0$ für alle $x \\in (a, b)$, und jedes $\\xi \\in (a, b)$ erfüllt die Behauptung.\n- **Fall 2 ($M > m$):** Da $f(a) = f(b)$, kann nicht sowohl das Maximum als auch das Minimum ausschließlich auf den Randpunkten $\\{a, b\\}$ angenommen werden. Mindestens ein Extremum wird also in einem inneren Punkt $\\xi \\in (a, b)$ angenommen.\nDa $f$ in $\\xi$ differenzierbar ist und ein lokales Extremum besitzt, folgt nach dem notwendigen Kriterium für lokale Extrema $f'(\\xi) = 0$.",
+    "tips_and_pitfalls": "Der Satz von Rolle ist der zentrale Spezialfall des Mittelwertsatzes für $f(a)=f(b)$. Achte beim Beweis darauf, den Satz von Weierstraß (Kompaktheit von $[a,b]$) und das notwendige Kriterium für innere Extrema zu nennen.",
+    "source": {
+      "protocol_index": 3,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "proto03_mws_beweis_rolle",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Wie lässt sich der allgemeine Mittelwertsatz der Differentialrechnung auf den Satz von Rolle zurückführen?",
+    "answer": "**Beweisidee (Subtraktion der Sekante):**\nMan zieht von der Funktion $f(x)$ die Sekantengerade ab, die durch die Punkte $(a, f(a))$ und $(b, f(b))$ verläuft.\n\n**Ausführung:**\nDefiniere die Hilfsfunktion $g \\colon [a, b] \\to \\mathbb{R}$ durch\n\\[\ng(x) := f(x) - \\left( f(a) + \\frac{f(b) - f(a)}{b - a}(x - a) \\right).\n\\]\n1. **Eigenschaften von $g$:**\n   - $g$ ist stetig auf $[a, b]$ und differenzierbar auf $(a, b)$ (als Differenz aus $f$ und einer linearen Funktion).\n   - An den Rändern gilt:\n     \\[\n     g(a) = f(a) - f(a) = 0,\n     \\]\n     \\[\n     g(b) = f(b) - \\left( f(a) + \\frac{f(b) - f(a)}{b - a}(b - a) \\right) = f(b) - f(b) = 0.\n     \\]\n2. **Anwendung des Satzes von Rolle:**\n   Da $g(a) = g(b) = 0$, existiert nach dem Satz von Rolle ein $\\xi \\in (a, b)$ mit $g'(\\xi) = 0$.\n3. **Folgerung:**\n   Die Ableitung von $g$ lautet $g'(x) = f'(x) - \\frac{f(b) - f(a)}{b - a}$.\n   Eingesetzt bei $\\xi$:\n   \\[\n   0 = g'(\\xi) = f'(\\xi) - \\frac{f(b) - f(a)}{b - a} \\implies f'(\\xi) = \\frac{f(b) - f(a)}{b - a}.\n   \\]",
+    "tips_and_pitfalls": "Examiner Hint: Frau Gantert fragte gezielt: 'Und kann man diesen Fall auf den Allgemeinen zurückführen?' Die Kernidee lautet: Den linearen Teil (die Sekante) von $f$ abziehen, um eine Hilfsfunktion mit $g(a)=g(b)$ zu konstruieren.",
+    "source": {
+      "protocol_index": 3,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "proto03_exp_sin_cos_reihen",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Wie sind die Exponentialfunktion $\\exp(z)$, der Sinus $\\sin(z)$ und der Cosinus $\\cos(z)$ für $z \\in \\mathbb{C}$ über Potenzreihen definiert und welche Beziehung (Eulersche Formel) verknüpft sie?",
+    "answer": "**Reihendefinitionen (für alle $z \\in \\mathbb{C}$ mit Konvergenzradius $R = \\infty$):**\n\\[\n\\exp(z) = e^z = \\sum_{k=0}^{\\infty} \\frac{z^k}{k!}\n\\]\n\\[\n\\cos(z) = \\sum_{k=0}^{\\infty} (-1)^k \\frac{z^{2k}}{(2k)!} = 1 - \\frac{z^2}{2!} + \\frac{z^4}{4!} - \\dots \\quad \\text{(gerade Potenzen)}\n\\]\n\\[\n\\sin(z) = \\sum_{k=0}^{\\infty} (-1)^k \\frac{z^{2k+1}}{(2k+1)!} = z - \\frac{z^3}{3!} + \\frac{z^5}{5!} - \\dots \\quad \\text{(ungerade Potenzen)}\n\\]\n\n**Eulersche Formel & Beziehungen:**\n\\[\ne^{iz} = \\cos(z) + i \\sin(z)\n\\]\nDurch Einsetzen von $-z$ und Symmetrieeigenschaften ($\\cos(-z) = \\cos(z)$, $\\sin(-z) = -\\sin(z)$) erhält man:\n\\[\n\\cos(z) = \\frac{e^{iz} + e^{-iz}}{2}, \\qquad \\sin(z) = \\frac{e^{iz} - e^{-iz}}{2i}.\n\\]",
+    "tips_and_pitfalls": "Typischer Flüchtigkeitsfehler: Vertauschen der Reihendarstellungen von $\\sin$ und $\\cos$. Merkregel: Sinus ist ungerade (nur ungerade Exponenten $2k+1$ und Fakultäten $(2k+1)!$), Cosinus ist gerade (nur gerade Exponenten $2k$ und Fakultäten $(2k)!$).",
+    "source": {
+      "protocol_index": 3,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "proto03_cosh_sinh_def",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Wie sind der Cosinus hyperbolicus ($\\cosh$) und der Sinus hyperbolicus ($\\sinh$) in $\\mathbb{R}$ definiert und wie unterscheiden sie sich von den trigonometrischen Funktionen $\\cos$ und $\\sin$?",
+    "answer": "**Definition in $\\mathbb{R}$:**\nFür $x \\in \\mathbb{R}$ sind die Hyperbelfunktionen definiert als:\n\\[\n\\cosh(x) := \\frac{e^x + e^{-x}}{2} = \\sum_{k=0}^{\\infty} \\frac{x^{2k}}{(2k)!}\n\\]\n\\[\n\\sinh(x) := \\frac{e^x - e^{-x}}{2} = \\sum_{k=0}^{\\infty} \\frac{x^{2k+1}}{(2k+1)!}\n\\]\n\n**Unterschied zu den trigonometrischen Funktionen:**\n- Im Reellen enthalten $\\cosh(x)$ und $\\sinh(x)$ **keine imaginäre Einheit $i$** im Exponenten.\n- Der Zusammenhang zu den komplexen trigonometrischen Funktionen lautet:\n  \\[\n  \\cos(z) = \\frac{e^{iz} + e^{-iz}}{2} = \\cosh(iz)\n  \\]\n  \\[\n  \\sin(z) = \\frac{e^{iz} - e^{-iz}}{2i} = -i \\sinh(iz) \\iff \\sinh(iz) = i \\sin(z).\n  \\]\n- Zudem gilt für Hyperbelfunktionen die Hyperbelidentität $\\cosh^2(x) - \\sinh^2(x) = 1$ statt $\\cos^2(x) + \\sin^2(x) = 1$.",
+    "tips_and_pitfalls": "Prüfungsfalle aus dem Protokoll: Auf die Frage nach dem reellen $\\cosh$ nannte der Prüfling $\\frac{e^{iz} + e^{-iz}}{2}$. Das ist aber $\\cos(z)$! Im Reellen lautet der $\\cosh(x) = \\frac{e^x + e^{-x}}{2}$ ohne $i$.",
+    "source": {
+      "protocol_index": 3,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "proto03_einheitswurzeln",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Wie bestimmt man alle komplexen Lösungen der Gleichung $z^6 = 1$ (die 6-ten Einheitswurzeln) und wie lauten diese in Polar- und kartesischer Form?",
+    "answer": "**Allgemeine Formel für $n$-te Einheitswurzeln ($z^n = 1$):**\nDie Lösungen lauten $z_k = e^{i \\frac{2\\pi k}{n}} = \\cos\\left(\\frac{2\\pi k}{n}\\right) + i \\sin\\left(\\frac{2\\pi k}{n}\\right)$ für $k = 0, 1, \\dots, n-1$.\n\n**Für $n = 6$ ($z_k = e^{i \\frac{k\\pi}{3}}$):**\n1. $k = 0$: $z_0 = e^{i 0} = 1$\n2. $k = 1$: $z_1 = e^{i \\frac{\\pi}{3}} = \\cos\\left(\\frac{\\pi}{3}\\right) + i \\sin\\left(\\frac{\\pi}{3}\\right) = \\frac{1}{2} + i \\frac{\\sqrt{3}}{2}$\n3. $k = 2$: $z_2 = e^{i \\frac{2\\pi}{3}} = \\cos\\left(\\frac{2\\pi}{3}\\right) + i \\sin\\left(\\frac{2\\pi}{3}\\right) = -\\frac{1}{2} + i \\frac{\\sqrt{3}}{2}$\n4. $k = 3$: $z_3 = e^{i \\pi} = -1$\n5. $k = 4$: $z_4 = e^{i \\frac{4\\pi}{3}} = \\cos\\left(\\frac{4\\pi}{3}\\right) + i \\sin\\left(\\frac{4\\pi}{3}\\right) = -\\frac{1}{2} - i \\frac{\\sqrt{3}}{2}$\n6. $k = 5$: $z_5 = e^{i \\frac{5\\pi}{3}} = \\cos\\left(\\frac{5\\pi}{3}\\right) + i \\sin\\left(\\frac{5\\pi}{3}\\right) = \\frac{1}{2} - i \\frac{\\sqrt{3}}{2}$\n\n**Geometrische Interpretation:**\nDie 6 Punkte bilden die Ecken eines regelmäßigen Sechsecks auf dem Einheitskreis der komplexen Zahlenebene mit Mittelpunkt $0$.",
+    "tips_and_pitfalls": "Tipp: Bei Fragen nach komplexen Nullstellen von $z^n = c$ immer sofort an Polarkoordinaten $z = r e^{i\\varphi}$ denken. Der Winkel teilt sich durch $n$, wodurch sich die Punkte gleichmäßig im Winkelabstand $\\frac{2\\pi}{n}$ auf dem Kreis verteilen.",
+    "source": {
+      "protocol_index": 3,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "proto03_taylor_log",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Wie lautet die Taylor-Reihe bzw. das $n$-te Taylor-Polynom der Funktion $f(x) = \\ln(1+x)$ um den Entwicklungspunkt $x_0 = 0$ und wie leitet man die Koeffizienten über die höheren Ableitungen her?",
+    "answer": "**1. Berechnung der Ableitungen:**\n- $f(x) = \\ln(1+x) \\implies f(0) = 0$\n- $f'(x) = (1+x)^{-1} \\implies f'(0) = 1 = 0!$\n- $f''(x) = -(1+x)^{-2} \\implies f''(0) = -1 = -1!$\n- $f'''(x) = 2(1+x)^{-3} \\implies f'''(0) = 2 = 2!$\n- Allgemein für $k \\ge 1$ per Induktion:\n  \\[\n  f^{(k)}(x) = (-1)^{k-1} \\frac{(k-1)!}{(1+x)^k} \\implies f^{(k)}(0) = (-1)^{k-1} (k-1)!\n  \\]\n\n**2. Taylor-Koeffizienten:**\nFür $k \\ge 1$ gilt:\n\\[\na_k = \\frac{f^{(k)}(0)}{k!} = \\frac{(-1)^{k-1} (k-1)!}{k!} = \\frac{(-1)^{k-1}}{k}.\n\\]\n\n**3. Taylor-Polynom und Taylor-Reihe:**\nDas $n$-te Taylorpolynom lautet:\n\\[\nT_n(x; 0) = \\sum_{k=1}^{n} \\frac{(-1)^{k-1}}{k} x^k = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\dots + (-1)^{n-1} \\frac{x^n}{n}.\n\\]\nDie Taylorreihe (Mercator-Reihe) lautet:\n\\[\n\\ln(1+x) = \\sum_{k=1}^{\\infty} \\frac{(-1)^{k-1}}{k} x^k \\quad \\text{für } x \\in (-1, 1].\n\\]",
+    "tips_and_pitfalls": "Vorsicht bei der Indexverschiebung und Fakultäten: Die $k$-te Ableitung von $\\ln(1+x)$ hat $(k-1)!$ im Zähler, nicht $k!$. Nach Division durch $k!$ im Taylor-Koeffizienten bleibt $\\frac{1}{k}$ übrig. Die Summation beginnt bei $k=1$, da $f(0) = \\ln(1) = 0$.",
+    "source": {
+      "protocol_index": 3,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "proto03_log_geom_reihe",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Wie lässt sich die Potenzreihe von $\\ln(1+x)$ alternativ über die geometrische Reihe herleiten und wie bestimmt man ihren Konvergenzradius?",
+    "answer": "**Herleitung über die geometrische Reihe:**\n1. Die Ableitung von $\\ln(1+x)$ ist $\\frac{1}{1+x} = \\frac{1}{1 - (-x)}$.\n2. Für $|-x| = |x| < 1$ entspricht dies der geometrischen Reihe $\\sum_{k=0}^{\\infty} q^k$ mit $q = -x$:\n   \\[\n   \\frac{1}{1+x} = \\sum_{k=0}^{\\infty} (-x)^k = \\sum_{k=0}^{\\infty} (-1)^k x^k.\n   \\]\n3. Durch gliedweise Integration (Hauptsatz der Differential- und Integralrechnung für Potenzreihen innerhalb des Konvergenzkreises) erhält man wegen $\\ln(1) = 0$:\n   \\[\n   \\ln(1+x) = \\int_{0}^{x} \\frac{1}{1+t} \\, dt = \\sum_{k=0}^{\\infty} (-1)^k \\int_{0}^{x} t^k \\, dt = \\sum_{k=0}^{\\infty} \\frac{(-1)^k}{k+1} x^{k+1} = \\sum_{j=1}^{\\infty} \\frac{(-1)^{j-1}}{j} x^j.\n   \\]\n\n**Konvergenzradius:**\nDie geometrische Reihe hat den Konvergenzradius $R = 1$. Da gliedweise Integration und Differentiation den Konvergenzradius einer Potenzreihe nicht verändern, hat auch die Reihe für $\\ln(1+x)$ den Konvergenzradius $R = 1$.\n*(Analytische Begründung: $\\ln(1+x)$ hat bei $x = -1$ eine Polstelle/Singularität, daher kann der Konvergenzradius um $x_0=0$ maximal $|-1 - 0| = 1$ sein.)*",
+    "tips_and_pitfalls": "Prüferhinweis: Prüfer fragen oft nach alternativen Wegen zur Taylor-Entwicklung. Das gliedweise Integrieren der geometrischen Reihe $\\frac{1}{1+x} = \\sum (-1)^k x^k$ ist viel schneller und weniger fehleranfällig als das $n$-fache Ableiten.",
+    "source": {
+      "protocol_index": 3,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "proto03_quotientenkriterium",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Was besagt das Quotientenkriterium für unendliche Reihen $\\sum_{k=0}^{\\infty} a_k$ und wie wird es mithilfe der geometrischen Reihe bewiesen?",
+    "answer": "**Satz (Quotientenkriterium):**\nSei $\\sum_{k=0}^{\\infty} a_k$ eine Reihe mit $a_k \\neq 0$ für fast alle $k$.\n1. Existiert ein $q \\in (0, 1)$ und ein $N \\in \\mathbb{N}$, sodass für alle $k \\ge N$ gilt:\n   \\[\n   \\left| \\frac{a_{k+1}}{a_k} \\right| \\le q < 1,\n   \\]\n   dann konvergiert die Reihe $\\sum_{k=0}^{\\infty} a_k$ **absolut**.\n2. Gilt $\\left| \\frac{a_{k+1}}{a_k} \\right| \\ge 1$ für fast alle $k$, so ist $(a_k)$ keine Nullfolge und die Reihe **divergiert**.\n\n**Beweis (Teil 1):**\nDurch wiederholte Anwendung der Ungleichung $|a_{k+1}| \\le q |a_k|$ folgt per Induktion für alle $j \\ge 0$:\n\\[\n|a_{N+j}| \\le q^j |a_N|.\n\\]\nDamit lässt sich der Reihenrest durch eine geometrische Reihe majorisieren:\n\\[\n\\sum_{k=N}^{\\infty} |a_k| = \\sum_{j=0}^{\\infty} |a_{N+j}| \\le |a_N| \\sum_{j=0}^{\\infty} q^j = |a_N| \\frac{1}{1-q} < \\infty \\quad (\\text{da } 0 < q < 1).\n\\]\nNach dem Majorantenkriterium konvergiert $\\sum_{k=0}^{\\infty} |a_k|$, also konvergiert $\\sum a_k$ absolut.",
+    "tips_and_pitfalls": "Wesentliche Falle: Die Bedingung $\\left| \\frac{a_{k+1}}{a_k} \\right| < 1$ reicht **nicht** für Konvergenz aus! Es muss eine feste Schranke $q < 1$ geben (bzw. $\\limsup_{k\\to\\infty} |a_{k+1}/a_k| < 1$). Gegenbeispiel: Harmonische Reihe $\\sum \\frac{1}{k}$ divergiert, obwohl $\\frac{1/(k+1)}{1/k} = \\frac{k}{k+1} < 1$ für alle $k$.",
+    "source": {
+      "protocol_index": 3,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2019
+    }
+  },
+  {
+    "id": "proto03_dgl_logistisch",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie löst man die logistische Differentialgleichung $y'(x) = y(x)(K - y(x))$ mit $K > 0$ mittels Trennung der Variablen und Partialbruchzerlegung?",
+    "answer": "**1. Stationäre Lösungen:**\n$y(x) \\equiv 0$ und $y(x) \\equiv K$.\n\n**2. Trennung der Variablen für $y \\notin \\{0, K\\}$:**\n\\[\n\\frac{dy}{dx} = y(K - y) \\implies \\frac{1}{y(K - y)} \\, dy = 1 \\, dx \\implies \\int \\frac{1}{y(K - y)} \\, dy = \\int 1 \\, dx = x + C.\n\\]\n\n**3. Partialbruchzerlegung von $\\frac{1}{y(K-y)}$:**\nAnsatz: $\\frac{1}{y(K-y)} = \\frac{A}{y} + \\frac{B}{K-y}$.\nMultiplikation mit $y(K-y)$ ergibt $1 = A(K-y) + By = AK + (B-A)y$.\nKoeffizientenvergleich:\n- $y^0$: $AK = 1 \\implies A = \\frac{1}{K}$\n- $y^1$: $B - A = 0 \\implies B = \\frac{1}{K}$\nAlso: $\\frac{1}{y(K-y)} = \\frac{1}{K} \\left( \\frac{1}{y} + \\frac{1}{K-y} \\right)$.\n\n**4. Integration und Auflösen nach $y(x)$:**\n\\[\n\\frac{1}{K} \\int \\left( \\frac{1}{y} + \\frac{1}{K-y} \\right) dy = \\frac{1}{K} (\\ln|y| - \\ln|K-y|) = \\frac{1}{K} \\ln\\left|\\frac{y}{K-y}\\right| = x + C\n\\]\nMultiplikation mit $K$ und Exponenzieren:\n\\[\n\\left|\\frac{y}{K-y}\\right| = e^{K(x+C)} = C_1 e^{Kx} \\implies \\frac{y}{K-y} = c e^{Kx} \\quad (c \\in \\mathbb{R}\\setminus\\{0\\})\n\\]\nAuflösen nach $y$:\n\\[\ny = c e^{Kx}(K - y) = c K e^{Kx} - c e^{Kx} y \\implies y(1 + c e^{Kx}) = K c e^{Kx} \\implies y(x) = \\frac{K c e^{Kx}}{1 + c e^{Kx}} = \\frac{K}{1 + \\tilde{c} e^{-Kx}}.\n\\]",
+    "tips_and_pitfalls": "Klassischer Stolperstein: Bei der Trennung der Variablen $\\int \\frac{1}{Ky - y^2} dy$ muss zwingend eine Partialbruchzerlegung durchgeführt werden. Beim Integrieren von $\\frac{1}{K-y}$ das negative Vorzeichen aus der inneren Ableitung nicht vergessen ($- \\ln|K-y|$).",
+    "source": {
+      "protocol_index": 3,
+      "examiners": [
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2019
+    }
+  }
+]

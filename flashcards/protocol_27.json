@@ -1,0 +1,110 @@
+[
+  {
+    "id": "proto27_01",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie lauten die notwendigen und hinreichenden Kriterien für lokale Extrema eines $C^2$-Skalarfeldes $f \\colon \\Omega \\to \\mathbb{R}$ auf einem offenen Gebiet $\\Omega \\subseteq \\mathbb{R}^n$, und warum ist die Offenheit von $\\Omega$ unverzichtbar?",
+    "answer": "Sei $\\Omega \\subseteq \\mathbb{R}^n$ **offen** und $f \\in C^2(\\Omega, \\mathbb{R})$.\n\n**1. Notwendige Kriterien (1. und 2. Ordnung):**\nBesitzt $f$ in $x_0 \\in \\Omega$ ein lokales Minimum (bzw. Maximum), so gilt notwendig:\n- **1. Ordnung:** $\\nabla f(x_0) = 0$ ($x_0$ ist stationärer Punkt).\n- **2. Ordnung:** Die Hesse-Matrix $H_f(x_0)$ ist **positiv semidefinit** (bzw. negativ semidefinit für ein Maximum).\n\n**2. Hinreichende Kriterien (2. Ordnung):**\nSei $x_0 \\in \\Omega$ ein stationärer Punkt ($\\nabla f(x_0) = 0$):\n- Ist $H_f(x_0)$ **positiv definit**, so hat $f$ in $x_0$ ein **striktes lokales Minimum**.\n- Ist $H_f(x_0)$ **negativ definit**, so hat $f$ in $x_0$ ein **striktes lokales Maximum**.\n- Ist $H_f(x_0)$ **indefinit** (sowohl positive als auch negative Eigenwerte), so liegt ein **Sattelpunkt** vor.\n- Ist $H_f(x_0)$ semi-definit, aber nicht definit, ist keine Entscheidung möglich.\n\n**Wichtigkeit der Offenheit:**\nIst $\\Omega$ nicht offen (z.B. $[0, 1]$ für $f(x) = x^2$), können globale Extrema auf dem Rand $\\partial \\Omega$ liegen, an denen der Gradient *nicht* verschwindet (z.B. $f'(1) = 2 \\neq 0$). Das Gradienten-Kriterium gilt ausschließlich für innere Punkte.",
+    "tips_and_pitfalls": "Prof. Vexler (Optimierungsexperte) prüft diesen Punkt sehr streng: Extrema-Kriterien über $\\nabla f = 0$ gelten nur im Inneren offener Mengen. Randextrema müssen gesondert (z.B. via Lagrange) untersucht werden.",
+    "source": {
+      "protocol_index": 27,
+      "examiners": [
+        "Prof. Dr. Boris Vexler",
+        "Prof. Dr. Rudi Zagst"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto27_02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie bestimmt man lokale Extrema unter Gleichungsnebenbedingungen mit der Methode der Lagrange-Multiplikatoren, und welche Regularitätsbedingung (Constraint Qualification) muss erfüllt sein?",
+    "answer": "Sei $U \\subseteq \\mathbb{R}^n$ offen, $f \\in C^1(U, \\mathbb{R})$ und $g = (g_1, \\dots, g_m)^T \\in C^1(U, \\mathbb{R}^m)$ mit $m < n$.\nWir betrachten das Optimierungsproblem: Minimiere/Maximiere $f(x)$ unter der Nebenbedingung $M = \\{x \\in U \\mid g(x) = 0\\}$.\n\n**Satz über Lagrange-Multiplikatoren:**\nSei $x_0 \\in M$ ein lokales Extremum von $f|_M$.\n- **Regularitätsbedingung (Constraint Qualification):** Die Gradienten der Nebenbedingungen $\\nabla g_1(x_0), \\dots, \\nabla g_m(x_0)$ sind **linear unabhängig**, d.h. $\\operatorname{rang}(Dg(x_0)) = m$.\n- **Aussage:** Dann existiert ein eindeutiger Vektor von **Lagrange-Multiplikatoren** $\\lambda = (\\lambda_1, \\dots, \\lambda_m)^T \\in \\mathbb{R}^m$, sodass:\n  $$\\nabla f(x_0) = \\sum_{i=1}^m \\lambda_i \\nabla g_i(x_0) = Dg(x_0)^T \\lambda$$\nÄquivalent: Für die **Lagrange-Funktion** $L(x, \\lambda) := f(x) - \\langle \\lambda, g(x) \\rangle$ verschwindet der Gradient nach $x$ und $\\lambda$:\n$$\\nabla_x L(x_0, \\lambda) = 0 \\quad \\text{und} \\quad \\nabla_\\lambda L(x_0, \\lambda) = -g(x_0) = 0$$",
+    "tips_and_pitfalls": "Der Beweis beruht auf dem Satz über implizite Funktionen. Ohne die lineare Unabhängigkeit der Gradienten $\\nabla g_i(x_0)$ (voller Rang von $Dg$) gilt der Satz nicht (Standard-Gegenbeispiel: $g(x, y) = x^3 - y^2 = 0$ an der Spitze $(0,0)$).",
+    "source": {
+      "protocol_index": 27,
+      "examiners": [
+        "Prof. Dr. Boris Vexler",
+        "Prof. Dr. Rudi Zagst"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto27_03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 3,
+    "question": "Wie lautet der Satz über implizite Funktionen und wie berechnet man die Ableitung der implizit definierten Funktion?",
+    "answer": "**Satz über implizite Funktionen:**\nSeien $U \\subseteq \\mathbb{R}^n$ und $V \\subseteq \\mathbb{R}^m$ offen, $F \\in C^1(U \\times V, \\mathbb{R}^m)$ und $(x_0, y_0) \\in U \\times V$ mit $F(x_0, y_0) = 0$.\n\n- **Voraussetzung:** Die partielle Jacobi-Matrix bzgl. $y$ an der Stelle $(x_0, y_0)$ ist **invertierbar**:\n  $$\\det D_y F(x_0, y_0) \\neq 0$$\n- **Aussage:** Es existieren offene Umgebungen $U_0 \\subseteq U$ von $x_0$ und $V_0 \\subseteq V$ von $y_0$ sowie eine eindeutige stetig differenzierbare Funktion $g \\colon U_0 \\to V_0$ mit:\n  1. $g(x_0) = y_0$\n  2. $\\forall (x, y) \\in U_0 \\times V_0 \\colon F(x, y) = 0 \\iff y = g(x)$\n\n**Berechnung der Ableitung (Implizite Differentiation):**\nDa $F(x, g(x)) = 0$ identisch auf $U_0$ gilt, liefert die mehrdimensionale Kettenregel:\n$$D_x F(x, g(x)) + D_y F(x, g(x)) \\cdot Dg(x) = 0$$\nDa $D_y F$ invertierbar ist, folgt:\n$$Dg(x) = -\\left( D_y F(x, g(x)) \\right)^{-1} D_x F(x, g(x))$$",
+    "tips_and_pitfalls": "Geometrische Bedeutung: Die Nullstellenniveaumenge $F(x, y) = 0$ kann lokal um $(x_0, y_0)$ als Graph einer $C^1$-Funktion $y = g(x)$ parametrisiert werden.",
+    "source": {
+      "protocol_index": 27,
+      "examiners": [
+        "Prof. Dr. Boris Vexler",
+        "Prof. Dr. Rudi Zagst"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto27_04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 1,
+    "question": "Warum sind in einem $n$-dimensionalen Vektorraum $V$ je $n+1$ Vektoren stets linear abhängig?",
+    "answer": "Sei $\\dim(V) = n$ und $(b_1, \\dots, b_n)$ eine Basis von $V$. Seien $v_1, \\dots, v_{n+1} \\in V$ beliebige Vektoren.\n\n**Beweis:**\n1. Jeder Vektor $v_j$ ($j = 1, \\dots, n+1$) lässt sich bezüglich der Basis darstellen als $v_j = \\sum_{i=1}^n a_{ij} b_i$ mit Koeffizienten $a_{ij} \\in K$.\n2. Betrachte die Linearkombination $\\sum_{j=1}^{n+1} \\lambda_j v_j = 0$:\n   $$\\sum_{j=1}^{n+1} \\lambda_j \\left( \\sum_{i=1}^n a_{ij} b_i \\right) = \\sum_{i=1}^n \\left( \\sum_{j=1}^{n+1} a_{ij} \\lambda_j \\right) b_i = 0$$\n3. Da $(b_1, \\dots, b_n)$ linear unabhängig sind, müssen alle $n$ Summen verschwinden:\n   $$\\sum_{j=1}^{n+1} a_{ij} \\lambda_j = 0 \\quad \\forall i = 1, \\dots, n$$\n4. Dies ist ein homogenes lineares Gleichungssystem $A \\lambda = 0$ mit Koeffizientenmatrix $A = (a_{ij}) \\in K^{n \\times (n+1)}$ ($n$ Gleichungen, $n+1$ Unbekannte).\n5. Nach der Dimensionsformel gilt $\\dim(\\ker A) = (n+1) - \\operatorname{rang}(A) \\ge (n+1) - n = 1 > 0$.\n6. Folglich existiert eine nichttriviale Lösung $\\lambda = (\\lambda_1, \\dots, \\lambda_{n+1})^T \\neq 0$. Daher sind $v_1, \\dots, v_{n+1}$ linear abhängig.",
+    "tips_and_pitfalls": "Die Dimension $\\dim V = n$ ist die maximale Kardinalität einer linear unabhängigen Teilmenge in $V$ und zugleich die minimale Mächtigkeit eines Erzeugendensystems.",
+    "source": {
+      "protocol_index": 27,
+      "examiners": [
+        "Prof. Dr. Boris Vexler",
+        "Prof. Dr. Rudi Zagst"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto27_05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 1,
+    "question": "Unter welchen Bedingungen ist ein lineares Gleichungssystem $Ax = b$ mit $A \\in \\mathbb{R}^{m \\times n}$ lösbar bzw. eindeutig lösbar (Satz von Rouché-Capelli)?",
+    "answer": "Sei $A \\in \\mathbb{R}^{m \\times n}$, $x \\in \\mathbb{R}^n$ und $b \\in \\mathbb{R}^m$.\n\n**1. Lösbarkeitskriterium (Satz von Rouché-Capelli):**\nDas LGS $Ax = b$ besitzt mindestens eine Lösung genau dann, wenn $b$ im Bild von $A$ liegt ($b \\in \\operatorname{Bild}(A)$), was äquivalent dazu ist, dass der Rang der erweiterten Koeffizientenmatrix gleich dem Rang der Koeffizientenmatrix ist:\n$$\\operatorname{rang}(A) = \\operatorname{rang}(A \\mid b)$$\n\n**2. Eindeutigkeit der Lösung:**\nIst das System lösbar ($r = \\operatorname{rang}(A) = \\operatorname{rang}(A \\mid b)$), so ist die Lösung genau dann **eindeutig**, wenn der Kern trivial ist ($\\ker A = \\{0\\}$):\n$$r = n \\quad (\\text{voller Spaltenrang})$$\nIst $r < n$, so ist der Lösungsraum ein affiner Teilraum der Dimension $\\dim(\\ker A) = n - r$, und es gibt unendlich viele Lösungen.\n\n**3. Spezialfall quadratischer Matrizen ($m = n$):**\nFür quadratische Matrizen gilt die Äquivalenzkette:\n$$Ax = b \\text{ für jedes } b \\text{ eindeutig lösbar} \\iff \\operatorname{rang}(A) = n \\iff \\det(A) \\neq 0 \\iff A \\text{ invertierbar}$$",
+    "tips_and_pitfalls": "Achtung bei den Dimensionen: $A \\in \\mathbb{R}^{m \\times n} \\implies x \\in \\mathbb{R}^n$ und $b \\in \\mathbb{R}^m$. Im Prüfungsprotokoll korrigierte Prof. Zagst den Prüfling, der fälschlicherweise $b \\in \\mathbb{R}^n$ genannt hatte.",
+    "source": {
+      "protocol_index": 27,
+      "examiners": [
+        "Prof. Dr. Boris Vexler",
+        "Prof. Dr. Rudi Zagst"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto27_06",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 1,
+    "question": "Wie bestimmt man die Eigenwerte und Eigenvektoren der Matrix $A = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$ und welche geometrische Bedeutung hat die Abbildung?",
+    "answer": "**1. Charakteristisches Polynom und Eigenwerte:**\n$$\\chi_A(\\lambda) = \\det(A - \\lambda I_2) = \\det \\begin{pmatrix} -\\lambda & 1 \\\\ 1 & -\\lambda \\end{pmatrix} = \\lambda^2 - 1 = (\\lambda - 1)(\\lambda + 1)$$\nDie Eigenwerte sind $\\lambda_1 = 1$ und $\\lambda_2 = -1$.\n\n**2. Eigenvektoren zu $\\lambda_1 = 1$:**\n$$(A - I_2)v = \\begin{pmatrix} -1 & 1 \\\\ 1 & -1 \\end{pmatrix} \\begin{pmatrix} v_1 \\\\ v_2 \\end{pmatrix} = 0 \\implies v_1 = v_2 \\implies v^{(1)} = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}, \\quad \\operatorname{Eig}(A, 1) = \\operatorname{span}\\left( \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} \\right)$$\n\n**3. Eigenvektoren zu $\\lambda_2 = -1$:**\n$$(A + I_2)v = \\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\end{pmatrix} \\begin{pmatrix} v_1 \\\\ v_2 \\end{pmatrix} = 0 \\implies v_1 = -v_2 \\implies v^{(2)} = \\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}, \\quad \\operatorname{Eig}(A, -1) = \\operatorname{span}\\left( \\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix} \\right)$$\n\n**Geometrische Bedeutung:**\n$A$ beschreibt die **Achsenspiegelung an der 1. Winkelhalbierenden** $y = x$. Vektoren auf der Spiegelachse $(1, 1)^T$ bleiben unverändert (Eigenwert $+1$), Vektoren senkrecht dazu auf der Achse $y = -x$ werden invertiert (Eigenwert $-1$).",
+    "tips_and_pitfalls": "Einfache Probe durch Matrix-Vektor-Multiplikation: $\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix} \\begin{pmatrix}1\\\\1\\end{pmatrix} = \\begin{pmatrix}1\\\\1\\end{pmatrix}$ und $\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix} \\begin{pmatrix}1\\\\-1\\end{pmatrix} = \\begin{pmatrix}-1\\\\1\\end{pmatrix} = -\\begin{pmatrix}1\\\\-1\\end{pmatrix}$.",
+    "source": {
+      "protocol_index": 27,
+      "examiners": [
+        "Prof. Dr. Boris Vexler",
+        "Prof. Dr. Rudi Zagst"
+      ],
+      "year": 2022
+    }
+  }
+]

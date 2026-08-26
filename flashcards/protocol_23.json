@@ -1,0 +1,146 @@
+[
+  {
+    "id": "proto23_01",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Was unterscheidet den geordneten Körper der reellen Zahlen $\\mathbb{R}$ grundlegend von den rationalen Zahlen $\\mathbb{Q}$, und wie lautet das Vollständigkeitsaxiom (Supremumsaxiom) in $\\mathbb{R}$?",
+    "answer": "Der Körper der rationalen Zahlen $\\mathbb{Q}$ weist „Lücken“ auf: Beispielsweise besitzt die Gleichung $x^2 = 2$ keine Lösung in $\\mathbb{Q}$ (d.h. $\\sqrt{2} \\notin \\mathbb{Q}$), und die nach oben beschränkte Menge $\\{x \\in \\mathbb{Q} \\mid x^2 < 2\\}$ besitzt kein Supremum in $\\mathbb{Q}$.\n\nIm Gegensatz dazu ist $\\mathbb{R}$ ein **vollständiger archimedisch angeordneter Körper**.\n\n**Vollständigkeitsaxiom (Supremumsaxiom):**\nJede nichtleere, nach oben beschränkte Teilmenge $M \\subset \\mathbb{R}$ besitzt ein Supremum (eine kleinste obere Schranke) in $\\mathbb{R}$, d.h.:\n$$\\exists s = \\sup(M) \\in \\mathbb{R} \\colon (\\forall x \\in M \\colon x \\le s) \\land (\\forall \\varepsilon > 0 \\; \\exists x \\in M \\colon x > s - \\varepsilon)$$",
+    "tips_and_pitfalls": "In Prüfungen bei Prof. Scherer immer betonen, dass das Supremum *in* $\\mathbb{R}$ existieren muss. In $\\mathbb{Q}$ existieren zwar obere Schranken für $\\{x \\in \\mathbb{Q} \\mid x^2 < 2\\}$, aber keine kleinste obere Schranke innerhalb von $\\mathbb{Q}$.",
+    "source": {
+      "protocol_index": 23,
+      "examiners": [
+        "Prof. Dr. Matthias Scherer",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto23_02",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 2,
+    "question": "Wie unterscheiden sich $\\mathbb{Q}$ und $\\mathbb{R}$ bezüglich ihrer Mächtigkeit, und wie beweist man die Überabzählbarkeit von $\\mathbb{R}$ mit Cantors zweitem Diagonalargument?",
+    "answer": "$\\mathbb{Q}$ ist **abzählbar unendlich** (d.h. es existiert eine Bijektion $\\mathbb{N} \\to \\mathbb{Q}$, beweisbar über das 1. Cantorsche Diagonalverfahren).\n$\\mathbb{R}$ ist hingegen **überabzählbar** (seine Mächtigkeit ist das Kontinuum $\\mathfrak{c} = 2^{\\aleph_0} > \\aleph_0$).\n\n**Beweis der Überabzählbarkeit von $[0, 1)$ (Cantors 2. Diagonalargument):**\n1. **Annahme:** $[0, 1)$ sei abzählbar. Dann ließen sich alle Zahlen in $[0, 1)$ in einer Folge $(x_n)_{n \\in \\mathbb{N}}$ durchnummerieren. Jede Zahl $x_n$ besitzt eine Dezimalbruchentwicklung:\n   $$x_1 = 0.d_{11} d_{12} d_{13} \\dots$$\n   $$x_2 = 0.d_{21} d_{22} d_{23} \\dots$$\n   $$x_n = 0.d_{n1} d_{n2} d_{n3} \\dots$$\n2. **Konstruktion:** Wir definieren eine neue Zahl $y = 0.y_1 y_2 y_3 \\dots \\in [0, 1)$ über die Diagonalelemente $d_{nn}$:\n   $$y_n := \\begin{cases} 4, & \\text{falls } d_{nn} \\neq 4 \\\\ 5, & \\text{falls } d_{nn} = 4 \\end{cases}$$\n   (Durch die Wahl von Ziffern $\\in \\{4, 5\\}$ werden Mehrfachdarstellungen wie $0.1\\bar{9} = 0.2$ vermieden).\n3. **Widerspruch:** Für jedes $n \\in \\mathbb{N}$ unterscheidet sich $y$ an der $n$-ten Nachkommastelle von $x_n$ ($y_n \\neq d_{nn}$). Folglich gilt $y \\neq x_n$ für alle $n \\in \\mathbb{N}$. Somit ist $y \\notin \\{x_n \\mid n \\in \\mathbb{N}\\}$, im Widerspruch zur Annahme, die Liste enthalte alle reellen Zahlen aus $[0, 1)$.",
+    "tips_and_pitfalls": "Achten Sie darauf, bei der Wahl der Ersatzstellen Ziffern wie 0 und 9 zu vermeiden, damit die Dezimaldarstellung der konstruierten Zahl $y$ absolut eindeutig ist und keine Periode-9-Äquivalenzen stören.",
+    "source": {
+      "protocol_index": 23,
+      "examiners": [
+        "Prof. Dr. Matthias Scherer",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto23_03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Wie ist ein vollständiger metrischer Raum definiert und wie lauten die Voraussetzungen und die Aussage des Banachschen Fixpunktsatzes?",
+    "answer": "**Vollständiger metrischer Raum:**\nEin metrischer Raum $(X, d)$ heißt **vollständig**, wenn jede Cauchyfolge $(x_n)_{n \\in \\mathbb{N}}$ in $X$ gegen einen Grenzwert $x^* \\in X$ konvergiert.\n\n**Banachscher Fixpunktsatz:**\n- **Voraussetzungen:**\n  1. $(X, d)$ ist ein nichtleerer, vollständiger metrischer Raum.\n  2. $f \\colon X \\to X$ ist eine **strikte Kontraktion**, d.h. es existiert eine Konstante $L \\in [0, 1)$ mit:\n     $$d(f(x), f(y)) \\le L \\cdot d(x, y) \\quad \\forall x, y \\in X$$\n- **Aussage:**\n  1. $f$ besitzt genau einen **Fixpunkt** $x^* \\in X$ mit $f(x^*) = x^*$.\n  2. Für jeden beliebigen Startwert $x_0 \\in X$ konvergiert die iterativ definierte Fixpunktfolge $x_{n+1} := f(x_n)$ gegen $x^*$.\n  3. **A-priori-Fehlerabschätzung:** $d(x_n, x^*) \\le \\frac{L^n}{1 - L} d(x_1, x_0)$.\n  4. **A-posteriori-Fehlerabschätzung:** $d(x_n, x^*) \\le \\frac{L}{1 - L} d(x_n, x_{n-1})$.",
+    "tips_and_pitfalls": "Entscheidend ist $L < 1$ (echte Kontraktion). Gilt nur $d(f(x), f(y)) < d(x, y)$ für $x \\neq y$ oder $L = 1$, garantiert dies auf allgemeinen vollständigen Räumen keinen Fixpunkt (z.B. $f\\colon \\mathbb{R} \\to \\mathbb{R}, f(x) = x + 1$ oder $f(x) = \\sqrt{x^2 + 1}$).",
+    "source": {
+      "protocol_index": 23,
+      "examiners": [
+        "Prof. Dr. Matthias Scherer",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto23_04",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Skizzieren Sie den Beweis des Banachschen Fixpunktsatzes: Wie zeigt man die Konvergenz der Fixpunktfolge gegen den eindeutigen Fixpunkt?",
+    "answer": "**1. Cauchy-Eigenschaft der Folge $(x_n)$:**\nAus der Kontraktionseigenschaft folgt induktiv:\n$$d(x_{k+1}, x_k) = d(f(x_k), f(x_{k-1})) \\le L \\cdot d(x_k, x_{k-1}) \\le \\dots \\le L^k \\cdot d(x_1, x_0)$$\nFür $m > n \\ge 0$ schätzt man mit der Dreiecksungleichung und der geometrischen Summenformel ab:\n$$d(x_m, x_n) \\le \\sum_{k=n}^{m-1} d(x_{k+1}, x_k) \\le d(x_1, x_0) \\sum_{k=n}^{m-1} L^k \\le d(x_1, x_0) \\frac{L^n}{1 - L}$$\nDa $L \\in [0, 1)$, gilt $L^n \\to 0$ für $n \\to \\infty$. Folglich ist $(x_n)_{n \\in \\mathbb{N}}$ eine Cauchyfolge.\n\n**2. Existenz des Fixpunkts:**\nDa $(X, d)$ vollständig ist, existiert der Grenzwert $x^* := \\lim_{n \\to \\infty} x_n \\in X$.\nDa jede Kontraktion Lipschitz-stetig ist, vertauscht $f$ mit dem Grenzwert:\n$$f(x^*) = f\\left( \\lim_{n \\to \\infty} x_n \\right) = \\lim_{n \\to \\infty} f(x_n) = \\lim_{n \\to \\infty} x_{n+1} = x^*$$\n\n**3. Eindeutigkeit des Fixpunkts:**\nSeien $x^*, y^* \\in X$ zwei Fixpunkte. Dann gilt:\n$$d(x^*, y^*) = d(f(x^*), f(y^*)) \\le L \\cdot d(x^*, y^*) \\iff (1 - L) d(x^*, y^*) \\le 0$$\nDa $1 - L > 0$ und $d(x^*, y^*) \\ge 0$, folgt $d(x^*, y^*) = 0$, also $x^* = y^*$.",
+    "tips_and_pitfalls": "Die drei Schritte (Cauchyfolge über geometrische Reihe $\\to$ Grenzwert über Vollständigkeit $\\to$ Fixpunkteigenschaft über Stetigkeit) sind die typische Struktur, die Prüfer im mündlichen Examen an der Tafel sehen möchten.",
+    "source": {
+      "protocol_index": 23,
+      "examiners": [
+        "Prof. Dr. Matthias Scherer",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto23_05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 1,
+    "question": "Wie ist ein Vektorraum über einem Körper $K$ formal definiert, und welches Kriterium (Teilraumkriterium) charakterisiert einen Untervektorraum?",
+    "answer": "**Definition $K$-Vektorraum:**\nEin $K$-Vektorraum ist eine Menge $V$ versehen mit einer Addition $+ \\colon V \\times V \\to V$ und einer Skalarmultiplikation $\\cdot \\colon K \\times V \\to V$, sodass:\n1. $(V, +)$ ist eine **abelsche Gruppe** (Assoziativität, Kommutativität, neutrales Element $0 \\in V$, inverses Element $-v$).\n2. **Verträglichkeit der Skalarmultiplikation:**\n   - Distributivgesetz bzgl. Vektoraddition: $\\lambda (v + w) = \\lambda v + \\lambda w$\n   - Distributivgesetz bzgl. Skalaraddition: $(\\lambda + \\mu) v = \\lambda v + \\mu v$\n   - Assoziativität mit Körperskalar: $(\\lambda \\mu) v = \\lambda (\\mu v)$\n   - Neutrales Element des Körpers: $1_K \\cdot v = v$\nfür alle $\\lambda, \\mu \\in K$ und $v, w \\in V$.\n\n**Teilraumkriterium für Untervektorräume:**\nEine Teilmenge $U \\subseteq V$ ist ein Untervektorraum ($U \\le V$) genau dann, wenn:\n1. $U \\neq \\emptyset$ (bzw. $0 \\in U$).\n2. **Abgeschlossenheit bzgl. Addition:** $\\forall u, v \\in U \\colon u + v \\in U$.\n3. **Abgeschlossenheit bzgl. Skalarmultiplikation:** $\\forall \\lambda \\in K, \\forall u \\in U \\colon \\lambda u \\in U$.",
+    "tips_and_pitfalls": "Geometrisch im $\\mathbb{R}^3$: Echte Unterräume sind genau die Ursprungsgeraden (1D) und die Ursprungsebenen (2D) sowie $\\{0\\}$ und $\\mathbb{R}^3$. Geraden oder Ebenen, die nicht durch den Ursprung verlaufen, sind keine Unterräume (enthalten nicht die $0$).",
+    "source": {
+      "protocol_index": 23,
+      "examiners": [
+        "Prof. Dr. Matthias Scherer",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto23_06",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 2,
+    "question": "Wie ist der Quotientenraum $V/U$ für einen Untervektorraum $U \\le V$ definiert, und wie lässt er sich geometrisch im $\\mathbb{R}^3$ veranschaulichen?",
+    "answer": "**Definition des Quotientenraums $V/U$:**\nSei $V$ ein $K$-Vektorraum und $U \\le V$ ein Untervektorraum. Wir definieren auf $V$ die Äquivalenzrelation:\n$$v \\sim w \\iff v - w \\in U$$\nDie Äquivalenzklasse eines Vektors $v \\in V$ ist der affine Teilraum $[v] = v + U = \\{v + u \\mid u \\in U\\}$.\nDer **Quotientenraum** $V/U := \\{v + U \\mid v \\in V\\}$ ist die Menge aller Nebenklassen. Er bildet einen $K$-Vektorraum mit den wohldefinierten Operationen:\n$$(v + U) + (w + U) := (v + w) + U, \\quad \\lambda \\cdot (v + U) := (\\lambda v) + U$$\nDer Nullvektor in $V/U$ ist die Klasse $0 + U = U$.\n\n**Dimensionsformel:** $\\dim(V/U) = \\dim(V) - \\dim(U)$ (für $\\dim V < \\infty$).\n\n**Geometrische Veranschaulichung im $\\mathbb{R}^3$:**\nSei $U = \\operatorname{span}(e_1)$ die $x$-Achse (eine Ursprungsgerade). Dann sind die Elemente des Quotientenraums $\\mathbb{R}^3 / U$ genau alle zur $x$-Achse parallelen Geraden im Raum. Bis auf die Ursprungsgerade $U$ selbst verläuft keine dieser Geraden durch die 0; als geometrische Gesamtheit bilden diese parallelen Geraden jedoch die Punkte eines 2-dimensionalen Vektorraums.",
+    "tips_and_pitfalls": "Prüferin Ullmann fragt hier gerne nach: Die Elemente von $V/U$ sind Mengen (affine Teilräume / verschobene Geraden), keine einzelnen Vektoren aus $V$.",
+    "source": {
+      "protocol_index": 23,
+      "examiners": [
+        "Prof. Dr. Matthias Scherer",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto23_07",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 1,
+    "question": "Wie ist eine Orthonormalbasis (ONB) definiert, und wie berechnen sich die Koordinaten eines Vektors bezüglich einer ONB?",
+    "answer": "Sei $(V, \\langle \\cdot, \\cdot \\rangle)$ ein $n$-dimensionaler euklidischer bzw. unitärer Vektorraum.\n\n**Definition ONB:**\nEine Basis $\\mathcal{B} = (v_1, \\dots, v_n)$ heißt **Orthonormalbasis**, wenn die Basisvektoren paarweise orthogonal und normiert sind:\n$$\\langle v_i, v_j \\rangle = \\delta_{ij} = \\begin{cases} 1, & i = j \\\\ 0, & i \\neq j \\end{cases}$$\n\n**Koordinatenberechnung (Fourier-Entwicklung):**\nFür jeden Vektor $v \\in V$ mit Darstellung $v = \\sum_{j=1}^n a_j v_j$ berechnen sich die Koordinaten $a_i \\in K$ direkt durch das Skalarprodukt:\n$$a_i = \\langle v_i, v \\rangle \\quad (\\text{bzw. } \\langle v, v_i \\rangle)$$\n\n**Beweis:**\nAus der Linearität des Skalarprodukts folgt:\n$$\\langle v_i, v \\rangle = \\left\\langle v_i, \\sum_{j=1}^n a_j v_j \\right\\rangle = \\sum_{j=1}^n a_j \\langle v_i, v_j \\rangle = \\sum_{j=1}^n a_j \\delta_{ij} = a_i$$",
+    "tips_and_pitfalls": "Der große praktische Vorteil einer ONB: Man muss zur Koordinatenbestimmung kein lineares Gleichungssystem lösen, sondern berechnet die Koeffizienten entkoppelt über Skalarprodukte.",
+    "source": {
+      "protocol_index": 23,
+      "examiners": [
+        "Prof. Dr. Matthias Scherer",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto23_08",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Was besagt der Spektralsatz für reelle symmetrische Matrizen, und warum ist $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ nicht orthogonal diagonalisierbar?",
+    "answer": "**Spektralsatz für reelle symmetrische Matrizen:**\nJede reelle symmetrische Matrix $A \\in \\mathbb{R}^{n \\times n}$ ($A = A^T$) ist **orthogonal diagonalisierbar**, d.h.:\n1. Alle Eigenwerte von $A$ sind reell.\n2. Es existiert eine orthogonale Matrix $S \\in O(n)$ ($S^T = S^{-1}$), sodass $S^T A S = D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$ eine Diagonalmatrix ist.\n3. $\\mathbb{R}^n$ besitzt eine Orthonormalbasis aus Eigenvektoren von $A$.\n\n**Gegenbeispiel $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$:**\n- Das charakteristische Polynom ist $\\chi_A(\\lambda) = (1 - \\lambda)^2$, der einzige Eigenwert ist $\\lambda = 1$ mit algebraischer Vielfachheit 2.\n- Der Eigenraum ist $\\operatorname{Eig}(A, 1) = \\ker(A - I_2) = \\ker \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix} = \\operatorname{span}\\left( \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix} \\right)$, die geometrische Vielfachheit ist also nur 1.\n- Da $\\operatorname{geomMult}(1) = 1 < 2 = \\operatorname{algMult}(1)$, ist $A$ noch nicht einmal allgemein diagonalisierbar (sie ist ein nichttrivialer Jordanblock), geschweige denn orthogonal diagonalisierbar. Zudem ist $A$ nicht symmetrisch ($A \\neq A^T$).",
+    "tips_and_pitfalls": "Eine Matrix über $\\mathbb{R}$ ist genau dann orthogonal diagonalisierbar, wenn sie symmetrisch ist ($A = A^T$).",
+    "source": {
+      "protocol_index": 23,
+      "examiners": [
+        "Prof. Dr. Matthias Scherer",
+        "Prof. Dr. Elisabeth Ullmann"
+      ],
+      "year": 2022
+    }
+  }
+]

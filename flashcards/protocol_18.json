@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p18_q01",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Definieren Sie Stetigkeit, gleichmäßige Stetigkeit und Lipschitz-Stetigkeit für eine Funktion $f \\colon (X, d_X) \\to (Y, d_Y)$ zwischen metrischen Räumen. Nennen Sie jeweils Funktionen, die stetig, aber nicht Lipschitz-stetig sind (auf unbeschränktem bzw. beschränktem Definitionsbereich).",
+    "answer": "**1. Definitionen:**\n- **(Punktweise) Stetigkeit in $a \\in X$:**\n  $$\\forall \\varepsilon > 0 \\; \\exists \\delta > 0 \\; \\forall x \\in X \\colon d_X(x, a) < \\delta \\implies d_Y(f(x), f(a)) < \\varepsilon$$\n  $f$ heißt stetig auf $X$, wenn $f$ in jedem Punkt $a \\in X$ stetig ist.\n- **Gleichmäßige Stetigkeit auf $X$:**\n  $$\\forall \\varepsilon > 0 \\; \\exists \\delta > 0 \\; \\forall x, x' \\in X \\colon d_X(x, x') < \\delta \\implies d_Y(f(x), f(x')) < \\varepsilon$$\n  (Das $\\delta = \\delta(\\varepsilon)$ hängt nur von $\\varepsilon$ ab, nicht vom Ort).\n- **Lipschitz-Stetigkeit auf $X$:**\n  $$\\exists L \\ge 0 \\; \\forall x, x' \\in X \\colon d_Y(f(x), f(x')) \\le L \\cdot d_X(x, x')$$\n  Die kleinste solche Konstante $L$ heißt Lipschitz-Konstante.\n\n**Implikationskette:**\n$$\\text{Lipschitz-stetig} \\implies \\text{gleichmäßig stetig} \\implies \\text{punktweise stetig}$$\n\n**2. Gegenbeispiele (stetig, aber nicht Lipschitz-stetig):**\n- **Unbeschränkter Definitionsbereich:** $f \\colon \\mathbb{R} \\to \\mathbb{R}, f(x) = x^2$.\n  Die Sekantensteigungen $\\frac{|x^2 - y^2|}{|x - y|} = |x + y|$ sind auf ganz $\\mathbb{R}$ unbeschränkt.\n- **Beschränkter Definitionsbereich:**\n  1. $f \\colon (0, 1) \\to \\mathbb{R}, f(x) = \\frac{1}{x}$ (unbeschränkte Bildmenge und unbeschränkte Ableitung $f'(x) = -1/x^2 \\to -\\infty$ für $x \\to 0$).\n  2. $f \\colon [0, 1] \\to \\mathbb{R}, f(x) = \\sqrt{x}$ (beschränkter kompakter Definitionsbereich, nach Heine-Borel gleichmäßig stetig, aber wegen $f'(x) = \\frac{1}{2\\sqrt{x}} \\to \\infty$ für $x \\to 0$ nicht Lipschitz-stetig).",
+    "tips_and_pitfalls": "Auf exakte Quantorenreihenfolge achten! Bei der Lipschitz-Stetigkeit lautet die Ungleichung $d_Y(f(x), f(y)) \\le L \\, d_X(x, y)$ mit $\\le$ (nicht echt kleiner $<$!). Stetig auf einem Kompaktum impliziert zwar gleichmäßige Stetigkeit (Satz von Heine), aber NICHT Lipschitz-Stetigkeit (Standardgegenbeispiel: $\\sqrt{x}$ auf $[0,1]$).",
+    "source": {
+      "protocol_index": 18,
+      "examiners": [
+        "Oliver Junge",
+        "Christian Kühn"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p18_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Formulieren Sie den Banachschen Fixpunktsatz. Beweisen Sie die Eindeutigkeit des Fixpunkts unter Ausnutzung der Kontraktionseigenschaft.",
+    "answer": "**Banachscher Fixpunktsatz:**\nSei $(X, d)$ ein vollständiger metrischer Raum ($X \\neq \\emptyset$) und $f \\colon X \\to X$ eine strikte Kontraktion, d. h. es existiert eine Konstante $L \\in [0, 1)$ mit:\n$$d(f(x), f(y)) \\le L \\cdot d(x, y) \\quad \\forall x, y \\in X$$\nDann gilt:\n1. $f$ besitzt genau einen Fixpunkt $x^* \\in X$ mit $f(x^*) = x^*$.\n2. Für jeden beliebigen Startwert $x_0 \\in X$ konvergiert die durch $x_{k+1} = f(x_k)$ definierte Picard-Iteration gegen $x^*$.\n3. Es gelten die a-priori-Abschätzung $d(x_k, x^*) \\le \\frac{L^k}{1-L} d(x_0, x_1)$ und die a-posteriori-Abschätzung $d(x_k, x^*) \\le \\frac{L}{1-L} d(x_{k-1}, x_k)$.\n\n**Beweis der Eindeutigkeit (mittels Widerspruch):**\nAngenommen, es existieren zwei verschiedene Fixpunkte $x, y \\in X$ mit $f(x) = x$, $f(y) = y$ und $x \\neq y$.\nDa $x \\neq y$, ist $d(x, y) > 0$.\nWegen der Kontraktionseigenschaft von $f$ gilt:\n$$d(x, y) = d(f(x), f(y)) \\le L \\cdot d(x, y)$$\nDa $d(x, y) > 0$, können wir durch $d(x, y)$ teilen (oder umstellen zu $(1 - L) d(x, y) \\le 0$):\n$$1 \\le L$$\nDies steht im direkten Widerspruch zur Voraussetzung $L < 1$. Folglich muss $d(x, y) = 0$ gelten, woraus nach der Definitheit der Metrik $x = y$ folgt. Der Fixpunkt ist somit eindeutig.",
+    "tips_and_pitfalls": "Prüfungsfalle: $L < 1$ muss echt kleiner als 1 sein! Gilt nur $d(f(x), f(y)) \\le d(x,y)$ ($L=1$, nicht-expansive Abbildung), so existiert i. A. kein Fixpunkt (z. B. Translation $f(x) = x+1$ auf $\\mathbb{R}$) oder es gibt unendlich viele Fixpunkte (z. B. Identität).",
+    "source": {
+      "protocol_index": 18,
+      "examiners": [
+        "Oliver Junge",
+        "Christian Kühn"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p18_q03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Formulieren Sie den Satz von Picard-Lindelöf für Anfangswertprobleme gewöhnlicher Differentialgleichungen und erklären Sie die fundamentale Rolle der Lipschitz-Bedingung.",
+    "answer": "**Satz von Picard-Lindelöf:**\nGegeben sei das Anfangswertproblem (AWP):\n$$y'(t) = f(t, y(t)), \\quad y(t_0) = y_0$$\nwobei $f \\colon I \\times \\Omega \\to \\mathbb{R}^n$ ($I \\subseteq \\mathbb{R}$ offenes Intervall, $\\Omega \\subseteq \\mathbb{R}^n$ offen) stetig ist und bezüglich der zweiten Variablen $y$ **lokal Lipschitz-stetig** ist (d. h. zu jedem Punkt $(\\bar{t}, \\bar{y})$ existiert ein kompakter Quader, auf dem $\\|f(t, y_1) - f(t, y_2)\\| \\le L \\|y_1 - y_2\\|$ für eine Konstante $L > 0$ gilt).\n\n**Aussage:**\nDann existiert ein $\\varepsilon > 0$, sodass auf dem Intervall $J = [t_0 - \\varepsilon, t_0 + \\varepsilon] \\subseteq I$ genau eine stetig differenzierbare Lösung $y \\colon J \\to \\Omega$ des Anfangswertproblems existiert.\n\n**Rolle der Lipschitz-Bedingung:**\n1. Das AWP ist äquivalent zur Volterra-Integralgleichung:\n   $$y(t) = y_0 + \\int_{t_0}^t f(s, y(s)) \\, ds =: (T y)(t)$$\n2. Der Operator $T$ bildet den Banachraum der stetigen Funktionen $(C(J, \\Omega), \\|\\cdot\\|_\\infty)$ in sich selbst ab.\n3. Die Lipschitz-Bedingung bezüglich $y$ stellt sicher, dass für hinreichend kleines $\\varepsilon < \\frac{1}{L}$ (bzw. unter Verwendung der äquivalenten Bielecki-Norm) $T$ eine **strikte Kontraktion** ist:\n   $$\\|T(u) - T(v)\\|_\\infty \\le \\varepsilon L \\|u - v\\|_\\infty$$\n4. Nach dem Banachschen Fixpunktsatz besitzt $T$ genau einen Fixpunkt $y^* = T y^*$, welcher die eindeutige Lösung des AWP darstellt.\n\n**Bedeutung für die Eindeutigkeit:**\nOhne Lipschitz-Stetigkeit (nur Stetigkeit von $f$) liefert der Satz von Peano zwar die Existenz, aber **nicht** die Eindeutigkeit (z. B. $y' = \\sqrt{|y|}, y(0)=0$ hat die unendlich vielen Lösungen $y(t) \\equiv 0$ und $y(t) = \\pm \\frac{1}{4} t^2$).",
+    "tips_and_pitfalls": "Wichtige Unterscheidung: Die Lipschitz-Bedingung muss bezüglich der $y$-Komponente gelten, nicht zwingend bezüglich der Zeit $t$! Stetige Differenzierbarkeit nach $y$ ($f \\in C^1$) impliziert stets die lokale Lipschitz-Stetigkeit nach dem Schrankensatz.",
+    "source": {
+      "protocol_index": 18,
+      "examiners": [
+        "Oliver Junge",
+        "Christian Kühn"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p18_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 1,
+    "question": "Wie ist die Determinante einer quadratischen Matrix axiomatisch als alternierende Multilinearform definiert? Warum ist die Abbildung $\\det \\colon \\mathbb{K}^{n \\times n} \\to \\mathbb{K}$ für $n \\ge 2$ keine lineare Abbildung auf dem Raum der Matrizen?",
+    "answer": "**1. Axiomatische Definition (nach Weierstraß):**\nDie Determinante $\\det \\colon (\\mathbb{K}^n)^n \\to \\mathbb{K}$ ist die eindeutig bestimmte Abbildung, die den $n$ Spaltenvektoren $a_1, \\dots, a_n \\in \\mathbb{K}^n$ einer Matrix $A = (a_1 \\mid \\dots \\mid a_n) \\in \\mathbb{K}^{n \\times n}$ einen Skalar zuordnet, sodass gilt:\n1. **Multilinearität:** Die Abbildung ist linear in jeder einzelnen Spalte $a_j$:\n   $$\\det(a_1, \\dots, \\lambda v + \\mu w, \\dots, a_n) = \\lambda \\det(a_1, \\dots, v, \\dots, a_n) + \\mu \\det(a_1, \\dots, w, \\dots, a_n)$$\n2. **Alternierend:** Sind zwei Spalten gleich ($a_i = a_j$ für $i \\neq j$), so ist $\\det(A) = 0$.\n3. **Normiert:** Für die Einheitsmatrix $I_n = (e_1 \\mid \\dots \\mid e_n)$ gilt $\\det(I_n) = 1$.\n\n**2. Nichtlinearität der Abbildung $\\det \\colon \\mathbb{K}^{n \\times n} \\to \\mathbb{K}$ für $n \\ge 2$:**\nEine lineare Abbildung auf dem Vektorraum der Matrizen müsste für alle $A, B \\in \\mathbb{K}^{n \\times n}$ und $\\lambda \\in \\mathbb{K}$ erfüllen:\n- **Homogenität:** $\\det(\\lambda A) = \\lambda \\det(A)$.\n  *Tatsächlich gilt:* Wegen der Multilinearität in allen $n$ Spalten gilt:\n  $$\\det(\\lambda A) = \\lambda^n \\det(A)$$\n  Für $n \\ge 2$ und $\\lambda \\notin \\{0, 1\\}$ ist $\\lambda^n \\neq \\lambda$ (z. B. $\\det(2 I_2) = 2^2 \\cdot 1 = 4 \\neq 2 \\cdot \\det(I_2) = 2$).\n- **Additivität:** $\\det(A + B) = \\det(A) + \\det(B)$.\n  *Tatsächlich gilt:* Im Allgemeinen $\\det(A + B) \\neq \\det(A) + \\det(B)$ (z. B. $\\det(I_2 + I_2) = \\det(2 I_2) = 4 \\neq \\det(I_2) + \\det(I_2) = 1 + 1 = 2$).\n\nFolglich ist die Determinante multilinear in ihren Spalten/Zeilen, aber **nicht linear** als Funktion auf dem Matrizenraum $\\mathbb{K}^{n \\times n}$ für $n \\ge 2$.",
+    "tips_and_pitfalls": "Häufiger Denkfehler: 'Determinante ist eine multilineare Abbildung' bedeutet Linearität bezüglich jeder einzelnen Spalte bei Festhalten der übrigen Spalten. Es bedeutet keineswegs Linearität bezüglich der gesamten Matrixaddition $\\det(A+B) \\neq \\det(A) + \\det(B)$!",
+    "source": {
+      "protocol_index": 18,
+      "examiners": [
+        "Oliver Junge",
+        "Christian Kühn"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p18_q05",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Gewöhnliche Differentialgleichungen & Dynamische Systeme",
+    "difficulty": 2,
+    "question": "Wie ist das Matrixexponential $e^A$ für $A \\in \\mathbb{K}^{n \\times n}$ definiert, warum konvergiert die Reihe und wie beweist man, dass $y(t) = e^{tA} y_0$ das lineare Anfangswertproblem $y' = Ay, y(0) = y_0$ löst?",
+    "answer": "**1. Definition des Matrixexponentials:**\nFür eine quadratische Matrix $A \\in \\mathbb{K}^{n \\times n}$ ist das Matrixexponential definiert als die Matrix-Reihe:\n$$e^A := \\sum_{k=0}^\\infty \\frac{A^k}{k!} = I_n + A + \\frac{A^2}{2!} + \\frac{A^3}{3!} + \\dots$$\n\n**2. Konvergenz der Reihe:**\nSei $\\|\\cdot\\|$ eine submultiplikative Matrixnorm auf $\\mathbb{K}^{n \\times n}$ (mit $\\|A B\\| \\le \\|A\\| \\cdot \\|B\\|$ und $\\|A^k\\| \\le \\|A\\|^k$).\nWir betrachten die Reihe der Normen:\n$$\\sum_{k=0}^\\infty \\left\\| \\frac{A^k}{k!} \\right\\| \\le \\sum_{k=0}^\\infty \\frac{\\|A\\|^k}{k!} = e^{\\|A\\|} < \\infty$$\nDa die reelle Exponentialreihe für jedes $\\|A\\| \\in \\mathbb{R}$ absolut konvergiert und der Raum $(\\mathbb{K}^{n \\times n}, \\|\\cdot\\|)$ als endlichdimensionaler Raum vollständig (Banachraum) ist, konvergiert die Matrix-Reihe $\\sum_{k=0}^\\infty \\frac{A^k}{k!}$ für jede beliebige Matrix $A$ absolut.\n\n**3. Beweis, dass $y(t) = e^{tA} y_0$ das Anfangswertproblem löst:**\n- **Anfangswert:**\n  $$y(0) = e^{0 \\cdot A} y_0 = e^0 y_0 = I_n y_0 = y_0$$\n- **Differentialgleichung:**\n  Da die Potenzreihe $e^{tA} = \\sum_{k=0}^\\infty \\frac{t^k A^k}{k!}$ auf jedem kompakten $t$-Intervall absolut und gleichmäßig konvergiert, darf gliedweise nach $t$ differenziert werden:\n  $$\\frac{d}{dt} e^{tA} = \\frac{d}{dt} \\left( I_n + \\sum_{k=1}^\\infty \\frac{t^k A^k}{k!} \\right) = \\sum_{k=1}^\\infty \\frac{k t^{k-1} A^k}{k!} = \\sum_{k=1}^\\infty \\frac{t^{k-1} A^k}{(k-1)!}$$\n  Klammert man $A$ aus (da $A$ mit allen Potenzen $A^k$ kommutiert):\n  $$\\frac{d}{dt} e^{tA} = A \\cdot \\sum_{k=1}^\\infty \\frac{t^{k-1} A^{k-1}}{(k-1)!} = A \\cdot \\sum_{m=0}^\\infty \\frac{t^m A^m}{m!} = A e^{tA}$$\n  Daraus folgt für $y(t) = e^{tA} y_0$:\n  $$y'(t) = \\left( \\frac{d}{dt} e^{tA} \\right) y_0 = (A e^{tA}) y_0 = A (e^{tA} y_0) = A y(t)$$\nFolglich ist $y(t) = e^{tA} y_0$ die eindeutige Lösung des AWP.",
+    "tips_and_pitfalls": "Beim gliedweisen Differenzieren der Reihe $\\sum_{k=0}^\\infty \\frac{t^k A^k}{k!}$ fällt der Term für $k=0$ (die konstante Einheitsmatrix $I_n$) weg, sodass der Summationsindex bei $k=1$ beginnt. Nach der Indexverschiebung $m = k-1$ erhält man exakt $A e^{tA} = e^{tA} A$.",
+    "source": {
+      "protocol_index": 18,
+      "examiners": [
+        "Oliver Junge",
+        "Christian Kühn"
+      ],
+      "year": 2022
+    }
+  }
+]

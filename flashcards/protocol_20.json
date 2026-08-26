@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p20_q01",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Erläutern Sie die notwendigen und hinreichenden Optimalitätsbedingungen 1. und 2. Ordnung für lokale Extrema einer $C^2$-Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$.",
+    "answer": "**Bedingungen 1. Ordnung:**\n- **Notwendige Bedingung:** Ist $x_0 \\in \\mathbb{R}^n$ ein lokales Extremum (Minimum oder Maximum) von $f$, so ist $x_0$ ein stationärer / kritischer Punkt:\n  $$\\nabla f(x_0) = 0 \\quad \\left(\\text{d. h. } \\frac{\\partial f}{\\partial x_i}(x_0) = 0 \\; \\forall i=1,\\dots,n\\right)$$\n  Geometrisch bedeutet dies, dass die Tangentialhyperebene an den Graphen im Punkt $(x_0, f(x_0))$ horizontal verläuft.\n\n**Bedingungen 2. Ordnung (nach Satz von Taylor):**\nSei $x_0$ ein stationärer Punkt ($\\nabla f(x_0) = 0$):\n- **Notwendige Bedingungen:**\n  - Ist $x_0$ ein lokales Minimum $\\implies H_f(x_0)$ ist **positiv semidefinit** ($v^T H_f(x_0) v \\ge 0 \\; \\forall v$).\n  - Ist $x_0$ ein lokales Maximum $\\implies H_f(x_0)$ ist **negativ semidefinit** ($v^T H_f(x_0) v \\le 0 \\; \\forall v$).\n- **Hinreichende Bedingungen:**\n  - Ist $H_f(x_0)$ **positiv definit** ($H_f(x_0) > 0$, alle Eigenwerte $> 0$) $\\implies x_0$ ist ein **striktes lokales Minimum**.\n  - Ist $H_f(x_0)$ **negativ definit** ($H_f(x_0) < 0$, alle Eigenwerte $< 0$) $\\implies x_0$ ist ein **striktes lokales Maximum**.\n  - Ist $H_f(x_0)$ **indefinit** (es gibt echt positive und echt negative Eigenwerte) $\\implies x_0$ ist ein **Sattelpunkt** (kein lokales Extremum).",
+    "tips_and_pitfalls": "Präzise Begriffstrennung: Positiv semidefinit ist NOTWENDIG für ein Minimum, aber NICHT hinreichend (z. B. $f(x,y) = x^2 - y^4$ bei $(0,0)$ hat positiv semidefinite Hesse-Matrix $\\operatorname{diag}(2,0)$, ist aber ein Sattelpunkt). Für eine hinreichende Bedingung ist strikte positive Definitheit erforderlich.",
+    "source": {
+      "protocol_index": 20,
+      "examiners": [
+        "Prof. Christina Kuttler",
+        "Dr. Aleksey Min"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p20_q02",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Welche analytischen und numerischen Methoden existieren zur Bestimmung oder Approximation von Nullstellen reeller Polynome höheren Grades (z. B. Grad 7), für die keine geschlossene Lösungsformel mit Radikalen existiert?",
+    "answer": "Nach dem Satz von Abel-Ruffini existiert für allgemeine Polynome ab Grad 5 keine algebraische Lösungsformel mittels Wurzeln. Folgende Methoden stehen zur Verfügung:\n\n**1. Zwischenwertsatz (Existenznachweis):**\nIst $p \\colon [a, b] \\to \\mathbb{R}$ stetig mit Vorzeichenwechsel $p(a) \\cdot p(b) < 0$, so garantiert der Zwischenwertsatz die Existenz mindestens einer Nullstelle $\\xi \\in (a, b)$.\n*Bemerkung:* Jedes reelle Polynom ungeraden Grades (z. B. Grad 7) besitzt wegen $\\lim_{x\\to \\pm\\infty} p(x) = \\pm\\infty$ immer mindestens eine reelle Nullstelle.\n\n**2. Bisektionsverfahren (Intervallschachtelung):**\nAusgehend von einem Vorzeichenwechsel-Intervall $[a_0, b_0]$ wird der Mittelpunkt $m_k = \\frac{a_k + b_k}{2}$ berechnet und dasjenige Teilintervall weiterverfolgt, an dessen Rändern das Vorzeichen wechselt.\n- *Konvergenz:* Garantiert global konvergent mit linearer Konvergenzgeschwindigkeit; Fehler nach $k$ Schritten $|m_k - \\xi| \\le \\frac{b_0 - a_0}{2^{k+1}}$.\n\n**3. Newton-Raphson-Verfahren (Linearisierung via Taylor 1. Ordnung):**\nDie Funktion wird am Punkt $x_k$ durch ihre Tangente $T_1 p(x_k; x) = p(x_k) + p'(x_k)(x - x_k) = 0$ approximiert.\n- *Iterationsvorschrift:*\n  $$x_{k+1} = x_k - \\frac{p(x_k)}{p'(x_k)}$$\n- *Konvergenz:* Ist $\\xi$ eine einfache Nullstelle ($p'(\\xi) \\neq 0$) und der Startwert $x_0$ hinreichend nah an $\\xi$, so konvergiert das Verfahren **lokal quadratisch** ($|x_{k+1} - \\xi| \\le C |x_k - \\xi|^2$).",
+    "tips_and_pitfalls": "Prüfungsfalle im Protokoll: Bei Prüfungsfragen zur Nullstellenbestimmung hochgradiger Polynome nicht nur an algebraische Methoden (Polynomdivision, Raten ganzzahliger Nullstellen) denken, sondern sofort die analytischen Standardverfahren (Zwischenwertsatz, Bisektion, Newton-Verfahren) parat haben.",
+    "source": {
+      "protocol_index": 20,
+      "examiners": [
+        "Prof. Christina Kuttler",
+        "Dr. Aleksey Min"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p20_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Algebraische Strukturen & Grundlagen",
+    "difficulty": 1,
+    "question": "Welche Axiome definieren einen $K$-Vektorraum $V$ und wie beweist man formal aus diesen Axiomen, dass $0_K \\cdot v = \\vec{0}_V$ für alle $v \\in V$ gilt?",
+    "answer": "**1. Definition eines $K$-Vektorraums:**\nEin $K$-Vektorraum ist eine Menge $V$ zusammen mit zwei Verknüpfungen $+ \\colon V \\times V \\to V$ und $\\cdot \\colon K \\times V \\to V$, sodass gilt:\n1. $(V, +)$ ist eine **abelsche Gruppe**:\n   - Assoziativität: $(u + v) + w = u + (v + w)$\n   - Neutrales Element: Es existiert $\\vec{0}_V \\in V$ mit $v + \\vec{0}_V = v$\n   - Inverses Element: Zu jedem $v \\in V$ existiert $-v \\in V$ mit $v + (-v) = \\vec{0}_V$\n   - Kommutativität: $u + v = v + u$\n2. Die **Skalarmultiplikation** erfüllt für alle $r, s \\in K$ und $u, v \\in V$:\n   - Distributivgesetz 1: $(r + s) v = r v + s v$\n   - Distributivgesetz 2: $r (u + v) = r u + r v$\n   - Assoziativität: $(r s) v = r (s v)$\n   - Neutrales Element des Körpers: $1_K \\cdot v = v$\n\n**2. Formaler Beweis von $0_K \\cdot v = \\vec{0}_V$:**\n1. Im Körper $K$ gilt für das neutrale Element der Addition: $0_K = 0_K + 0_K$.\n2. Multipliziere mit dem Vektor $v \\in V$ und wende das Distributivgesetz 1 an:\n   $$0_K \\cdot v = (0_K + 0_K) \\cdot v = 0_K \\cdot v + 0_K \\cdot v$$\n3. Setze $w := 0_K \\cdot v \\in V$. Dann lautet die Gleichung $w = w + w$.\n4. Addiere auf beiden Seiten das additive Inverse $-w \\in V$:\n   $$w + (-w) = (w + w) + (-w)$$\n5. Unter Verwendung der Gruppenaxiome (Assoziativität und inverses Element) folgt:\n   $$\\vec{0}_V = w + (w + (-w)) = w + \\vec{0}_V = w$$\n6. Also gilt $w = 0_K \\cdot v = \\vec{0}_V$.",
+    "tips_and_pitfalls": "Prüfungsfalle im Protokoll: Der Prüfling versuchte $0 = \\lambda - \\lambda$ anzusetzen. Viel eleganter und formal direkter ist der Beweis über $0_K = 0_K + 0_K$ und die Anwendung des Distributivgesetzes $(r+s)v = rv + sv$.",
+    "source": {
+      "protocol_index": 20,
+      "examiners": [
+        "Prof. Christina Kuttler",
+        "Dr. Aleksey Min"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p20_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 2,
+    "question": "Beweisen Sie die Parallelogrammgleichung $\\|x+y\\|^2 + \\|x-y\\|^2 = 2\\|x\\|^2 + 2\\|y\\|^2$ für eine durch ein reelles Skalarprodukt induzierte Norm. Was besagt der Satz von Jordan-von Neumann?",
+    "answer": "**1. Beweis der Parallelogrammgleichung:**\nSei $(V, \\langle \\cdot, \\cdot \\rangle)$ ein reeller Vektorraum mit Skalarprodukt und $\\|v\\| = \\sqrt{\\langle v, v \\rangle}$ die induzierte Norm ($\\|v\\|^2 = \\langle v, v \\rangle$).\nUnter Ausnutzung der Bilinearität und Symmetrie des Skalarprodukts gilt:\n$$\\|x + y\\|^2 = \\langle x + y, x + y \\rangle = \\langle x, x \\rangle + 2 \\langle x, y \\rangle + \\langle y, y \\rangle = \\|x\\|^2 + 2 \\langle x, y \\rangle + \\|y\\|^2$$\n$$\\|x - y\\|^2 = \\langle x - y, x - y \\rangle = \\langle x, x \\rangle - 2 \\langle x, y \\rangle + \\langle y, y \\rangle = \\|x\\|^2 - 2 \\langle x, y \\rangle + \\|y\\|^2$$\nAddiert man beide Gleichungen, heben sich die gemischten Terme $+2\\langle x,y \\rangle$ und $-2\\langle x,y \\rangle$ exakt auf:\n$$\\|x + y\\|^2 + \\|x - y\\|^2 = 2 \\|x\\|^2 + 2 \\|y\\|^2$$\n\n**2. Geometrische Interpretation:**\nIn einem Parallelogramm mit den Seiten $x$ und $y$ sind $x+y$ und $x-y$ die beiden Diagonalen. Die Summe der Quadrate der Diagonalenlängen ist gleich der Summe der Quadrate aller vier Seitenlängen.\n\n**3. Satz von Jordan-von Neumann:**\nEine Norm $\\|\\cdot\\|$ auf einem Vektorraum $V$ wird genau dann durch ein Skalarprodukt induziert ($\\|x\\| = \\sqrt{\\langle x, x \\rangle}$), wenn sie die Parallelogrammgleichung für alle $x, y \\in V$ erfüllt.\n(Das zugehörige Skalarprodukt lässt sich dann über die Polarisierungsformel $\\langle x, y \\rangle = \\frac{1}{4} (\\|x+y\\|^2 - \\|x-y\\|^2)$ rekonstruieren).",
+    "tips_and_pitfalls": "Wichtiges Gegenbeispiel: Die $p$-Normen $\\|x\\|_p = (|x_1|^p + \\dots + |x_n|^p)^{1/p}$ auf $\\mathbb{R}^n$ für $p \\neq 2$ (z. B. die 1-Norm oder die $\\infty$-Norm) erfüllen die Parallelogrammgleichung im Allgemeinen nicht und werden daher von keinem Skalarprodukt induziert.",
+    "source": {
+      "protocol_index": 20,
+      "examiners": [
+        "Prof. Christina Kuttler",
+        "Dr. Aleksey Min"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "p20_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 1,
+    "question": "Wie ist die Lösungsmenge eines linearen Gleichungssystems $Ax = b$ über $\\mathbb{K}$ strukturiert? Warum bildet die Lösungsmenge im inhomogenen Fall ($b \\neq 0$) keinen Untervektorraum?",
+    "answer": "**1. Struktur der Lösungsmenge:**\nSei $A \\in \\mathbb{K}^{m \\times n}$ und $b \\in \\mathbb{K}^m$.\n- **Homogenes System ($b = 0$):**\n  Die Lösungsmenge ist der Kern der linearen Abbildung:\n  $$\\mathbb{L}_0 = \\ker(A) = \\{ x \\in \\mathbb{K}^n \\mid Ax = 0 \\}$$\n  $\\ker(A)$ ist stets ein **Untervektorraum** von $\\mathbb{K}^n$ der Dimension $\\dim \\ker(A) = n - \\operatorname{rang}(A)$ (Rangsatz).\n- **Inhomogenes System ($b \\neq 0$):**\n  Ist das System lösbar und $x_{\\text{part}} \\in \\mathbb{K}^n$ eine beliebige feste Partikulärlösung ($A x_{\\text{part}} = b$), so ist die gesamte Lösungsmenge der **affine Unterraum**:\n  $$\\mathbb{L} = x_{\\text{part}} + \\ker(A) = \\{ x_{\\text{part}} + x_0 \\mid x_0 \\in \\ker(A) \\}$$\n\n**2. Warum ist $\\mathbb{L}$ für $b \\neq 0$ kein Untervektorraum?**\nEin Untervektorraum $U \\subseteq \\mathbb{K}^n$ muss zwingend folgende Kriterien erfüllen, die für $\\mathbb{L}$ verletzt sind:\n1. **Enthaltensein des Nullvektors:** Für den Nullvektor gilt $A \\vec{0} = 0 \\neq b$. Also liegt $\\vec{0} \\notin \\mathbb{L}$.\n2. **Abgeschlossenheit bzgl. Addition:** Seien $x_1, x_2 \\in \\mathbb{L}$ zwei Lösungen ($Ax_1 = b, Ax_2 = b$). Dann gilt $A(x_1 + x_2) = Ax_1 + Ax_2 = b + b = 2b \\neq b$. Somit ist $x_1 + x_2 \\notin \\mathbb{L}$.\n3. **Abgeschlossenheit bzgl. Skalarmultiplikation:** Für $\\lambda \\neq 1$ gilt $A(\\lambda x_1) = \\lambda b \\neq b$, also $\\lambda x_1 \\notin \\mathbb{L}$.\n\nGeometrisch entspricht $\\mathbb{L}$ einer Hyperebene/Gerade, die nicht durch den Ursprung verläuft (verschobener Unterraum).",
+    "tips_and_pitfalls": "Klassische Prüfungsfalle: Die Verschiebung eines Untervektorraums $v_0 + U$ ist nur dann wieder ein Untervektorraum, wenn der Verschiebungsvektor selbst bereits im Untervektorraum liegt ($v_0 \\in U$). Bei einem inhomogenen LGS mit $b \\neq 0$ ist dies niemals der Fall.",
+    "source": {
+      "protocol_index": 20,
+      "examiners": [
+        "Prof. Christina Kuttler",
+        "Dr. Aleksey Min"
+      ],
+      "year": 2022
+    }
+  }
+]

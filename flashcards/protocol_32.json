@@ -1,0 +1,110 @@
+[
+  {
+    "id": "p32_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 2,
+    "question": "Gegeben sei ein ungerichteter Baum $T = (V, E)$ mit $n$ Knoten und $n-1$ Kanten. Zu jeder Kante $\\{i, j\\} \\in E$ betrachten wir die lineare Gleichung $x_i + x_j = b_{ij}$. Bestimmen Sie die Dimension und den Rang der Systemmatrix $A$ und untersuchen Sie das LGS auf Lösbarkeit und Eindeutigkeit.",
+    "answer": "1. **Matrixdimension und Zeilenrang:**\n- Das System besitzt $n$ Unbekannte $(x_1, \\dots, x_n)$ und $n-1$ Gleichungen (eine pro Kante des Baums).\n- Die Koeffizientenmatrix $A$ hat das Format $(n-1) \\times n$.\n- Da ein Baum kreisfrei ist, sind alle $n-1$ Zeilen linear unabhängig, also gilt $\\operatorname{Rang}(A) = n-1$.\n\n2. **Lösbarkeit:**\n- Da der Rang gleich der Zeilenanzahl $n-1$ ist, ist die durch $A$ definierte lineare Abbildung surjektiv auf $\\mathbb{R}^{n-1}$. Das Gleichungssystem ist somit für **jede beliebige** rechte Seite $b \\in \\mathbb{R}^{n-1}$ lösbar.\n- *Konstruktiver Beweis via Induktion über Blätter:* Jeder Baum mit $n \\ge 2$ besitzt mindestens ein Blatt $v$ (Knoten mit Grad 1). Wählt man den Wert der Wurzel frei, lassen sich sukzessive alle weiteren Knoten entlang der Kanten eindeutig auflösen.\n\n3. **Eindeutigkeit:**\n- Nach der Dimensionsformel (Rangsatz) gilt:\n$$\\dim \\ker(A) = n - \\operatorname{Rang}(A) = n - (n-1) = 1$$\n- Der Lösungsraum ist eine 1-dimensionale affine Gerade. Das Gleichungssystem ist daher **nicht eindeutig lösbar**, da ein freier Parameter (Wahl des Startwerts an einem Knoten) verbleibt.",
+    "tips_and_pitfalls": "Merke: Ein homogenes Gleichungssystem mit mehr Unbekannten als Gleichungen ($n > n-1$) kann niemals eindeutig lösbar sein, da $\\dim \\ker A \\ge n - m = 1$ gilt.",
+    "source": {
+      "protocol_index": 32,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p32_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 1,
+    "question": "Welche geometrische Bedeutung hat der Gradient $\\nabla f(x)$ einer differenzierbaren Funktion $f \\colon \\Omega \\to \\mathbb{R}$ und wie hängt er mit der Richtungsableitung $\\partial_e f(x)$ für einen Einheitsvektor $\\|e\\| = 1$ zusammen?",
+    "answer": "1. **Zusammenhang mit der Richtungsableitung:**\nFür eine differenzierbare Funktion $f$ ist die Richtungsableitung in Richtung eines normierten Vektors $e$ ($\\|e\\| = 1$) gegeben durch:\n$$\\partial_e f(x) = \\langle \\nabla f(x), e \\rangle$$\n\n2. **Richtung des steilsten Anstiegs:**\nNach der Cauchy-Schwarz-Ungleichung gilt:\n$$|\\partial_e f(x)| = |\\langle \\nabla f(x), e \\rangle| \\le \\|\\nabla f(x)\\| \\cdot \\|e\\| = \\|\\nabla f(x)\\|$$\nGleichheit $\\partial_e f(x) = \\|\\nabla f(x)\\|$ tritt genau dann ein, wenn $e$ in die gleiche Richtung wie $\\nabla f(x)$ zeigt, also:\n$$e = \\frac{\\nabla f(x)}{\\|\\nabla f(x)\\|} \\quad (\\text{für } \\nabla f(x) \\neq 0)$$\n\n3. **Geometrische Bedeutung:**\n- $\\nabla f(x)$ zeigt in die **Richtung des steilsten Anstiegs** von $f$ im Punkt $x$.\n- Die Norm $\\|\\nabla f(x)\\|$ entspricht der **maximalen Steigung** in dieser Richtung.\n- $-\\nabla f(x)$ zeigt in die Richtung des steilsten Abstiegs.\n- $\\nabla f(x)$ steht **orthogonal auf den Niveaufllächen** $\\{y \\in \\Omega \\mid f(y) = f(x)\\}$.",
+    "tips_and_pitfalls": "Achten Sie auf die Normierung: Die Cauchy-Schwarz-Ungleichung liefert das Maximum der Richtungsableitung nur dann als $\\|\\nabla f(x)\\|$, wenn der Richtungsvektor $e$ auf $\\|e\\| = 1$ normiert ist.",
+    "source": {
+      "protocol_index": 32,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p32_q03",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Formulieren Sie die notwendigen und hinreichenden Kriterien 2. Ordnung für lokale Extrema einer zweimal stetig differenzierbaren Funktion $f \\colon \\Omega \\to \\mathbb{R}$ auf einer offenen Menge $\\Omega \\subseteq \\mathbb{R}^n$.",
+    "answer": "Sei $\\Omega \\subseteq \\mathbb{R}^n$ offen und $f \\in C^2(\\Omega, \\mathbb{R})$.\n\n1. **Notwendige Bedingung 1. Ordnung:**\nBesitzt $f$ in $x_0 \\in \\Omega$ ein lokales Extremum, so muss $x_0$ ein **kritischer Punkt** sein:\n$$\\nabla f(x_0) = 0$$\n\n2. **Notwendige Bedingung 2. Ordnung:**\n- Ist $x_0$ ein lokales Minimum, so ist die Hesse-Matrix $\\operatorname{Hess} f(x_0)$ **positiv semidefinit** ($\\operatorname{Hess} f(x_0) \\ge 0$).\n- Ist $x_0$ ein lokales Maximum, so ist $\\operatorname{Hess} f(x_0)$ **negativ semidefinit** ($\\operatorname{Hess} f(x_0) \\le 0$).\n\n3. **Hinreichende Bedingung 2. Ordnung:**\nSei $\\nabla f(x_0) = 0$. Dann gilt:\n- Ist $\\operatorname{Hess} f(x_0)$ **positiv definit** ($> 0$, alle Eigenwerte $> 0$), so liegt in $x_0$ ein **striktes lokales Minimum** vor.\n- Ist $\\operatorname{Hess} f(x_0)$ **negativ definit** ($< 0$, alle Eigenwerte $< 0$), so liegt in $x_0$ ein **striktes lokales Maximum** vor.\n- Ist $\\operatorname{Hess} f(x_0)$ **indefinit** (sowohl positive als auch negative Eigenwerte), so liegt ein **Sattelpunkt** vor.",
+    "tips_and_pitfalls": "Ist $\\operatorname{Hess} f(x_0)$ nur positiv semidefinit mit mindestens einem Eigenwert 0, so liefert das Kriterium 2. Ordnung keine Entscheidung (z.B. $f(x, y) = x^2 + y^4$ Minimum vs. $f(x, y) = x^2 - y^4$ Sattelpunkt).",
+    "source": {
+      "protocol_index": 32,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p32_q04",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Integration & Vektoranalysis",
+    "difficulty": 2,
+    "question": "Wann ist ein stetig differenzierbares Vektorfeld $v \\colon \\Omega \\to \\mathbb{R}^n$ ein Gradientenfeld? Formulieren Sie die Integrabilitätsbedingung und das Lemma von Poincaré.",
+    "answer": "Ein Vektorfeld $v \\in C^1(\\Omega, \\mathbb{R}^n)$ heißt **Gradientenfeld** (Potentialfeld), falls eine $C^2$-Potentialfunktion $\\Phi \\colon \\Omega \\to \\mathbb{R}$ existiert mit $v(x) = \\nabla \\Phi(x)$.\n\n1. **Notwendige Integrabilitätsbedingung:**\nIst $v = \\nabla \\Phi$, so ist die Jacobi-Matrix $\\mathrm{D}v(x) = \\operatorname{Hess} \\Phi(x)$. Nach dem **Satz von Schwarz** ist die Hesse-Matrix symmetrisch:\n$$\\frac{\\partial v_i}{\\partial x_j}(x) = \\frac{\\partial v_j}{\\partial x_i}(x) \\quad \\forall i, j \\in \\{1, \\dots, n\\} \\iff \\mathrm{D}v(x) = (\\mathrm{D}v(x))^T$$\n(Im $\\mathbb{R}^3$ entspricht dies $\\operatorname{rot} v = 0$).\n\n2. **Lemma von Poincaré (Hinreichende Bedingung):**\nIst das Gebiet $\\Omega \\subseteq \\mathbb{R}^n$ **sternförmig** (oder einfach zusammenhängend) und erfüllt $v \\in C^1(\\Omega, \\mathbb{R}^n)$ die Integrabilitätsbedingung $\\frac{\\partial v_i}{\\partial x_j} = \\frac{\\partial v_j}{\\partial x_i}$, dann ist $v$ ein Gradientenfeld.\nEin Potential $\\Phi$ bezüglich des Sternzentrums $x_0 \\in \\Omega$ lässt sich explizit durch das Kurvenintegral entlang der Verbindungsstrecke konstruieren:\n$$\\Phi(x) = \\int_0^1 \\langle v(x_0 + t(x - x_0)), x - x_0 \\rangle \\, \\mathrm{d}t$$",
+    "tips_and_pitfalls": "Topologische Falle: Die Integrabilitätsbedingung $\\mathrm{D}v = (\\mathrm{D}v)^T$ allein reicht nicht aus! Standard-Gegenbeispiel auf $\\Omega = \\mathbb{R}^2 \\setminus \\{(0,0)\\}$: $v(x, y) = \\left( -\\frac{y}{x^2+y^2}, \\frac{x}{x^2+y^2} \\right)^T$ erfüllt $\\partial_y v_1 = \\partial_x v_2$, besitzt aber kein globales Potential (Ringintegral um $(0,0)$ ist $2\\pi \\neq 0$).",
+    "source": {
+      "protocol_index": 32,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p32_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 2,
+    "question": "Gegeben sei ein unlösbares lineares Gleichungssystem $Ax = b$ mit $A \\in \\mathbb{R}^{n \\times m}$ und $b \\in \\mathbb{R}^n$. Wie bestimmt man eine Kleinste-Quadrate-Lösung $x^*$ zur Minimierung des Residuums $\\|Ax - b\\|_2$ über orthogonale Projektion und die Moore-Penrose-Pseudoinverse?",
+    "answer": "1. **Geometrischer Ansatz über orthogonale Projektion:**\n- Gesucht ist ein Vektor $x^* \\in \\mathbb{R}^m$, der die euklidische Norm des Residuums $\\|Ax - b\\|_2$ minimiert.\n- Dies entspricht dem kürzesten Abstand zwischen $b$ und dem Untervektorraum $\\operatorname{Bild}(A) \\subseteq \\mathbb{R}^n$.\n- Nach dem Projektionssatz ist das Residuum $b - Ax^*$ orthogonal auf $\\operatorname{Bild}(A)$:\n$$\\langle Az, b - Ax^* \\rangle = 0 \\quad \\forall z \\in \\mathbb{R}^m \\iff z^T A^T (b - Ax^*) = 0 \\quad \\forall z$$\n- Dies liefert die **Gaußschen Normalengleichungen**:\n$$A^T A x^* = A^T b$$\n\n2. **Lösung über Moore-Penrose-Pseudoinverse:**\n- Hat $A$ vollen Spaltenrang ($\\operatorname{Rang}(A) = m$), ist $A^T A \\in \\mathbb{R}^{m \\times m}$ invertierbar und es gilt:\n$$x^* = (A^T A)^{-1} A^T b =: A^+ b$$\n- Im allgemeinen Fall liefert $x^* = A^+ b$ stets die eindeutige Kleinste-Quadrate-Lösung mit minimaler Norm $\\|x^*\\|_2$.",
+    "tips_and_pitfalls": "Verwechseln Sie nicht $A^T A$ ($m \\times m$) mit $A A^T$ ($n \\times n$). Für $n > m$ (überbestimmtes LGS) ist $A^T A$ bei vollem Spaltenrang invertierbar, während $A A^T$ singulär ist.",
+    "source": {
+      "protocol_index": 32,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2023
+    }
+  },
+  {
+    "id": "p32_q06",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Beweisen Sie mittels topologischer Invarianten (Zusammenhang / 0-te Bettizahl), dass das Achsenkreuz $M = \\{(x, 0) \\mid x \\in \\mathbb{R}\\} \\cup \\{(0, y) \\mid y \\in \\mathbb{R}\\} \\subset \\mathbb{R}^2$ und die reelle Achse $\\mathbb{R}$ nicht homöomorph sind.",
+    "answer": "**Beweis:**\n1. Angenommen, es gäbe einen Homöomorphismus $\\varphi \\colon M \\to \\mathbb{R}$ (eine bijektive und in beiden Richtungen stetige Abbildung).\n2. Betrachte den Ursprung $p = (0, 0) \\in M$ und seinen Bildpunkt $q = \\varphi(p) \\in \\mathbb{R}$.\n3. Die Einschränkung $\\varphi|_{M \\setminus \\{p\\}} \\colon M \\setminus \\{p\\} \\to \\mathbb{R} \\setminus \\{q\\}$ ist ebenfalls ein Homöomorphismus zwischen den punktierten Räumen.\n4. Die Anzahl der Zusammenhangskomponenten (0-te Bettizahl $b_0$) ist eine **topologische Invariante** und muss unter Homöomorphismen erhalten bleiben.\n5. Der punktierte Raum $M \\setminus \\{(0, 0)\\}$ besteht aus den 4 offenen Halbgeraden ($x > 0$, $x < 0$, $y > 0$, $y < 0$) und hat somit **4 Zusammenhangskomponenten** ($b_0 = 4$).\n6. Der punktierte Raum $\\mathbb{R} \\setminus \\{q\\} = (-\\infty, q) \\cup (q, \\infty)$ besteht jedoch nur aus **2 Zusammenhangskomponenten** ($b_0 = 2$).\n7. Wegen $4 \\neq 2$ liegt ein Widerspruch vor. Folglich können $M$ und $\\mathbb{R}$ nicht homöomorph sein.",
+    "tips_and_pitfalls": "Das 'Punktierungsargument' ist der eleganteste Standardweg zur Widerlegung von Homöomorphismen bei 1D-Objekten (z.B. auch zum Beweis, dass der Einheitskreis $S^1$ nicht homöomorph zu einem offenen Intervall $(a, b)$ ist, da $S^1 \\setminus \\{p\\}$ zusammenhängend bleibt, $(a, b) \\setminus \\{p\\}$ aber zerfällt).",
+    "source": {
+      "protocol_index": 32,
+      "examiners": [
+        "Prof. Dr. Gero Friesecke",
+        "Prof. Dr. Stefan Weltge"
+      ],
+      "year": 2023
+    }
+  }
+]

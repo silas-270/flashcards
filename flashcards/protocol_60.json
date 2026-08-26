@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p60_q01",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie ist die Hessematrix $H_f(x_0)$ einer Funktion $f \\in C^2(U, \\mathbb{R})$ definiert und wie beweist man mittels Taylor-Entwicklung, dass $\\nabla f(x_0) = 0$ und $H_f(x_0) > 0$ (positiv definit) hinreichend für ein striktes lokales Minimum in $x_0$ ist?",
+    "answer": "**1. Definition der Hessematrix:**\nFür $f \\in C^2(U, \\mathbb{R})$ mit offenem $U \\subset \\mathbb{R}^n$ ist die Hessematrix in $x_0$ die Matrix der zweiten partiellen Ableitungen:\n$$H_f(x_0) = \\left( \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(x_0) \\right)_{i,j=1}^n \\in \\mathbb{R}^{n \\times n}$$\nNach dem Satz von Schwarz ist $H_f(x_0)$ symmetrisch.\n\n**2. Beweis des hinreichenden Kriteriums:**\nNach der Taylor-Formel 2. Ordnung gilt für $h \\in \\mathbb{R}^n$ mit $x_0 + h \\in U$:\n$$f(x_0 + h) - f(x_0) = \\nabla f(x_0)^T h + \\frac{1}{2} h^T H_f(x_0) h + o(\\|h\\|^2)$$\nDa $\\nabla f(x_0) = 0$, entfällt der lineare Term.\nDa $H_f(x_0)$ symmetrisch und positiv definit ist, ist ihr kleinster Eigenwert $\\lambda_{\\min} > 0$. Für alle $h \\neq 0$ gilt nach Rayleigh-Ritz:\n$$h^T H_f(x_0) h \\ge \\lambda_{\\min} \\|h\\|^2$$\nEinsetzen liefert:\n$$f(x_0 + h) - f(x_0) \\ge \\frac{1}{2} \\lambda_{\\min} \\|h\\|^2 + o(\\|h\\|^2) = \\|h\\|^2 \\left( \\frac{1}{2} \\lambda_{\\min} + \\frac{o(\\|h\\|^2)}{\\|h\\|^2} \\right)$$\nDa $\\lim_{h \\to 0} \\frac{o(\\|h\\|^2)}{\\|h\\|^2} = 0$, existiert ein $\\delta > 0$, sodass für alle $0 < \\|h\\| < \\delta$ der Klammerausdruck $> \\frac{1}{4} \\lambda_{\\min} > 0$ ist.\nFolglich gilt $f(x_0 + h) > f(x_0)$ für alle $0 < \\|h\\| < \\delta$, womit $x_0$ ein striktes lokales Minimum ist.",
+    "tips_and_pitfalls": "Achten Sie auf das Restglied: $o(\\|h\\|^2)$ (klein-o) bedeutet $\\frac{r(h)}{\\|h\\|^2} \\to 0$ für $h \\to 0$. Wichtig ist das Ausklammern von $\\|h\\|^2$, um die Abschätzung gegen $\\frac{1}{2}\\lambda_{\\min} > 0$ sauber durchzuführen.",
+    "source": {
+      "protocol_index": 60,
+      "examiners": [
+        "Prof. Dr. Felix Krahmer",
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p60_q02",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Wie lauten die notwendigen Optimalitätsbedingungen 1. und 2. Ordnung für ein lokales Minimum einer Funktion $f \\in C^2(U, \\mathbb{R})$ und wie beweist man, dass $\\nabla f(x_0) = 0$ und $H_f(x_0) \\ge 0$ (positiv semidefinit) sein müssen?",
+    "answer": "**Notwendige Bedingungen:**\nIst $x_0 \\in U$ ein lokales Minimum von $f \\in C^2(U, \\mathbb{R})$, so gilt:\n1. $\\nabla f(x_0) = 0$ (stationärer Punkt).\n2. $H_f(x_0) \\ge 0$ (Hessematrix ist positiv semidefinit, d.h. $v^T H_f(x_0) v \\ge 0$ für alle $v \\in \\mathbb{R}^n$).\n\n**Beweis:**\nSei $v \\in \\mathbb{R}^n$ beliebig mit $\\|v\\| = 1$. Betrachte die eindimensionale Hilfsfunktion $\\phi(t) = f(x_0 + t v)$ für $t \\in (-\\varepsilon, \\varepsilon)$.\nDa $x_0$ ein lokales Minimum von $f$ ist, hat $\\phi$ bei $t = 0$ ein lokales Minimum.\n- **1. Ordnung:** Nach der mehrdimensionalen Kettenregel gilt $\\phi'(0) = \\nabla f(x_0)^T v = 0$. Da dies für alle Richtungsvektoren $v$ gilt, folgt zwingend $\\nabla f(x_0) = 0$.\n- **2. Ordnung:** Aus der notwendigen Bedingung im Eindimensionalen folgt $\\phi''(0) \\ge 0$. Mit der Kettenregel ergibt sich $\\phi''(0) = v^T H_f(x_0) v \\ge 0$.\nDa $v \\in \\mathbb{R}^n$ beliebig gewählt war, ist $H_f(x_0)$ positiv semidefinit.",
+    "tips_and_pitfalls": "Prüfer prüfen gerne die Reduktion auf den eindimensionalen Fall $\\phi(t) = f(x_0 + tv)$ über die Kettenregel. Beachten Sie den Unterschied: Für ein lokales Minimum ist positive Semidefinitheit notwendig, positive Definitheit jedoch hinreichend.",
+    "source": {
+      "protocol_index": 60,
+      "examiners": [
+        "Prof. Dr. Felix Krahmer",
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p60_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Beweisen Sie, dass alle Eigenwerte einer reellen symmetrischen Matrix $A \\in \\mathbb{R}^{n \\times n}$ ($A = A^T$) reell sind und dass Eigenvektoren zu verschiedenen Eigenwerten orthogonal zueinander stehen.",
+    "answer": "**1. Reellheit der Eigenwerte:**\nSei $\\lambda \\in \\mathbb{C}$ ein Eigenwert mit Eigenvektor $v \\in \\mathbb{C}^n \\setminus \\{0\\}$, also $A v = \\lambda v$. Wir betrachten das standardmäßige hermitesche Skalarprodukt $\\langle x, y \\rangle = x^H y = \\overline{x}^T y$ auf $\\mathbb{C}^n$:\n$$\\langle v, A v \\rangle = \\langle v, \\lambda v \\rangle = \\lambda \\langle v, v \\rangle$$\nDa $A$ reell und symmetrisch ist ($A^H = \\overline{A}^T = A^T = A$), gilt:\n$$\\langle v, A v \\rangle = v^H A v = (A v)^H v = \\langle A v, v \\rangle = \\langle \\lambda v, v \\rangle = \\overline{\\lambda} \\langle v, v \\rangle$$\nGleichsetzen liefert:\n$$(\\lambda - \\overline{\\lambda}) \\langle v, v \\rangle = 0$$\nDa $v \\neq 0$, ist $\\langle v, v \\rangle = \\|v\\|^2 > 0$. Folglich ist $\\lambda = \\overline{\\lambda}$, d.h. $\\lambda \\in \\mathbb{R}$.\n\n**2. Orthogonalität der Eigenvektoren:**\nSeien $v_1, v_2$ Eigenvektoren zu reellen Eigenwerten $\\lambda_1 \\neq \\lambda_2$:\n$$\\lambda_1 \\langle v_1, v_2 \\rangle = \\langle A v_1, v_2 \\rangle = \\langle v_1, A v_2 \\rangle = \\lambda_2 \\langle v_1, v_2 \\rangle \\implies (\\lambda_1 - \\lambda_2) \\langle v_1, v_2 \\rangle = 0$$\nDa $\\lambda_1 \\neq \\lambda_2$, folgt zwingend $\\langle v_1, v_2 \\rangle = 0$.",
+    "tips_and_pitfalls": "Im Beweis muss $v$ zwingend als komplexer Vektor in $\\mathbb{C}^n$ angesetzt werden, da a priori nicht bekannt ist, ob $\\lambda$ reell ist. Das hermitesche Skalarprodukt $\\langle x, y \\rangle = x^H y$ ist der direkte und saubere Weg.",
+    "source": {
+      "protocol_index": 60,
+      "examiners": [
+        "Prof. Dr. Felix Krahmer",
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p60_q04",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Bestimmen Sie alle reellen Lösungen der Fixpunktgleichung $\\arctan(x) = x$ und begründen Sie analytisch mittels Differenzialrechnung, warum $x = 0$ die einzige Lösung auf $\\mathbb{R}$ ist.",
+    "answer": "**1. Triviale Lösung:**\nDa $\\tan(0) = 0$, ist $\\arctan(0) = 0$, also ist $x = 0$ ein Fixpunkt.\n\n**2. Eindeutigkeitsbeweis über Monotonie:**\nBetrachte die differenzierbare Hilfsfunktion $g(x) = x - \\arctan(x)$ auf $\\mathbb{R}$. Die Ableitung lautet:\n$$g'(x) = 1 - \\frac{1}{1 + x^2} = \\frac{x^2}{1 + x^2}$$\nEs gilt:\n- $g'(0) = 0$,\n- $g'(x) > 0$ für alle $x \\neq 0$.\n\nDa $g'(x) > 0$ für alle $x \\neq 0$, ist $g$ auf ganz $\\mathbb{R}$ **streng monoton wachsend**.\nDa eine streng monotone Funktion injektiv ist, kann sie höchstens eine Nullstelle besitzen. Wegen $g(0) = 0$ ist $x = 0$ die einzige Nullstelle von $g$ und somit der einzige Fixpunkt von $\\arctan(x)$.",
+    "tips_and_pitfalls": "Der Banachsche Fixpunktsatz ist hier auf $\\mathbb{R}$ nicht direkt anwendbar, da $|\\arctan'(x)| = \\frac{1}{1+x^2} \\le 1$ keine strikte Kontraktion mit $q < 1$ auf ganz $\\mathbb{R}$ liefert. Die Argumentation über die streng monotone Hilfsfunktion $g(x) = x - \\arctan(x)$ ist direkt und elegant.",
+    "source": {
+      "protocol_index": 60,
+      "examiners": [
+        "Prof. Dr. Felix Krahmer",
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p60_q05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Differentialrechnung",
+    "difficulty": 2,
+    "question": "Wie leitet man die Formel für die Ableitung der Umkehrfunktion $(f^{-1})'(y) = \\frac{1}{f'(f^{-1}(y))}$ her und wie wendet man sie beispielhaft auf $f(x) = \\tan(x)$ an, um $(\\arctan)'(y) = \\frac{1}{1+y^2}$ zu berechnen?",
+    "answer": "**1. Herleitung der Ableitungsformel:**\nSei $f \\colon I \\to J$ bijektiv und differenzierbar in $x = f^{-1}(y)$ mit $f'(x) \\neq 0$. Dann gilt definitionsgemäß für alle $y \\in J$:\n$$(f \\circ f^{-1})(y) = y$$\nDifferenzieren beider Seiten nach $y$ unter Anwendung der Kettenregel liefert:\n$$f'(f^{-1}(y)) \\cdot (f^{-1})'(y) = 1 \\iff (f^{-1})'(y) = \\frac{1}{f'(f^{-1}(y))}$$\n\n**2. Anwendung auf $f(x) = \\tan(x)$ für $x \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$:**\nFür $f(x) = \\tan(x)$ ist $f'(x) = 1 + \\tan^2(x)$. Sei $y = \\tan(x)$, also $x = \\arctan(y)$.\nEinsetzen in die Umkehrformel ergibt:\n$$(\\arctan)'(y) = \\frac{1}{f'(x)} = \\frac{1}{1 + \\tan^2(x)} = \\frac{1}{1 + y^2}$$",
+    "tips_and_pitfalls": "Prüfer fragen gerne nach der formalen Herleitung über die Kettenregel $f(f^{-1}(y)) = y$. Im Mehrdimensionalen verallgemeinert sich dies zum Satz über die Umkehrfunktion mit der inversen Jacobi-Matrix: $D(f^{-1})(y) = (Df(f^{-1}(y)))^{-1}$.",
+    "source": {
+      "protocol_index": 60,
+      "examiners": [
+        "Prof. Dr. Felix Krahmer",
+        "Prof. Dr. Nina Gantert"
+      ],
+      "year": 2025
+    }
+  }
+]

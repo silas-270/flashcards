@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p49_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 1,
+    "question": "Wie sind Basis und Dimension eines Vektorraums definiert? Geben Sie ein Beispiel für einen Vektorraum mit unendlicher Dimension an.",
+    "answer": "**1. Definition Basis:**\nSei $V$ ein $K$-Vektorraum. Eine Teilmenge $B \\subseteq V$ heißt eine **Basis** von $V$, wenn gilt:\n- $B$ ist **linear unabhängig** (jede endliche Linearkombination $\\sum_{i=1}^k \\lambda_i b_i = 0$ mit paarweise verschiedenen $b_i \\in B$ erfordert $\\lambda_1 = \\dots = \\lambda_k = 0$).\n- $B$ ist ein **Erzeugendensystem** von $V$ ($\\operatorname{span}(B) = V$).\n\nÄquivalent: Jeder Vektor $v \\in V$ besitzt eine eindeutige Darstellung als endliche Linearkombination von Elementen aus $B$.\n\n**2. Definition Dimension:**\nDie **Dimension** $\\dim_K(V)$ ist definiert als die Kardinalität (Anzahl der Elemente) einer Basis von $V$. Nach dem Basisergänzungssatz bzw. Austauschsatz von Steinitz haben alle Basen desselben Vektorraums dieselbe Mächtigkeit.\n\n**3. Beispiel für unendliche Dimension:**\nDer Polynomraum $\\mathbb{R}[X]$ über $\\mathbb{R}$.\nDie Monome $\\{1, X, X^2, X^3, \\dots\\} = \\{X^k \\mid k \\in \\mathbb{N}_0\\}$ bilden eine abzählbar unendliche Basis, da jedes Polynom per Definition endlichen Grad hat und sich somit eindeutig als endliche Linearkombination dieser Monome darstellen lässt. Also ist $\\dim_{\\mathbb{R}}(\\mathbb{R}[X]) = \\infty$.",
+    "tips_and_pitfalls": "Wichtig: Auch in unendlichdimensionalen Vektorräumen sind Linearkombinationen immer *endliche* Summen (Hamel-Basis). Unendliche Summen erfordern eine topologische Struktur (Konvergenzbegriff, z.B. Schauder-Basis).",
+    "source": {
+      "protocol_index": 49,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Suvrit Sra"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p49_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 1,
+    "question": "Warum ist jeder $n$-dimensionale $K$-Vektorraum $V$ isomorph zum Standardraum $K^n$?",
+    "answer": "**Isomorphiesatz für endlichdimensionale Vektorräume:**\nSei $V$ ein $n$-dimensionaler $K$-Vektorraum und $B = (b_1, \\dots, b_n)$ eine geordnete Basis von $V$.\n\n**Konstruktion des Isomorphismus (Koordinatenabbildung):**\nDa $B$ eine Basis ist, lässt sich jeder Vektor $v \\in V$ auf eindeutige Weise schreiben als:\n$$v = \\sum_{i=1}^n \\alpha_i b_i \\quad (\\alpha_i \\in K)$$\nDefiniere die Koordinatenabbildung $\\Phi_B \\colon V \\to K^n$ durch:\n$$\\Phi_B(v) = \\begin{pmatrix} \\alpha_1 \\\\ \\vdots \\\\ \\alpha_n \\end{pmatrix}$$\n\n**Nachweis der Eigenschaften:**\n1. **Linearität:** Für $v = \\sum \\alpha_i b_i$ und $w = \\sum \\beta_i b_i$ gilt $v + w = \\sum (\\alpha_i + \\beta_i) b_i$, also $\\Phi_B(v + w) = \\Phi_B(v) + \\Phi_B(w)$. Analog gilt $\\Phi_B(\\lambda v) = \\lambda \\Phi_B(v)$.\n2. **Injektivität:** $\\Phi_B(v) = 0 \\implies \\alpha_1 = \\dots = \\alpha_n = 0 \\implies v = \\sum 0 \\cdot b_i = 0$, also $\\operatorname{Kern}(\\Phi_B) = \\{0\\}$.\n3. **Surjektivität:** Zu jedem Vektor $(\\alpha_1, \\dots, \\alpha_n)^T \\in K^n$ ist $v = \\sum_{i=1}^n \\alpha_i b_i \\in V$ ein Urbild.\n\nFolglich ist $\\Phi_B$ ein Vektorraumisomorphismus, und es gilt $V \\cong K^n$.",
+    "tips_and_pitfalls": "Der Isomorphismus $V \\cong K^n$ ist *nicht kanonisch*, da er von der konkreten Wahl der Basis $B$ abhängt. Jede andere Basiswahl liefert einen anderen Koordinatenisomorphismus.",
+    "source": {
+      "protocol_index": 49,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Suvrit Sra"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p49_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Wie ist die Spektralnorm einer Matrix $A \\in \\mathbb{C}^{m \\times n}$ definiert? Beweisen Sie, dass alle Eigenwerte der Matrix $A^* A$ reell und nicht-negativ sind.",
+    "answer": "**1. Definition der Spektralnorm:**\nDie Spektralnorm (vom euklidischen Skalarprodukt induzierte Operatornorm) einer Matrix $A \\in \\mathbb{C}^{m \\times n}$ ist definiert als:\n$$\\|A\\|_2 = \\sup_{x \\in \\mathbb{C}^n \\setminus \\{0\\}} \\frac{\\|Ax\\|_2}{\\|x\\|_2} = \\sqrt{\\rho(A^* A)} = \\sigma_{\\max}(A)$$\nwobei $\\rho(B) = \\max\\{|\\lambda| \\mid \\lambda \\in \\sigma(B)\\}$ der Spektralradius und $\\sigma_{\\max}(A)$ der größte Singulärwert von $A$ ist.\n\n**2. Beweis: Eigenwerte von $A^* A$ sind reell und $\\ge 0$:**\n1. **Selbstadjungiertheit:** Die Matrix $M = A^* A \\in \\mathbb{C}^{n \\times n}$ ist hermitesch, denn $(A^* A)^* = A^* (A^*)^* = A^* A$. Nach dem Spektralsatz sind somit alle Eigenwerte reell.\n2. **Nicht-Negativität:** Sei $\\lambda$ ein Eigenwert von $A^* A$ mit zugehörigem Eigenvektor $v \\in \\mathbb{C}^n \\setminus \\{0\\}$, also $A^* A v = \\lambda v$.\n   Betrachte das hermitesche Standard-Skalarprodukt $\\langle x, y \\rangle = x^* y$:\n   $$\\lambda \\|v\\|_2^2 = \\lambda \\langle v, v \\rangle = \\langle v, \\lambda v \\rangle = \\langle v, A^* A v \\rangle = \\langle A v, A v \\rangle = \\|A v\\|_2^2$$\n   Da $\\|A v\\|_2^2 \\ge 0$ und $\\|v\\|_2^2 > 0$ gilt, folgt:\n   $$\\lambda = \\frac{\\|A v\\|_2^2}{\\|v\\|_2^2} \\ge 0$$\nSomit sind alle Eigenwerte von $A^* A$ reell und nicht-negativ ($\\lambda_i \\ge 0$), weshalb der Ausdruck $\\sqrt{\\rho(A^* A)}$ stets wohldefiniert ist.",
+    "tips_and_pitfalls": "Der Beweis $\\langle v, A^* A v \\rangle = \\|Av\\|^2 \\ge 0$ ist die Kernrechnung für die positive Semidefinitheit von Gram-Matrizen und wird in mündlichen Prüfungen fast immer genau so verlangt.",
+    "source": {
+      "protocol_index": 49,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Suvrit Sra"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p49_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Vergleichen Sie selbstadjungierte ($A^* = A$) und schiefadjungierte ($A^* = -A$) Matrizen $A \\in \\mathbb{C}^{n \\times n}$: Welche Aussagen gelten jeweils über die Eigenwerte und die Diagonalisierbarkeit? Beweisen Sie die Eigenschaft der Eigenwerte.",
+    "answer": "**1. Eigenschaften im Überblick:**\n- **Selbstadjungiert ($A^* = A$):**\n  - Alle Eigenwerte sind **rein reell** ($\\lambda \\in \\mathbb{R}$).\n  - $A$ ist **unitär diagonalisierbar** ($A = U D U^*$ mit $U \\in U(n), D \\in \\mathbb{R}^{n \\times n}$).\n- **Schiefadjungiert / Schiefhermitesch ($A^* = -A$):**\n  - Alle Eigenwerte sind **rein imaginär** ($\\lambda \\in i\\mathbb{R}$, d.h. $\\operatorname{Re}(\\lambda) = 0$).\n  - $A$ ist ebenfalls **unitär diagonalisierbar** (da $A A^* = A(-A) = -A^2 = (-A)A = A^* A$, also $A$ normal ist).\n\n**2. Beweis der Eigenwerteigenschaft:**\nSei $\\lambda \\in \\mathbb{C}$ ein Eigenwert von $A$ mit Eigenvektor $v \\neq 0$, also $A v = \\lambda v$.\nBetrachte das hermitesche Skalarprodukt $\\langle v, A v \\rangle = v^* A v$:\n$$\\lambda \\langle v, v \\rangle = \\langle v, \\lambda v \\rangle = \\langle v, A v \\rangle = \\langle A^* v, v \\rangle$$\n\n- **Fall (i) $A^* = A$:**\n  $$\\langle A^* v, v \\rangle = \\langle A v, v \\rangle = \\langle \\lambda v, v \\rangle = \\overline{\\lambda} \\langle v, v \\rangle$$\n  Da $\\langle v, v \\rangle > 0$, folgt $\\lambda = \\overline{\\lambda} \\implies \\lambda \\in \\mathbb{R}$.\n- **Fall (ii) $A^* = -A$:**\n  $$\\langle A^* v, v \\rangle = \\langle -A v, v \\rangle = \\langle -\\lambda v, v \\rangle = -\\overline{\\lambda} \\langle v, v \\rangle$$\n  Daraus folgt $\\lambda = -\\overline{\\lambda} \\iff \\lambda + \\overline{\\lambda} = 2\\operatorname{Re}(\\lambda) = 0 \\implies \\operatorname{Re}(\\lambda) = 0 \\implies \\lambda \\in i\\mathbb{R}$.",
+    "tips_and_pitfalls": "Beachten Sie den Zusammenhang: Ist $A$ schiefhermitesch ($A^* = -A$), so ist $iA$ hermitesch ($(iA)^* = -i A^* = i A$). Damit lassen sich Aussagen über schiefhermitesche Matrizen sofort auf hermitesche zurückführen.",
+    "source": {
+      "protocol_index": 49,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Suvrit Sra"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p49_q05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 2,
+    "question": "Unter welchen Bedingungen darf man Limes und Integral vertauschen ($\\lim_{n\\to\\infty} \\int_a^b f_n(x)\\,\\mathrm{d}x = \\int_a^b \\lim_{n\\to\\infty} f_n(x)\\,\\mathrm{d}x$)? Warum scheitert diese Vertauschung bei uneigentlichen Integralen selbst bei gleichmäßiger Konvergenz? Geben Sie ein Gegenbeispiel an.",
+    "answer": "**1. Vertauschungssatz auf kompakten Intervallen:**\nKonvergiert eine Folge Riemann-integrierbarer (z.B. stetiger) Funktionen $f_n \\colon [a, b] \\to \\mathbb{R}$ **gleichmäßig** gegen $f$, so ist $f$ integrierbar und es gilt:\n$$\\lim_{n\\to\\infty} \\int_a^b f_n(x) \\, \\mathrm{d}x = \\int_a^b f(x) \\, \\mathrm{d}x = \\int_a^b \\lim_{n\\to\\infty} f_n(x) \\, \\mathrm{d}x$$\n*Beweis:* $\\left| \\int_a^b f_n - \\int_a^b f \\right| \\le \\int_a^b |f_n(x) - f(x)| \\, \\mathrm{d}x \\le (b - a) \\|f_n - f\\|_\\infty \\xrightarrow{n\\to\\infty} 0$.\n\n**2. Versagen bei uneigentlichen Integralen:**\nAuf unbeschränkten Intervallen wie $[0, \\infty)$ gilt die Abschätzung $(b - a) \\|f_n - f\\|_\\infty$ nicht, da $b - a = \\infty$ ist. Gleichmäßige Konvergenz $\\|f_n - f\\|_\\infty \\to 0$ reicht hier nicht aus, um Masse-/Flucht-Effekte ins Unendliche zu verhindern.\n\n**3. Gegenbeispiel:**\nBetrachte $f_n \\colon [0, \\infty) \\to \\mathbb{R}$ mit der konstanten Folge $f_n(x) = \\frac{1}{n}$.\n- $f_n$ konvergiert gleichmäßig auf ganz $[0, \\infty)$ gegen die Nullfunktion $f \\equiv 0$, da $\\|f_n - 0\\|_\\infty = \\frac{1}{n} \\xrightarrow{n\\to\\infty} 0$.\n- Das Integral der Grenzfunktion ist $\\int_0^\\infty 0 \\, \\mathrm{d}x = 0$.\n- Jedoch existiert für jedes $n \\in \\mathbb{N}$ das uneigentliche Integral $\\int_0^\\infty \\frac{1}{n} \\, \\mathrm{d}x = \\lim_{M\\to\\infty} \\frac{M}{n} = \\infty$ gar nicht als reelle Zahl.\n- *(Weiteres Standard-Gegenbeispiel mit konvergenten Integralen: 'Wandernder Höcker' $g_n(x) = \\frac{1}{n} \\mathbf{1}_{[0, n]}(x)$. Hier gilt $\\|g_n - 0\\|_\\infty = \\frac{1}{n} \\to 0$, aber $\\int_0^\\infty g_n(x)\\,\\mathrm{d}x = 1 \\neq 0 = \\int_0^\\infty 0$).*",
+    "tips_and_pitfalls": "Für uneigentliche Integrale benötigt man stärkere Kriterien wie den Satz über dominierte Konvergenz von Lebesgue (mit integrierbarer Majorante $g(x)$ mit $|f_n(x)| \\le g(x)$) oder gleichmäßige Konvergenz bezüglich der Integrationsgrenzen.",
+    "source": {
+      "protocol_index": 49,
+      "examiners": [
+        "Prof. Dr. Johannes Müller",
+        "Prof. Dr. Suvrit Sra"
+      ],
+      "year": 2024
+    }
+  }
+]

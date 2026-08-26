@@ -1,0 +1,128 @@
+[
+  {
+    "id": "p42_q01",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Wie lautet die $\\varepsilon$-$\\delta$-Definition der Stetigkeit einer Funktion $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$ im Punkt $x_0$, warum ist die Wahl der Metrik/Norm auf $\\mathbb{R}^n$ dabei beliebig, und wie beweist man damit die Stetigkeit von $f(x,y) = (x+y)^4$ im Punkt $(0,0)$?",
+    "answer": "**1. Definition der Stetigkeit im Mehrdimensionalen:**\n$f \\colon \\mathbb{R}^n \\to \\mathbb{R}$ ist stetig in $x_0 \\in \\mathbb{R}^n$, falls gilt:\n$$\\forall \\varepsilon > 0 \\; \\exists \\delta > 0 \\; \\forall x \\in \\mathbb{R}^n \\colon \\|x - x_0\\| < \\delta \\implies |f(x) - f(x_0)| < \\varepsilon$$\n\n**2. Unabhängigkeit von der Norm:**\nIm endlichdimensionalen Vektorraum $\\mathbb{R}^n$ sind alle Normen zueinander äquivalent, d.h. für zwei beliebige Normen $\\|\\cdot\\|_a, \\|\\cdot\\|_b$ existieren Konstanten $c, C > 0$ mit $c\\|x\\|_a \\le \\|x\\|_b \\le C\\|x\\|_a$. Eine Funktion ist daher bezüglich einer Norm genau dann stetig, wenn sie bezüglich jeder anderen Norm stetig ist.\n\n**3. Nachweis für $f(x,y) = (x+y)^4$ in $(0,0)$:**\nEs ist $f(0,0) = 0$. Wir wählen die Maximumsnorm $\\|(x,y)\\|_\\infty = \\max(|x|, |y|)$.\nGilt $\\|(x,y)\\|_\\infty < \\delta$, so folgt $|x| < \\delta$ und $|y| < \\delta$, also:\n$$|x+y| \\le |x| + |y| < 2\\delta$$\nDaraus folgt für die Differenz:\n$$|f(x,y) - f(0,0)| = |(x+y)^4| = |x+y|^4 < (2\\delta)^4 = 16\\delta^4$$\nZu beliebigem $\\varepsilon > 0$ wählen wir $\\delta := \\frac{1}{2} \\sqrt[4]{\\varepsilon} > 0$. Dann gilt:\n$$\\|(x,y)\\|_\\infty < \\delta \\implies |f(x,y)| < 16 \\left(\\frac{1}{2}\\sqrt[4]{\\varepsilon}\\right)^4 = \\varepsilon$$\nDamit ist $f$ im Punkt $(0,0)$ stetig.",
+    "tips_and_pitfalls": "Im Mehrdimensionalen ist es rechentechnisch oft am einfachsten, die 1-Norm $\\|(x,y)\\|_1 = |x|+|y|$ oder die Maximumsnorm $\\|(x,y)\\|_\\infty$ zu wählen, um Wurzelterme der euklidischen Norm zu vermeiden.",
+    "source": {
+      "protocol_index": 42,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p42_q02",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 1,
+    "question": "Wie ist gleichmäßige Stetigkeit einer Funktion $f \\colon \\mathbb{R} \\to \\mathbb{R}$ definiert, und wie beweist man (z.B. mittels Folgenkriterium oder Mittelwertsatz), dass $f(x) = x^2$ auf ganz $\\mathbb{R}$ nicht gleichmäßig stetig ist?",
+    "answer": "**1. Definition der gleichmäßigen Stetigkeit:**\nEine Funktion $f \\colon \\mathbb{R} \\to \\mathbb{R}$ heißt **gleichmäßig stetig**, wenn gilt:\n$$\\forall \\varepsilon > 0 \\; \\exists \\delta > 0 \\; \\forall x, y \\in \\mathbb{R} \\colon |x - y| < \\delta \\implies |f(x) - f(y)| < \\varepsilon$$\n(Das $\\delta$ hängt ausschließlich von $\\varepsilon$ ab, nicht von den Punkten $x, y$).\n\n**2. Beweis der Nicht-Gleichmäßigkeit für $f(x) = x^2$:**\n*Widerspruch via Folgenkriterium:* Zu zeigen ist, dass ein $\\varepsilon_0 > 0$ und zwei Folgen $(x_n), (y_n)$ existieren mit $|x_n - y_n| \\to 0$, aber $|f(x_n) - f(y_n)| \\ge \\varepsilon_0$.\nWähle $\\varepsilon_0 = 1$ und die Folgen $x_n = n + \\frac{1}{n}$ und $y_n = n$.\nDann gilt für den Abstand der Argumente:\n$$|x_n - y_n| = \\frac{1}{n} \\xrightarrow{n \\to \\infty} 0$$\nFür den Abstand der Funktionswerte gilt jedoch für alle $n \\in \\mathbb{N}$:\n$$|f(x_n) - f(y_n)| = \\left(n + \\frac{1}{n}\\right)^2 - n^2 = n^2 + 2 + \\frac{1}{n^2} - n^2 = 2 + \\frac{1}{n^2} > 2 \\ge \\varepsilon_0 = 1$$\nSomit ist $f(x) = x^2$ auf $\\mathbb{R}$ nicht gleichmäßig stetig.\n\n*Argumentation über Mittelwertsatz:* Wegen $\\frac{|f(x)-f(y)|}{|x-y|} = |f'(\\xi)| = 2|\\xi|$ kann der Differenzenquotient für beliebig nahe Punkte für $|\\xi| \\to \\infty$ beliebig groß werden, da die Ableitung $f'(x) = 2x$ unbeschränkt ist.",
+    "tips_and_pitfalls": "Häufige Verwechslung: $x^2$ ist auf jedem *kompakten* Intervall $[a,b]$ nach dem Satz von Heine gleichmäßig stetig. Auf unbeschränkten Intervallen wie $\\mathbb{R}$ scheitert die gleichmäßige Stetigkeit wegen der unbeschränkten Steigung.",
+    "source": {
+      "protocol_index": 42,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p42_q03",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 1,
+    "question": "Formulieren Sie den Hauptsatz der Differential- und Integralrechnung (beide Teile) für eine stetige Funktion $f \\colon [a,b] \\to \\mathbb{R}$ und skizzieren Sie die Beweisidee.",
+    "answer": "**1. Hauptsatz (Teil 1 - Stammfunktion via Integral):**\nSei $f \\colon [a,b] \\to \\mathbb{R}$ stetig. Dann ist die Integralfunktion\n$$F(x) := \\int_a^x f(t)\\,dt$$\nauf $[a,b]$ stetig differenzierbar, und für alle $x \\in [a,b]$ gilt:\n$$F'(x) = f(x)$$\n\n**2. Hauptsatz (Teil 2 - Berechnung des Integrals):**\nIst $G \\colon [a,b] \\to \\mathbb{R}$ eine beliebige Stammfunktion von $f$ (d.h. $G'(x) = f(x)$), so gilt:\n$$\\int_a^b f(t)\\,dt = G(b) - G(a) = [G(x)]_a^b$$\n\n**3. Beweisidee (zu Teil 1):**\nWir betrachten den Differenzenquotienten von $F$:\n$$\\frac{F(x+h) - F(x)}{h} = \\frac{1}{h} \\int_x^{x+h} f(t)\\,dt$$\nNach dem Mittelwertsatz der Integralrechnung existiert eine Zwischenstelle $\\xi_h$ zwischen $x$ und $x+h$ mit $\\frac{1}{h} \\int_x^{x+h} f(t)\\,dt = f(\\\\xi_h)$.\nFür $h \\to 0$ gilt $\\xi_h \\to x$. Da $f$ stetig ist, folgt $\\lim_{h \\to 0} f(\\xi_h) = f(x)$. Also $F'(x) = f(x)$.\nZwei Stammfunktionen $F$ und $G$ unterscheiden sich nur um eine Konstante $C = G(x) - F(x)$. Wegen $F(a) = \\int_a^a f(t)dt = 0$ folgt $G(b) - G(a) = F(b) = \\int_a^b f(t)dt$.",
+    "tips_and_pitfalls": "Voraussetzung nicht vergessen: $f$ muss stetig sein. Der Hauptsatz stellt die fundamentale Dualität her: Integration und Differentiation sind zueinander inverse Operationen.",
+    "source": {
+      "protocol_index": 42,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p42_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Lineare Abbildungen, Matrizen & LGS",
+    "difficulty": 1,
+    "question": "Bestimmen Sie Kern und Bild der Matrix $A = \\begin{pmatrix} 1 & 2 & 0 \\\\ -2 & 3 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix} \\in \\mathbb{R}^{3 \\times 3}$, geben Sie jeweils eine Basis an und erläutern Sie den Zusammenhang über den Dimensionssatz (Rangsatz).",
+    "answer": "**1. Kern von $A$ (Lösungsraum von $Ax = 0$):**\n$$\\begin{pmatrix} 1 & 2 & 0 \\\\ -2 & 3 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix} \\begin{pmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{pmatrix} = \\begin{pmatrix} x_1 + 2x_2 \\\\ -2x_1 + 3x_2 \\\\ 0 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}$$\nAus $x_1 = -2x_2$ und $-2(-2x_2) + 3x_2 = 7x_2 = 0$ folgt $x_1 = x_2 = 0$. Die Koordinate $x_3$ ist beliebig frei wählbar.\n$$\\ker(A) = \\operatorname{span}\\left\\{ \\begin{pmatrix} 0 \\\\ 0 \\\\ 1 \\end{pmatrix} \\right\\} = \\operatorname{span}\\{e_3\\}, \\qquad \\dim\\ker(A) = 1$$\n\n**2. Bild von $A$ (Spaltenraum von $A$):**\nDie ersten beiden Spaltenvektoren $v_1 = (1, -2, 0)^T$ und $v_2 = (2, 3, 0)^T$ sind linear unabhängig (da $\\det \\begin{pmatrix} 1 & 2 \\\\ -2 & 3 \\end{pmatrix} = 7 \\neq 0$), die dritte Spalte ist der Nullvektor.\n$$\\operatorname{im}(A) = \\operatorname{span}\\{v_1, v_2\\} = \\operatorname{span}\\{e_1, e_2\\} = \\mathbb{R}^2 \\times \\{0\\}, \\qquad \\dim\\operatorname{im}(A) = 2$$\nEine Standardbasis des Bildes ist $\\left\\{ \\begin{pmatrix} 1 \\\\ 0 \\\\ 0 \\end{pmatrix}, \\begin{pmatrix} 0 \\\\ 1 \\\\ 0 \\end{pmatrix} \\right\\}$.\n\n**3. Dimensionssatz (Rangsatz):**\nFür jede lineare Abbildung $f \\colon V \\to W$ eines endlichdimensionalen Vektorraums $V$ gilt:\n$$\\dim V = \\dim\\ker(f) + \\dim\\operatorname{im}(f)$$\nHier gilt: $3 = 1 + 2$, was die Richtigkeit der Rechnungen bestätigt.",
+    "tips_and_pitfalls": "Das Bild einer Matrix ist stets der von den Spalten aufgespannte Raum. Zeilenoperationen verändern das Bild (den Spaltenraum), lassen aber den Kern unverändert.",
+    "source": {
+      "protocol_index": 42,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p42_q05",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Selbstadjungierte Operatoren, Spektralsatz & Bilinearformen",
+    "difficulty": 2,
+    "question": "Was ist eine quadratische Form auf einem reellen Vektorraum, wie hängt sie mit symmetrischen Bilinearformen zusammen, und wie lautet die allgemeine algebraische Darstellung?",
+    "answer": "**1. Definition:**\nSei $V$ ein Vektorraum über einem Körper $K$ ($\\operatorname{char}(K) \\neq 2$, z.B. $K = \\mathbb{R}$). Eine Abbildung $q \\colon V \\to K$ heißt **quadratische Form**, wenn gilt:\n1. $q(\\lambda v) = \\lambda^2 q(v)$ für alle $\\lambda \\in K, v \\in V$.\n2. Die Abbildung $b_q \\colon V \\times V \\to K$ mit\n   $$b_q(u, v) := \\frac{1}{2} (q(u+v) - q(u) - q(v))$$\n   ist eine symmetrische Bilinearform auf $V$ (Polarisierungsformel).\n\n**2. Matrixdarstellung im $\\mathbb{R}^n$:**\nAuf $V = \\mathbb{R}^n$ entspricht jeder quadratischen Form genau eine symmetrische Matrix $A = A^T \\in \\mathbb{R}^{n \\times n}$ mit:\n$$q(x) = x^T A x = \\sum_{i=1}^n \\sum_{j=1}^n a_{ij} x_i x_j = \\sum_{i=1}^n a_{ii} x_i^2 + 2 \\sum_{1 \\le i < j \\le n} a_{ij} x_i x_j$$\n\n**3. Zusammenhang mit Bilinearformen:**\nEs gibt eine 1-zu-1-Korrespondenz zwischen quadratischen Formen $q$ und symmetrischen Bilinearformen $b$: Einerseits ist $q(x) = b(x,x)$, andererseits lässt sich $b$ eindeutig über die Polarisierungsformel aus $q$ rekonstruieren.",
+    "tips_and_pitfalls": "Prüfungsfalle: Eine quadratische Form enthält rein quadratische Terme ($x_i^2$) und gemischte Produkte ($x_i x_j$). Lineare Glieder ($b_i x_i$) oder konstante Terme gehören zu affin-quadratischen Funktionen / Quadriken, nicht zur homogenen quadratischen Form selbst.",
+    "source": {
+      "protocol_index": 42,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p42_q06",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 2,
+    "question": "Wie ist die von einer Vektornorm induzierte Operatornorm einer Matrix definiert, was bedeutet Submultiplikativität, und warum ist die Frobeniusnorm keine induzierte Operatornorm?",
+    "answer": "**1. Induzierte Operatornorm:**\nSei $\\|\\cdot\\|$ eine Vektornorm auf $\\mathbb{K}^n$. Die dadurch induzierte Matrixnorm (Operatornorm) für $A \\in \\mathbb{K}^{n \\times n}$ ist definiert als:\n$$\\|A\\| := \\sup_{x \\neq 0} \\frac{\\|Ax\\|}{\\|x\\|} = \\max_{\\|x\\|=1} \\|Ax\\|$$\n\n**2. Submultiplikativität:**\nEine Matrixnorm $\\|\\cdot\\|$ heißt **submultiplikativ**, wenn für alle quadratischen Matrizen $A, B$ gilt:\n$$\\|AB\\| \\le \\|A\\| \\cdot \\|B\\|$$\nJede durch eine Vektornorm induzierte Operatornorm ist stets submultiplikativ.\n\n**3. Frobeniusnorm:**\nDie Frobeniusnorm ist definiert als $\\|A\\|_F := \\sqrt{\\sum_{i=1}^n \\sum_{j=1}^n |a_{ij}|^2} = \\sqrt{\\operatorname{tr}(A^* A)}$.\nSie ist zwar eine submultiplikative Matrixnorm, aber **keine** induzierte Operatornorm.\n*Beweis:* Für jede induzierte Matrixnorm gilt zwingend:\n$$\\|I_n\\| = \\sup_{\\|x\\|=1} \\|I_n x\\| = \\sup_{\\|x\\|=1} \\|x\\| = 1$$\nFür die Frobeniusnorm der Einheitsmatrix $I_n \\in \\mathbb{R}^{n \\times n}$ gilt jedoch:\n$$\\|I_n\\|_F = \\sqrt{\\sum_{i=1}^n 1^2} = \\sqrt{n}$$\nFür alle Dimensionen $n \\ge 2$ ist $\\sqrt{n} \\neq 1$. Daher kann die Frobeniusnorm für $n \\ge 2$ von keiner Vektornorm induziert sein.",
+    "tips_and_pitfalls": "Die von der euklidischen Vektornorm $\\|\\cdot\\|_2$ induzierte Matrixnorm ist die Spektralnorm $\\|A\\|_2 = \\sqrt{\\lambda_{\\max}(A^* A)} = \\sigma_{\\max}(A)$, nicht die Frobeniusnorm.",
+    "source": {
+      "protocol_index": 42,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2024
+    }
+  },
+  {
+    "id": "p42_q07",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Was versteht man unter der algebraischen und geometrischen Vielfachheit eines Eigenwerts, welche Ungleichung gilt stets zwischen ihnen, und welche Gestalten kann die Jordannormalform einer $3 \\times 3$-Matrix mit einem einzigen dreifachen Eigenwert $\\lambda$ annehmen?",
+    "answer": "**1. Definitionen:**\n- **Algebraische Vielfachheit $e(\\lambda)$:** Die Vielfachheit der Nullstelle $\\lambda$ im charakteristischen Polynom $\\chi_A(t) = \\det(t I_n - A)$.\n- **Geometrische Vielfachheit $g(\\lambda)$:** Die Dimension des Eigenraums $\\operatorname{Eig}(A, \\lambda)$:\n  $$g(\\lambda) := \\dim\\ker(A - \\lambda I_n)$$\n\n**2. Beziehung:**\nFür jeden Eigenwert $\\lambda$ gilt stets:\n$$1 \\le g(\\lambda) \\le e(\\lambda) \\le n$$\nEine Matrix ist genau dann diagonalisierbar, wenn ihr charakteristisches Polynom vollständig in Linearfaktoren zerfällt und für alle Eigenwerte $g(\\lambda) = e(\\lambda)$ gilt.\n\n**3. Jordannormalformen bei $e(\\lambda) = 3$ ($3 \\times 3$-Matrix):**\nDie Anzahl der Jordanblöcke zu $\\lambda$ entspricht genau der geometrischen Vielfachheit $g(\\lambda)$:\n- **$g(\\lambda) = 1$:** Ein einzelner Jordanblock der Größe 3:\n  $$J = \\begin{pmatrix} \\lambda & 1 & 0 \\\\ 0 & \\lambda & 1 \\\\ 0 & 0 & \\lambda \\end{pmatrix}$$\n- **$g(\\lambda) = 2$:** Zwei Jordanblöcke der Größen 2 und 1:\n  $$J = \\begin{pmatrix} \\lambda & 1 & 0 \\\\ 0 & \\lambda & 0 \\\\ 0 & 0 & \\lambda \\end{pmatrix}$$\n- **$g(\\lambda) = 3$:** Drei Jordanblöcke der Größe 1 (Diagonalmatrix):\n  $$J = \\begin{pmatrix} \\lambda & 0 & 0 \\\\ 0 & \\lambda & 0 \\\\ 0 & 0 & \\lambda \\end{pmatrix} = \\lambda I_3$$",
+    "tips_and_pitfalls": "Merkhilfe: Die geometrische Vielfachheit $g(\\lambda)$ gibt die *Anzahl* der Jordanblöcke zum Eigenwert $\\lambda$ an, während die algebraische Vielfachheit $e(\\lambda)$ die *Summe der Blockgrößen* festlegt.",
+    "source": {
+      "protocol_index": 42,
+      "examiners": [
+        "Prof. Dr. Rainer Callies",
+        "Prof. Dr. Silke Rolles"
+      ],
+      "year": 2024
+    }
+  }
+]

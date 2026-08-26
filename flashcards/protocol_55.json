@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p55_q01",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 2,
+    "question": "Welche Dimension besitzt $\\mathbb{R}$ aufgefasst als Vektorraum über dem Körper der rationalen Zahlen $\\mathbb{Q}$? Begründen Sie dies über Mächtigkeitsargumente.",
+    "answer": "**Ergebnis:** $\\dim_{\\mathbb{Q}}(\\mathbb{R}) = \\infty$ (sogar überabzählbar unendlich mit Kardinalität $2^{\\aleph_0} = |\\mathbb{R}|$).\n\n**Beweis mittels Mächtigkeitsargument:**\n1. **Angenommen, $\\dim_{\\mathbb{Q}}(\\mathbb{R}) = n < \\infty$ wäre endlich:**\nDann gäbe es eine endliche Basis $B = \\{v_1, \\dots, v_n\\} \\subset \\mathbb{R}$. Jeder Vektor $x \\in \\mathbb{R}$ ließe sich eindeutig als Linearkombination $x = \\sum_{i=1}^n q_i v_i$ mit Koeffizienten $(q_1, \\dots, q_n) \\in \\mathbb{Q}^n$ darstellen.\nDies induziert eine Bijektion zwischen $\\mathbb{R}$ und $\\mathbb{Q}^n$.\nDa $\\mathbb{Q}$ abzählbar ist, ist auch das endliche kartesische Produkt $\\mathbb{Q}^n$ abzählbar. Dies steht jedoch im Widerspruch zur Überabzählbarkeit von $\\mathbb{R}$ (Cantors zweites Diagonalargument).\n\n2. **Gilt $\\dim_{\\mathbb{Q}}(\\mathbb{R}) = \\aleph_0$ (abzählbar unendlich)?**\nWäre $B = \\{v_1, v_2, \\dots\\}$ eine abzählbare Hamel-Basis, so wäre jedes $x \\in \\mathbb{R}$ eine *endliche* Linearkombination aus $B$. Der Vektorraum $\\mathbb{R}$ wäre dann die abzählbare Vereinigung $\\bigcup_{k=1}^\\infty \\operatorname{span}_{\\mathbb{Q}}\\{v_1, \\dots, v_k\\}$. Als abzählbare Vereinigung abzählbarer Mengen wäre $\\mathbb{R}$ wiederum abzählbar — Widerspruch!\n\nFolglich muss die Dimension von $\\mathbb{R}$ über $\\mathbb{Q}$ überabzählbar sein.",
+    "tips_and_pitfalls": "Vektorraum-Grundlage: Linearkombinationen bezüglich einer Basis (Hamel-Basis) sind *stets endliche Summen*. Unendliche Summen erfordern topologische Konvergenzbegriffe (Schauder-Basis). Daher ist die Menge aller endlichen Linearkombinationen über einer abzählbaren Basis stets abzählbar.",
+    "source": {
+      "protocol_index": 55,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Christian Liedtke"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p55_q02",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 2,
+    "question": "Zeigen Sie, dass die Funktionen $f_n(x) = e^{inx}$ ($n \\in \\mathbb{Z}$) im Raum $C([0, 2\\pi], \\mathbb{C})$ bezüglich des $L^2$-Skalarprodukts $\\langle f, g \\rangle = \\int_0^{2\\pi} \\overline{f(x)} g(x) \\, \\mathrm{d}x$ ein Orthogonalsystem bilden, und bestimmen Sie ihre Norm.",
+    "answer": "**1. Orthogonalität für $n \\neq m$:**\nWir setzen $f_n(x) = e^{inx}$ und $f_m(x) = e^{imx}$ in das Skalarprodukt ein:\n$$\\langle f_n, f_m \\rangle = \\int_0^{2\\pi} \\overline{e^{inx}} e^{imx} \\, \\mathrm{d}x = \\int_0^{2\\pi} e^{-inx} e^{imx} \\, \\mathrm{d}x = \\int_0^{2\\pi} e^{i(m-n)x} \\, \\mathrm{d}x$$\nFür $n \\neq m$ ist $k := m - n \\in \\mathbb{Z} \\setminus \\{0\\}$. Wir integrieren direkt:\n$$\\int_0^{2\\pi} e^{ikx} \\, \\mathrm{d}x = \\left[ \\frac{1}{ik} e^{ikx} \\right]_0^{2\\pi} = \\frac{1}{ik} \\left( e^{i 2\\pi k} - e^0 \\right) = \\frac{1}{ik} (1 - 1) = 0$$\nFolglich sind die Funktionen $f_n$ und $f_m$ für $n \\neq m$ orthogonal.\n\n**2. Normierung ($n = m$):**\nFür $n = m$ gilt $e^{i(n-n)x} = e^0 = 1$:\n$$\\langle f_n, f_n \\rangle = \\int_0^{2\\pi} 1 \\, \\mathrm{d}x = 2\\pi$$\nDamit beträgt die Norm:\n$$\\|f_n\\| = \\sqrt{\\langle f_n, f_n \\rangle} = \\sqrt{2\\pi}$$\nDas zugehörige **Orthonormalsystem** lautet somit $u_n(x) = \\frac{1}{\\sqrt{2\\pi}} e^{inx}$ ($n \\in \\mathbb{Z}$).",
+    "tips_and_pitfalls": "Achtung bei der Stammfunktion: Im Fall $n = m$ darf man nicht durch $(m-n)$ teilen, sondern muss den Integranden $e^0 = 1$ direkt integrieren. Nicht die komplexe Konjugation $\\overline{e^{inx}} = e^{-inx}$ im ersten Argument vergessen.",
+    "source": {
+      "protocol_index": 55,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Christian Liedtke"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p55_q03",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 2,
+    "question": "Untersuchen Sie, unter welcher Bedingung an die reellen Parameter $a, b, c \\in \\mathbb{R}$ die Funktionen $e^{ax}, e^{bx}, e^{cx}$ linear unabhängig in $C^\\infty(\\mathbb{R})$ sind, indem Sie die Wronski-Matrix und die Vandermonde-Determinante nutzen.",
+    "answer": "**1. Ansatz zur linearen Unabhängigkeit:**\nSei $\\lambda_1 e^{ax} + \\lambda_2 e^{bx} + \\lambda_3 e^{cx} = 0$ für alle $x \\in \\mathbb{R}$.\nDurch zweimaliges Differenzieren nach $x$ erhalten wir das lineare Gleichungssystem:\n$$\\begin{pmatrix} e^{ax} & e^{bx} & e^{cx} \\\\ a e^{ax} & b e^{bx} & c e^{cx} \\\\ a^2 e^{ax} & b^2 e^{bx} & c^2 e^{cx} \\end{pmatrix} \\begin{pmatrix} \\lambda_1 \\\\ \\lambda_2 \\\\ \\lambda_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}$$\n\n**2. Berechnung der Wronski-Determinante mittels Multilinearität:**\nWir ziehen aus der 1. Spalte den Faktor $e^{ax}$, aus der 2. Spalte $e^{bx}$ und aus der 3. Spalte $e^{cx}$ heraus:\n$$W(x) = \\det \\begin{pmatrix} e^{ax} & e^{bx} & e^{cx} \\\\ a e^{ax} & b e^{bx} & c e^{cx} \\\\ a^2 e^{ax} & b^2 e^{bx} & c^2 e^{cx} \\end{pmatrix} = e^{(a+b+c)x} \\det \\begin{pmatrix} 1 & 1 & 1 \\\\ a & b & c \\\\ a^2 & b^2 & c^2 \\end{pmatrix}$$\nDie verbleibende Matrix ist die $3 \\times 3$ **Vandermonde-Matrix**, deren Determinante bekanntlich das Produkt aller paarweisen Differenzen ist:\n$$\\det V(a, b, c) = (b - a)(c - a)(c - b)$$\nSomit lautet die Wronski-Determinante:\n$$W(x) = e^{(a+b+c)x} (b - a)(c - a)(c - b)$$\n\n**3. Schlussfolgerung:**\nDa die Exponentialfunktion $e^{(a+b+c)x} > 0$ für alle $x \\in \\mathbb{R}$ positiv ist, gilt $W(x) \\neq 0$ genau dann, wenn:\n$$a \\neq b \\quad \\text{und} \\quad a \\neq c \\quad \\text{und} \\quad b \\neq c$$\nDie Funktionen $e^{ax}, e^{bx}, e^{cx}$ sind also genau dann linear unabhängig, wenn die Parameter $a, b, c$ **paarweise verschieden** sind.",
+    "tips_and_pitfalls": "Prüfungsfalle bei Liedtke: Die Spaltenfaktoren $e^{ax}, e^{bx}, e^{cx}$ nicht einfach als $e^{abcx^3}$ vor die Determinante ziehen! Wegen der Multilinearität in den Spalten wird aus jeder Spalte einzeln genau ein Faktor herausgezogen, also $e^{ax} \\cdot e^{bx} \\cdot e^{cx} = e^{(a+b+c)x}$.",
+    "source": {
+      "protocol_index": 55,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Christian Liedtke"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p55_q04",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Determinanten",
+    "difficulty": 1,
+    "question": "Warum ist die Determinantenabbildung $\\det \\colon K^{n \\times n} \\to K$ keine lineare Abbildung, sondern multilinear? Was bedeutet das für die Determinante $\\det(c A)$ einer mit einem Skalar $c \\in K$ skalierten Matrix?",
+    "answer": "**1. Warum nicht linear?**\nEine Abbildung $f \\colon V \\to K$ ist linear, wenn $f(A + B) = f(A) + f(B)$ und $f(cA) = c f(A)$ für alle $A, B \\in V$ und $c \\in K$ gilt.\nFür die Determinante gilt dies im Allgemeinen **nicht**:\n*Gegenbeispiel:* Für $I_2 = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} \\in \\mathbb{R}^{2 \\times 2}$ ist $\\det(I_2 + I_2) = \\det(2I_2) = \\det \\begin{pmatrix} 2 & 0 \\\\ 0 & 2 \\end{pmatrix} = 4 \\neq 1 + 1 = 2$.\n\n**2. Was bedeutet Multilinearität?**\nDie Determinante ist eine **$n$-Multilinearform** in den Spalten (bzw. Zeilen) der Matrix. Das bedeutet, dass $\\det$ linear in *jeder einzelnen Spalte* ist, wenn alle übrigen $n-1$ Spalten festgehalten werden:\n$$\\det(v_1, \\dots, \\alpha v_j + \\beta w_j, \\dots, v_n) = \\alpha \\det(v_1, \\dots, v_j, \\dots, v_n) + \\beta \\det(v_1, \\dots, w_j, \\dots, v_n)$$\n\n**3. Determinante von $cA$:**\nWird die gesamte Matrix $A = (v_1, \\dots, v_n) \\in K^{n \\times n}$ mit $c \\in K$ multipliziert, so wird jede der $n$ Spalten mit $c$ multipliziert ($cA = (c v_1, c v_2, \\dots, c v_n)$). Wegen der Linearität in jeder der $n$ Spalten zieht man den Faktor $c$ genau $n$-mal heraus:\n$$\\det(cA) = c^n \\det(A)$$",
+    "tips_and_pitfalls": "Klassische Prüfungsfalle im Mündlichen: Bei der Frage nach $\\det(2A)$ vorschnell $2\\det(A)$ zu sagen. Für eine $n \\times n$-Matrix gilt stets $\\det(2A) = 2^n \\det(A)$.",
+    "source": {
+      "protocol_index": 55,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Christian Liedtke"
+      ],
+      "year": 2025
+    }
+  },
+  {
+    "id": "p55_q05",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Folgen, Reihen & Potenzreihen",
+    "difficulty": 1,
+    "question": "Beweisen Sie die absolute Konvergenz der Exponentialreihe $\\exp(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!}$ für jedes $x \\in \\mathbb{R}$ (bzw. $\\mathbb{C}$) mittels des Quotientenkriteriums.",
+    "answer": "**Beweis:**\nSei $x \\in \\mathbb{C}$ (bzw. $\\mathbb{R}$) fest gewählt.\n- Für $x = 0$ gilt $\\exp(0) = \\frac{0^0}{0!} + 0 + 0 + \\dots = 1$, die Reihe konvergiert trivial absolut.\n- Sei nun $x \\neq 0$. Wir betrachten die Reihenglieder $a_k := \\frac{x^k}{k!}$ und bilden den Quotienten der Beträge aufeinanderfolgender Glieder:\n$$\\left| \\frac{a_{k+1}}{a_k} \\right| = \\left| \\frac{x^{k+1}}{(k+1)!} \\cdot \\frac{k!}{x^k} \\right| = \\frac{|x|^{k+1}}{|x|^k} \\cdot \\frac{k!}{(k+1) k!} = \\frac{|x|}{k+1}$$\n\n**Grenzwertbildung:**\nFür $k \\to \\infty$ gilt:\n$$\\lim_{k \\to \\infty} \\left| \\frac{a_{k+1}}{a_k} \\right| = \\lim_{k \\to \\infty} \\frac{|x|}{k+1} = 0$$\nDa der Grenzwert $q = 0 < 1$ ist, existiert für jedes feste $x$ ein $N \\in \\mathbb{N}$, sodass für alle $k \\ge N$ gilt: $\\left| \\frac{a_{k+1}}{a_k} \\right| \\le \\frac{1}{2} < 1$.\n\nNach dem Quotientenkriterium konvergiert die Exponentialreihe für jedes $x \\in \\mathbb{C}$ absolut. Der Konvergenzradius beträgt somit $R = \\infty$.",
+    "tips_and_pitfalls": "Beim Anwenden des Quotientenkriteriums nicht die Betragsstriche $|a_{k+1}/a_k|$ vergessen (besonders für negatives $x$ oder $x \\in \\mathbb{C}$).",
+    "source": {
+      "protocol_index": 55,
+      "examiners": [
+        "Prof. Dr. Folkmar Bornemann",
+        "Prof. Dr. Christian Liedtke"
+      ],
+      "year": 2025
+    }
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "proto16_la1_untervektorraeume_folgen",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Vektorräume, Basen & Dimension",
+    "difficulty": 1,
+    "question": "Welche der folgenden Teilmengen des reellen Folgenraums $\\mathbb{R}^\\mathbb{N}$ bilden Untervektorräume: (a) konvergente Folgen $c$, (b) Nullfolgen $c_0$, (c) monoton wachsende Folgen?",
+    "answer": "1. **Konvergente Folgen $c = \\{(a_n) : \\exists a \\in \\mathbb{R} \\text{ mit } a_n \\to a\\}$:**\n**Ja, ist ein Untervektorraum.**\n- Die Nullfolge $(0)_{n \\in \\mathbb{N}} \\in c$.\n- Nach den Grenzwertsätzen gilt für $(a_n), (b_n) \\in c$ mit $a_n \\to a, b_n \\to b$ und $\\lambda \\in \\mathbb{R}$:\n  - $a_n + b_n \\to a + b \\in \\mathbb{R} \\implies (a_n + b_n) \\in c$\n  - $\\lambda a_n \\to \\lambda a \\in \\mathbb{R} \\implies (\\lambda a_n) \\in c$\n\n2. **Nullfolgen $c_0 = \\{(a_n) : a_n \\to 0\\}$:**\n**Ja, ist ein Untervektorraum** (ein echter UVR von $c$).\n- $(0)_{n \\in \\mathbb{N}} \\in c_0$.\n- Für $a_n \\to 0, b_n \\to 0$ gilt $a_n + b_n \\to 0+0=0$ und $\\lambda a_n \\to \\lambda \\cdot 0 = 0$.\n\n3. **Monoton wachsende Folgen $M = \\{(a_n) : \\forall n: a_{n+1} \\ge a_n\\}$:**\n**Nein, kein Untervektorraum.**\n- $M$ ist nicht abgeschlossen bezüglich der Skalarmultiplikation mit negativen Zahlen.\n- *Gegenbeispiel:* Sei $a_n = n$ (streng monoton wachsend, also in $M$). Für $\\lambda = -1$ ist $(\\lambda a_n) = (-n)_{n \\in \\mathbb{N}}$ streng monoton fallend ($-n-1 < -n$), liegt also nicht in $M$.",
+    "tips_and_pitfalls": "Klassische Prüfungsfalle: Monotonie ist keine lineare Eigenschaft, da Multiplikation mit $-1$ die Ordnungsrelation umkehrt.",
+    "source": {
+      "protocol_index": 16,
+      "examiners": [
+        "Prof. Dr. Tim Hoffmann",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto16_ana1_vollstaendigkeit_stetige_funktionen",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Stetigkeit & Topologische Grundbegriffe",
+    "difficulty": 2,
+    "question": "Beweisen Sie unter der Voraussetzung, dass der Raum der beschränkten Funktionen $(B([a, b]), \\|\\cdot\\|_\\infty)$ vollständig ist, dass der Unterraum der stetigen Funktionen $(C([a, b]), \\|\\cdot\\|_\\infty)$ ein Banachraum ist.",
+    "answer": "Ein Untervektorraum eines vollständigen metrischen Raumes ist genau dann vollständig, wenn er **abgeschlossen** ist.\n\n1. **Teilmenge:**\nNach dem Satz vom Maximum und Minimum ist jede stetige Funktion auf dem kompakten Intervall $[a, b]$ beschränkt, also $C([a, b]) \\subseteq B([a, b])$.\n\n2. **Zu zeigen:** $C([a, b])$ ist abgeschlossen in $(B([a, b]), \\|\\cdot\\|_\\infty)$.\nSei $(f_n)_{n \\in \\mathbb{N}}$ eine Folge in $C([a, b])$, die bezüglich $\\|\\cdot\\|_\\infty$ gegen ein $f \\in B([a, b])$ konvergiert (d.h. $f_n \\to f$ gleichmäßig auf $[a, b]$).\n\n3. **Stetigkeit von $f$ ($\\varepsilon/3$-Beweis):**\nSei $x_0 \\in [a, b]$ und $\\varepsilon > 0$.\n- Wegen $\\|f_n - f\\|_\\infty \\to 0$ existiert ein $N \\in \\mathbb{N}$ mit $\\|f_N - f\\|_\\infty < \\frac{\\varepsilon}{3}$.\n- Da $f_N \\in C([a, b])$, ist $f_N$ in $x_0$ stetig. Es existiert ein $\\delta > 0$, sodass für alle $x \\in [a, b]$ mit $|x - x_0| < \\delta$ gilt: $|f_N(x) - f_N(x_0)| < \\frac{\\varepsilon}{3}$.\n- Mit der Dreiecksungleichung folgt für alle $x \\in [a, b]$ mit $|x - x_0| < \\delta$:\n$$|f(x) - f(x_0)| \\le \\underbrace{|f(x) - f_N(x)|}_{\\le \\|f - f_N\\|_\\infty < \\varepsilon/3} + \\underbrace{|f_N(x) - f_N(x_0)|}_{< \\varepsilon/3} + \\underbrace{|f_N(x_0) - f(x_0)|}_{\\le \\|f_N - f\\|_\\infty < \\varepsilon/3} < \\varepsilon$$\nFolglich ist $f$ in $x_0$ stetig, also $f \\in C([a, b])$.\n\n4. **Schlussfolgerung:** Da $C([a, b])$ ein abgeschlossener Unterraum des Banachraums $B([a, b])$ ist, ist $(C([a, b]), \\|\\cdot\\|_\\infty)$ selbst ein **Banachraum**.",
+    "tips_and_pitfalls": "Kerneinsicht: Gleichmäßige Konvergenz erhält die Stetigkeit. Der $\\varepsilon/3$-Beweis teilt den Abstand in (1) Approximation $f \\approx f_N$, (2) lokale Stetigkeit von $f_N$, (3) Rückapproximation $f_N \\approx f$ auf.",
+    "source": {
+      "protocol_index": 16,
+      "examiners": [
+        "Prof. Dr. Tim Hoffmann",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto16_ana1_halbnorm_regelfunktionen_quotientenraum",
+    "subject": "Analysis",
+    "course": "Analysis 1",
+    "topic": "Eindimensionale Integralrechnung",
+    "difficulty": 2,
+    "question": "Warum ist die $L^1$-Halbnorm $\\|f\\|_1 = \\int_a^b |f(x)| \\, dx$ auf dem Raum der Regelfunktionen $R([a, b])$ keine echte Norm, und wie konstruiert man mittels eines Quotientenraums einen normierten Raum?",
+    "answer": "1. **Verletzung des Definitheitsaxioms:**\nEine Norm erfordert $\\|f\\| = 0 \\implies f = 0$ (Nullfunktion).\nBetrachte für $x_0 \\in [a, b]$ die Punkt-Impuls-Funktion:\n$$f(x) = \\begin{cases} 1 & x = x_0 \\\\ 0 & x \\neq x_0 \\end{cases}$$\n$f$ ist eine Regelfunktion (besitzt in jedem Punkt einseitige Grenzwerte), und $f \\not\\equiv 0$.\nJedoch ist $\\|f\\|_1 = \\int_a^b |f(x)| \\, dx = 0$. Folglich ist $\\|\\cdot\\|_1$ auf $R([a, b])$ lediglich eine **Halbnorm (Seminorm)**.\n\n2. **Konstruktion des Quotientenraums:**\n- Betrachte den Untervektorraum der bezüglich der Halbnorm vernachlässigbaren Funktionen:\n$$\\mathcal{N} = \\{ f \\in R([a, b]) : \\|f\\|_1 = 0 \\}$$\n- Bilde den **Quotientenraum** $V = R([a, b]) / \\mathcal{N}$ bestehend aus Äquivalenzklassen $[f] = f + \\mathcal{N}$. Zwei Funktionen $f, g$ liegen in derselben Klasse ($f \\sim g$), wenn $\\|f - g\\|_1 = 0$ gilt (sie stimmen fast überall überein).\n- Auf $V$ definiert man die Norm der Äquivalenzklasse:\n$$\\|[f]\\|_1 := \\|f\\|_1$$\n- **Wohldefiniertheit und Definitheit:**\n  - Unabhängig vom Repräsentanten, da $|\\|f_1\\|_1 - \\|f_2\\|_1| \\le \\|f_1 - f_2\\|_1 = 0$.\n  - Definit: $\\|[f]\\|_1 = 0 \\iff \\|f\\|_1 = 0 \\iff f \\in \\mathcal{N} \\iff [f] = [0] = 0_V$.",
+    "tips_and_pitfalls": "Klassischer Übergang zur Maß- und Integrationstheorie / Funktionalanalysis: Auf diese exakte Weise werden die Lebesgue-Räume $L^p = \\mathcal{L}^p / \\mathcal{N}$ als echte normierte Banachräume definiert.",
+    "source": {
+      "protocol_index": 16,
+      "examiners": [
+        "Prof. Dr. Tim Hoffmann",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto16_ana2_lagrange_multiplikatoren_geometrie",
+    "subject": "Analysis",
+    "course": "Analysis 2",
+    "topic": "Mehrdimensionale Differentialrechnung & Optimierung",
+    "difficulty": 2,
+    "question": "Erläutern Sie die geometrische Bedingung $\\nabla f(x_0) = \\lambda \\nabla g(x_0)$ bei der Optimierung einer Funktion $f: \\mathbb{R}^n \\to \\mathbb{R}$ unter der Nebenbedingung $g(x) = 0$. Warum müssen die Gradienten kollinear sein?",
+    "answer": "1. **Geometrisches Setup:**\n- Die Nebenbedingungsmenge $M = \\{x \\in \\mathbb{R}^n : g(x) = 0\\}$ ist die 0-Niveaufläche von $g$.\n- Der Gradient $\\nabla g(x_0)$ steht orthogonal auf dem Tangentialraum $T_{x_0} M$ an die Fläche $M$ in $x_0$.\n\n2. **Bedingung für ein lokales Extremum auf $M$:**\n- Sei $\\gamma: (-\\varepsilon, \\varepsilon) \\to M$ eine beliebige glatte Kurve in $M$ mit $\\gamma(0) = x_0$ und Tangentialvektor $v = \\gamma'(0) \\in T_{x_0} M$.\n- Hat $f|_M$ in $x_0$ ein lokales Extremum, so muss die eindimensionale Funktion $t \\mapsto (f \\circ \\gamma)(t)$ in $t = 0$ ein Extremum haben, also nach der Kettenregel:\n$$\\left. \\frac{d}{dt} f(\\gamma(t)) \\right|_{t=0} = \\langle \\nabla f(x_0), \\gamma'(0) \\rangle = \\langle \\nabla f(x_0), v \\rangle = 0$$\n- Da dies für jeden Tangentialvektor $v \\in T_{x_0} M$ gelten muss, muss $\\nabla f(x_0)$ **orthogonal zum gesamten Tangentialraum $T_{x_0} M$** stehen.\n\n3. **Warum Kollinearität folgen muss:**\n- Da $T_{x_0} M = (\\operatorname{span}\\{\\nabla g(x_0)\\})^\\perp$ die Codimension 1 hat, ist der orthogonale Komplementärraum $(T_{x_0} M)^\\perp$ genau die 1-dimensionale Gerade $\\operatorname{span}\\{\\nabla g(x_0)\\}$.\n- Folglich muss $\\nabla f(x_0) \\in \\operatorname{span}\\{\\nabla g(x_0)\\}$ liegen, d.h. es existiert ein Skalar $\\lambda \\in \\mathbb{R}$ mit:\n$$\\nabla f(x_0) = \\lambda \\nabla g(x_0)$$\n- **Anschaulich:** Stünde $\\nabla f(x_0)$ schräg zu $\\nabla g(x_0)$, gäbe es eine nichttriviale Projektion von $\\nabla f(x_0)$ tangential an die Fläche $M$, entlang derer $f$ bei Bewegung auf der Fläche $M$ strikt ansteigen würde.",
+    "tips_and_pitfalls": "Anschauliche Deutung: Die Niveaufäche von $f$ und die Niveaufläche von $g$ berühren sich in $x_0$ tangential.",
+    "source": {
+      "protocol_index": 16,
+      "examiners": [
+        "Prof. Dr. Tim Hoffmann",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto16_la2_orthogonale_matrizen_eigenschaften",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 1,
+    "question": "Wie ist eine orthogonale Matrix $Q \\in \\mathbb{R}^{n \\times n}$ definiert, und welche geometrischen und algebraischen Eigenschaften zeichnen sie aus?",
+    "answer": "1. **Definition:**\nEine Matrix $Q \\in \\mathbb{R}^{n \\times n}$ heißt *orthogonal*, wenn $Q^T Q = I_n$ bzw. $Q^T = Q^{-1}$.\nDie Menge aller orthogonalen $n \\times n$-Matrizen bildet die orthogonale Gruppe $O(n)$.\n\n2. **Charakterisierungen und Eigenschaften:**\n- **Orthonormalbasis:** Die Spaltenvektoren $q_1, \\dots, q_n$ von $Q$ bilden eine Orthonormalbasis des $\\mathbb{R}^n$ bezüglich des Standardskalarprodukts: $\\langle q_i, q_j \\rangle = q_i^T q_j = \\delta_{ij}$. Dasselbe gilt für die Zeilenvektoren.\n- **Isometrie (Längenerhaltung):** Für alle $x \\in \\mathbb{R}^n$ gilt $\\|Q x\\|_2 = \\|x\\|_2$.\n- **Winkeltreue (Skalarprodukterhaltung):** Für alle $x, y \\in \\mathbb{R}^n$ gilt $\\langle Q x, Q y \\rangle = (Q x)^T (Q y) = x^T Q^T Q y = x^T y = \\langle x, y \\rangle$.\n- **Determinante:** Aus $\\det(Q^T Q) = \\det(Q)^2 = \\det(I_n) = 1$ folgt $\\det(Q) \\in \\{+1, -1\\}$. (Ist $\\det(Q) = 1$, beschreibt $Q$ eine reine Drehung und liegt in $SO(n)$).\n- **Eigenwerte:** Alle komplexen Eigenwerte $\\lambda \\in \\mathbb{C}$ von $Q$ haben Betrag $|\\lambda| = 1$.",
+    "tips_and_pitfalls": "Achtung bei der Terminologie im Deutschen: Orthogonale Matrizen haben nicht nur orthogonale Spalten, sondern *orthonormale* Spalten (ihre Norm ist 1, nicht 0!).",
+    "source": {
+      "protocol_index": 16,
+      "examiners": [
+        "Prof. Dr. Tim Hoffmann",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto16_la1_matrixpotenzen_dgl_system",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 1",
+    "topic": "Eigenwerte, Eigenräume & Normalformen",
+    "difficulty": 2,
+    "question": "Wie berechnet man hohe Potenzen $A^k$ ($k \\in \\mathbb{N}$) einer diagonalisierbaren Matrix $A = S D S^{-1}$, und wie löst das Matrixexponential $e^{tA}$ das Differentialgleichungssystem $y'(t) = A y(t)$ mit $y(0) = y_0$?",
+    "answer": "1. **Potenzierung über Diagonalisierung:**\nIst $A = S D S^{-1}$ mit $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$, so heben sich bei Potenzen die mittleren Faktoren auf:\n$$A^k = (S D S^{-1})(S D S^{-1}) \\dots (S D S^{-1}) = S D^k S^{-1} = S \\begin{pmatrix} \\lambda_1^k & & 0 \\\\ & \\ddots & \\\\ 0 & & \\lambda_n^k \\end{pmatrix} S^{-1}$$\n\n2. **Matrixexponential:**\nAnalog berechnet sich das Matrixexponential $e^{tA} = \\sum_{k=0}^\\infty \\frac{t^k}{k!} A^k$ über:\n$$e^{tA} = S e^{tD} S^{-1} = S \\begin{pmatrix} e^{t\\lambda_1} & & 0 \\\\ & \\ddots & \\\\ 0 & & e^{t\\lambda_n} \\end{pmatrix} S^{-1}$$\n\n3. **Lösung des Anfangswertproblems:**\nDas homogene lineare DGL-System $y'(t) = A y(t)$ mit $y(0) = y_0 \\in \\mathbb{R}^n$ besitzt die eindeutige Lösung:\n$$y(t) = e^{tA} y_0$$\nDie $n$ Spalten der Fundamentalmatrix $e^{tA}$ bilden eine Basis des Lösungsraums.\n\n4. **Multiplikationssatz:** Die Identität $e^{A+B} = e^A e^B$ gilt genau dann, wenn $A$ und $B$ **kommutieren** ($A B = B A$).",
+    "tips_and_pitfalls": "Typische Prüfungsfrage: 'Gilt immer $e^{A+B} = e^A e^B$?' Nein! Nur falls $AB = BA$. Und bei $y(t) = e^{tA} y_0$ steht der Vektor $y_0$ rechts von der Matrix.",
+    "source": {
+      "protocol_index": 16,
+      "examiners": [
+        "Prof. Dr. Tim Hoffmann",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2022
+    }
+  },
+  {
+    "id": "proto16_la2_parallelogrammgleichung_jordan_neumann",
+    "subject": "Lineare Algebra",
+    "course": "Lineare Algebra 2",
+    "topic": "Euklidische & Hermitesche Räume",
+    "difficulty": 2,
+    "question": "Welche notwendige und hinreichende Bedingung (Satz von Jordan-von Neumann) muss eine Norm $\\|\\cdot\\|$ auf einem Vektorraum $V$ erfüllen, damit sie von einem Skalarprodukt induziert wird? Warum induziert die $L^p$-Norm für $p \\neq 2$ kein Skalarprodukt?",
+    "answer": "1. **Satz von Jordan-von Neumann:**\nEine Norm $\\|\\cdot\\|$ auf einem reellen Vektorraum $V$ wird genau dann von einem Skalarprodukt $\\langle \\cdot, \\cdot \\rangle$ induziert ($\\|x\\| = \\sqrt{\\langle x, x \\rangle}$), wenn sie für alle $x, y \\in V$ die **Parallelogrammgleichung** erfüllt:\n$$\\|x + y\\|^2 + \\|x - y\\|^2 = 2 \\|x\\|^2 + 2 \\|y\\|^2$$\nDas zugehörige Skalarprodukt lässt sich dann über die **Polarisationsformel** rekonstruieren:\n$$\\langle x, y \\rangle = \\frac{1}{4} \\left( \\|x + y\\|^2 - \\|x - y\\|^2 \\right)$$\n\n2. **Nachweis für $L^p$-Normen auf $\\mathbb{R}^2$ ($p \\neq 2$):**\nBetrachte auf $\\mathbb{R}^2$ die $p$-Norm $\\|(x_1, x_2)\\|_p = (|x_1|^p + |x_2|^p)^{1/p}$ und wähle die Standard-Einheitsvektoren $x = e_1 = (1, 0)^T$ und $y = e_2 = (0, 1)^T$.\n- $\\|x\\|_p = 1$, $\\|y\\|_p = 1$.\n- $x+y = (1, 1)^T \\implies \\|x+y\\|_p = (1^p + 1^p)^{1/p} = 2^{1/p}$.\n- $x-y = (1, -1)^T \\implies \\|x-y\\|_p = (1^p + |-1|^p)^{1/p} = 2^{1/p}$.\n\nSetze in die Parallelogrammgleichung ein:\n- Linke Seite: $\\|x+y\\|_p^2 + \\|x-y\\|_p^2 = (2^{1/p})^2 + (2^{1/p})^2 = 2 \\cdot 2^{2/p} = 2^{1 + 2/p}$.\n- Rechte Seite: $2 \\|x\\|_p^2 + 2 \\|y\\|_p^2 = 2(1)^2 + 2(1)^2 = 4 = 2^2$.\n\nGleichheit gilt genau dann, wenn:\n$$1 + \\frac{2}{p} = 2 \\iff \\frac{2}{p} = 1 \\iff p = 2$$\nFolglich erfüllt für $p \\neq 2$ (z.B. die $L^1$- oder $L^\\infty$-Norm) keine $L^p$-Norm die Parallelogrammgleichung und kann somit nicht von einem Skalarprodukt induziert werden.",
+    "tips_and_pitfalls": "Klassische Prüfungsfrage von Prof. Zimmer / Prof. Hoffmann: Einheitsvektoren $e_1, e_2$ in $\\mathbb{R}^2$ einsetzen, um schnell zu zeigen, dass $p=2$ der einzige Hilbertraum unter allen $L^p$-Räumen ist.",
+    "source": {
+      "protocol_index": 16,
+      "examiners": [
+        "Prof. Dr. Tim Hoffmann",
+        "Prof. Dr. Johannes Zimmer"
+      ],
+      "year": 2022
+    }
+  }
+]
