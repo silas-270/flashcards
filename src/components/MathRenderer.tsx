@@ -9,7 +9,6 @@ interface MathRendererProps {
   inline?: boolean;
 }
 
-// Helper to safely render KaTeX string
 function renderKaTeX(latex: string, displayMode: boolean): string {
   try {
     return katex.renderToString(latex.trim(), {
@@ -21,17 +20,14 @@ function renderKaTeX(latex: string, displayMode: boolean): string {
     });
   } catch (err) {
     console.error("KaTeX error:", err);
-    return `<span class="text-red-400 font-mono text-sm">[LaTeX Error: ${latex}]</span>`;
+    return `<span class="text-[color:var(--danger)] font-mono text-sm">[LaTeX Error: ${latex}]</span>`;
   }
 }
 
-// Tokenize text into inline math, bold, italic, code, and plain text
 function renderInlineContent(text: string): React.ReactNode[] {
-  // Regex to match inline math $...$ or \(...\)
   const parts: React.ReactNode[] = [];
-  // Match \(...\) or $...$ (ignoring escaped \$)
   const mathRegex = /(\\\([\s\S]*?\\\)|(?<!\\)\$(?:\\\$|[^\$\n])+?(?<!\\)\$)/g;
-  
+
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
@@ -53,7 +49,7 @@ function renderInlineContent(text: string): React.ReactNode[] {
     parts.push(
       <span
         key={`math-inline-${match.index}`}
-        className="katex-inline inline-block px-0.5 align-baseline text-slate-100"
+        className="katex-inline inline-block px-0.5 align-baseline"
         dangerouslySetInnerHTML={{ __html: html }}
       />
     );
@@ -69,12 +65,10 @@ function renderInlineContent(text: string): React.ReactNode[] {
   return parts;
 }
 
-// Formats **bold**, *italic*, and `code`
 function renderFormattedText(text: string): React.ReactNode[] {
   const parts: React.ReactNode[] = [];
-  // Regex matches `code`, **bold**, *italic*
   const formatRegex = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g;
-  
+
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
@@ -91,20 +85,20 @@ function renderFormattedText(text: string): React.ReactNode[] {
       parts.push(
         <code
           key={key}
-          className="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 font-mono text-sm border border-slate-700/60"
+          className="px-1.5 py-0.5 rounded-lg bg-[color:var(--bg)] text-[color:var(--accent)] font-mono text-sm"
         >
           {token.slice(1, -1)}
         </code>
       );
     } else if (token.startsWith("**") && token.endsWith("**")) {
       parts.push(
-        <strong key={key} className="font-semibold text-slate-100">
+        <strong key={key} className="font-semibold text-[color:var(--text-primary)]">
           {token.slice(2, -2)}
         </strong>
       );
     } else if (token.startsWith("*") && token.endsWith("*")) {
       parts.push(
-        <em key={key} className="italic text-slate-200">
+        <em key={key} className="italic">
           {token.slice(1, -1)}
         </em>
       );
@@ -133,7 +127,6 @@ export const MathRenderer: React.FC<MathRendererProps> = ({
       return <>{renderInlineContent(content)}</>;
     }
 
-    // Split text by display math blocks: $$...$$ or \[...\]
     const displayMathRegex = /(\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$)/g;
     const blocks: React.ReactNode[] = [];
 
@@ -158,10 +151,10 @@ export const MathRenderer: React.FC<MathRendererProps> = ({
       blocks.push(
         <div
           key={`disp-math-${match.index}`}
-          className="my-3.5 py-2 px-3 rounded-lg bg-slate-900/80 border border-slate-800/80 overflow-x-auto text-center shadow-inner scrollbar-thin scrollbar-thumb-slate-700"
+          className="my-4 py-3 px-3 rounded-2xl bg-[color:var(--bg)] overflow-x-auto text-center"
         >
           <div
-            className="katex-display inline-block py-1 text-slate-100"
+            className="katex-display inline-block"
             dangerouslySetInnerHTML={{ __html: html }}
           />
         </div>
@@ -179,13 +172,12 @@ export const MathRenderer: React.FC<MathRendererProps> = ({
   }, [content, inline]);
 
   return (
-    <div className={`prose-math leading-relaxed text-slate-200 ${className}`}>
+    <div className={`prose-math leading-relaxed text-[color:var(--text-primary)] ${className}`}>
       {elements}
     </div>
   );
 };
 
-// Parses non-display-math text blocks into paragraphs, headers, lists, etc.
 function parseParagraphs(text: string, blockKey: string): React.ReactNode[] {
   const lines = text.split("\n");
   const nodes: React.ReactNode[] = [];
@@ -197,7 +189,7 @@ function parseParagraphs(text: string, blockKey: string): React.ReactNode[] {
       const pText = paragraphBuffer.join("\n");
       if (pText.trim()) {
         nodes.push(
-          <p key={key} className="mb-3 leading-relaxed text-slate-200/95">
+          <p key={key} className="mb-3 leading-relaxed">
             {renderInlineContent(pText)}
           </p>
         );
@@ -210,7 +202,7 @@ function parseParagraphs(text: string, blockKey: string): React.ReactNode[] {
     if (currentList && currentList.items.length > 0) {
       if (currentList.type === "ul") {
         nodes.push(
-          <ul key={key} className="list-disc list-outside pl-5 mb-3 space-y-1 text-slate-200/95">
+          <ul key={key} className="list-disc list-outside pl-5 mb-3 space-y-1">
             {currentList.items.map((item, idx) => (
               <li key={idx} className="leading-relaxed">
                 {item}
@@ -220,10 +212,10 @@ function parseParagraphs(text: string, blockKey: string): React.ReactNode[] {
         );
       } else {
         nodes.push(
-          <ol key={key} className="list-decimal list-outside pl-5 mb-3 space-y-1.5 text-slate-200/95 font-medium">
+          <ol key={key} className="list-decimal list-outside pl-5 mb-3 space-y-1.5">
             {currentList.items.map((item, idx) => (
               <li key={idx} className="leading-relaxed">
-                <span className="font-normal text-slate-200/95">{item}</span>
+                {item}
               </li>
             ))}
           </ol>
@@ -236,21 +228,19 @@ function parseParagraphs(text: string, blockKey: string): React.ReactNode[] {
   lines.forEach((line, index) => {
     const trimmed = line.trim();
 
-    // Check for empty line
     if (!trimmed) {
       flushParagraph(`p-${blockKey}-${index}`);
       flushList(`list-${blockKey}-${index}`);
       return;
     }
 
-    // Heading 3 or 4: ### or ####
     if (trimmed.startsWith("### ")) {
       flushParagraph(`p-${blockKey}-${index}`);
       flushList(`list-${blockKey}-${index}`);
       nodes.push(
         <h4
           key={`h4-${blockKey}-${index}`}
-          className="font-semibold text-base text-sky-400 mt-4 mb-1.5 flex items-center gap-1.5"
+          className="font-semibold text-base text-[color:var(--accent)] mt-4 mb-1.5"
         >
           {renderInlineContent(trimmed.slice(4))}
         </h4>
@@ -258,14 +248,13 @@ function parseParagraphs(text: string, blockKey: string): React.ReactNode[] {
       return;
     }
 
-    // Heading 2: ##
     if (trimmed.startsWith("## ")) {
       flushParagraph(`p-${blockKey}-${index}`);
       flushList(`list-${blockKey}-${index}`);
       nodes.push(
         <h3
           key={`h3-${blockKey}-${index}`}
-          className="font-bold text-lg text-slate-100 mt-5 mb-2 border-b border-slate-800/80 pb-1"
+          className="font-bold text-lg mt-5 mb-2"
         >
           {renderInlineContent(trimmed.slice(3))}
         </h3>
@@ -273,7 +262,6 @@ function parseParagraphs(text: string, blockKey: string): React.ReactNode[] {
       return;
     }
 
-    // Bullet list item (- or * or •)
     const bulletMatch = line.match(/^(\s*)[-*•]\s+(.*)$/);
     if (bulletMatch) {
       flushParagraph(`p-${blockKey}-${index}`);
@@ -285,7 +273,6 @@ function parseParagraphs(text: string, blockKey: string): React.ReactNode[] {
       return;
     }
 
-    // Numbered list item (1. or 2.)
     const numMatch = line.match(/^(\s*)(\d+)\.\s+(.*)$/);
     if (numMatch) {
       flushParagraph(`p-${blockKey}-${index}`);
@@ -297,7 +284,6 @@ function parseParagraphs(text: string, blockKey: string): React.ReactNode[] {
       return;
     }
 
-    // Regular text line
     if (currentList) {
       flushList(`list-prev-${blockKey}-${index}`);
     }

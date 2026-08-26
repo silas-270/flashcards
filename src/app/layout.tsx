@@ -1,9 +1,34 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TUM GOP Flashcards | Analysis & Lineare Algebra",
-  description: "Interaktives Spaced-Repetition Lernsystem für die GOP Mündliche Nachprüfung (Analysis 1-3 & Lineare Algebra 1-2) an der TU München.",
+  title: "GOP Karten",
+  description: "Karteikarten für die GOP Mündliche Nachprüfung — Analysis & Lineare Algebra.",
+  manifest: "/manifest.json",
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/icons/apple-touch-icon.png",
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "GOP Karten",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf9f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#151412" },
+  ],
 };
 
 export default function RootLayout({
@@ -12,8 +37,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de" className="dark scroll-smooth">
-      <body className="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-[#0065BD]/40 selection:text-white flex flex-col font-sans">
+    <html lang="de">
+      <body className="fixed inset-0 antialiased font-sans overflow-hidden">
         {children}
       </body>
     </html>
